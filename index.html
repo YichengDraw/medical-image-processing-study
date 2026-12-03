@@ -19,10 +19,15 @@
     } catch (_) {}
   </script>
   <link rel="stylesheet" href="styles.css?v=20261124-key-sentence">
+  <link rel="stylesheet" href="pdf-text-layer.css?v=20261203-annotations-1">
+  <link rel="stylesheet" href="annotations.css?v=20261203-annotations-1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
   <script defer src="assets/vendor/pdf.min.js"></script>
   <script defer src="focus-navigation.js?v=20261123"></script>
-  <script defer src="app.js?v=20261124-key-sentence"></script>
+  <script defer src="pdf-text-layer.js?v=20261203-annotations-1"></script>
+  <script defer src="annotation-store.js?v=20261203-annotations-1"></script>
+  <script defer src="annotations.js?v=20261203-annotations-1"></script>
+  <script defer src="app.js?v=20261203-annotations-1"></script>
 </head>
 <body>
   <div id="app">
@@ -78,13 +83,19 @@
             <div class="slides-topline">
               <span class="section-cap"><span class="cap-indicator"></span> ORIGINAL SLIDES</span>
               <div class="viewer-actions">
+                <button id="annotations-open" class="mini-btn" title="查看、编辑和备份批注；选中文字后点击 Comment">批注</button>
                 <button id="fit-mode" class="mini-btn" title="自适应屏幕或宽度">适应页面</button>
                 <a id="pdf-link" href="#" target="_blank" rel="noopener" class="mini-btn" title="下载原版 PDF">原始 PDF ↗</a>
               </div>
             </div>
             <div id="slide-stage" class="slide-stage" tabindex="0">
               <div id="pdf-loading" class="pdf-loading"><div class="spinner"></div><span>正在渲染课件…</span></div>
-              <canvas id="pdf-canvas" role="img" aria-label="原始 PDF 幻灯片"></canvas>
+              <div id="pdf-page" aria-busy="true">
+                <canvas id="pdf-canvas" role="img" aria-label="原始 PDF 幻灯片"></canvas>
+                <div id="pdf-highlights" aria-hidden="true"></div>
+                <div id="pdf-text-layer" class="pdf-text-layer-host"></div>
+                <div id="pdf-text-notes" aria-label="PPT 文字批注"></div>
+              </div>
               <div id="pdf-error" class="pdf-error hidden">课件无法载入。请确认网络及 PDF 文件路径。</div>
             </div>
             <div class="slide-controls">

@@ -1,0 +1,82 @@
+/* Text-layer geometry adapted from Mozilla PDF.js v3.11.174.
+ * Copyright 2014 Mozilla Foundation. Licensed under Apache License, Version 2.0.
+ * https://www.apache.org/licenses/LICENSE-2.0
+ * https://github.com/mozilla/pdf.js/blob/v3.11.174/web/text_layer_builder.css
+ * Changes: scoped selectors, alpha selection color and isolated host positioning.
+ */
+.pdf-text-layer-host {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  direction: ltr;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.study-pdf-text-layer {
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.study-pdf-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+/* Avoid Chromium selection jumping on marked-content spans (PDF.js #14205). */
+.study-pdf-text-layer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+.study-pdf-text-layer[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+.study-pdf-text-layer[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+.study-pdf-text-layer[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}
+
+.study-pdf-text-layer ::selection {
+  color: transparent;
+  background: rgb(97 255 63 / 48%);
+}
+
+/* Do not paint a full-width selected line after a PDF line break (#13840). */
+.study-pdf-text-layer br::selection {
+  background: transparent;
+}
+
+.study-pdf-text-layer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: -1;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.study-pdf-text-layer .endOfContent.active {
+  top: 0;
+}
+
+@media (forced-colors: active) {
+  .study-pdf-text-layer ::selection {
+    background: Highlight;
+  }
+}

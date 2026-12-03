@@ -23,7 +23,7 @@ function noteSourceScope(d,p){
 }
 const course=courses[courseId];
 const stateKey=courseId+"-state";
-const S={data:null,deck:null,page:1,cache:new Map(),pending:new Map(),task:null,seq:0,fit:"page",panel:true,star:new Set(),matches:[],sel:0,collapsed:false,libraryCollapsed:false,theme:"light",focusIncludeClass:true,examCategory:"all",modalReturnFocus:null,modalBackground:null};
+const S={data:null,deck:null,page:1,cache:new Map(),pending:new Map(),task:null,textLayer:null,annotations:null,seq:0,fit:"page",panel:true,star:new Set(),matches:[],sel:0,collapsed:false,libraryCollapsed:false,theme:"light",focusIncludeClass:true,examCategory:"all",modalReturnFocus:null,modalBackground:null};
 let saved={};try{saved=JSON.parse(localStorage.getItem(stateKey)||"{}")||{}}catch{}
 if(Array.isArray(saved.bookmarks))S.star=new Set(saved.bookmarks);
 if(saved.panel!==undefined)S.panel=!!saved.panel;
@@ -124,7 +124,7 @@ function noteParagraphsMarkup(note){
 }
 function notes(){
  const grid=$("#study-grid"),panel=$("#companion-panel"),d=S.deck,p=slide();
- if(!pageHasAudio(d,p)||!S.panel){panel.classList.add("hidden");grid.classList.add("no-companion");return}
+ if(!pageHasAudio(d,p)||!S.panel){panel.classList.add("hidden");grid.classList.add("no-companion");$("#guide-container").innerHTML="";S.annotations?.afterNotes();return}
  panel.classList.remove("hidden");grid.classList.remove("no-companion");
  const n=p.note;
  $("#source-badge").textContent=n?.sourceIds?.length?(sameLectureAudio(d,p)?"课件 + 本讲录音":"课件 + 跨讲复述"):"原始课件逐页解读";
@@ -135,6 +135,7 @@ function notes(){
  else html+='<p>本页尚无可核对的逐页注释，请以左侧原始课件为准。</p>';
  html+='</article>';
  $("#guide-container").innerHTML=html;$(".companion-scroll").scrollTop=0;
+ S.annotations?.afterNotes();
 }
 
 async function loadPDF(d){
@@ -149,19 +150,31 @@ async function draw(){
  const generation=++S.seq,canvas=$("#pdf-canvas"),stage=$("#slide-stage"),loading=$("#pdf-loading"),error=$("#pdf-error");
  loading.classList.remove("hidden");error.classList.add("hidden");
  if(S.task){try{S.task.cancel()}catch{}S.task=null}
+ S.textLayer?.clear($("#pdf-text-layer"));S.annotations?.beforeSlideRender();
  try{
   const pdf=await loadPDF(S.deck);if(S.seq!==generation)return;
   const page=await pdf.getPage(S.page);if(S.seq!==generation)return;
   const base=page.getViewport({scale:1});
-  const w=Math.max(280,stage.clientWidth-45),h=Math.max(220,stage.clientHeight-42);
+  const padding=getComputedStyle(stage);
+  const w=Math.max(160,stage.clientWidth-parseFloat(padding.paddingLeft)-parseFloat(padding.paddingRight));
+  const h=Math.max(160,stage.clientHeight-parseFloat(padding.paddingTop)-parseFloat(padding.paddingBottom));
   const factor=S.fit==="width"?w/base.width:Math.min(w/base.width,h/base.height);
   const viewport=page.getViewport({scale:factor}),pixelRatio=Math.min(window.devicePixelRatio||1,2);
   const context=canvas.getContext("2d",{alpha:false});
   canvas.width=Math.round(viewport.width*pixelRatio);canvas.height=Math.round(viewport.height*pixelRatio);
-  canvas.style.width=Math.round(viewport.width)+"px";canvas.style.height=Math.round(viewport.height)+"px";
+  canvas.style.width=viewport.width+"px";canvas.style.height=viewport.height+"px";
+  const pageElement=$("#pdf-page");pageElement.style.width=viewport.width+"px";pageElement.style.height=viewport.height+"px";
+  pageElement.style.setProperty("--pdf-page-width",viewport.width+"px");
   canvas.setAttribute("aria-label",S.deck.group+" 第 "+S.page+" 页幻灯片");
   S.task=page.render({canvasContext:context,viewport,transform:[pixelRatio,0,0,pixelRatio,0,0],background:"#ffffff"});
-  await S.task.promise;if(S.seq===generation)loading.classList.add("hidden");
+  await S.task.promise;if(S.seq!==generation)return;
+  let textState="empty";
+  if(S.textLayer){
+   try{const result=await S.textLayer.render(page,viewport,$("#pdf-text-layer"));textState=result.status}
+   catch(textError){console.error("PDF text layer failed",textError);textState="error";S.annotations?.notify("本页文字选择暂不可用；PPT 仍可右键插入文字。",true)}
+  }
+  if(S.seq!==generation)return;
+  loading.classList.add("hidden");S.annotations?.afterSlideRender(textState);
  }catch(ex){
   if(S.seq!==generation||ex?.name==="RenderingCancelledException")return;
   console.error("PDF.js failed",ex);
@@ -209,6 +222,7 @@ function openLibrary(){$("#library").classList.add("open");$("#scrim").classList
 function navigate(id,p,write=true){
  const d=deck(id);if(!d)return;
  const changed=S.deck?.id!==d.id;S.deck=d;S.page=clamp(Math.round(Number(p)||1),1,d.pages);
+ S.annotations?.setPage({course:courseId,deck:d.id,page:S.page});
  if(changed){navUpdate();pageIndex()}
  indexUpdate(true);headUpdate();notes();draw();
  if(write)routeWrite(id,S.page);
@@ -332,8 +346,9 @@ function togglePanel(){
  S.panel=!S.panel;notes();headUpdate();save();setTimeout(draw,90);
 }
 function keydown(e){
+ if(e.defaultPrevented||S.annotations?.isEditing())return;
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- const input=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"");
+ const input=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||"")||document.activeElement?.isContentEditable;
  const searchOpen=!$("#search-modal").classList.contains("hidden");
  const examOpen=!$("#exam-modal").classList.contains("hidden");
  if(e.key==="Escape"){if(searchOpen||examOpen)e.preventDefault();closeModal("#search-modal");closeModal("#exam-modal");closeLibrary();return}
@@ -393,6 +408,8 @@ function bind(){
   const response=await fetch(course.data+"?v=20261124-key-sentence");if(!response.ok)throw Error("课程索引请求失败："+response.status);
   S.data=await response.json();if(S.data.schemaVersion!==2)throw Error("课程数据版本未更新，请刷新页面");$("#fit-mode").textContent=S.fit==="page"?"适应页面":"适应宽度";
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
+  if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();
+  if(window.StudyAnnotations){S.annotations=new StudyAnnotations({navigate});await S.annotations.ready}
   courseInit();navInit();bind();updateLibraryToggle();updateTheme();const [id,p]=route();navigate(id,p,false);routeWrite(id,S.page,true);
  }catch(error){
   console.error(error);$("#slide-title").textContent="网站初始化失败";

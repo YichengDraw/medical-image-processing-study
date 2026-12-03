@@ -1,0 +1,603 @@
+/* Personal annotations shared by every course. No course content is rewritten. */
+(function (global) {
+  'use strict';
+  const RED = '#e32636';
+  const cap = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
+  const samePage = (a, b) => a && b && a.course === b.course && a.deck === b.deck && a.page === b.page;
+  const create = (tag, className, text) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const button = (text, className, action) => {
+    const el = create('button', className, text);
+    el.type = 'button';
+    if (action) el.addEventListener('click', action);
+    return el;
+  };
+
+  function textIndex(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let node, text = '';
+    while ((node = walker.nextNode())) {
+      if (node.parentElement?.closest('script,style,[data-annotation-ui]')) continue;
+      nodes.push({ node, start: text.length, end: text.length + node.data.length });
+      text += node.data;
+    }
+    return { nodes, text };
+  }
+
+  function quoteFromRange(root, range) {
+    const before = document.createRange();
+    before.selectNodeContents(root);
+    before.setEnd(range.startContainer, range.startOffset);
+    const start = before.toString().length;
+    const exact = range.toString();
+    const text = textIndex(root).text;
+    return { start, end: start + exact.length, exact,
+      prefix: text.slice(Math.max(0, start - 48), start),
+      suffix: text.slice(start + exact.length, start + exact.length + 48) };
+  }
+
+  function resolveQuote(text, quote) {
+    if (!quote?.exact) return null;
+    const { exact, start, end } = quote;
+    if (Number.isInteger(start) && end === start + exact.length && text.slice(start, end) === exact) return { start, end };
+    const candidates = [];
+    let pos = text.indexOf(exact);
+    while (pos !== -1) {
+      let score = 0;
+      const prefix = quote.prefix || '', suffix = quote.suffix || '';
+      for (let i = 1; i <= prefix.length && pos >= i; i++) {
+        if (text[pos - i] !== prefix[prefix.length - i]) break;
+        score++;
+      }
+      for (let i = 0; i < suffix.length; i++) {
+        if (text[pos + exact.length + i] !== suffix[i]) break;
+        score++;
+      }
+      candidates.push({ start: pos, end: pos + exact.length, score });
+      pos = text.indexOf(exact, pos + 1);
+    }
+    candidates.sort((a, b) => b.score - a.score);
+    if (!candidates.length || (candidates.length > 1 && candidates[0].score === candidates[1].score)) return null;
+    return candidates[0];
+  }
+
+  function rangeForQuote(root, quote) {
+    const index = textIndex(root), resolved = resolveQuote(index.text, quote);
+    if (!resolved) return null;
+    const first = index.nodes.find(n => n.end > resolved.start);
+    const last = index.nodes.find(n => n.end >= resolved.end && n.start < resolved.end);
+    if (!first || !last) return null;
+    const range = document.createRange();
+    range.setStart(first.node, resolved.start - first.start);
+    range.setEnd(last.node, resolved.end - last.start);
+    return range;
+  }
+
+  function normalizedRects(range, page) {
+    const box = page.getBoundingClientRect();
+    if (!box.width || !box.height) return [];
+    const rects = [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5).map(r => {
+      const x = cap((r.left - box.left) / box.width), y = cap((r.top - box.top) / box.height);
+      return { x, y, width: cap((r.right - box.left) / box.width) - x,
+        height: cap((r.bottom - box.top) / box.height) - y };
+    }).filter(r => r.width > 0 && r.height > 0).sort((a, b) => a.y - b.y || a.x - b.x);
+    const merged = [];
+    for (const r of rects) {
+      const previous = merged.at(-1);
+      if (previous && Math.abs(previous.y - r.y) < 0.003 && Math.abs(previous.height - r.height) < 0.005 && r.x <= previous.x + previous.width + 0.004) {
+        const left = Math.min(previous.x, r.x), top = Math.min(previous.y, r.y);
+        const right = Math.max(previous.x + previous.width, r.x + r.width);
+        const bottom = Math.max(previous.y + previous.height, r.y + r.height);
+        Object.assign(previous, { x: left, y: top, width: right - left, height: bottom - top });
+      } else merged.push({ ...r });
+    }
+    return merged;
+  }
+
+  class StudyAnnotations {
+    constructor(options) {
+      this.options = options;
+      this.store = new global.StudyAnnotationStore();
+      this.page = document.querySelector('#pdf-page');
+      this.textLayer = document.querySelector('#pdf-text-layer');
+      this.notes = document.querySelector('#guide-container');
+      this.highlights = document.querySelector('#pdf-highlights');
+      this.textNotes = document.querySelector('#pdf-text-notes');
+      this.context = null;
+      this.selected = null;
+      this.editing = null;
+      this.slideRects = new Map();
+      this.renderQueued = false;
+      this.saveVersion = 0;
+      this.buildUI();
+      this.bind();
+      this.store.subscribe(event => {
+        if (['change', 'import', 'remote', 'ready'].includes(event.type)) this.queueRender();
+        else if (this.library.open) this.updateStorageNote();
+      });
+      this.ready = this.store.ready.then(() => this.queueRender());
+      document.fonts?.ready.then(() => this.queueRender());
+    }
+
+    buildUI() {
+      this.commentButton = button('Comment', 'annotation-comment hidden', () => this.addHighlight());
+      this.commentButton.id = 'annotation-comment';
+      this.commentButton.title = '绿色高亮，并可添加批注';
+      this.commentButton.addEventListener('pointerdown', e => e.preventDefault());
+      document.body.append(this.commentButton);
+
+      this.menu = create('div', 'annotation-context-menu hidden');
+      this.menu.id = 'annotation-context-menu';
+      this.menu.setAttribute('role', 'menu');
+      const insert = button('插入文字', '', () => this.addText());
+      insert.setAttribute('role', 'menuitem');
+      this.menu.append(insert);
+      document.body.append(this.menu);
+
+      this.editor = create('dialog', 'annotation-dialog annotation-editor');
+      this.editor.id = 'annotation-editor';
+      this.editor.setAttribute('aria-labelledby', 'annotation-editor-title');
+      const head = create('div', 'annotation-dialog-head');
+      this.editorTitle = create('h2', '', '添加批注');
+      this.editorTitle.id = 'annotation-editor-title';
+      const close = button('×', 'annotation-close', () => this.closeEditor());
+      close.setAttribute('aria-label', '关闭批注');
+      head.append(this.editorTitle, close);
+      this.quote = create('blockquote', 'annotation-quote');
+      const label = create('label', 'annotation-field-label');
+      label.htmlFor = 'annotation-input';
+      this.inputLabel = label;
+      this.input = create('textarea', 'annotation-input');
+      this.input.id = 'annotation-input';
+      this.input.maxLength = 10000;
+      this.input.rows = 5;
+      this.input.addEventListener('input', () => this.saveEditor());
+      this.saveStatus = create('p', 'annotation-save-status');
+      this.saveStatus.setAttribute('role', 'status');
+      this.saveStatus.setAttribute('aria-live', 'polite');
+      const foot = create('div', 'annotation-dialog-actions');
+      this.deleteButton = button('删除标注', 'annotation-danger', () => this.deleteCurrent());
+      this.doneButton = button('完成', 'annotation-primary', () => this.closeEditor());
+      foot.append(this.deleteButton, this.doneButton);
+      this.editor.append(head, this.quote, label, this.input, this.saveStatus, foot);
+      this.editor.addEventListener('cancel', e => { e.preventDefault(); this.closeEditor(); });
+      this.editor.addEventListener('click', e => {
+        if (e.target === this.editor && this.outsideDialog(e, this.editor)) this.closeEditor();
+      });
+      this.editor.addEventListener('close', () => { this.editing = null; });
+      document.body.append(this.editor);
+
+      this.library = create('dialog', 'annotation-dialog annotation-library');
+      this.library.id = 'annotation-library';
+      this.library.setAttribute('aria-labelledby', 'annotation-library-title');
+      const libraryHead = create('div', 'annotation-dialog-head');
+      const title = create('h2', '', '我的批注');
+      title.id = 'annotation-library-title';
+      const libraryClose = button('×', 'annotation-close', () => this.library.close());
+      libraryClose.setAttribute('aria-label', '关闭批注列表');
+      libraryHead.append(title, libraryClose);
+      const toolbar = create('div', 'annotation-library-toolbar');
+      this.scope = create('select');
+      this.scope.id = 'annotation-scope';
+      this.scope.setAttribute('aria-label', '批注范围');
+      for (const [value, text] of [['page', '本页'], ['course', '本课程'], ['all', '全部课程']]) {
+        const option = create('option', '', text); option.value = value; this.scope.append(option);
+      }
+      this.scope.addEventListener('change', () => this.renderLibrary());
+      toolbar.append(this.scope,
+        button('导出备份', 'annotation-secondary', () => this.exportBackup()),
+        button('导入备份', 'annotation-secondary', () => this.fileInput.click()));
+      this.fileInput = create('input', 'hidden');
+      this.fileInput.type = 'file'; this.fileInput.accept = '.json,application/json';
+      this.fileInput.addEventListener('change', () => this.importBackup());
+      this.storageNote = create('p', 'annotation-storage-note', '自动保存在当前浏览器。清理网站数据或换设备前，请导出备份；导入会合并已有标注。');
+      this.list = create('div', 'annotation-list');
+      this.list.id = 'annotation-list';
+      this.list.setAttribute('aria-live', 'polite');
+      this.library.append(libraryHead, toolbar, this.fileInput, this.storageNote, this.list);
+      this.library.addEventListener('click', e => {
+        if (e.target === this.library && this.outsideDialog(e, this.library)) this.library.close();
+      });
+      document.body.append(this.library);
+      this.toast = create('div', 'annotation-toast hidden');
+      this.toast.setAttribute('role', 'status');
+      this.toast.setAttribute('aria-live', 'polite');
+      document.body.append(this.toast);
+    }
+
+    outsideDialog(event, dialog) {
+      const r = dialog.getBoundingClientRect();
+      return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+    }
+
+    bind() {
+      document.querySelector('#annotations-open')?.addEventListener('click', () => this.openLibrary());
+      const scheduleSelection = () => {
+        clearTimeout(this.selectionTimer);
+        this.selectionTimer = setTimeout(() => this.captureSelection(), 80);
+      };
+      document.addEventListener('selectionchange', scheduleSelection);
+      document.addEventListener('pointerup', scheduleSelection);
+      document.addEventListener('pointerdown', e => {
+        if (!this.menu.contains(e.target)) this.hideMenu();
+      });
+      document.addEventListener('scroll', () => { this.commentButton.classList.add('hidden'); this.hideMenu(); }, true);
+      window.addEventListener('resize', () => { this.hideSelection(); this.hideMenu(); });
+      this.page.addEventListener('contextmenu', e => {
+        if (!this.context || this.page.getAttribute('aria-busy') === 'true') return;
+        e.preventDefault();
+        const box = this.page.getBoundingClientRect();
+        this.insertion = { x: cap((e.clientX - box.left) / box.width, 0, 0.96), y: cap((e.clientY - box.top) / box.height, 0, 0.95) };
+        this.hideSelection();
+        this.menu.classList.remove('hidden');
+        this.placePopup(this.menu, e.clientX, e.clientY);
+        this.menu.querySelector('button').focus({ preventScroll: true });
+      });
+      this.textLayer.addEventListener('click', e => {
+        if (window.getSelection()?.toString().trim()) return;
+        const box = this.page.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+        const hit = [...this.slideRects].reverse().find(([, rects]) => rects.some(r => x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height));
+        if (hit) this.openEditor(this.store.all().find(r => r.id === hit[0]));
+      });
+      this.notes.addEventListener('click', e => {
+        if (window.getSelection()?.toString().trim()) return;
+        const mark = e.target.closest('[data-study-highlight]');
+        if (mark) this.openEditor(this.store.all().find(r => r.id === mark.dataset.annotationIds.split(' ').at(-1)));
+      });
+      this.notes.addEventListener('keydown', e => {
+        const mark = e.target.closest('[data-study-highlight]');
+        if (mark && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault(); e.stopPropagation();
+          this.openEditor(this.store.all().find(r => r.id === mark.dataset.annotationIds.split(' ').at(-1)));
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { this.hideMenu(); this.hideSelection(); }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && this.editor.open) { e.preventDefault(); this.closeEditor(); }
+      });
+    }
+
+    isEditing() { return this.editor.open || this.library.open || !this.menu.classList.contains('hidden'); }
+
+    setPage(context) {
+      if (!samePage(this.context, context)) {
+        this.closeEditor();
+        if (this.library.open) this.library.close();
+        this.hideSelection(); this.hideMenu();
+        this.slideRects.clear();
+        this.highlights.replaceChildren(); this.textNotes.replaceChildren();
+        this.context = { ...context };
+      }
+      this.updateCount();
+    }
+
+    afterNotes() {
+      this.renderNotes();
+      const url = new URL(location.href), id = url.searchParams.get('annotation');
+      if (id) {
+        const record = this.store.all().find(r => r.id === id);
+        if (samePage(record, this.context)) {
+          url.searchParams.delete('annotation'); history.replaceState(null, '', url.href);
+          this.openEditor(record);
+        }
+      }
+    }
+
+    beforeSlideRender() {
+      this.page.setAttribute('aria-busy', 'true');
+      this.highlights.replaceChildren(); this.textNotes.replaceChildren();
+      this.slideRects.clear(); this.hideSelection();
+    }
+
+    afterSlideRender(state = 'ready') {
+      this.page.setAttribute('aria-busy', 'false');
+      this.page.dataset.textState = state;
+      this.page.title = state === 'empty' ? '本页没有可提取文字；右键可插入红色文字。' : '选中文字后点击 Comment；右键可插入文字。';
+      this.renderSlide();
+    }
+
+    queueRender() {
+      if (this.renderQueued) return;
+      this.renderQueued = true;
+      requestAnimationFrame(() => {
+        this.renderQueued = false;
+        this.renderNotes();
+        if (this.page.getAttribute('aria-busy') !== 'true') this.renderSlide();
+        this.updateCount();
+        if (this.library.open) this.renderLibrary();
+      });
+    }
+
+    pageRecords() {
+      return this.context ? this.store.list(this.context).sort((a, b) => Number(a.updatedAt) - Number(b.updatedAt) || Number(a.createdAt) - Number(b.createdAt)) : [];
+    }
+
+    updateCount() {
+      const opener = document.querySelector('#annotations-open');
+      if (opener) opener.textContent = '批注' + (this.pageRecords().length ? ' · ' + this.pageRecords().length : '');
+    }
+
+    captureSelection() {
+      if (this.isEditing() || !this.context) return;
+      const selection = window.getSelection();
+      if (!selection?.rangeCount || selection.isCollapsed || !selection.toString().trim()) { this.hideSelection(); return; }
+      const range = selection.getRangeAt(0);
+      let surface, root;
+      if (this.textLayer.contains(range.startContainer) && this.textLayer.contains(range.endContainer)) {
+        if (this.page.getAttribute('aria-busy') === 'true') return;
+        surface = 'slide'; root = this.textLayer;
+      } else if (this.notes.contains(range.startContainer) && this.notes.contains(range.endContainer)) {
+        surface = 'notes'; root = this.notes;
+      } else { this.hideSelection(); return; }
+      const quote = quoteFromRange(root, range);
+      if (quote.exact.length > 50000) { this.hideSelection(); return; }
+      const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+      const visible = rects.filter(r => r.bottom > 0 && r.top < innerHeight);
+      const anchor = visible.at(-1) || range.getBoundingClientRect();
+      this.selected = { surface, quote, rects: surface === 'slide' ? normalizedRects(range, this.page) : [], context: { ...this.context } };
+      this.commentButton.classList.remove('hidden');
+      this.placePopup(this.commentButton, anchor.left + Math.min(anchor.width, 120) / 2, anchor.bottom + 8);
+    }
+
+    placePopup(element, x, y) {
+      const box = element.getBoundingClientRect();
+      element.style.left = cap(x, 8, Math.max(8, innerWidth - box.width - 8)) + 'px';
+      element.style.top = (y + box.height + 8 > innerHeight ? Math.max(8, y - box.height - 30) : Math.max(8, y)) + 'px';
+    }
+
+    hideSelection() { this.selected = null; this.commentButton.classList.add('hidden'); }
+    hideMenu() { this.menu.classList.add('hidden'); }
+
+    newRecord(type, surface) {
+      const now = new Date().toISOString();
+      return { id: crypto.randomUUID(), ...this.context, type, surface, comment: '', createdAt: now, updatedAt: now };
+    }
+
+    addHighlight() {
+      const selected = this.selected;
+      if (!selected || !samePage(selected.context, this.context)) return;
+      const existing = this.pageRecords().find(r => r.type === 'highlight' && r.surface === selected.surface && r.quote?.exact === selected.quote.exact && r.quote?.start === selected.quote.start && r.quote?.end === selected.quote.end);
+      if (existing) { window.getSelection()?.removeAllRanges(); this.openEditor(existing); return; }
+      const record = { ...this.newRecord('highlight', selected.surface), quote: selected.quote, rects: selected.rects };
+      this.hideSelection();
+      window.getSelection()?.removeAllRanges();
+      this.openEditor(record);
+      this.persist(record, '高亮已保存；批注可留空。');
+      navigator.storage?.persist?.().catch(() => {});
+    }
+
+    addText() {
+      if (!this.context || !this.insertion) return;
+      const record = { ...this.newRecord('text', 'slide'), ...this.insertion, text: '' };
+      this.hideMenu(); this.openEditor(record);
+    }
+
+    openEditor(record) {
+      if (!record) return;
+      if (this.library.open) this.library.close();
+      this.hideSelection(); this.hideMenu();
+      this.editing = { ...record };
+      const isText = record.type === 'text';
+      this.editorTitle.textContent = isText ? 'PPT 文字' : '高亮与批注';
+      this.quote.classList.toggle('hidden', isText);
+      this.quote.textContent = record.quote?.exact || '';
+      this.inputLabel.textContent = isText ? '插入的文字（默认红色）' : '批注（可留空）';
+      this.input.placeholder = isText ? '在这页写下你的补充…' : '写下理解、疑问或补充…';
+      this.input.value = isText ? record.text || '' : record.comment || '';
+      const durable = this.store.status().durable;
+      this.saveStatus.textContent = isText && !record.text ? '输入后自动保存，文字出现在右键位置。' : durable ? '已保存在当前浏览器。' : '有标注尚未保存成功，请从「批注」导出备份。';
+      this.saveStatus.classList.toggle('error', !durable && Boolean(record.text || record.quote));
+      if (!this.editor.open) this.editor.showModal();
+      this.input.focus({ preventScroll: true });
+    }
+
+    saveEditor() {
+      if (!this.editing) return;
+      const field = this.editing.type === 'text' ? 'text' : 'comment';
+      this.editing = { ...this.editing, [field]: this.input.value, updatedAt: new Date().toISOString() };
+      this.persist(this.editing, '已自动保存在当前浏览器。');
+    }
+
+    persist(record, message) {
+      const version = ++this.saveVersion;
+      this.saveStatus.textContent = '正在保存…';
+      this.saveStatus.classList.remove('error');
+      const id = record.id;
+      return this.store.put(record).then(() => {
+        if (this.editing?.id === id && this.saveVersion === version) { this.saveStatus.textContent = message; this.saveStatus.classList.remove('error'); }
+      }).catch(error => {
+        if (this.editing?.id === id && this.saveVersion === version) { this.saveStatus.textContent = '未能保存：' + error.message + '。请先导出备份。'; this.saveStatus.classList.add('error'); }
+        this.notify('标注未能写入存储，请从「批注」导出备份。', true);
+      });
+    }
+
+    closeEditor() {
+      if (!this.editor.open) return;
+      const record = this.editing;
+      if (record?.type === 'text' && !this.input.value.trim() && this.store.all().some(r => r.id === record.id)) {
+        this.store.remove(record.id).catch(() => this.notify('空文字未能删除，请重试。', true));
+      }
+      this.editor.close(); this.editing = null;
+      requestAnimationFrame(() => {
+        if (this.editor.open || this.library.open) return;
+        const target = [...this.notes.querySelectorAll('[data-study-highlight]')].find(el => el.dataset.annotationIds.split(' ').includes(record?.id))
+          || [...this.textNotes.querySelectorAll('.slide-text-note')].find(el => el.dataset.annotationId === record?.id)
+          || document.querySelector('#annotations-open');
+        target?.focus({ preventScroll: true });
+      });
+    }
+
+    async deleteCurrent() {
+      if (!this.editing) return;
+      const record = { ...this.editing };
+      try {
+        if (this.store.all().some(r => r.id === record.id)) await this.store.remove(record.id);
+        this.closeEditor();
+        this.notify('标注已删除。', false, async () => {
+          await this.store.put({ ...record, id: crypto.randomUUID(), updatedAt: new Date().toISOString() });
+          this.notify('已撤销删除。');
+        });
+      } catch (error) { this.saveStatus.textContent = '删除未保存：' + error.message; this.saveStatus.classList.add('error'); }
+    }
+
+    renderNotes() {
+      if (!this.context) return;
+      for (const mark of [...this.notes.querySelectorAll('[data-study-highlight]')]) mark.replaceWith(...mark.childNodes);
+      this.notes.normalize();
+      const index = textIndex(this.notes);
+      const ranges = this.pageRecords().filter(r => r.type === 'highlight' && r.surface === 'notes').map(record => ({ record, range: resolveQuote(index.text, record.quote) })).filter(r => r.range);
+      for (const { node, start, end } of index.nodes) {
+        const overlaps = ranges.filter(r => r.range.start < end && r.range.end > start);
+        if (!overlaps.length) continue;
+        const points = [...new Set([0, node.length, ...overlaps.flatMap(r => [Math.max(0, r.range.start - start), Math.min(node.length, r.range.end - start)])])].sort((a, b) => a - b);
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < points.length - 1; i++) {
+          const a = points[i], b = points[i + 1];
+          if (a === b) continue;
+          const records = overlaps.filter(r => r.range.start < start + b && r.range.end > start + a).map(r => r.record);
+          if (!records.length) fragment.append(document.createTextNode(node.data.slice(a, b)));
+          else {
+            const mark = create('mark', 'study-user-highlight', node.data.slice(a, b));
+            mark.dataset.studyHighlight = ''; mark.dataset.annotationIds = records.map(r => r.id).join(' ');
+            mark.tabIndex = 0; mark.setAttribute('role', 'button');
+            mark.setAttribute('aria-label', '查看批注：' + (records.at(-1).comment || records.at(-1).quote.exact));
+            mark.title = records.map(r => r.comment || '点击添加批注').join('\n');
+            fragment.append(mark);
+          }
+        }
+        node.replaceWith(fragment);
+      }
+    }
+
+    renderSlide() {
+      this.highlights.replaceChildren(); this.textNotes.replaceChildren(); this.slideRects.clear();
+      if (!this.context) return;
+      for (const record of this.pageRecords().filter(r => r.surface === 'slide')) {
+        if (record.type === 'highlight') {
+          const range = rangeForQuote(this.textLayer, record.quote);
+          const rects = range ? normalizedRects(range, this.page) : record.rects || [];
+          this.slideRects.set(record.id, rects);
+          for (const rect of rects) {
+            const mark = create('span', 'slide-user-highlight');
+            mark.dataset.annotationId = record.id;
+            Object.assign(mark.style, { left: rect.x * 100 + '%', top: rect.y * 100 + '%', width: rect.width * 100 + '%', height: rect.height * 100 + '%' });
+            this.highlights.append(mark);
+          }
+        } else if (record.type === 'text' && record.text?.trim()) {
+          const note = button(record.text, 'slide-text-note');
+          note.dataset.annotationId = record.id;
+          note.title = '点击编辑，拖动移动';
+          note.setAttribute('aria-label', '编辑 PPT 文字：' + record.text);
+          Object.assign(note.style, { left: record.x * 100 + '%', top: record.y * 100 + '%', color: RED });
+          this.textNotes.append(note);
+          const x = cap(record.x, 0, Math.max(0, 1 - note.offsetWidth / this.page.clientWidth - 0.006));
+          const y = cap(record.y, 0, Math.max(0, 1 - note.offsetHeight / this.page.clientHeight - 0.006));
+          note.style.left = x * 100 + '%'; note.style.top = y * 100 + '%';
+          this.bindTextDrag(note, { ...record, x, y });
+        }
+      }
+    }
+
+    bindTextDrag(note, record) {
+      let dragging = null, ignoreClick = false;
+      note.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        dragging = { x: e.clientX, y: e.clientY, nextX: record.x, nextY: record.y, moved: false };
+        note.setPointerCapture(e.pointerId);
+      });
+      note.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
+        if (!dragging.moved && Math.hypot(dx, dy) < 5) return;
+        dragging.moved = true;
+        const box = this.page.getBoundingClientRect();
+        dragging.nextX = cap(record.x + dx / box.width, 0, Math.max(0, 1 - note.offsetWidth / box.width - 0.006));
+        dragging.nextY = cap(record.y + dy / box.height, 0, Math.max(0, 1 - note.offsetHeight / box.height - 0.006));
+        note.style.left = dragging.nextX * 100 + '%'; note.style.top = dragging.nextY * 100 + '%';
+        e.preventDefault();
+      });
+      note.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        ignoreClick = dragging.moved;
+        if (dragging.moved) this.persist({ ...record, x: dragging.nextX, y: dragging.nextY, updatedAt: new Date().toISOString() }, '位置已保存。');
+        dragging = null;
+      });
+      note.addEventListener('pointercancel', () => { dragging = null; this.renderSlide(); });
+      note.addEventListener('click', () => { if (ignoreClick) { ignoreClick = false; return; } this.openEditor(record); });
+    }
+
+    openLibrary() {
+      this.hideSelection(); this.hideMenu();
+      this.renderLibrary(); this.library.showModal();
+    }
+
+    renderLibrary() {
+      const records = this.store.all().filter(r => this.scope.value === 'all' || (this.scope.value === 'course' ? r.course === this.context?.course : samePage(r, this.context))).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+      this.list.replaceChildren();
+      if (!records.length) this.list.append(create('p', 'annotation-empty', '还没有标注。选中 PPT 或讲解文字，点击 Comment 即可高亮；PPT 右键可插入红色文字。'));
+      for (const record of records) {
+        const row = create('article', 'annotation-item');
+        const metadata = create('div', 'annotation-item-meta', record.course.toUpperCase() + ' · ' + record.deck + ' · P' + record.page + ' · ' + (record.type === 'text' ? 'PPT 文字' : record.surface === 'slide' ? 'PPT 高亮' : '讲解高亮'));
+        const content = create('p', record.type === 'text' ? 'annotation-item-red' : 'annotation-item-quote', record.type === 'text' ? record.text || '（空文字）' : record.quote?.exact || '');
+        row.append(metadata, content);
+        if (record.comment) row.append(create('p', 'annotation-item-comment', record.comment));
+        row.append(button('查看 / 编辑', 'annotation-secondary', () => this.goToRecord(record)));
+        this.list.append(row);
+      }
+      this.updateStorageNote();
+    }
+
+    updateStorageNote() {
+      const status = this.store.status();
+      this.storageNote.classList.toggle('error', !status.durable);
+      this.storageNote.textContent = status.durable ? '自动保存在当前浏览器。清理网站数据或换设备前，请导出备份；导入会合并已有标注。' : '浏览器存储不可用，当前标注可能只在本次打开时保留。请立即导出备份。';
+    }
+
+    goToRecord(record) {
+      this.library.close();
+      if (record.course === this.context.course) {
+        if (!samePage(record, this.context)) this.options.navigate(record.deck, record.page);
+        this.openEditor(record);
+      } else {
+        const url = new URL(location.href);
+        if (record.course === 'bmeb316') url.searchParams.delete('course'); else url.searchParams.set('course', record.course);
+        url.searchParams.set('annotation', record.id); url.hash = record.deck + '/' + record.page;
+        location.assign(url.href);
+      }
+    }
+
+    exportBackup() {
+      const blob = new Blob([JSON.stringify(this.store.exportData(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), link = create('a');
+      link.href = url; link.download = 'study-annotations-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      this.notify('全部课程的标注备份已导出。');
+    }
+
+    async importBackup() {
+      const file = this.fileInput.files[0]; this.fileInput.value = '';
+      if (!file) return;
+      try {
+        if (file.size > 20 * 1024 * 1024) throw Error('备份文件超过 20 MB');
+        await this.store.importData(JSON.parse(await file.text()));
+        this.renderLibrary(); this.notify('备份已合并，标注已恢复。');
+      } catch (error) { this.notify('导入失败：' + error.message, true); }
+    }
+
+    notify(message, error = false, undo = null) {
+      clearTimeout(this.toastTimer);
+      this.toast.replaceChildren(create('span', '', message));
+      this.toast.classList.toggle('error', error); this.toast.classList.remove('hidden');
+      if (undo) this.toast.append(button('撤销', '', () => Promise.resolve(undo()).catch(() => this.notify('撤销失败，请重试。', true))));
+      this.toastTimer = setTimeout(() => this.toast.classList.add('hidden'), error ? 12000 : 6500);
+    }
+  }
+  global.StudyAnnotations = StudyAnnotations;
+})(window);
