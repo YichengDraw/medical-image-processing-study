@@ -151,9 +151,26 @@
       "path": "assets/pdfs/lec8.pdf",
       "firstSlide": "Assessment",
       "audioSources": [
-        "11月20日彩色处理与形态学课堂录音"
+        "11月20日彩色处理与形态学课堂录音",
+        "形态学续讲与图像分割课堂录音"
       ],
-      "recordingCoverage": "P1–76有对应课堂内容；P77–142仅课件，重建应用与灰度形态学留待后续"
+      "recordingCoverage": "P1–76沿用前次录音；P77–132由最新续讲补齐；P133–141为教师建议课后研读，P142为章节总结"
+    },
+    {
+      "id": "lec9",
+      "group": "Lecture 9",
+      "label": "Image Segmentation",
+      "cn": "图像分割",
+      "file": "Lecture 9 Image Segmentation_v7.pdf",
+      "audio": true,
+      "color": "#d58b59",
+      "pages": 121,
+      "path": "assets/pdfs/lec9.pdf",
+      "firstSlide": "Image Segmentation",
+      "audioSources": [
+        "形态学续讲与图像分割课堂录音"
+      ],
+      "recordingCoverage": "本次录音对应P1–25；P26–121仅课件，待后续录音补充"
     }
   ],
   "slides": {
@@ -4279,662 +4296,1478 @@
       {
         "page": 77,
         "title": "Morphological Reconstruction",
-        "searchText": "Morphological Reconstruction\nMorphological Reconstruction\n\n\n\n\n\n                                                                                               77",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Morphological Reconstruction\nMorphological Reconstruction\n\n\n\n\n\n                                                                                               77"
       },
       {
         "page": 78,
         "title": "Morphological Reconstruction",
-        "searchText": "Morphological Reconstruction\nMorphological Reconstruction\n\n\n\n\n\n                                                                                               78",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Morphological Reconstruction\nMorphological Reconstruction\n\n\n\n\n\n                                                                                               78"
       },
       {
         "page": 79,
         "title": "Morphological Reconstruction",
-        "searchText": "Morphological Reconstruction\nMorphological Reconstruction\n\n\n\n\n\n                                                                                               79",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Morphological Reconstruction\nMorphological Reconstruction\n\n\n\n\n\n                                                                                               79"
       },
       {
         "page": 80,
         "title": "Applications: Opening by Reconstruction",
-        "searchText": "Applications: Opening by Reconstruction\n   Applications: Opening by\n   Reconstruction\nIn morphological opening, erosion removes\n  small objects and dilation attempts to restore the\n  shape of the objects that remain without the\n  small objects.\nThis is not accurate as it depends on the\n  similarity between the shapes to be removed\n  and the SE.\nOpening by reconstruction restores exactly\n  the shapes of the objects that remain after\n  erosion.\n\n\n\n\n\n                                                                                                       80",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Opening by Reconstruction\n   Applications: Opening by\n   Reconstruction\nIn morphological opening, erosion removes\n  small objects and dilation attempts to restore the\n  shape of the objects that remain without the\n  small objects.\nThis is not accurate as it depends on the\n  similarity between the shapes to be removed\n  and the SE.\nOpening by reconstruction restores exactly\n  the shapes of the objects that remain after\n  erosion.\n\n\n\n\n\n                                                                                                       80"
       },
       {
         "page": 81,
         "title": "Applications: Opening by Reconstruction",
-        "searchText": "Applications: Opening by Reconstruction\nApplications: Opening by\nReconstruction\n\n\n\n\n\n                                                                                               81",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Opening by Reconstruction\nApplications: Opening by\nReconstruction\n\n\n\n\n\n                                                                                               81"
       },
       {
         "page": 82,
         "title": "例9.8 · 提取文字中的垂直长条",
-        "searchText": "例9.8 · 提取文字中的垂直长条\n  例9.8\n\n\n\n\n\n思考题：如何找到上述图像中的垂直长条？\np, t, b, k, T, f, h, d…\n利用腐蚀，可以找到相应的长条。\n\n\n\n\n\n                                                                                                       82",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "例9.8 · 提取文字中的垂直长条\n  例9.8\n\n\n\n\n\n思考题：如何找到上述图像中的垂直长条？\np, t, b, k, T, f, h, d…\n利用腐蚀，可以找到相应的长条。\n\n\n\n\n\n                                                                                                       82"
       },
       {
         "page": 83,
         "title": "Applications: Opening by Reconstruction",
-        "searchText": "Applications: Opening by Reconstruction\n  Applications: Opening by\n  Reconstruction\nWe are interested in extracting characters with long\n   vertical strokes (~50 pixels high).\n\n\n\n\n\n                                                                                                       83",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Opening by Reconstruction\n  Applications: Opening by\n  Reconstruction\nWe are interested in extracting characters with long\n   vertical strokes (~50 pixels high).\n\n\n\n\n\n                                                                                                       83"
       },
       {
         "page": 84,
         "title": "例9.8 · 腐蚀与重建代码",
-        "searchText": "例9.8 · 腐蚀与重建代码\n  例9.8\n\n%利用腐蚀找到图像中有长条的字符\nf=imread('Fig0922(a)(book-text).tif');\nfe=imerode(f,ones(51,1));\nfigure,imshow(fe);\nfo=imopen(f,ones(51,1));\nfigure,imshow(fo);\nfobr=imreconstruct(fe,f);\nfigure,imshow(fobr);\n\n\n\n\n\n                                                                                                       84",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "例9.8 · 腐蚀与重建代码\n  例9.8\n\n%利用腐蚀找到图像中有长条的字符\nf=imread('Fig0922(a)(book-text).tif');\nfe=imerode(f,ones(51,1));\nfigure,imshow(fe);\nfo=imopen(f,ones(51,1));\nfigure,imshow(fo);\nfobr=imreconstruct(fe,f);\nfigure,imshow(fobr);\n\n\n\n\n\n                                                                                                       84"
       },
       {
         "page": 85,
         "title": "Applications: Region Filling",
-        "searchText": "Applications: Region Filling\nApplications: Region filling\n\n\n\n\n\n                                                                                                 85",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Region Filling\nApplications: Region filling\n\n\n\n\n\n                                                                                                 85"
       },
       {
         "page": 86,
         "title": "Applications: Region Filling",
-        "searchText": "Applications: Region Filling\nApplications: Region filling\n\n\n\n\n\n                                                                                                 86",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Region Filling\nApplications: Region filling\n\n\n\n\n\n                                                                                                 86"
       },
       {
         "page": 87,
         "title": "Applications: Region Filling",
-        "searchText": "Applications: Region Filling\n  Applications: Region filling\n\n\n\n\n\nThe dilation of the marker F starts from the border and grows\ninward.\nThe complement is used as an AND mask: it protects all\nforeground pixels (including the wall) from changing during\nthe iterations.\nThe last operation provides only the hole points.\n\n                                                                                                        87",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Region Filling\n  Applications: Region filling\n\n\n\n\n\nThe dilation of the marker F starts from the border and grows\ninward.\nThe complement is used as an AND mask: it protects all\nforeground pixels (including the wall) from changing during\nthe iterations.\nThe last operation provides only the hole points.\n\n                                                                                                        87"
       },
       {
         "page": 88,
         "title": "Applications: Region Filling",
-        "searchText": "Applications: Region Filling\nApplications: Region filling\n\n\n\n\n\nMarker image (1s almost                                           Result of hole filling\neverywhere on the border\napart of some points on the\nright border)\n                                                                                                 88",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Region Filling\nApplications: Region filling\n\n\n\n\n\nMarker image (1s almost                                           Result of hole filling\neverywhere on the border\napart of some points on the\nright border)\n                                                                                                 88"
       },
       {
         "page": 89,
         "title": "Applications: Border Clearing",
-        "searchText": "Applications: Border Clearing\n  Applications: Border Clearing\n\nThe extraction of objects from an image is\n  a fundamental task in automated image\n  analysis. An algorithm for removing\n  objects that touch (are connected) to the\n  image border is useful because\n  •only complete objects remain for further\n  processing.\n   •it is a signal that partial objects remain in\n  the field of view.\n\n\n\n\n\n                                                                                                       89",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Border Clearing\n  Applications: Border Clearing\n\nThe extraction of objects from an image is\n  a fundamental task in automated image\n  analysis. An algorithm for removing\n  objects that touch (are connected) to the\n  image border is useful because\n  •only complete objects remain for further\n  processing.\n   •it is a signal that partial objects remain in\n  the field of view.\n\n\n\n\n\n                                                                                                       89"
       },
       {
         "page": 90,
         "title": "Applications: Border Clearing",
-        "searchText": "Applications: Border Clearing\nApplications: Border Clearing\n\n\n\n\n\n                                                                                               90",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Border Clearing\nApplications: Border Clearing\n\n\n\n\n\n                                                                                               90"
       },
       {
         "page": 91,
         "title": "Applications: Border Clearing",
-        "searchText": "Applications: Border Clearing\nApplications: Border Clearing\n\n\n\n\n\n                                                                                               91",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Applications: Border Clearing\nApplications: Border Clearing\n\n\n\n\n\n                                                                                               91"
       },
       {
         "page": 92,
         "title": "Gray-Scale Morphology",
-        "searchText": "Gray-Scale Morphology\n Gray-Scale Morphology\n\n\n\n\n\nSpatial reflection: ෠b(x,y) = b(−x,−y).\n                                                                                                  92",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphology\n Gray-Scale Morphology\n\n\n\n\n\nSpatial reflection: ෠b(x,y) = b(−x,−y).\n                                                                                                  92"
       },
       {
         "page": 93,
         "title": "Gray-Scale Erosion (flat SE)",
-        "searchText": "Gray-Scale Erosion (flat SE)\n  Gray-Scale Erosion (flat SE)\n\nThe erosion of image f by a SE b at any\n  location (x,y) is defined as the minimum\n  value of the image in the region coincident\n  with b when the origin of b is at (x,y):\n\n\n\nIn practice, we place the center of the SE at every\npixel and select the minimum value of the image\nunder the window of the SE.\n\n\n\n\n\n                                                                                                       93",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Erosion (flat SE)\n  Gray-Scale Erosion (flat SE)\n\nThe erosion of image f by a SE b at any\n  location (x,y) is defined as the minimum\n  value of the image in the region coincident\n  with b when the origin of b is at (x,y):\n\n\n\nIn practice, we place the center of the SE at every\npixel and select the minimum value of the image\nunder the window of the SE.\n\n\n\n\n\n                                                                                                       93"
       },
       {
         "page": 94,
         "title": "Gray-Scale Erosion (flat SE)",
-        "searchText": "Gray-Scale Erosion (flat SE)\n  Gray-Scale Erosion (flat SE)\n\nThe dilation of image f by a SE b at any\n  location (x,y) is defined as the maximum\n  value of the image in the window outlined\n  by b:\n\n\n\n\nThe SE is reflected as in the binary case.\n\n\n\n\n\n                                                                                                       94",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Erosion (flat SE)\n  Gray-Scale Erosion (flat SE)\n\nThe dilation of image f by a SE b at any\n  location (x,y) is defined as the maximum\n  value of the image in the window outlined\n  by b:\n\n\n\n\nThe SE is reflected as in the binary case.\n\n\n\n\n\n                                                                                                       94"
       },
       {
         "page": 95,
         "title": "Gray-Scale Erosion and Dilation",
-        "searchText": "Gray-Scale Erosion and Dilation\nGray-Scale Erosion and Dilation\n\n\n\n\n\n                                                                                               95",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Erosion and Dilation\nGray-Scale Erosion and Dilation\n\n\n\n\n\n                                                                                               95"
       },
       {
         "page": 96,
         "title": "移轴效果",
-        "searchText": "移轴效果\n 移轴效果\n\n\n\n\n\nse=strel('square',3)\ngd=imdilate(f,se);\ngn=f;\ngn(1:150,:)=gd(1:150,:);\ngn(300:end,:)=gd(300:end,:);\nfigure\nimshow(gn)\n\n\n\n                                                                                                       96",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "移轴效果\n 移轴效果\n\n\n\n\n\nse=strel('square',3)\ngd=imdilate(f,se);\ngn=f;\ngn(1:150,:)=gd(1:150,:);\ngn(300:end,:)=gd(300:end,:);\nfigure\nimshow(gn)\n\n\n\n                                                                                                       96"
       },
       {
         "page": 97,
         "title": "移轴效果",
-        "searchText": "移轴效果\n移轴效果\n\n\n\n\n\n                                                                                               97",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "移轴效果\n移轴效果\n\n\n\n\n\n                                                                                               97"
       },
       {
         "page": 98,
         "title": "Gray-Scale Morphology (nonflat SE)",
-        "searchText": "Gray-Scale Morphology (nonflat SE)\nGray-Scale Morphology (nonflat SE)\n\n\n\n\n\n                                                                                               98",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphology (nonflat SE)\nGray-Scale Morphology (nonflat SE)\n\n\n\n\n\n                                                                                               98"
       },
       {
         "page": 99,
         "title": "Gray-Scale Opening and Closing",
-        "searchText": "Gray-Scale Opening and Closing\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                                                               99",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Opening and Closing\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                                                               99"
       },
       {
         "page": 100,
         "title": "Gray-Scale Opening and Closing",
-        "searchText": "Gray-Scale Opening and Closing\n  Gray-Scale Opening and Closing\n\n\n\n\n\nGeometric interpretation of opening:\nIt is the highest value reached by any part of the SE as it\n  pushes up against the under-surface of the image (up to\n  the point it fits completely).\nIt removes small bright details.\nNotice the similarity with binary opening (smooths\n  outward corners from the inside).\n\n\n                                                                                                      100",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Opening and Closing\n  Gray-Scale Opening and Closing\n\n\n\n\n\nGeometric interpretation of opening:\nIt is the highest value reached by any part of the SE as it\n  pushes up against the under-surface of the image (up to\n  the point it fits completely).\nIt removes small bright details.\nNotice the similarity with binary opening (smooths\n  outward corners from the inside).\n\n\n                                                                                                      100"
       },
       {
         "page": 101,
         "title": "Gray-Scale Opening and Closing",
-        "searchText": "Gray-Scale Opening and Closing\n  Gray-Scale Opening and Closing\n\n\n\n\n\nGeometric interpretation of closing:\nIt is the lowest value reached by any part of the SE as it\n  pushes down against the upper side of the image\n   intensity curve.\nIt highlights small dark regions of the image.\nNotice the similarity with binary closing (smooths inward\n  corners from the outside).\n\n\n                                                                                                      101",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Opening and Closing\n  Gray-Scale Opening and Closing\n\n\n\n\n\nGeometric interpretation of closing:\nIt is the lowest value reached by any part of the SE as it\n  pushes down against the upper side of the image\n   intensity curve.\nIt highlights small dark regions of the image.\nNotice the similarity with binary closing (smooths inward\n  corners from the outside).\n\n\n                                                                                                      101"
       },
       {
         "page": 102,
         "title": "Gray-Scale Opening and Closing",
-        "searchText": "Gray-Scale Opening and Closing\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                                                              102",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Opening and Closing\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                                                              102"
       },
       {
         "page": 103,
         "title": "Gray-Scale Opening and Closing",
-        "searchText": "Gray-Scale Opening and Closing\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                                                              103",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Opening and Closing\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                                                              103"
       },
       {
         "page": 104,
         "title": "Gray-Scale Opening and Closing",
-        "searchText": "Gray-Scale Opening and Closing\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                                                              104",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Opening and Closing\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                                                              104"
       },
       {
         "page": 105,
         "title": "Gray-Scale Opening and Closing · MATLAB",
-        "searchText": "Gray-Scale Opening and Closing · MATLAB\n    Gray-Scale Opening and Closing\n\nf=imread('Fig0925(a)(dowels).tif');\nse=strel('disk',5);\nfo=imopen(f,se);\nfoc=imclose(fo,se);\nfigure,imshow(f,[]);title ('Original')\nfigure,imshow(fo,[]);title ('Open')\nfigure,imshow(foc,[]);title ('Open&Close')\n\n\n\n\n\n  开操作：亮区域被调低\n  闭操作：暗纹被平滑掉\n\n\n\n\n\n                                                                                                          105",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Opening and Closing · MATLAB\n    Gray-Scale Opening and Closing\n\nf=imread('Fig0925(a)(dowels).tif');\nse=strel('disk',5);\nfo=imopen(f,se);\nfoc=imclose(fo,se);\nfigure,imshow(f,[]);title ('Original')\nfigure,imshow(fo,[]);title ('Open')\nfigure,imshow(foc,[]);title ('Open&Close')\n\n\n\n\n\n  开操作：亮区域被调低\n  闭操作：暗纹被平滑掉\n\n\n\n\n\n                                                                                                          105"
       },
       {
         "page": 106,
         "title": "Gray-Scale Opening and Closing · 油画效果",
-        "searchText": "Gray-Scale Opening and Closing · 油画效果\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                       Open\n\n\n\n\n\n  是否有油画的感觉？                                                                                              106",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Opening and Closing · 油画效果\nGray-Scale Opening and Closing\n\n\n\n\n\n                                                       Open\n\n\n\n\n\n  是否有油画的感觉？                                                                                              106"
       },
       {
         "page": 107,
         "title": "Repeat Open and Close",
-        "searchText": "Repeat Open and Close\n  Repeat Open and Close\n\nfasf=f;\nfor k=2:5\n   se=strel('disk',k);\n  fasf=imclose(imopen(fasf,se),se);\nend\nfigure,imshow(fasf,[]);title ('Repeat\n  Open&Close')\n\n\n\n\n\n                                                                                                      107",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Repeat Open and Close\n  Repeat Open and Close\n\nfasf=f;\nfor k=2:5\n   se=strel('disk',k);\n  fasf=imclose(imopen(fasf,se),se);\nend\nfigure,imshow(fasf,[]);title ('Repeat\n  Open&Close')\n\n\n\n\n\n                                                                                                      107"
       },
       {
         "page": 108,
         "title": "Repeat Open and Close",
-        "searchText": "Repeat Open and Close\nRepeat Open and Close\n\n\n\n\n\n                                                         Repeat Open&Close\n\n\n\n\n\n                                                                                              108",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Repeat Open and Close\nRepeat Open and Close\n\n\n\n\n\n                                                         Repeat Open&Close\n\n\n\n\n\n                                                                                              108"
       },
       {
         "page": 109,
         "title": "Gray-Scale Morphological Algorithms",
-        "searchText": "Gray-Scale Morphological Algorithms\n   Gray-Scale Morphological Algorithms\n\n•Morphological smoothing\n•Morphological gradient\n•Top-hat transformation\n•Bottom-hat transformation\n•Granulometry\n•Textural segmentation\n\n\n\n\n\n                                                                                                      109",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphological Algorithms\n   Gray-Scale Morphological Algorithms\n\n•Morphological smoothing\n•Morphological gradient\n•Top-hat transformation\n•Bottom-hat transformation\n•Granulometry\n•Textural segmentation\n\n\n\n\n\n                                                                                                      109"
       },
       {
         "page": 110,
         "title": "Morphological Smoothing",
-        "searchText": "Morphological Smoothing\n  Morphological Smoothing\n\nOpening suppresses light details smaller than the SE\n  and closing suppresses (makes lighter) dark details\n  smaller than the SE.\nThey are used in combination as morphological filters to\n   eliminate undesired structures.\n\n\n\n\n\n                                                                                                      110",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Morphological Smoothing\n  Morphological Smoothing\n\nOpening suppresses light details smaller than the SE\n  and closing suppresses (makes lighter) dark details\n  smaller than the SE.\nThey are used in combination as morphological filters to\n   eliminate undesired structures.\n\n\n\n\n\n                                                                                                      110"
       },
       {
         "page": 111,
         "title": "Morphological Smoothing",
-        "searchText": "Morphological Smoothing\nMorphological Smoothing\n\n\n\n\n\n                                                                                              111",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Morphological Smoothing\nMorphological Smoothing\n\n\n\n\n\n                                                                                              111"
       },
       {
         "page": 112,
         "title": "Morphological Gradient",
-        "searchText": "Morphological Gradient\nMorphological Gradient\n\n\n\n\n\n                                                                                              112",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Morphological Gradient\nMorphological Gradient\n\n\n\n\n\n                                                                                              112"
       },
       {
         "page": 113,
         "title": "Morphological Gradient",
-        "searchText": "Morphological Gradient\nMorphological Gradient\n\n\n\n\n\n                                                                                              113",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Morphological Gradient\nMorphological Gradient\n\n\n\n\n\n                                                                                              113"
       },
       {
         "page": 114,
         "title": "Top-hat and Bottom-hat Transformations",
-        "searchText": "Top-hat and Bottom-hat Transformations\n   Top-hat and Bottom-hat Transformations\n\nOpening suppresses light details smaller\n  than the SE.\nClosing suppresses dark details smaller\n  than the SE.\nChoosing an appropriate SE eliminates\n  image details where the SE does not fit.\nSubtracting the outputs of opening or\n  closing from the original image provides\n  the removed components.\n\n\n\n\n\n                                                                                                      114",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Top-hat and Bottom-hat Transformations\n   Top-hat and Bottom-hat Transformations\n\nOpening suppresses light details smaller\n  than the SE.\nClosing suppresses dark details smaller\n  than the SE.\nChoosing an appropriate SE eliminates\n  image details where the SE does not fit.\nSubtracting the outputs of opening or\n  closing from the original image provides\n  the removed components.\n\n\n\n\n\n                                                                                                      114"
       },
       {
         "page": 115,
         "title": "Top-hat and Bottom-hat Transformations",
-        "searchText": "Top-hat and Bottom-hat Transformations\nTop-hat and Bottom-hat Transformations\n\n\n\n\n\n                                                                                              115",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Top-hat and Bottom-hat Transformations\nTop-hat and Bottom-hat Transformations\n\n\n\n\n\n                                                                                              115"
       },
       {
         "page": 116,
         "title": "Top-hat and Bottom-hat Transformations",
-        "searchText": "Top-hat and Bottom-hat Transformations\nTop-hat and Bottom-hat Transformations\n\n\n\n\n\n                                                                                              116",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Top-hat and Bottom-hat Transformations\nTop-hat and Bottom-hat Transformations\n\n\n\n\n\n                                                                                              116"
       },
       {
         "page": 117,
         "title": "Granulometry",
-        "searchText": "Granulometry\n  Granulometry\n\nDetermination of the size distribution of particles\n  in an image. Particles are seldom separated.\nThe method described here measures their\n  distribution indirectly.\nIt applies openings with SE of increasing size.\nEach opening suppresses bright features where\n  the SE does not fit.\nFor each opening, the sum of pixel values is\n  computed and a histogram of the size of the SE\n  vs the remaining pixel intensities is drawn.\n\n\n\n\n\n                                                                                                      117",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Granulometry\n  Granulometry\n\nDetermination of the size distribution of particles\n  in an image. Particles are seldom separated.\nThe method described here measures their\n  distribution indirectly.\nIt applies openings with SE of increasing size.\nEach opening suppresses bright features where\n  the SE does not fit.\nFor each opening, the sum of pixel values is\n  computed and a histogram of the size of the SE\n  vs the remaining pixel intensities is drawn.\n\n\n\n\n\n                                                                                                      117"
       },
       {
         "page": 118,
         "title": "Granulometry",
-        "searchText": "Granulometry\nGranulometry\n\n\n\n\n\n                                                                                              118",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Granulometry\nGranulometry\n\n\n\n\n\n                                                                                              118"
       },
       {
         "page": 119,
         "title": "Granulometry",
-        "searchText": "Granulometry\n  Granulometry\n\nHistogram of the differences of the total image\n  intensities between successive openings as a\n  function of the radius of the SE.\nThere are two peaks indicating two dominant\n  particle sizes (of radii 19 and 27 ).\n\n\n\n\n\n                                                                                                      119",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Granulometry\n  Granulometry\n\nHistogram of the differences of the total image\n  intensities between successive openings as a\n  function of the radius of the SE.\nThere are two peaks indicating two dominant\n  particle sizes (of radii 19 and 27 ).\n\n\n\n\n\n                                                                                                      119"
       },
       {
         "page": 120,
         "title": "Textural segmentation",
-        "searchText": "Textural segmentation\n  Textural segmentation\n\nThe objective is to find\n  a boundary between the\n  large and the small\n  blobs (texture\n  segmentation).The\n  objects of interest are\n  darker than the\n  background. A closing\n  with a SE larger than\n  the blobs would\n  eliminate them.\n\n\n\n\n\n                                                                                                      120",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Textural segmentation\n  Textural segmentation\n\nThe objective is to find\n  a boundary between the\n  large and the small\n  blobs (texture\n  segmentation).The\n  objects of interest are\n  darker than the\n  background. A closing\n  with a SE larger than\n  the blobs would\n  eliminate them.\n\n\n\n\n\n                                                                                                      120"
       },
       {
         "page": 121,
         "title": "Textural segmentation",
-        "searchText": "Textural segmentation\n  Textural segmentation\n\nClosing with a SE of radius 30.\nThe small blobs disappeared as they have a\n  radius of approximately 25 pixels.\n\n\n\n\n\n                                                                                                      121",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Textural segmentation\n  Textural segmentation\n\nClosing with a SE of radius 30.\nThe small blobs disappeared as they have a\n  radius of approximately 25 pixels.\n\n\n\n\n\n                                                                                                      121"
       },
       {
         "page": 122,
         "title": "Textural segmentation",
-        "searchText": "Textural segmentation\n  Textural segmentation\n\nThe background is lighter than the large blobs.\nIf we open the image with a SE larger than the\n  distance between the large blobs, then the blobs\n  would disappear and the background would be\n  dominant.\n\n\n\n\n\n                                                                                                      122",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Textural segmentation\n  Textural segmentation\n\nThe background is lighter than the large blobs.\nIf we open the image with a SE larger than the\n  distance between the large blobs, then the blobs\n  would disappear and the background would be\n  dominant.\n\n\n\n\n\n                                                                                                      122"
       },
       {
         "page": 123,
         "title": "Textural segmentation",
-        "searchText": "Textural segmentation\n  Textural segmentation\n\nOpening with a SE of radius 60.\nThe lighter background was suppressed to the\n  level of the blobs.\n\n\n\n\n\n                                                                                                      123",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Textural segmentation\n  Textural segmentation\n\nOpening with a SE of radius 60.\nThe lighter background was suppressed to the\n  level of the blobs.\n\n\n\n\n\n                                                                                                      123"
       },
       {
         "page": 124,
         "title": "Textural segmentation",
-        "searchText": "Textural segmentation\n  Textural segmentation\n\nA morphological gradient with a 3x3 SE\n  gives the boundary between the two regions\n  which is superimposed on the initial image.\n\n\n\n\n\n                                                                                                      124",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Textural segmentation\n  Textural segmentation\n\nA morphological gradient with a 3x3 SE\n  gives the boundary between the two regions\n  which is superimposed on the initial image.\n\n\n\n\n\n                                                                                                      124"
       },
       {
         "page": 125,
         "title": "Textural segmentation",
-        "searchText": "Textural segmentation\nTextural segmentation\n\n\n\n\n\n                                                                                              125",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Textural segmentation\nTextural segmentation\n\n\n\n\n\n                                                                                              125"
       },
       {
         "page": 126,
         "title": "Gray-Scale Morphological Reconstruction",
-        "searchText": "Gray-Scale Morphological Reconstruction\nGray-Scale Morphological Reconstruction\n\n\n\n\n\n                                                                                              126",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphological Reconstruction\nGray-Scale Morphological Reconstruction\n\n\n\n\n\n                                                                                              126"
       },
       {
         "page": 127,
         "title": "Gray-Scale Morphological Reconstruction",
-        "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological Reconstruction\n\n\nThe geodesic dilation of size n of a marker image f by a\n  SE b, with respect to a mask image is defined by:\n\n\n\n\n\n                                                                                                      127",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological Reconstruction\n\n\nThe geodesic dilation of size n of a marker image f by a\n  SE b, with respect to a mask image is defined by:\n\n\n\n\n\n                                                                                                      127"
       },
       {
         "page": 128,
         "title": "Gray-Scale Morphological Reconstruction",
-        "searchText": "Gray-Scale Morphological Reconstruction\nGray-Scale Morphological Reconstruction\n\n\n\n\n\n                                                                                              128",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphological Reconstruction\nGray-Scale Morphological Reconstruction\n\n\n\n\n\n                                                                                              128"
       },
       {
         "page": 129,
         "title": "Gray-Scale Morphological Reconstruction",
-        "searchText": "Gray-Scale Morphological Reconstruction\nGray-Scale Morphological Reconstruction\n\n\n\n\n\n                                                                                              129",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphological Reconstruction\nGray-Scale Morphological Reconstruction\n\n\n\n\n\n                                                                                              129"
       },
       {
         "page": 130,
         "title": "Gray-Scale Morphological Reconstruction",
-        "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological Reconstruction\n\nThe morphological reconstruction by dilation\n  of gray scale image g from a marker image f is\n  defined as the geodesic dilation of f with respect\n  to g, iterated until stability is achieved:\n\n\n\n\n\n                                                                                                      130",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological Reconstruction\n\nThe morphological reconstruction by dilation\n  of gray scale image g from a marker image f is\n  defined as the geodesic dilation of f with respect\n  to g, iterated until stability is achieved:\n\n\n\n\n\n                                                                                                      130"
       },
       {
         "page": 131,
         "title": "Gray-Scale Morphological Reconstruction",
-        "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological Reconstruction\n\nThe morphological reconstruction by erosion of\n  gray scale image g from a marker image f is defined\n  as the geodesic erosion of f with respect to g, iterated\n   until stability is achieved:\n\n\n\n                              E\n\n\n\n\n\n                                                                                                      131",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological Reconstruction\n\nThe morphological reconstruction by erosion of\n  gray scale image g from a marker image f is defined\n  as the geodesic erosion of f with respect to g, iterated\n   until stability is achieved:\n\n\n\n                              E\n\n\n\n\n\n                                                                                                      131"
       },
       {
         "page": 132,
         "title": "Gray-Scale Morphological Reconstruction",
-        "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological Reconstruction\n\nThe opening by reconstruction of size n of an\n  image f is defined as the reconstruction by\n  dilation of f from the erosion of size n of f:\n\n\n\n\nThe image f is used as the mask and the n\n  erosions of f by b are used as the initial marker\n  image.\nRecall that the objective is to preserve the shape\n  of the image components that remain after\n  erosion.                                                                                 132",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
-        "coverageSourceIds": [
-          "recColorMorph@01:47:23"
-        ],
-        "coverageReason": "not_yet_taught"
+        "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological Reconstruction\n\nThe opening by reconstruction of size n of an\n  image f is defined as the reconstruction by\n  dilation of f from the erosion of size n of f:\n\n\n\n\nThe image f is used as the mask and the n\n  erosions of f by b are used as the initial marker\n  image.\nRecall that the objective is to preserve the shape\n  of the image components that remain after\n  erosion.                                                                                 132"
       },
       {
         "page": 133,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological\n   Reconstruction\n\n\n• The image has a size of\n  1134x1360.\n• The target is to leave\n  only the text on a flat\n  background of constant\n  intensity\n• In other words, we want\n  to remove the reflect\n  effect of the keys.\n\n\n\n\n\n                                                                                                       133",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 134,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n  Gray-Scale Morphological\n  Reconstruction\nAt first we suppress the\n  horizontal reflections on\n  the top of the keys.\nThe reflections are wider\n  than any single\n  character.\nAn opening by\n  reconstruction using a\n  long horizontal line SE\n  (1x71) in the erosion\n  operation provides the\n  keys and their reflections.\n\n                                                                                                      134",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 135,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n  Gray-Scale Morphological\n  Reconstruction\nA standard opening would not be sufficient\n  as the background would not have been as\n  uniform ( e.g. look at the regions between\n  the keys horizontally).\n\n\n\n\n\n                                                                                                      135",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 136,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n  Gray-Scale Morphological\n  Reconstruction\nThen, subtracting this result from the\n  original image (top-hat by reconstruction)\n  eliminates the reflections.\n\n\n\n\n\n                                                                                                      136",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 137,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n  Gray-Scale Morphological\n  Reconstruction\nA standard top-hat transformation would not be\n  sufficient as the background is not as uniform as\n  in the top-hat by reconstruction operation.\n\n\n\n\n\n                                                                                                      137",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 138,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological\n   Reconstruction\nWe now try to suppress the\n   vertical reflections on the sides\n   of the keys.\nAn opening by reconstruction\n  using a vertical line SE (1x11) in\n  the erosion operation eliminates\n  the keys and their reflections\n   (after subtracting the result from\n  the previous image).\nNotice however that vertically\n  oriented characters are\n  eliminated (The “I” in the ”SIN”\n  key)\n\n\n                                                                                                       138",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 139,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological\n   Reconstruction\nHow can we restore the suppressed character?\nA dilation is not sufficient as the area of the\n  suppressed character is now occupied by the\n  expansion of its neighbors.\n\n\n\n\n\n                                                                                                       139",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 140,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological\n   Reconstruction\nWe form an image by taking the point-wise\n  minimum between the top-hat by reconstruction\n  image and the dilated image:\n\n\n\n\n\n                                                                                                       140",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 141,
         "title": "Gray-Scale Morphological Reconstruction",
         "searchText": "Gray-Scale Morphological Reconstruction\n   Gray-Scale Morphological\n   Reconstruction\nUsing the last image\n  as a marker and the\n  dilated image as a\n  mask we perform a\n  gray-scale\n  reconstruction by\n   dilation, and we\n  obtain the desired\n  result.\n\n\n\n\n\n                                                                                                       141",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "教师建议课后研读 · 本页仅课件（未说不考）",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:05:34",
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "self_study"
       },
       {
         "page": 142,
         "title": "形态学图像处理",
         "searchText": "形态学图像处理\n    形态学图像处理\n\n腐蚀和膨胀\n开运算与闭运算\n击中-击不中变换\n一些基本的形态学算法\n形态学重建\n灰度级形态学\n\n\n\n\n\n                                                                                                      142",
-        "coverageLabel": "本次录音止于P76 · 本页仅课件（不是不考）",
+        "coverageLabel": "章节总结 · 本页保留原课件",
         "coverageSourceIds": [
-          "recColorMorph@01:47:23"
+          "recMorphSeg@01:07:00"
         ],
-        "coverageReason": "not_yet_taught"
+        "coverageReason": "chapter_summary"
+      }
+    ],
+    "lec9": [
+      {
+        "page": 1,
+        "title": "Image Segmentation · 图像分割",
+        "searchText": "Image Segmentation · 图像分割\n2026/12/4\nImage Segmentation\nYiming Li (李依明)\nliym2019@sustech.edu.cn\n"
+      },
+      {
+        "page": 2,
+        "title": "分割的输出与方法框架",
+        "searchText": "分割的输出与方法框架\n2\nImage Segmentation\nA segmentation assigns pixels to regions or objects.\nTypical outputs: a binary mask, a label map, or region \nboundaries.\nWhich cue separates the target: intensity, boundary, or \nconnectivity?\nBasic methods\n➢point, line, edge detection\n➢thresholding\n➢region growing\n➢morphological watersheds\nAdvanced methods\n➢clustering\n➢model fitting.\n➢probabilistic methods.\n➢…\n"
+      },
+      {
+        "page": 3,
+        "title": "边缘图与区域标签 · Fundamentals",
+        "searchText": "边缘图与区域标签 · Fundamentals\n3\nFundamentals\nEdge information is in general not sufficient. \nAn edge map contains gaps and texture responses.\nA label map assigns pixels to regions.\nWhat extra steps would turn the edge map into an object count?\n"
+      },
+      {
+        "page": 4,
+        "title": "点、线与边缘的一阶/二阶响应",
+        "searchText": "点、线与边缘的一阶/二阶响应\n4\nPoint, line and edge detection\nFirst order derivatives \nproduce thick edges at \nramps.\nSecond order \nderivatives are non zero\nat the onset and end of \na ramp or step edge \n(sign change).\nSecond order \nderivatives respond \nstronger at isolated \npoints and thinner lines \nthan first order \nderivatives.\n"
+      },
+      {
+        "page": 5,
+        "title": "孤立点检测 · Laplacian",
+        "searchText": "孤立点检测 · Laplacian\n5\nPoint, line and edge detection\nSimple operation using the Laplacian. \n"
+      },
+      {
+        "page": 6,
+        "title": "线检测 · 正负响应与线宽",
+        "searchText": "线检测 · 正负响应与线宽\n6\nLine detection\nThe Laplacian is also \nused here.\nIt has a double \nresponse\n➢Positive and negative \nvalues at the \nbeginning and end of \nthe edges.\nLines should be thin \nwith respect to the size \nof the detector \n"
+      },
+      {
+        "page": 7,
+        "title": "方向性线检测模板",
+        "searchText": "方向性线检测模板\n7\nLine detection\nThe Laplacian is isotropic.\nDirection dependent filters localize 1 pixel thick \nlines at other orientations (0, 45, 90).\n"
+      },
+      {
+        "page": 8,
+        "title": "方向线检测的芯片示例",
+        "searchText": "方向线检测的芯片示例\n8\nLine detection\nThe Laplacian is \nisotropic.\nDirection dependent \nfilters localize 1 pixel\nthick lines at other \norientations (0, 45, 90).\n"
+      },
+      {
+        "page": 9,
+        "title": "边缘模型 · Step / Ramp / Roof",
+        "searchText": "边缘模型 · Step / Ramp / Roof\n9\nEdge detection\nEdge models\n➢Ideally, edges should be 1 pixel thin.\n➢In practice, they are blurred and noisy.\n"
+      },
+      {
+        "page": 10,
+        "title": "斜坡边缘的导数与定位",
+        "searchText": "斜坡边缘的导数与定位\n10\nEdge detection\n"
+      },
+      {
+        "page": 11,
+        "title": "幅值与零交叉 · Edge detection",
+        "searchText": "幅值与零交叉 · Edge detection\n11\nEdge detection\nEdge point detection \n• Magnitude of the first \nderivative. \n• Sign change of the second \nderivative. \nObservations: \n• Second derivative produces \ntwo values for an edge \n(undesirable). \n• Its zero crossings may be \nused to locate the centers of \nthick edges.\n"
+      },
+      {
+        "page": 12,
+        "title": "轻微噪声如何影响导数",
+        "searchText": "轻微噪声如何影响导数\n12\nEdge model and noise\n"
+      },
+      {
+        "page": 13,
+        "title": "噪声增大与边缘淹没",
+        "searchText": "噪声增大与边缘淹没\n13\nEdge model and noise\n"
+      },
+      {
+        "page": 14,
+        "title": "边缘检测的三个步骤",
+        "searchText": "边缘检测的三个步骤\n14\nFundamental steps in edge detection\nImage smoothing for noise reduction.\n➢Derivatives are very sensitive to noise.\nDetection of candidate edge points.\nEdge localization.\n➢Selection of the points that are true \nmembers of the set of points comprising \nthe edge.\n"
+      },
+      {
+        "page": 15,
+        "title": "梯度方向与幅值 · Image gradient",
+        "searchText": "梯度方向与幅值 · Image gradient\n15\nImage gradient\n"
+      },
+      {
+        "page": 16,
+        "title": "相邻差分与Roberts算子",
+        "searchText": "相邻差分与Roberts算子\n16\nGradient operators \n"
+      },
+      {
+        "page": 17,
+        "title": "Prewitt与Sobel算子",
+        "searchText": "Prewitt与Sobel算子\n17\nGradient operators \n"
+      },
+      {
+        "page": 18,
+        "title": "对角Prewitt与Sobel",
+        "searchText": "对角Prewitt与Sobel\n18\nGradient operators \n"
+      },
+      {
+        "page": 19,
+        "title": "建筑图的两个方向梯度",
+        "searchText": "建筑图的两个方向梯度\n19\nGradient operators \n"
+      },
+      {
+        "page": 20,
+        "title": "先平滑再求梯度",
+        "searchText": "先平滑再求梯度\n20\nGradient operators \nImage smoothed \nprior to edge \ndetection. \nThe wall bricks are \nsmoothed out\n"
+      },
+      {
+        "page": 21,
+        "title": "对角Sobel的建筑结果",
+        "searchText": "对角Sobel的建筑结果\n21\nGradient operators \nDiagonal Sobel filters\n"
+      },
+      {
+        "page": 22,
+        "title": "梯度阈值 · 最大值的33%",
+        "searchText": "梯度阈值 · 最大值的33%\n22\nGradient operators \nThresholded Sobel gradient amplitudes at 33% of max value \n"
+      },
+      {
+        "page": 23,
+        "title": "LoG · 高斯平滑与拉普拉斯",
+        "searchText": "LoG · 高斯平滑与拉普拉斯\n23\nThe LoG operator\nA good place to look for edges is the maxima of the first \nderivative or the zeros of the second derivative. \nThe 2D extension approximates the second derivative by the \nLaplacian operator (which is rotationally invariant): \nMarr and Hildreth [1980] argued that a satisfactory operator \nthat could be tuned in scale to detect edges is the Laplacian of \nthe Gaussian (LoG).\n"
+      },
+      {
+        "page": 24,
+        "title": "LoG · 卷积等价式与核",
+        "searchText": "LoG · 卷积等价式与核\n24\nThe LoG operator\n"
+      },
+      {
+        "page": 25,
+        "title": "LoG · 墨西哥帽与零交叉",
+        "searchText": "LoG · 墨西哥帽与零交叉\n25\nThe LoG operator\n"
+      },
+      {
+        "page": 26,
+        "title": "The LoG operator",
+        "searchText": "The LoG operator\n26\nThe LoG operator\nFundamental ideas \n➢The Gaussian blurs the image. It reduces the \nintensity of structures at scales much smaller than \nσ. \n➢The Laplacian is isotropic and no other directional \nmask is needed. \nThe zero crossings of the operator indicate edge \npixels. They may be computed by using a 3x3 \nwindow around a pixel and detect if two of its \nopposite neighbors have different signs (and their \ndifference is significant compared to a threshold).\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 27,
+        "title": "The LoG operator",
+        "searchText": "The LoG operator\n27\nThe LoG operator\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 28,
+        "title": "The DoG operator",
+        "searchText": "The DoG operator\n28\nThe DoG operator\nFilter the image at various scales and keep the zero crossings \nthat are common to all responses. \nMarr and Hildreth [1980] showed that LoG may be \napproximated by a difference of Gaussinas (DOG): \nCertain channels of the human visual system are selective with \nrespect to orientation and frequency and can be modeled by a \nDoG with a ratio of standard deviations of 1.75.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 29,
+        "title": "The DoG operator",
+        "searchText": "The DoG operator\n29\nThe DoG operator\nMeaningful comparison between LoG and DoG may \nbe obtained after selecting the value of σ for LoG so \nthat LoG has the same zero crossings as DoG: \nThe two functions should also be scaled to have the \nsame value at the origin.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 30,
+        "title": "The LoG operator",
+        "searchText": "The LoG operator\n30\nThe LoG operator\nLoG has fallen to some disfavour. \nIt is not oriented and its response averages the \nresponses across the two directions. \n➢Poor response at corners. \n➢Difficulty in recording the topology of T-junctions \n(trihedral vertices). \nSeveral studies showed that image components along \nan edge contribute to the response of LoG to noise \nbut not to a true edge. Thus, zero crossings may not \nlie exactly on an edge.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 31,
+        "title": "The LoG operator",
+        "searchText": "The LoG operator\n31\nThe LoG operator \nPoor corner and trihedral vertices detection\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 32,
+        "title": "Designing an optimal edge detector",
+        "searchText": "Designing an optimal edge detector\n32\nDesigning an optimal edge detector\nCriteria for an “optimal” edge detector [Canny 1986]:\n➢Good detection: the optimal detector must minimize the probability of \nfalse positives (detecting spurious edges caused by noise), as well as that \nof false negatives (missing real edges). \n➢Good localization: the edges detected must be as close as possible to the \ntrue edges \n➢Single response: the detector must return one point only for each true \nedge point; that is, minimize the number of local maxima around the true \nedge.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 33,
+        "title": "Designing an optimal edge detector",
+        "searchText": "Designing an optimal edge detector\n33\nDesigning an optimal edge detector\nProbably the most widely used edge detector. \nTheoretical model: step-edges corrupted by additive \nGaussian noise. \nCanny has shown that the first derivative of the \nGaussian closely approximates the operator that \noptimizes the product of signal-to-noise ratio and \nlocalization.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 34,
+        "title": "Canny edge detector",
+        "searchText": "Canny edge detector\n34\nCanny edge detector \nGeneralization to 2D by applying the 1D \noperator in the direction of the edge normal. \nHowever, the direction of the edge normal is \nunknown beforehand and the 1D filter should \nbe applied in all possible directions. \nThis task may be approximated by smoothing \nthe image with a circular 2D Gaussian, \ncomputing the gradient magnitude and use the \ngradient angle to estimate the edge strength.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 35,
+        "title": "Canny edge detector",
+        "searchText": "Canny edge detector\n35\nCanny edge detector \n1. Filter image with derivative of Gaussian. \n2. Find magnitude and orientation of gradient.\n3. Non-maximum suppression: \n➢Thin multi-pixel wide “ridges” down to \nsingle pixel width. \n4. Linking and thresholding (hysteresis): \n➢Define two thresholds: low and high \n➢Use the high threshold to start edge curves \nand the low threshold to continue them.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 36,
+        "title": "Canny edge detector",
+        "searchText": "Canny edge detector\n36\nCanny edge detector \nI\n2\n2\ny\nx\nS\nS\nS\n+\n=\n\n25\n=\n\n\nThreshold\nS\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 37,
+        "title": "Canny edge detector",
+        "searchText": "Canny edge detector\n37\nCanny edge detector \n•\nMore advanced Techniques for Edge \nDetection\n•\nThe Canny edge detector\n•\nDefine four orientations\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 38,
+        "title": "Canny edge detector",
+        "searchText": "Canny edge detector\n38\nCanny edge detector \n(\n)\n(\n)\n(\n)\nedge\n \nan\n \n to\nnormal\n \ndirection\n \n the\nalong\n \nin\n \n \nof\n \nneighbors\n \n the\nare\n \n \nand\n \nS\nx,y\ny,\nx\ny,\nx\n\n\n\n\n\n(\n)\n(\n)\n(\n)\n(\n)\n(\n)\n(\n)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n=\notherwise\n0\n,\n,\n&\n,\n,\n \nif\n,\n,\ny\nx\nS\ny\nx\nS\ny\nx\nS\ny\nx\nS\ny\nx\nS\ny\nx\nM\n(\n)\ny\nx\n\n,\n(\n)\ny\nx\n\n,\n(\n)\ny\nx,\nNon-Maximum Suppression\nSuppress the pixels in ‘Gradient Magnitude Image’ which \nare not local maximum\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 39,
+        "title": "Canny edge detector",
+        "searchText": "Canny edge detector\n39\nCanny edge detector \nNon-Maximum Suppression\n2\n2\ny\nx\nS\nS\nS\n+\n=\n\nM\n25\n=\nThreshold\nM\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 40,
+        "title": "Canny edge detector",
+        "searchText": "Canny edge detector\n40\nCanny edge detector \nHysteresis Thresholding\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 41,
+        "title": "Hysteresis Thresholding",
+        "searchText": "Hysteresis Thresholding\n41\nHysteresis Thresholding\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 42,
+        "title": "Hysteresis Thresholding",
+        "searchText": "Hysteresis Thresholding\n42\nHysteresis Thresholding\nAfter the thresholdings, all strong pixels are \nassumed to be valid edge pixels. Depending on \nthe value of TH , the edges in gH (x,y) typically \nhave gaps. \nAll pixels in gL (x,y) are considered valid edge \npixels if they are 8-connected to a valid edge \npixel in gH (x,y). \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 43,
+        "title": "Hysteresis Thresholding",
+        "searchText": "Hysteresis Thresholding\n43\nHysteresis Thresholding\nM\n25\n=\nThreshold\nM\n15\n  \n35\n=\n=\nLow\nHigh\nHysteresis Thresholding\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 44,
+        "title": "Hysteresis Thresholding",
+        "searchText": "Hysteresis Thresholding\n44\nHysteresis Thresholding\nSource: L. Fei-Fei\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 45,
+        "title": "Canny vs LoG",
+        "searchText": "Canny vs LoG\n45\nCanny vs LoG\nBoth edges of the \nconcrete band lining \nthe bricks were \npreserved.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 46,
+        "title": "Canny vs LoG",
+        "searchText": "Canny vs LoG\n46\nCanny vs LoG\nThe posterior boundary \nof the brain was \npreserved.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 47,
+        "title": "Edge Linking",
+        "searchText": "Edge Linking\n47\nEdge Linking\nEven after hysteresis thresholding, the detected pixels \ndo not completely characterize edges completely due \nto occlusions, non-uniform illumination and noise. \nEdge linking may be:\n➢Local: requiring knowledge of edge points in a \nsmall neighborhood. \n➢Regional: requiring knowledge of edge points on \nthe boundary of a region. \n➢Global: the Hough transform, involving the entire \nedge image.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 48,
+        "title": "Edge Linking by Local Processing",
+        "searchText": "Edge Linking by Local Processing\n48\nEdge Linking by Local Processing\nA simple algorithm: \n1. Compute the gradient magnitude and angle arrays \nM(x,y) and a(x,y) of the input image f(x,y). \n2. Let Sxy denote the neighborhood of pixel (x,y). \n3. A pixel (s,t) in Sxy in is linked to (x,y) if:\nA record of linked points must be kept as the center of \nSxy moves. \nComputationally expensive as all neighbors of every \npixel should be examined.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 49,
+        "title": "Edge Linking by Local Processing",
+        "searchText": "Edge Linking by Local Processing\n49\nEdge Linking by Local Processing\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 50,
+        "title": "Edge Linking by Local Processing",
+        "searchText": "Edge Linking by Local Processing\n50\nEdge Linking by Local Processing\nImage\nGradient magnitude\nHorizontal linking\nVertical linking \nLogical OR \nMorphological thinning \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 51,
+        "title": "Edge Linking by Regional Processing",
+        "searchText": "Edge Linking by Regional Processing\n51\nEdge Linking by Regional Processing\nOften, the location of regions of interest is known and \npixel membership to regions is available.\nApproximation of the region boundary by fitting a \npolygon. Polygons are attractive because: \n➢They capture the essential shape. \n➢They keep the representation simple. \nRequirements – Two starting points must be specified \n(e.g. rightmost and leftmost points). – The points \nmust be ordered (e.g. clockwise).\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 52,
+        "title": "Edge Linking by Regional Processing",
+        "searchText": "Edge Linking by Regional Processing\n52\nEdge Linking by Regional Processing\nVariations of the algorithm handle both open and \nclosed curves.\nIf this is not provided, it may be determined by \ndistance criteria: \n➢Uniform separation between points indicate a \nclosed curve. \n➢A relatively large distance between consecutive \npoints with respect to the distances between other \npoints indicate an open curve. \nWe present here the basic mechanism for polygon \nfitting.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 53,
+        "title": "Edge Linking by Regional Processing",
+        "searchText": "Edge Linking by Regional Processing\n53\nEdge Linking by Regional Processing\nGiven the end points A and B, \ncompute the straight line AB.\nCompute the perpendicular \ndistance from all other points to \nthis line.\nIf this distance exceeds a \nthreshold, the corresponding \npoint C having the maximum \ndistance from AB is declared a \nvertex. \nCompute lines AC and CB and \ncontinue.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 54,
+        "title": "Hough Transform · 全局直线检测",
+        "searchText": "Hough Transform · 全局直线检测\n54\nGlobal processing using the Hough \ntransform\nMethod to isolate the shapes from an image\nPerformed after edge detection\nNot affected by noise or gaps in the edges\nTechnique \n➢Thresholding is used to isolate pixels with strong \nedge gradient\n➢Parametric equation of straight line is used to map \nthe edge points to the Hough parameter space\n➢Points of intersection in the Hough parameter space \ngives the equation of line on actual image\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 55,
+        "title": "Hough Transform · 斜率截距参数空间",
+        "searchText": "Hough Transform · 斜率截距参数空间\n55\nGlobal processing using the Hough \ntransform\nEach line is defined by two points (xi ,yi) and (xj ,yj). \nEach point (xi ,yi) has a line parameter space (a,b) \nbecause it belongs to an infinite number of lines \nyi=axi+b. \nAll the points (x,y) on a line y=a’x+b’ have lines in \nparameter space that intersect at (a’, b’).\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 56,
+        "title": "Hough Transform · 极坐标表示",
+        "searchText": "Hough Transform · 极坐标表示\n56\nGlobal processing using the Hough \ntransform\nProblems with the (a,b) parameter space: \n➢Unbounded parameter domain \n➢Vertical lines require infinite a.\nPolar (normal) representation of a line:\n−90° ≤𝜃≤90°, −𝐷≤𝜌≤𝐷.\n𝐷𝑖𝑠𝑡ℎ𝑒𝑚𝑎𝑥𝑖𝑢𝑚𝑑𝑖𝑠𝑡𝑎𝑛𝑐𝑒𝑏𝑒𝑡𝑤𝑒𝑒𝑛𝑡ℎ𝑒𝑜𝑝𝑝𝑜𝑠𝑖𝑡𝑒𝑐𝑜𝑟𝑛𝑒𝑟𝑠𝑖𝑛𝑡ℎ𝑒𝑖𝑚𝑎𝑔𝑒\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 57,
+        "title": "Hough Transform · 点映射为曲线",
+        "searchText": "Hough Transform · 点映射为曲线\n57\nGlobal processing using the Hough \ntransform\nAny point in space can be transformed into a sine curve in the \n(ρ,θ) coordinate system.\nThe intersection of the two curves represents the line segment \ndetermined by these two points.\n−90° ≤𝜃≤90°, −𝐷≤𝜌≤𝐷.\n𝐷𝑖𝑠𝑡ℎ𝑒𝑚𝑎𝑥𝑖𝑢𝑚𝑑𝑖𝑠𝑡𝑎𝑛𝑐𝑒𝑏𝑒𝑡𝑤𝑒𝑒𝑛𝑡ℎ𝑒𝑜𝑝𝑝𝑜𝑠𝑖𝑡𝑒𝑐𝑜𝑟𝑛𝑒𝑟𝑠𝑖𝑛𝑡ℎ𝑒𝑖𝑚𝑎𝑔𝑒\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 58,
+        "title": "Hough Transform · 参数空间投票",
+        "searchText": "Hough Transform · 参数空间投票\n58\nGlobal processing using the Hough \ntransform\n•\nA: intersection of curves corresponding to points 1, 3, 5. \n•\nB: intersection of curves corresponding to points 2, 3, 4. \n•\nQ, R and S show the reflective adjacency at the edges of the \nparameter space. They do not correspond to points.\n100X100\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 59,
+        "title": "Hough Transform · 建筑直线检测示例",
+        "searchText": "Hough Transform · 建筑直线检测示例\n59\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 60,
+        "title": "Hough Transform · MATLAB累加器与峰值",
+        "searchText": "Hough Transform · MATLAB累加器与峰值\n60\nclear all;close all;clc\nf=imread('Fig1006(a)(building).tif');\nf=edge(f,'canny',[0.04 0.10],1.5);\nfigure, imshow(f);\n[H, theta, rho]=hough(f,'ThetaResolution',0.2);\nfigure, \nimshow(H,[],'XData',theta,'YData',rho,'InitialMagnification','\nfit');\n% figure, imshow(H,[],'XData',theta,'YData',rho);\naxis on,axis normal\nxlabel('\\theta'),ylabel('\\rho')\npeaks=houghpeaks(H,5);\nhold on\nplot(theta(peaks(:,2)),rho(peaks(:,1)),...\n'linestyle','none','marker','s','color','w')\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 61,
+        "title": "Hough Transform · MATLAB线段显示",
+        "searchText": "Hough Transform · MATLAB线段显示\n61\n \n%% Plot lines\nlines=houghlines(f,theta,rho,peaks);\nfigure, imshow(f),hold on\nfor k=1:length(lines)\nxy=[lines(k).point1;lines(k).point2];\nplot(xy(:,1),xy(:,2),'LineWidth',4,'C\nolor',[1 0 0]);\nend\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 62,
+        "title": "Hough Transform · 跑道检测",
+        "searchText": "Hough Transform · 跑道检测\n62\nGlobal processing using the Hough \ntransform\n•\nWe only know the orientation of the runway (around ±90 deg) and the \nobserver’s position relative to it (GPS, flight charts etc.). \n•\nWe look for the peak at the accumulator array around ±90 deg and join gaps \nbelow 20% of the image height. \n•\nApplications in autonomous navigation.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 63,
+        "title": "Hough Transform · 离散精度",
+        "searchText": "Hough Transform · 离散精度\n63\nGlobal processing using the Hough \ntransform\nTry to get rid of irrelevant features \n➢Take only edge points with significant gradient \nmagnitude. \nChoose a good grid / discretization \n➢Too coarse: large votes obtained when too many \ndifferent lines correspond to a single bucket. \n➢Too fine: miss lines because some points that are \nnot exactly collinear cast votes for different \nbuckets. \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 64,
+        "title": "Thresholding",
+        "searchText": "Thresholding\n64\nThresholding\nImage partitioning into regions directly from \ntheir intensity values. \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 65,
+        "title": "Noise in Thresholding",
+        "searchText": "Noise in Thresholding\n65\nNoise in Thresholding\nDifficulty in determining the threshold due to noise\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 66,
+        "title": "Illumination in Thresholding",
+        "searchText": "Illumination in Thresholding\n66\nIllumination in Thresholding\nDifficulty in determining the threshold due to non-uniform illumination\nNoisy image\nIntensity ramp image\nMultiplication\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 67,
+        "title": "Basic Global Thresholding",
+        "searchText": "Basic Global Thresholding\n67\nBasic Global Thresholding\nBasic Global Thresholding\n➢1. select an initial estimate for global threshold \nT\n➢2. Segment the image using T\n➢3. compute average(mean) intensity \nvalues:m1,m2\n➢4. compute a new threshold value \n𝑇=1/2(𝑚1+𝑚2)\n➢5. Repeat step 2 through 4 until difference \nsmaller than ∆𝑇\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 68,
+        "title": "指纹图像分割",
+        "searchText": "指纹图像分割\n68\n指纹图像分割\nclear all;close all;clc\nf=imread('Fig1013(a).tif');\ncount=0;\nT=mean2(f)\ndone=false;\nwhile ~done\ncount=count+1;\ng=f>T;\nTnext=0.5*(mean(f(g))+mean(f(~g)))\ndone=abs(T-Tnext)<0.5;\nT=Tnext;\nend\ng=im2bw(f,T/255);\nimshow(f)\nfigure,imhist(f)\nfigure,imshow(g)\n0\n2000\n4000\n6000\n8000\n10000\n12000\n14000\n0\n50\n100\n150\n200\n250\n当阈值清晰时，这一方\n法非常有效。\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 69,
+        "title": "Basic Global Thresholding",
+        "searchText": "Basic Global Thresholding\n69\nBasic Global Thresholding\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 70,
+        "title": "Optimum Global Thresholding · Otsu",
+        "searchText": "Optimum Global Thresholding · Otsu\n70\nOptimum Global Thresholding \nusing Otsu’s Method\nThe method is based on statistical decision theory. \nMinimization of the average error of assignment of pixels to \ntwo (or more) classes. \nBayes decision rule may have a nice closed form solution to \nthis problem provided \n➢The pdf of each class. \n➢The probability of class occurrence. \nPdf estimation is not trivial and assumptions are made \n(Gaussian pdfs). \nOtsu (1979) proposed an attractive alternative maximizing the \nbetween-class variance.\n➢Only the histogram of the image is used.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 71,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n71\nOtsu’s Method \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 72,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n72\nOtsu’s Method \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 73,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n73\nOtsu’s Method \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 74,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n74\nOtsu’s Method \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 75,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n75\nOtsu’s Method \n1.\n计算图像归一化直方图，pi (i=0,1,2,…,L-1)\n2.\n计算累积直方图P1，令P2=1-P1\n3.\n计算累积灰度均值m\n4.\n计算全局灰度mG\n5.\n计算类间方差var(k)\n6.\n取使得var(k)最大的k值，即为Otsu阈值k*\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 76,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n76\nOtsu’s Method \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 77,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n77\nOtsu’s Method \nSmoothing helps thresholding (may create histogram valley) \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 78,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n78\nOtsu’s Method \nOtsu’s method, even with smoothing cannot extract small structures \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 79,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n79\nOtsu’s Method \nDealing with small structures\n➢The histogram is unbalanced \n• The background dominates\n•\nNo valleys indicating the small structure. \n➢Idea: consider only the pixels around edges \n• Both structure of interest and background are present equally. \n• More balanced histograms \n➢Use gradient magnitude or zero crossings of the \nLaplacian. \n• Threshold it at a percentage of the maximum value. \n• Use it as a mask on the original image. \n• Only pixels around edges will be employed.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 80,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n80\nOtsu’s Method \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 81,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n81\nOtsu’s Method \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 82,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n82\nOtsu’s Method \nThe method may be extended to multiple thresholds \nIn practice for more than 2 thresholds (3 segments) more \nadvanced methods are employed. \nFor three classes, the between-class variance is:\nThe thresholds are computed by searching all pairs for values:\n2\n2\n2\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 83,
+        "title": "Otsu’s Method",
+        "searchText": "Otsu’s Method\n83\nOtsu’s Method \nImage of iceberg segmented into three regions. \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 84,
+        "title": "Variable Thresholding",
+        "searchText": "Variable Thresholding\n84\nVariable Thresholding \nImage partitioning. \nThe image is sub-divided and the method is applied to every sub-\nimage. Useful for illumination non-uniformity correction. \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 85,
+        "title": "Variable Thresholding",
+        "searchText": "Variable Thresholding\n85\nVariable Thresholding \nUse of local image properties. \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 86,
+        "title": "Variable Thresholding",
+        "searchText": "Variable Thresholding\n86\nVariable Thresholding \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 87,
+        "title": "Variable Thresholding",
+        "searchText": "Variable Thresholding\n87\nVariable Thresholding \nMoving averages. \n➢Generally used along lines, columns or in zigzag . \n➢Useful in document image processing. \n➢Let zk+1 be the intensity of a pixel in the scanning sequence at \nstep k+1. The moving average (mean intensity) at this point is: \nn is the number of points used in the average \n➢Segmentation is then performed at each point comparing the \npixel value to a fraction of the moving average.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 88,
+        "title": "Variable Thresholding",
+        "searchText": "Variable Thresholding\n88\nVariable Thresholding \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 89,
+        "title": "Variable Thresholding",
+        "searchText": "Variable Thresholding\n89\nVariable Thresholding \nThe moving average works well when the structure of interest is small with \nrespect to image size (handwritten text).\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 90,
+        "title": "Region Growing",
+        "searchText": "Region Growing\n90\nRegion Growing \nStart with seed points S(x,y) and grow to larger regions \nsatisfying a predicate. \nNeeds a stopping rule.\nAlgorithm\n➢Find all connected components in S(x,y) and erode them to 1 \npixel. \n➢Form image fq(x,y)=1 if f(x,y) satisfies the predicate. \n➢Form image g(x,y)=1 for all pixels in fq(x,y) that are 8-\nconnected with to any seed point in S(x,y). \n➢Label each connected component in g(x,y) with a different \nlabel.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 91,
+        "title": "Region Growing",
+        "searchText": "Region Growing\n91\nRegion Growing \nThe weld is very bright. The predicate used for region \ngrowing is to compare the absolute difference between a \nseed point and a pixel to a threshold. If the difference is \nbelow it, we accept the pixel as crack.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 92,
+        "title": "Region Growing",
+        "searchText": "Region Growing\n92\nRegion Growing \nSeed image eroded \nto 1 pixel regions. \nDifference between the \noriginal image and the \ninitial seed image. \nThe pixels are ready to be \ncompared to the threshold.\nHistogram of the \ndifference image. \nTwo valleys at 68 \nand 126 provided \nby Otsu.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 93,
+        "title": "Region Growing",
+        "searchText": "Region Growing\n93\nRegion Growing \nOtsu thresholding of \nthe difference \nimage to 3 regions \n(2 thresholds). \nThresholding of the \ndifference image \nwith the lowest of \nthe dual thresholds. \nNotice that the \nbackground is also \nconsidered as \ncrack.\nSegmentation result by \nregion growing. \nThe background is not \nconsidered as crack.\nIt is removed as it is not \n8-connected to the seed \npixels.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 94,
+        "title": "Region Splitting and Merging",
+        "searchText": "Region Splitting and Merging\n94\nRegion Splitting and Merging \nBased on quadtrees (quadimages). \nThe root of the tree corresponds to the image. \nSplit the image to sub-images that do not \nsatisfy a predicate Q. \nIf only splitting was used, the final partition \nwould contain adjacent regions with identical \nproperties. \nA merging step follows merging regions \nsatisfying the predicate Q. \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 95,
+        "title": "Region Splitting and Merging",
+        "searchText": "Region Splitting and Merging\n95\nRegion Splitting and Merging \nAlgorithm \n➢Split into four disjoint quadrants any region Ri for which \nQ(Ri)=FALSE.\n➢When no further splitting is possible, merge any adjacent \nregions Ri and Rk for which Q(Ri U Rk )=TRUE. \n➢Stop when no further merging is possible. \nA minimum quadregion size is specified beyond which no \nfurther splitting is carried out. \nMany variations have been proposed. \n➢Merge any adjacent regions if each one satisfies the \npredicate individually (even if their union does not satisfy \nit).\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 96,
+        "title": "Region Splitting and Merging",
+        "searchText": "Region Splitting and Merging\n96\nRegion Splitting and Merging \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 97,
+        "title": "Region Splitting and Merging",
+        "searchText": "Region Splitting and Merging\n97\nRegion Splitting and Merging \nImage of the Cygnus Loop. We want to \nsegment the outer ring of less dense \nmatter. \nCharacteristics of the region of interest: \n➢Standard deviation grater than the \nbackground (which is near zero) and \nthe central region (which is \nsmoother). \n➢Mean value greater than the mean of \nbackground and less than the mean of \nthe central region. \n➢Predicate:\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 98,
+        "title": "Region Splitting and Merging",
+        "searchText": "Region Splitting and Merging\n98\nRegion Splitting and Merging \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 99,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n99\nMorphological Watersheds \nVisualize an image topographically in 3D \n➢The two spatial coordinates and the intensity (relief \nrepresentation). \nThree types of points \n➢Points belonging to a regional minimum.\n➢Points at which a drop of water would fall certainly \nto a regional minimum (catchment basin). \n➢Points at which the water would be equally likely to \nfall to more than one regional minimum (crest lines \nor watershed lines). \nObjective: find the watershed lines.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 100,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n100\nMorphological Watersheds \nImage\n•\nTopographic representation. \n•\nThe height is proportional to the \nimage intensity. \n•\nBacksides of structures are \nshaded for better visualization.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 101,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n101\nMorphological Watersheds \n•\nA hole is punched in each regional minimum and the topography is \nflooded by water from below through the holes.\n•\nWhen the rising water is about to merge in catchment basins, a dam is \nbuilt to prevent merging. \n•\nThere will be a stage where only the tops of the dams will be visible. \n•\nThese continuous and connected boundaries are the result of the \nsegmentation.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 102,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n102\nMorphological Watersheds \n• Topographic representation of the image.\n•\nA hole is punched in each regional minimum (dark \nareas) and the topography is flooded by water (at \nequal rate) from below through the holes.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 103,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n103\nMorphological Watersheds \n• Before flooding. \n• To prevent water from spilling through the image \nborders, we consider that the image is surrounded by \ndams of height greater than the maximum image \nintensity.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 104,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n104\nMorphological Watersheds \n• First stage of flooding. \n• The water covered areas corresponding to the dark \nbackground.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 105,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n105\nMorphological Watersheds \n• Next stages of flooding. \n• The water has risen into the other catchment basin.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 106,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n106\nMorphological Watersheds \n• Further flooding. The water has risen into the third \ncatchment basin.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 107,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n107\nMorphological Watersheds \n• Further flooding. \n• The water from the left basin overflowed into the right \nbasin. \n• A short dam is constructed to prevent water from \nmerging.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 108,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n108\nMorphological Watersheds \n• Further flooding. \n• The effect is more pronounced. \n• The first dam is now longer.\n•\nNew dams are created.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 109,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n109\nMorphological Watersheds \n• The process continues until the maximum level of \nflooding is reached.\n• The final dams correspond to the watershed lines \nwhich is the result of the segmentation. \n• Important: continuous segment boundaries.\nFinal watershed lines \nsuperimposed on the \nimage.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 110,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n110\nMorphological Watersheds \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 111,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n111\nMorphological Watersheds \n• If we continue flooding, then we will have one connected \ncomponent.\n• This indicates that a dam must be constructed. \n• Let q be the merged connected component if we perform \nflooding a step n.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 112,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n112\nMorphological Watersheds \nEach of the connected components is dilated by the SE \nshown, subject to: \n1. The center of the SE has to be contained in q. \n2. The dilation cannot be performed on points that would \ncause the sets being dilated to merge.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 113,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n113\nMorphological Watersheds \n• In the first dilation, condition 1 was satisfied by every \npoint and condition 2 did not apply to any point. \n• In the second dilation, several points failed condition 1 \nwhile meeting condition 2 (the points in the perimeter \nwhich is broken).\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 114,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n114\nMorphological Watersheds \n• The only points in q that satisfied both conditions form \nthe 1-pixel thick path. \n• This is the dam at step n of the flooding process. \n• The points should satisfy both conditions.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 115,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n115\nMorphological Watersheds \n• A common application \nis the extraction of \nnearly uniform, blob like \nobjects from their \nbackground. \n• For this reason, it is \ngenerally applied to the \ngradient of the image \nand the catchment \nbasins correspond to \nthe blob like objects.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 116,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n116\nMorphological Watersheds \n• Noise and local minima lead generally to over segmentation. \n• The result is not useful. \n• Solution: limit the number of allowable regions by additional knowledge.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 117,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n117\nMorphological Watersheds \nMarkers (connected components): \n➢internal, associated with the objects \n➢external, associated with the background. \nHere the problem is the large number of local \nminima. \nSmoothing may eliminate them. \nDefine an internal marker (after smoothing): \n➢Region surrounded by points of higher altitude.\n• They form connected components. \n• All points in the connected component have the \nsame intensity.\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 118,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n118\nMorphological Watersheds \n• After smoothing, the internal markers are shown in light \ngray. \n• The watershed algorithm is applied and the internal \nmarkers are the only allowable regional minima. \n• The resulting watersheds are the external markers (shown \nin white).\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 119,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n119\nMorphological Watersheds \n• Each region defined by the external marker has a single \ninternal marker and part of the background. \n• The problem is to segment each of these regions into two \nsegments: a single object and background. \n• The algorithms we saw in this lecture may be used \n(including watersheds applied to each individual region).\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 120,
+        "title": "Morphological Watersheds",
+        "searchText": "Morphological Watersheds\n120\nMorphological Watersheds \n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
+      },
+      {
+        "page": 121,
+        "title": "图像分割",
+        "searchText": "图像分割\n121\n图像分割\n点、线和边缘检测：孤立点检测、线检测、边缘模\n型、基本边缘检测、更先进的边缘检测技术、连接边缘点\n阈值处理：全局阈值处理、Otsu方法、多阈值处理、\n可变阈值处理\n区域生长、区域分离与聚合\n形态学分水岭分割图像\n",
+        "coverageLabel": "本次录音讲到P25 · 本页仅课件（不是不考）",
+        "coverageReason": "not_yet_taught",
+        "coverageSourceIds": [
+          "recMorphSeg@01:27:22"
+        ]
       }
     ]
   },

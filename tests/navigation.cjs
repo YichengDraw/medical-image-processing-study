@@ -29,5 +29,6 @@ assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',12,false).page,
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec6',15,false).deck,'lec8');
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec6',83,true).deck,'lec8');
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',18,false),null,'Draw-result topic has only one representative');
-assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',142,true),null);
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',142,true).deck,'lec9');
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec9',121,true),null);
 console.log('PASS:',count,'page/scope cases; duplicate, relative-order and end-of-course boundaries.');

@@ -34,6 +34,11 @@
       "file": "export_1795162202275.docx",
       "scope": "00:02–31:45续讲彩色图像处理；32:09–39:14期末项目与Quiz安排/项目示例；39:14–01:48:09形态学至测地膨胀/腐蚀。日期依据33:28教师“今天是20号”及同段十二月后续安排，与11月20日课件一致。无原始音频，依据自动转写。",
       "date": "2026-11-20"
+    },
+    "recMorphSeg": {
+      "title": "形态学续讲与图像分割课堂录音",
+      "file": "export_1796694411063.docx",
+      "scope": "00:00–28:04、38:19–01:07:56为形态学续讲（测地腐蚀纠错、重建及灰度形态学）；01:08:10–01:28:15为图像分割基础，讲至LoG／Mexican hat简介。28:04–38:19课间交流不收录。无原始音频，依据自动转写；文件导出日期不等于授课日期，授课日期未由原话证实。"
     }
   },
   "sources": {
@@ -4272,6 +4277,503 @@
       "end": "48:11",
       "excerpt": "你就可以看，就是我们这里面 b 这个 z 啊，我们去移动这个 structure element 然后这个去移动化，你无论怎么移动，就是它这个要属于 a 就是 a 的一部分，这个就是说我们去移动这个 b 要属于这个 a 的一部分。 a resolve the set of all points z such that b translate by z is contained in a 这个是是一个一个 erosion 的一个一个一个一个，我们先先先下个。他这边成功的是启动的。哎。我只能希望你快去。啊，风险。他的国家是一个人。",
       "excerptKind": "对应教师段落的自动转写；未取得原始音频核验"
+    },
+    "recMorphSeg@00:00": {
+      "recording": "recMorphSeg",
+      "start": "00:00",
+      "end": "00:19",
+      "excerpt": "这个 quiz 其实整体的一个内容都很像，基本上我们这个 quiz 内容也涵盖了我们每一个每一个章节，然后甚至有些有些选择题的话，可能就是甚至是一样，但是我会挑一些可能你们做的比较多的，就是做比较多的那些那个可能就是会会在那个最后的那个考试里面。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:27": {
+      "recording": "recMorphSeg",
+      "start": "01:27",
+      "end": "02:37",
+      "excerpt": "对，就是最重要的一个概念，我们这里面其实引入了两个，一个是我们的一个mark，还有一个是mask，就是我们我们的一个一个mark，然后我们这里面的话，就比如说我们这个矫正，就是我们特地的一个腐蚀，跟跟我们前面讲的就是传统的一个一个腐蚀，就标准这个腐蚀很像，我们有个腐蚀。但是我们这里面引入了一个就是呃mask就是我们的这个这个眼膜这个mask我们这里面mask来来限定就是我们的一个。腐蚀的一个结果，我们必须保证，比如说这里面的话，就是腐蚀的话，它必须要比这个 mask，它是取一个并集，所以说我们是再怎么腐蚀的话，就是它这个 mask本身。就是一定会取一个一个一个并集，并集，不，就不会比我们的一个就是 mask 还小。所以说这个是我们就是形态学的一个后面的一个重建，我们后面讲的就是一系列的一个操作，就是都是一个，就是我们的一个。传统的一个形态学操作，但是他是肯定选，就是他肯定选，他是加了一个一个这样子的一个一个呃 mask。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@02:38": {
+      "recording": "recMorphSeg",
+      "start": "02:38",
+      "end": "03:24",
+      "excerpt": "那我们上节课就是呃有个同学啊，就就发现了，就是说我们这里面的一个，我包了一个一个啊 reconstruction 我们这个 geodesic illusion illusion 的话就是很显然就是我们这个图片经过呃这张就是这样子的一个结构源的一个哦，腐蚀完之后，其实它这个是错的，就是说呃它这里面其实这。这个这个像素你可以看到，就是呃大概是是这个像素，其实还是需要保留，需要保留，所以说是，就是就就就这里面有个错误，就是更正一下，我把在那个 ppt 上我会修改，就是可能就是大家可能就是就差这么一个，就中间有一个一个一个一个啊这样一个像素，就是可能大大家提醒一下，就是我们这里面差这么这么一个一个一个啊像素。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@03:24": {
+      "recording": "recMorphSeg",
+      "start": "03:24",
+      "end": "04:25",
+      "excerpt": "啊，对，然后我们同样的话，就是我们有有叫 desk 啊 dilation erosion 就是啊然后我们后面的话就是一个呃就是在在单次的单次的一个一个彻底膨胀或彻底腐蚀完之后，我们啊又讲了一个，就是 mobility 的 construction by by dilation 就是我们一个膨胀形态学的一个重建，就是 mobility 的一个呃 reconstruction然后这里面的一个一个一个操作是我们。做了就是呃N次或者说做了呃K次就是前面的一个一个就是。彻底膨胀或者彻底腐蚀，直到它收敛，就是直到直到它收敛，就是我们一直做一直做这样子的一个彻底膨胀或者彻底腐蚀完之后，它它会收敛。然后我们第一个第一个我们定义的，我们 correlation by by dilation，就是我们这里面同样这个这个它是这面，原来是低嘛，这个彻底的一个一个膨胀，这里面是低，然后这边 g 是 mask，f 是 mark。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@04:25": {
+      "recording": "recMorphSeg",
+      "start": "04:25",
+      "end": "05:25",
+      "excerpt": "然后我们这里面的话变成一个 reconstruction 就是这边是 r 然后这个 d 表示是 dilation 然后这个 g 是我们的一个 mask，f 还是我们的 mark 就是 s 还还是我们的 mark，mark 的话就是我们最最开始最开始的一个一个一个图图片，然后这里面就是相当于就是我们做了 k 次 k 次这样子的一个彻底膨胀彻底膨胀，直到直到它就是最后的一个收敛，这个就是我们的一个形态学的一个收敛。重建的一个一个啊定义然后我们这里面的话就是啊。哦，那呃一样的，就是我们从同一个，比如比如这个 mark f 然后这是 mask g 然后我们不断的去膨胀，不断的去去去呃膨胀，膨胀到 n 次完之后。就膨胀到 n 次完之后，我们发现就是最最终的一个结果呀，最终结果就是我们在这个 mask里面，就是在这个 mask里面，就是呃最后相当于就是呃最后结果就是就是等于这个这个呃 mask。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@05:25": {
+      "recording": "recMorphSeg",
+      "start": "05:25",
+      "end": "06:27",
+      "excerpt": "但是我们这里面的一个马克马克，就是我们在选择马克的话，你可以认为是一个种子，就是说我们刚开始刚开始在在膨胀的时候，我们需要选选择一个起始点，就选择一个一个一个一个起始点。然后这个起始点的话，我们从从这个起始点开始膨胀膨胀，直到我们这里面的话，就是跟跟跟呃 mask 越来越接近，越来越越接近，最后就是会收敛，这个是他的一个一个呃整个设计的一个一个呃思路。同样的话，就是说这里面我们腐蚀的，侵蚀，就是腐蚀的一。一个呃生态学重建，它也是一样的，它是一个就是一个呃彻底腐蚀的一个，就是做做 k 次，做做 k 次，然后它最后就是呃收敛，最最后就就收敛，就是呃不会再改变，这个跟跟前面的一个一个膨胀呃一样的一个一个呃操作。然后我们这里面有一个啊应用，就比如说我们这里有个呃 opening 百分，你可以可以挑选，就是重建的一个一个啊开始是吧？",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@06:28": {
+      "recording": "recMorphSeg",
+      "start": "06:28",
+      "end": "07:26",
+      "excerpt": "就是在呃就是 morphological 的 opening 就是传统的 opening 完之后就是 erosion 就是我们的一个 opening 的话，我们是先先先腐蚀再再膨胀，就 erosion会 remove small object and dilation attempts to restore the shapes of the object that remain without the the small object 就是这是传统的一个就是 morphological 的一个一个一个 opening。但是这里面有个问题，就是呃，它主要是取决于，就是说 this is not accurate as it depends on the similarity between the ships or to be removed and the fracture element，就是说。它这里面就是一个问题，就是好多一些啊微小的一个结构，如果说它我们想要保留，但是，就是说它取决于我们这个结构元的一个本身的一个一个形状。比如说如果学呃结构选择的不是那么精准的话，就是它好多时候就有些结构就会被被被被破坏。然后我们这里面 opening by reconstruction，呃，by very concern 它会 restore exactly，就是 the shapes of the object that remain after erosion。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@07:26": {
+      "recording": "recMorphSeg",
+      "start": "07:26",
+      "end": "08:24",
+      "excerpt": "就是说我们在在在做这样子的一个呃，就是呃，就是这个这个就是呃重建的一个开运算，就啊，就是我们想要让我们最后的结果最后的结果就是跟原来的一个一个呃 object，就是它的一个形状要一模一样，就是说它我要去掉不想要的结构，但是我想保留的结构，它不做任何的一个改变，要跟原来的一个一个呃结构呃一模一样。然后它这里面就是呃就是opening my construction就它定义的这个公式你可以看到是是呃是这样子。就是它是基于基于，就是说就就是形态学的一个一个呃就是开操作，就是你看这个 d 是 dilation 啊 dilation 就是 dilation by dilation 啊，你可以看到我们这里面的一个啊啊 mask 就这里面的 mask 我选取的是我们这个图片本身，就是我们 mask 是选取我们图片本身，然后我们的 mark.",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@08:24": {
+      "recording": "recMorphSeg",
+      "start": "08:24",
+      "end": "09:53",
+      "excerpt": "马可的这个呃，马可是选择的就是呃，我们原来这个图像本身去做腐蚀，去做腐蚀，去做腐蚀。就是说我们这里面的呃，就是做做n次的一个一个一个腐蚀，就是我们这里面的话，就是相当于就是马可，相当于我们把把把我们的一个呃整体的一个一个呃，就是一些结构可以给它先呃腐蚀完之后，我们留下来的就是我们想要的，留下我们就是想要的，然后我们再通过这个呃。哦就是forest跟stress dilation这个操作就是然后跟我们的这个。呃，f 就是原原图本身做一个一个 mask，然后来来呃来做这样子的操作，能确保，就是说我们最后得到的一个一个结果，会跟这个 mask，也就是跟跟原来图像形状就是可以保持一样的一个一个呃形状。 anyway 这里面我们可以举个例子，就比如说我们呃在这样子的一个一个有很多个字母，就是有很多个字母里面，就是我们想要找到想要找到一个就是。某些特定的一个字母，就比如说这个P p bK T f h d，就是所有这些啊这些字母都有一个特点，就是它有一个哦垂直的一个长条，就是它有一个垂直的长条，就是这里面有个有有个垂直长条，然后我们想要把其他的字母都给它去掉，然后我们只保留就是只保留我们这个啊就是有有这个啊垂直长条这样子一个字母。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@09:53": {
+      "recording": "recMorphSeg",
+      "start": "09:53",
+      "end": "10:59",
+      "excerpt": "那我们第一步第一步我们可以利用就是辅食啊就是我们先先利用辅食可以把啊就是。有有这个长条的一个这样子，你给它保留下来。就比如说你可以看到，就是我们一个，我们可以选一个，就是特定长度的一个，比如说长条的一个一个这样子一个，就是51乘一这样，然后我们可以去做，就是就是做一次腐蚀，然后我们可以发现，就是我们保留下来这个点。保留下来这个这个点，就是只有还还有这个长条的这样子的一个一个结构的，这种才可以保留下来，就其他没有长条这样结构都给它腐蚀掉。然后我们这里面，这个其实就是我们的种子，就是我们的mark，或者说我们的一个 seed，就是我们我们以这个为起始点，然后我们再给它做膨胀，做膨胀。但我们传统的话，如果说你做做膨胀，你做做 opening，就是你做一次 opening 的话，基本上就是你把长条的给给恢复回来。但是就是你没办法就是把把我们的一个一个形状就是形状就原来的字母的形状给给给给给恢复过来但是我们如。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@11:00": {
+      "recording": "recMorphSeg",
+      "start": "11:00",
+      "end": "11:59",
+      "excerpt": "如果说用opening by reconstruction，就是我们一个做一个形态学的一个啊，就是呃 dilation，就是做做做一个呃，就是呃形态学的一个一个呃呃膨胀的一个操作的话，就是我们以original这个image我们作为mask，就是我们膨胀的一个一个结果，给它限定在就是这这个就是跟跟跟original image作为一个mask，我们就可以就是经过很多次的一个一个膨胀完之后，我们就可以把这个字母，就是做了一个一个一个呃填充，就是做做一个这样子的一个一个填充，这个就是呃为什么要加肯定选，就是我们我们这样子的一个一个呃条件，如果选择的好的话，就选择的好的话，就是我们可以。就是呃完整的就是呃复原出我们的一个一个呃原来的一个一个呃结构。对这这个后面是是呃它的一个简单的一个一个一个一个呃代码就是用几行代码就可以把我们有一些呃关键特征的一些一些字母给它啊。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@12:00": {
+      "recording": "recMorphSeg",
+      "start": "12:00",
+      "end": "12:59",
+      "excerpt": "找到，然后另外一个就是我们就是做一个region的一个一个filling，就是就就我们这一个一个区域的一个一个填充，这个区域的填充是我们之前在在标准的一个形态学的操作里，我们之前讲过，就是我们需要在每个洞里面，我们要找到，或者说我们要去标记一个细的，我要要要要标一个要标一个种子，然后在在那基础上我们可以做做一个膨胀。但是现在的话，就是我们用形态学的一个一个重建的一个方法，就是我们可以，就是不用去一个一个一个一个一个动，去去去找一个一个 c，就是 no starting point is needed to be provided 这个跟跟前面是是一样的。然后我们一开始一开始我们现在要定义好一个它的一个。马可的一个一个页面就是马可一个就是你可以认为我们要先定义好我们从从哪里开始从哪里开始做做呃做做形态学的一个操作然后我们这里面定的话就是。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@13:00": {
+      "recording": "recMorphSeg",
+      "start": "13:00",
+      "end": "13:59",
+      "excerpt": "Fx 就是它是一减去 ix 就是说我们先从边界开始找，先从边界开始找，如果说，就是说在边界上，就是 if xy is on the border of i 就是如果说就是它在边界上，它在边界上的话，就是它它给它一减，就给它取取反，然后其他地方的话，都给它置0，都给它置0，就是就就就 only dark pixels of xy touching the border have a value of one in fxy 所以我们的一个。哦，marker image，marker image 的话，我们就是找到边界上的一个一个 dark 的一个一个一个 pixel。然后我们最后选择的是一个形态学的一个，就是膨胀的一个一个一个操作，就是我们可以看，就是我们 marker选的是是边界，然后我们的一个 mask mask选的是 i 的一个一个 complementary 就是它的一个一个补集。然后我们选了一个形态学操作，最后的话再再再选一个一个一个补集。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@14:00": {
+      "recording": "recMorphSeg",
+      "start": "14:00",
+      "end": "15:25",
+      "excerpt": "那我们从从这个图片里面，就是同样的话，就是比如说这个 s 是这个原始图片，然后我们要去填充填充这里面的一个一个，就是这个 whole 这个 region 的一个一个 filling 然后我们这里面要去定义一些，就是 f f 的话就是我们的一个一个 marker 刚才说就是我们的这里面边界上的一个一个一个点，就是边边界上的一个一个 dark pixels 就是。就大概是是这样，然后这个 ic 的话就是 i 的一个一个 comprehensive。然后我们这里面整个的一个线，就是其实就是从从边界往里面填充，就是往从边界往里面填充，所有的就是我们发现，就是所有的这里面的后。就是这里面，哦，它跟边，就是它跟边界都没有连通，都没有联通，我们只要把这个 dark pixel 就是，其实它核心的想法就是把把从边界开始。就是把它所有的跟跟边界连通的都给它填满。然后剩下的没有联通的就是我们的一个一个货物。就他整个的一个一个思想就是在这样，就是我们这里面的 i i c f 然后我们对对这个 f 开始，哎，我们不断的做形态学的一个一个一个膨胀，就是膨胀的话就是跟 ic 做膨胀，我们最后其实会得到这样子的一个。就是跟跟 id 的膨胀，最后就是最后应该是得到这样子的一个一个一个一个图。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@15:26": {
+      "recording": "recMorphSeg",
+      "start": "15:26",
+      "end": "16:51",
+      "excerpt": "然后这张图，然后我们给它取反，取反的话就是这个就是 h。然后我们跟跟 ic 就是做一个交集的话，我们就会找到，就是这这里面的一个一个就是这个这个 region 就是说它整个的整个的一个思想，就是从从边界开始往里面填。我们所有的一个一个一个这个这个，就是所有的这个这个 hole 或者说这个这个这个空白这个区域都是跟跟跟外面边界没没，没有相连。对然后同样的话就是呃比如说这里面original的一个一个一个啊image我们。想要去把，比如说这里面的哦，o 啊，或者说这个一，就是这这里面的一个一个中间的这这个孔，就是给它填，也是一样的，我们就做做一样的一个操作，就是我们这里面的一个 compliment of original image 就是我们给它取反，给它给它去取它的一个补集，然后我们的一个就是mark，就是我们起始的一个一个位置，我们就是从从这个边，从从从那个。哦，就是就是从从从边界的开始，黑，哦，dark pixel，哦，开始，就是这个 mark image 它是基本上就都是一，就是在在这个边，就是引出了一些，就是一些一些看到这这边的一个个点。然后我们就是往往里面去去填充，就是往里面去填充的话，就是我们可以把把这些就是往后给它填，这个就是相对我们之前讲的一个方法，就是它不需要一个细的，不需要再再。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@16:51": {
+      "recording": "recMorphSeg",
+      "start": "16:51",
+      "end": "17:59",
+      "excerpt": "哦，比如说我们原来是呃原来之前讲的话，要要不在这里面每个洞里面，哎，我们要要要填一个一个一个starting point，就是我们这里面的一个starting point，就是就是从从边界开始，就是从从从边界开始。然后就是这个，还另外一个就是一个 border 的一个一个 clearing 就是这里面主要是想，比如说有些字母或者说我们一些文本，它它碰到一个边界，然后我们想把这些呃碰到边界的话，一般来说就是不完整不完整的一个一个字母给它去掉，就是这里面所以说要要，就是做了一个一个 border 的 clearing 就是 the extraction of objects from an image is a fundamental task in automated image analysis 就是。An algorithm for removing objects that touch 就是 to the import is useful anyway because only complete objects remain for further processing 然后 it's a signal that how should the objects remain in the field of view 就是我们这里面当然很显然，就是说我们把把碰到边界的一个字母，就是给它给它去掉。同样的话，就是我们这里面还是用其他学的一个一个一个重建的一个一个手段，这个其实更简单，就是我们的一个啊。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@18:00": {
+      "recording": "recMorphSeg",
+      "start": "18:00",
+      "end": "18:52",
+      "excerpt": "好，马可马可页面，马可页面就是我们的一个一个呃起始的这个马可页面，就是很简单，就是我们碰到碰到边界的，哎，我们就是都给它就是设成这个 mark image 其他的都给它置0，哎，我们同样的话还是从从边界开始出发，然后呃，labour community have a person compute computes the mathematical reconstruction 就是。这个就非常简单，就是这个 r，然后这里面的一个 f 就刚才前面这个我们的一个 marker，就是我们从从碰到边界的一个像素开始开始，然后这个 i 就是我们的一个 mask，就是我们的 mask 我们去去原来图，然后做做一个膨胀的一个一个形态学的一个一个一个重建。最后的话就是我们容易就是一减去，就是这个结果的话，就是我们最后得到一个一个包的，就是 clear 的一个一个 image。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@18:53": {
+      "recording": "recMorphSeg",
+      "start": "18:53",
+      "end": "19:56",
+      "excerpt": "这个这个比比刚才其实还还简单就是我们一样的话就是我们把啊把这个啊。碰到这个边界的一个点，这个啊每个像素就是给给他，就是作为我们的 mark作为我们的一个一个起始点，然后我们就做一个就是呃 donation 就是我们 logical 的一个就是呃有一个下线白白 donation 然后我们就可以得到就是呃这样子的一个一个一个一个，然后这两个相减的话就呃呃就可以得到。所以这个大概是我们呃在呃形态学的一个一个。重建里面就是形态学的一个一个一个重建里面，其实它它就是非常好，就是说我们可以以我们的一个，就是我们选可以选择 mask，然后这个 mask 可以限定，就是限定我们的最后，就是形态学重建在最后处理的一个一个结果是是什么样子。然后就是不像，就是如果说你只是标准的一个一个就是形态学的一个一个操作，open 然后 closing，就是它就是会因为就是。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@19:56": {
+      "recording": "recMorphSeg",
+      "start": "19:56",
+      "end": "21:03",
+      "excerpt": "啊结构园的一些一些一些啊形状的一个一个变化。会让我们的一个结构会有一些呃，就是会有一些啊结构的一个一个一个啊变化。对，然后我们前面讲其实都是一个一个呃 binary binary 的一个一个呃 image，就是我们的一个一个二进制的一个图片。然后这个就是形态学的操作，其实也可以推广到我们就是更 general 是一个一个啊就是灰度的一个一个呃图片，就 grayscale 的一个一个 morphology。然后同样的话就是在在这个灰度的一个，就是灰度图的一个形态学的一个操作里面，就是它这里面也会定义一个，就是 struct element 就是这个 struct element 的，就是它这里面就就分两种情况，就是分两种情况，就是我们这个 struct element 的，它有一个，就它它你可以定义它不同的一个一个形状。另外一个就是说它这个 struct element 就是它本身，它因为是是有灰度的，灰度的话它可以是 flat 或者 non flat 就是一个一个一个平的，或者说就是。啊不是。那么呃不是平衡，有一定的一个一个一个汇率范围。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@21:03": {
+      "recording": "recMorphSeg",
+      "start": "21:03",
+      "end": "21:36",
+      "excerpt": "然后另外一个就是一般来说就是呃我们定义的结构元素呢，还是一个一个取取它的一个一个一个呃对称，就是呃 symmetrical 的一个一个结构元素。就是一般来说，尤其 symmetrical flat一个 structure element，就是 with origin 就是 at the center，呃，I employ。然后就是在在微度图的一个就是呃生态学的操作里面，其实跟前面类似，它也有就是呃腐蚀膨胀，然后它有有呃开操，有opening，然后有closing，就是这样操作。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@21:36": {
+      "recording": "recMorphSeg",
+      "start": "21:36",
+      "end": "22:59",
+      "excerpt": "其实这里面的话，就是你可以去看这个定义，就是看这个定义，就是它就是 the emotion of image f by a structure element 就是 b at any location 就是 x y。Is defined as the minimum value of the image in the region coincident 就是会 b 呃，when origin of b is at x one 可能有点绕，但是其实它就是一个哦。取它的一个 minimum minimum 的话，然后它的一个 minimum 的一个范围，就取它最小值，最小值的范围是由 start minimum 的 b 来决定，其实就是跟我们的，就是之前讲的一个一个就是呃就是 min 的一个一个，就是滤波器有点像，就是我们取取它的一个领域的一个最小值，就取它领域的一个一个一个最小值，然后这个领域就领域的大小，就是有有我们的一个呃。啊结构原理的一个一个形状就是啊来决定然后就是in practice we place the center of the structure at every pixel and select the minimum value of the image under the window of the structure element. 然后就是反过来的话，就是同样的话，就是呃就是膨胀的话，它是 define 就是 as the maximum 就 maximum value of the image in the window outline by b 就是在对面的一个一个膨胀的操作，就是取取它的一个极大值，就取它的一个一个一个极大值，就你可以可以认为就是它就是一个。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@23:00": {
+      "recording": "recMorphSeg",
+      "start": "23:00",
+      "end": "24:21",
+      "excerpt": "跟跟其实跟跟前面的一个呃选择的一个一个我们的一个kernel啊或者说就是啊有有点像就是我们现在在取取一个领域里面的一个一个呃最大值。然后我们这里面就是举个例子吧，就实际的一个操作，就比如说我们这里面 original original 的一个一个一个一个 image 然后我们如果说我们对对这个图片，哎，我们做一次就是 erosion 就是就做一次，就是对这样的灰度图我们做一次的一个腐蚀的一个操作，其实它本质本质就是在在取它的一个一个最小值，就是去取它的一个最小值，所以说你可以看到就是这。整体的一个图片，它会变黑，整体的一个一个图片变黑，包括有些就是啊黑的地方，它就会会变大，然后基本上亮的亮的都被都都被抑制掉，就是 darker 的一个一个 background 然后 small small bright dots reduce dark features 呃，blue 就是这个就是。它的一个一个结果，然后反过来的话，就是我说我们如果是去取它的一个一个 dilation 的一个一个操作的话，就是它就是因为它是取取 maximum，它就，它的一个背景的一个背景会不会变得更更亮，然后对于一些比较小的一个 small dark 那个 dots reduce light features，这个是它的一个一个。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@24:24": {
+      "recording": "recMorphSeg",
+      "start": "24:24",
+      "end": "25:52",
+      "excerpt": "Anyway，然后这里面其实呃我们就做一个呃就是这样操作，它有一些有一些特殊效果，就比如说我们取取它的一个一个 dilation，就像像有些电影里面，就是你你会上面跟下面，你你取它的一个一个，哎，有点哦模糊，就是有点像。就是一个呃原原始在一个一周的一个一个一个一个效果，anyway，这个是是啊一个一个操作，然后另外一个就是呃我刚才前面讲就是这个 structure element，就是 structure element 可以也可以是一个一个啊，就是并不是一个跟一个 flat 的一个一个一个。它本身可以有一定的一个大小，就是有一定的一个一个灰度的一个分布。那如果说看到的是一个一个 non flat structure element，其实它比较简单，就是如果说我们是做做 erosion 的话，就是做做做 erosion 的话，它就是就是领域里面这这个图再减去减去这个structure element本身它的一个灰度分布，就是。减一下，就是把，现在把把 strength 的一个一个形状给它套大，就是我们的一个淋浴的一个一个空间分布里面，就是去减去这样的一个 offset 然后如果说是是 dilation 的话，就是我们就给它就是加，就是把把这个给它加起来，给它。这可能就是你可以去去定义一些，就是哪些地方，就是它的一个就是刚开始的一个起点会会更高或者更低，就是这个取决于，就是说。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@25:53": {
+      "recording": "recMorphSeg",
+      "start": "25:53",
+      "end": "26:40",
+      "excerpt": "啊这个啊刷开它本身的一个成长就是。这个是如果说就是这个non flat的一个。一个一个情况下，然后如果说是 flat 的话，就是后面的话就是一个 constant 的话，constant 的话就是它这里面加或者减其实没有太大意义，就是后面的话就就可以不用考虑。然后在在这个就是它一样的，就是在在灰度里面，就是它也有一个就是 opening 还有还有 closing 的一个操作，就是比如说 opening 的话，它是先先给它就是做做腐蚀，再再膨胀。然后closing 的话就是先先先膨胀再腐蚀，这个跟跟前面的二进制的一个一个图片，其实它的一个一个操作结果是一模一样。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@26:41": {
+      "recording": "recMorphSeg",
+      "start": "26:41",
+      "end": "28:04",
+      "excerpt": "然后然后我们可以去去理解，就是跟跟前面的话，就是二进制的一个图片里面，我们就做做 crossing，做做 opening，它有一个 geometric 的一个一个 integration，就是说我们的把这个 structure element 是从外面滚一圈，还是从从里面就是滚一圈。一样的，就是这里面的话就是，啊，比如比如说 opening 的一个操作，它一个啊 geometric interpretation of opening 就是，你会发现，就是它其实是把这些啊呃就是这个这个叫什么？就是啊这些 bright feature 这个封顶啊，就给给他削平，给他削平，相当于就是我们的，把我们的 shrink element从从啊就是从下往上，啊。从上往下去去去啊就是。怎么说呢，就就从下往上去去去沸腾嘛，然后最后你到不了这个啊最下面的话，它整个的一个背景就给它消掉，就是 it's the highest value reach but any part of the structure and as it pushes up against 就是从下从下往上去去，然后 removes small bright一个 details。然后notice the synergy with binary open一样就是这个跟跟前面的一个一个呃binary的一个一个一个opening其实它它是呃很类似就是从从外面还。从从里面来，嗯，ok，我们先先先下课。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@38:19": {
+      "recording": "recMorphSeg",
+      "start": "38:19",
+      "end": "38:46",
+      "excerpt": "就就是我们刚才就是呃讲这个opening，就是他的一个呃就是geometry一个intervention，就是相当于就是让你更更更直观的就是去理解，就是他opening他最后呃的一个一个结果，就是不需要你再比如说再再做一个otion，然后再做edition，就是做两次，就是这个直接可以看到，就是他的一个最终的一个结果，你可以看到就是opening，就是他做的一个就是呃 removes small bright一个一个呃detail。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@38:46": {
+      "recording": "recMorphSeg",
+      "start": "38:46",
+      "end": "39:48",
+      "excerpt": "不是从中，它是从下往上去去弄这个结构源，然后反过来的话就是 closing closing 的话你可以看到就是它其实是在这边凹的，就是这些地方，凹的地方一般就是比较相对呃。比附近相对暗的一些一些一些区域，把它给填平，就给它给它填平，就是它是，is the lowest value to reach by any part of the structure element as he push the pushes down against the other side of the image in sdc 就从从上往下，就从上往下去去去呃去压，然后这个能能这个 dragon 能到的最下面的这个这个位置。然后他这个结果就是以 highlights small dark regions of the image 就是他会把把一些就是small 就 dark region 的一个一个去给它，就是变得更亮，就是相当于就是往上，就是点一下，就是他这个是跟跟前面我们的一个一个closing 就是我们把 binary 的那个 closing其实也是很像，也是很像。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@39:48": {
+      "recording": "recMorphSeg",
+      "start": "39:48",
+      "end": "40:59",
+      "excerpt": "然后就是同样的话就是这里面的一个一个呃就是opening跟closing它跟前面的呃就是binary opening跟closing其实很类似就。是很类似，就是一样的，就是比如说他他这个符号其实就是一个一个子集，或者说就是他 opening 的一个结果，就是 opening 的一个一个一个结果是是这个 f 的一个一个子集，就是说它 opening opening 整体上会烂，就是说整个的一个一个像素，就是。你可以可以看到你你再回想一下刚才那个表面视频，就是让整个像素下降，就最后的结果你可以看到就是呃 opening 的一个一个一个呃就是像素，就像素值啊会小于等于 f x y 就是说它它它是会比原来的那个那个要小。那如果说，就是说两两张图片，呃，两张图片，它因为一张图片就是是另外一张图片的一个一个子集的话，它的 opening 的一个结果也是呃它的一个子集，就是说，如果说原来 f一或者说就是小于等于 f2他最后用同一个结构员去用 open",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@41:00": {
+      "recording": "recMorphSeg",
+      "start": "41:00",
+      "end": "42:09",
+      "excerpt": "的话，它还是会小于等于，就是这个啊就是 f一 open 的 b会小于等于，就是 f二 open 的一个 b 啊，另外一个就是它的一个啊 opening 就是做一次做一次就收敛了，就是说你你可以，你做做好多次好多次 opening 就是它没有用，这个是跟跟前面那个 binary一样，binary 的一个什么也是，你最后一直做 open你做 open你就是它最后不会，啊，结果不会有任何的一个一个啊。呃，改变。然后同样的话就是我们呃就是 closing 的话，也也有类似的一个一个结果，就是说 closing 的它的一个结果啊，就是 closing之后的一个一个 image会大于等于，就是原来的一个图片本身，就是它会整个的一个一个呃就像素有一定的一个提升，就是刚才就是是在一些呃 small 就是 dark feature 就是它它会哦会会上面提升，然后如果说就是 f1是 f2的一个一个子集的话。同样的话就是他的一个结果也是他的一个一个一个资金然后。就是这个closing一样的话，就是我做一次，哎，它就收敛，就是做多一次跟跟做很多次，它的一个结果是一样的。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@42:10": {
+      "recording": "recMorphSeg",
+      "start": "42:10",
+      "end": "43:36",
+      "excerpt": "然后就是我们当时就可以对比一下，就是说opening就是opening跟closing的操作，就比如说我们这里面的opening by flat的一个disk，就是这个structure of radius three，就是大概一个一个就是半径为三三个像素的一个一个结构元，你你对它做做一个。就是 opening 的一个操作，就是我们当然也可以对比一下，就是这这个图跟跟这两个图，就会发现就是像一些比较啊就是 small bright 的一个 detail 就啊给它抑制掉，这个就是啊做做这个 opening 它的它的一个一个一个操作。但是就跟前面，比如说就就就 donation 就是它的一个一个区别的话，就是它整体的一个一个呃背景啊，就整体的背景它没有改。改变，它改变的话就是一个一个 small bright 的一个一个呃就是这个呃 detail 然后反过来的话就是我们做做 closing 的话，就 closing 的话就是它会把一些像这些就是呃黑色的小的一个黑色的一个区域，给它就是抑制掉。然后我们会保，白的反正就是还还是呃保留下来，就是这个也是，就是 opening 跟 closing 就它的一个一个呃处理的一个一个结果，就是它是一个，就是 intensities of dark features 它会 increase，然后 effects on background are on collective。这个是他的一个一个呃操作。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@43:37": {
+      "recording": "recMorphSeg",
+      "start": "43:37",
+      "end": "43:59",
+      "excerpt": "然后我们后面的话就是会讲一些，就是啊 gristle 呃，gristle 这个 morphological 的一个一个，它的一个应用，就是比如说我们这里面有一个 morphological smoothing gradient top hat or bottom hat 的一个 transformation grand metric 还有啊 texture 的一个一个呃 segmentation 就是这个大概我们会讲一些就是具体应用，然后。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@44:00": {
+      "recording": "recMorphSeg",
+      "start": "44:00",
+      "end": "45:26",
+      "excerpt": "哦，然后我们这第一个第一个就是一样的，我们这有一个就是这样子的一个一个，那这个应该是一个一个星系的一个一个一个图吧，这什么天鹅星座，一个超新星，anyway 就是我们这里面想要的一个一个结果是我们想要把这些白色的，像这个小的，叫外围这个小的 feature。给它去掉，同时我们想要把这个，就是里面这里面有个黑色的这些小的 feature，就给它去掉，就是我们这里面想要结果就是把这个外面的，就是就是我们只保保留这个，就是这个这个灰色的，就是灰色的这这个整体，但是把那些小的白色的 feature 跟个小的那个灰色的这样，就黑色这样 feature 给它给它去掉。这个如果说我们用传统的，就是做做滤波的一个方法，其实。很难就是很难因为你这边。就还，黑的又有白，就是传统的话，然后它会有一些就是smooth的一个一个一个一个effect，所以我们这里面就是用了一个一个morphological这个filter，就是morphologicalfilter，它非常重要的一个好处是我们可以选择我们结构结构的大小，跟跟这个做做一个匹配，就是跟跟我们想要的一个feature，或者说我们就是就是做做一个匹配，就是。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@45:26": {
+      "recording": "recMorphSeg",
+      "start": "45:26",
+      "end": "46:39",
+      "excerpt": "这里面的话就是，我们当然你能想到，如果说我们想要去抑制这个呃 black feature 的话，我们可以用 opening 就是 opening 它可以 express light details smaller than entertainment。然后 closing 的话，它们是 press 就是呃 dark details small 呃，than entertainment。其实我们可以，就是说先用，反复用，就是用 opening closing opening closing 的话，我们就可以，就是把把这样子的一个一个。啊就是小的黑的或者白的这个feature给它就是呃去掉。然后我们这里面就是呃就是儿子。然后我们做一些就是opening follow by by the closing with such element of varying exercise你可以看到我们就是选择一三五，就是不同的一个一个一个一个radius你可以看到就是它最后的一个一个一个效果，如果我们选择5的话，你可以就是基本上后面外围的这些小的 feature 基本上都给它一个抑制掉，然后里面的这些黑的就是也给它都抑制，就是我们可以，就是反复的就是去去做 opening closing opening closing 的话就是。我们可以可以去去掉一些，就是小的、黑的或者白的，就是亮这样子的一个一个feature。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@46:40": {
+      "recording": "recMorphSeg",
+      "start": "46:40",
+      "end": "47:52",
+      "excerpt": "然后另外一个就是它我们forgo的一个一个一个gradient，就是我们可以算它它的一个一个梯度，就是像我们原来就是在在在就是图像域或者空间域滤波的时候，我们算gradient的话，我们可以算会去算它的梯度啊。就是算算。那个就是相邻两个像素之间的一个一个一个相减。但是这里面有一个问题啊，就是说梯度的话，就是好多时候，你就是一阶导数或者二阶导数，就是它的一个一个梯度是有时候取决你的一个一个边界，是是，就是说你的一个一个得到的那个那个边界，它好多时候它的一个一个就粗细，有时候很难控制，就很难控制它的粗细。那我们这个 morphological gradient 就是它其实非常简单，就是它是先，就是原原来这个图膨胀一次，然后然后原来图膨胀腐蚀一次，然后这两个相减，就是这两个相减，就会得到我们这个就是 gradient 的一个一个一个意义，就是 the difference of the dilation and the erosion of an image emphasize 就是 the boundary between regions.",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@47:52": {
+      "recording": "recMorphSeg",
+      "start": "47:52",
+      "end": "49:25",
+      "excerpt": "然后就是我们这里面的好处就是我们这边可以控制我们这个刷下M的一个一个大小可以得到我们最后的一个一个T. 就是它的一个一个一个啊边界，它的一个一个粗细，就是啊，这里面 homogeneous areas are not affected and the subtraction provides a derivative like effect our net result is an image with flat regions suppressed and edges enhanced 这个就是它最后的一个一个结果。那我们可以比较一下，就比如说我们这里面的一个original的一个一个一个image，然后我们可以做做一个 dilation，就做一个 erosion，然后这两个相减，就这两个相减的话，就是我们可以看到，就是我们可以grow出这个非常好的一个一个这样子的一个一个边界的一个一个效果，就是非常简单，我们就是把把一个 dilation 的一个一个结果减去 erosion 的一个一个结果，然后我们就可以得到一个。呃呃很快就可以得到它的一个一个呃边界的一个一个。然后呃后面的话就是一个top head还有呃all head的一个一个transformation就是我们知道就是。Opening 它会呃 surprise 呃，nine details smaller than structure element 然后 closing 呃，就是 surprise 呃，dark details 就是 small 呃，smaller than structure element 然后我们如果说可以去就是选择一些，就是呃一定大小的一个一个呃结构源，它就是呃 image 呃，image details 是关于 structure element呃，就是 does not fit。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@49:25": {
+      "recording": "recMorphSeg",
+      "start": "49:25",
+      "end": "50:59",
+      "excerpt": "然后 such as the output of opening or closing from original image provides the remove 的一个一个 component 就是我们可以去去选择一定的一个一个结构面的一个一个一个大小，然后可以就是做一个 opening 或者 closing 然后再去减，就是去去减掉完之后，我们就可以得到就是被被 removed 的那个那个 component 是是，什么样子？呃就是because the result like呃top or bottom head呃this expressions are called top head or bottom head的一个一个transport. mission 就是你可以看到，就是，就比如说这个 top hat 的话，就是其实就是一个原始图减去，就是 f 就是去去，就是他对对 b 的一个一个就是 open 的一个一个操作，或者说就是 bottom hat 的话就是就我们先做个一个 closing 然后再去原始图，就是 important cases the collection of non uniform 的一个 relation which is pre segmentation 的一个一个 step 这个是就我们经常非常常用的一个一个做法，就是我们好多时候可以选一个，就是。哦，非常大的一个刷开热门，基本上把把我们整个整张图里面的 feature 都给它去掉，整张图里面的 feature 都给它去掉，我们保留的话就是背景，然后我们把把原始图减去那个背景的话，就会就最后就会得到一个就是呃就比如说原来有 non uniform 的啊 non uniform 的一个一个 emotion 就可以把它就是啊抑制掉，这里面就是啊。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@51:00": {
+      "recording": "recMorphSeg",
+      "start": "51:00",
+      "end": "52:23",
+      "excerpt": "举了一个例子，举了一个例子，就是呃，就比如说我们在这个，原来想去测这个呃米粒啊，就是它有去去去呃分，就是去去呃去数这个米粒有多少。我们用传统方法，如果说，就后面会讲，就是一些大金阈值啊，就是啊我们去去做分割的话，我们取个阈啊阈值的话，就是啊可能好多时候像像这个比较暗的这个区域啊，就是它会啊因为就是它背景不均匀的话，就是啊会把它给给给抑制掉。但是如果说我们这里面的话，就是对这个原始图片，我们做一个 opening 啊 image，就是啊，这这 this rp选的非常大，大概40，就是 does not fit to 啊 grace and eliminate them，就是我们可以把把这个，就是现在就得到这样子的一个一个背景，就是选一个比较大的结构源，我们做 opening 的话，就是把把我们这些啊不想要的这些啊这这些啊。或者说是一一些非选。整个啊，都必须都给它去掉，我们留下这背景，然后这两个相减的话，这两个相减的话，我们就会得到一个就是啊就是一个一个相当于一个一个 background practice 的一个一个 image 然后我们再再去做做一个预置的一个操作的话，它整个的一个分割的结果就会呃比较好，就比较好，这个是一个呃 top hat 或者 bottom hat 的一个一个呃 transformation。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@52:24": {
+      "recording": "recMorphSeg",
+      "start": "52:24",
+      "end": "53:25",
+      "excerpt": "然后就是下面这个例子就讲了一个一个呃 granularity 就是我们这个呃力度的一个，就是这叫啥？就是一个力度的一个测定，就是我们去去数去数，就比如说我们这里面的一个一个一个呃图片里面，哎，它的一个呃就是一些不同大小的一些一些呃物体，就不同大小物体它它有几个，有几个你要一个个去数，就是这里面主要用的也是还是这个是就是这个 short element 就是它可以呃呃 eliminate 就是它。它的一个一个呃 object with a certain size 就是它会有一个呃根据我们 strengthment 的一个一个大小，它可以去去掉特定啊特定大小的一个一个啊 feature。然后呃这个 determination of the size distribution of the particles in an image 就是 particles are seldom separated 然后 the method described here or measures the distribution indirectly 就是我们去去看它这个。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@53:25": {
+      "recording": "recMorphSeg",
+      "start": "53:25",
+      "end": "54:30",
+      "excerpt": "颗粒啊，就是它不同尺寸的一个颗粒，它的一个大小的一个分布。然后要 find opening with structure of increasing the size，就是我们对对啊一张图片，我们啊用不同大小的一个 structure，就是去去啊做不同的一个，就是反正就连续做做做好多次的一个啊就是 opening 的一个一个操作，然后用不同大小的一个 shutter，就是做做不同的一个opening 操作，然后 each opening supplies bright features while the shutter does not fit。然后，each opening the sum of the pixel values is computed and integrated. Of the size of the structure payment 就是 versus the remaining pixel intensity from 就是我们这里面的话就是我们每做一次就不同大小的一个就是 structure element 它的一个一个开的一个操作，然后我们去计算就是它的一个就是它的一个一个像素，像素分布，然后我们最后会得到就是跟跟就是像素的一个一个分布，跟这个 history 就是跟跟这个 size 就是 size size之间的一个一个。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@54:30": {
+      "recording": "recMorphSeg",
+      "start": "54:30",
+      "end": "55:13",
+      "excerpt": "啊关系。就比如说我们这里面就是举了一个例子，相当于这里我们是想去看，这个应该是一个木塞，就是我们想去看一下，有这张图里面有有有每个不同大小的一个一个木塞，它的一个一个个数，然后我们就是用不同大小的一个就是结构元，就比如121215到30，就是我们。呃当然就举个例子我们可以就是呃一个一个下去一个。像素去去去啊增加，我们可以看到就是用不同大小的一个啊这样的一个 structure element 去做这样 opening 的一个操作完之后，他对对这个图像的一个一个抑制，就是啊会不一样，就是会不一样。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@55:13": {
+      "recording": "recMorphSeg",
+      "start": "55:13",
+      "end": "56:26",
+      "excerpt": "然后我们后面的话，我们就是啊就去做做一个它的一个示范，就是 history of the difference of the total image intensities between successive opening as a function of the radius of structure element。就是我们可以看到就是。我们这里面的话就是哦这个 x 坐标就是我们刷成 m 的一个一个一个啊大小，然后这个 y 坐标就是它的一个一个啊 difference 就是 difference in surface 的一个一个 area 然后我们就是，你可以看到有好几个 peak 就比如说我们这里面很显然，比如说在在这个像素19跟这个27完之后，就它的一个 difference 就非常大，就是说我们去去啊 apply 就是就比如说用用这个好像就是19的一个一个。哦就是结构员的话或者用二就是就是半径是十九的半径。七的结果就是它对整个图像会有明会有比较大的一个一个啊变化的话，就是我们其实就知道这里面啊大概的木塞的一个一个一个啊就是大小，在在这个19个跟27，就是这个位置它有有比较大的一个一个一个一个数值，所以说我们就是这里面有个一个一个一个大的一个变化，这就是一个就是密度的一个一个呃。确定。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@56:28": {
+      "recording": "recMorphSeg",
+      "start": "56:28",
+      "end": "57:33",
+      "excerpt": "然后另外一个就是一个呃就是呃 textural 的一个一个 sensation 就是一个纹理的一个一个分割。纹理的分割的话就是其实我们可以看到就是就这张图啊，就很明显，就比如说左边跟右边，呃，它的一个气泡或者这个黑色这个泡，它大小是不太一样，就大小，左边的话可能就是相对小一点，就是右边的就是相对大一点。然后我们想要，比如说做个分割，就把这个大的跟跟小的，这样子的一个一个给它，就是分布出来。然后但是目标。就是 the object the objective is to find a boundary 就是 between a large and a small 的一个一个呃呃 box 这个就是我们的一个呃 texture 的一个一个 segmentation 然后 logic of interest are darker than the background 就是我们这里面的呃就是哦，看这个是 object 就是它是比我们的一个一个背景还要暗。然后我们这里面的话就是，就如果比比背景还要暗的话，就是我们想要去。啊，抑制掉这样子的一个一个一个 feature 的话，就是就 a closing with structure element larger number will be limited。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@57:33": {
+      "recording": "recMorphSeg",
+      "start": "57:33",
+      "end": "58:59",
+      "excerpt": "那我们第一步第一步就是啊，做了一个 closing 的一个操作，就我们选一个 closing 的一个操作，就是它正好比这个小的这个 blocks，就是这个 structure element 比小 blocks 要大，但是比这个大的要小，就是比大的要小。然后我们去做一个 closing那个操作的话，我们就可以把。你这些小的这些病毒都给他就是啊就是给给他抑制掉然后这个大的基本上就是啊没有发生变。这个就是第一步第一步它它的一个一个做一个一个closing它的一个一个操作。接下来的话，其实我们是想把，就是右边这部分就给它连起来，给它连起来哈，连起来的话其实就是我们想把这个，就是这个白色这个这个区域给它填充，就白色就是 the background is lighter than the a lot rose 然后我们其实这里面就是用了一个 opening 的一个一个，就是 if we open the image with the struct element 呢？Large and the distance between the large props 就是我们选一个大的结构元，这个结构元大小会比这，就是这个这个这个就是这个就是这个这个 block之之间它的一个距离更大，更大的话它就会可以把这个就是白色这个区域，你想就从上往下压，从上往下挖，压的话就是它他会把就是这些白色区域可以给他，就是给他抑制掉，就是。就是这个啊我们。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@59:00": {
+      "recording": "recMorphSeg",
+      "start": "59:00",
+      "end": "01:00:19",
+      "excerpt": "如果说我们选了一个opening with the certain element of previous，就是60的话，就是我们就可以得到，就是啊，从这个就可以得到这样子的一个一个结果。然后这时候就是非常明显的，就是说我们把把把这边的话，大的这个这个blocks给它啊连成一块，给它连成一块的话，然后我们再用一个我们political的一个一个呃gradient，就我们political的gradient的话，就是这个很快就可以，我们就可以。哦，画图这里面的一个一个一个啊边界，就是这个，就是形态学的一个一个操作化，就是它可以，就是直接直接根据我们的一个一个一个图像本身，它的一个一个形状，它的一个一个大小。然后我们可以选择一个特定的一个一个呃结构源，然后我们要去抑制它，或者说去去去呃就是。抑制他的一些一些啊特征，就是或者是一些非要给他不要，这个就是一个啊形态学的一个操作，他非常非常非常powerful的一个一个原因，就是非常非常直观，非常直接，就是啊这个是一个一个啊。这样子一个一个一个整个的过程，就是我们先做 closing 把把这个黑的这个包给它去掉，然后做 opening 的话，把这边的话一一片给它连起来，然后我们再做 gradient 的话，就是把那个边界给它画出来，就是这个就是我们的一个一个呃 magical 的一个一个呃就是一个啊操作。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:00:21": {
+      "recording": "recMorphSeg",
+      "start": "01:00:21",
+      "end": "01:01:26",
+      "excerpt": "呃，对，同样的话就是呃呃灰度它也有一个形态学的一个一个一个重建，就 morphological reconstruction 然后这里面一个呃就这个 direction of一样的话，它也是有一个呃特地的一个一个呃膨胀，特地膨胀的话，就比如说特地的一个一个膨胀，它这里面用的话就是一个，就是用这个刷刷，就是这原始图，就是刷，就这个 b 啊，做一个膨胀。然后我们再跟这个 mask g 取一个一个 minimum 的一个一个一个 operator 就是取一个 minimum operator 就是这里面这个 condition 就保证，就是说我们最后最后这样子的一个膨胀。看的一个呃结果啊，它肯定要比这个mask就是这个图要小要小，就是this equation indicates that the next direction of size one is obtained by first computing the valuation of呃f by b and less selecting the minimum就是between the result and the g at every point就是xy，所以它是有个一个呃condition，就condition在这边。同样的话就是呃它的一个。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:01:26": {
+      "recording": "recMorphSeg",
+      "start": "01:01:26",
+      "end": "01:02:31",
+      "excerpt": "呃，如果你也可以就是这个 dilation 的话，我 size n of a mark image f by a certain the respect respect mask is defense，你也可以做做它，对，要做 n 次，就是呃，对，要做做做做 n 次，然后呃，这个其实跟前面也非常像，就是主要但是个 erosion，就是彻底的一个腐蚀的话，就是你先对它做腐蚀，但是腐蚀的结果你一定就是要跟这个 g 取个 maximum 的一个 operator。就是他肯定要要取取一个一个就是啊跟这两个反正就取取一个中。那个大字，就是 equation is that the disk illusion of the size one is obtained by first computing the illusion of f i d and let's select the maximum between the result and g every point 就是呃 x one 这个是它的一个，就是啊你腐蚀完之后，但是啊腐蚀完之后你不是变小的话，但是你要跟，要确保，就是说它不会比，就是跟跟这个 g之间，你你选它的一个一个一个啊 maximum 的一个一个啊数字，都都确保它不会太小。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:02:33": {
+      "recording": "recMorphSeg",
+      "start": "01:02:33",
+      "end": "01:03:54",
+      "excerpt": "啊，然后你也可以做做做这个，嗯，做做做这个 n 次的一个一个呃操作，然后同样的话就是啊它有一个就是呃形态学的一个一个重建，就是形态学的一个一个重建，就是这里面第一个是，比如说这个 dilation 就是啊，就做形态学，就是啊，就某某某方，可以确定 by dilation of 啊，grayscale image g from marker image f。就是define就是。我们这边就就就彻底的一个膨胀，就做 n 次，做 n 次，然后让它收敛，就是这个是就是形态学的一个一个重建，就是每次就是做做做 n 次，做 n 次的话，让他就是收敛，一个是 dilation 然后后面的话也会有个就是 erosion 就这样的话，就是做做做彻底腐蚀，然后我们这边 f 是我们的 mark。啊，记录是我们的一个一个啊 mask，就是这个是是他的一个一个一个，就跟跟前面的一个 boundary 其实一样，一模一样的一个一个一个啊定义。然后同样的话，就是它也有一个就是open by reconstruction，就是呃重建的一个啊开操作，就是the opening by reconstruction of size n of an image f is defined as the reconstruction by dilation of f from the erosion of the size n of the f。就是同样的话，就是我们这里面的话，呃，他的选择了一个啊。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:03:55": {
+      "recording": "recMorphSeg",
+      "start": "01:03:55",
+      "end": "01:04:49",
+      "excerpt": "mask mask就是它图像本色对图像本色然后marker的话。是 mark 的话，就是我们把把这个图像去腐蚀，去用一个去腐蚀一个一个一个结构元。然后我们这个结构我们可以选择一定的一个大小，一定的一个形状。我们把我们想要的，就是想要的那个结构给它保留下来，保留下来作为我们的 mark，或者说作为我们的种子，就是作为我们的起始点。然后我们就起始点完之后，然后去膨胀，就不断的一个一个一个膨胀。啊，膨胀，然后我们就又用原来的这个图片，就是就做一个限定，就是原原来的作为 mask 做一个限定的话，能确保我们最后膨胀的一个结果，就是跟跟原来的一个图片是一样的，但是我们的是只膨胀我们想要的那个啊地方的那个那个那个种子，就是我们想要的 feature 就给到这个，这个跟跟前面就是一样，就是跟跟跟 battery 其实一模一样，就是。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:04:49": {
+      "recording": "recMorphSeg",
+      "start": "01:04:49",
+      "end": "01:05:34",
+      "excerpt": "通常F is used as the mask and any notions of F I P are used as the initial的一个一个market的一个image然后就是recorded or opportunity to prove. Reserve 就是说最好的 image component that remain after illusion 这个就是它的一个一个，整个非常非常重要的思想，就我们 biological 的一个 reconstruction 就是他就是要，就是把把我们的一个想要的一个一个 feature 就是通过腐蚀腐蚀完之后不想要的给它去掉，想要的保留下来。然后我们就是做做 n 次的一个膨胀，然后用原来的图片，就是做做 mask 来确保我们的账号的一个结果，就是跟跟我们的原来图片是是一样的，就是这个就是做一个 model 的一个一个。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:05:34": {
+      "recording": "recMorphSeg",
+      "start": "01:05:34",
+      "end": "01:06:59",
+      "excerpt": "啊，reconstruction。啊，后面有这边其实有一个一个例子。我这个我可能就就不展开讲了，我但是觉得这个例子我觉得非常非常好，非常有用。就是你们后面可以呃去看一下，它其实就是想要把这些反光的这些键盘给它去掉，给它去掉，然后这这里面的键盘其实有好几个，就是不同的一个特征，就比如说。有一些这些保量的一。一个一个啊长条，就是这些亮的一个区域，怎么样把这个亮的给啊给它去掉，然后我们最后只想要保留，只想要保留这里面的啊每个字母。其他就就就就就这样的事情，啊，他也是，你可以去，我是觉得去去看一下这个例子非常好，就是你可以啊加深，对对对，这整个performance construction就是在啊graceful image里面，就是它它是怎么应用，就是一步步的应用。就是，哎呦，我就是你这个可以后面课后去去看一下，就是呃他怎么样一步步的去去选，就是说他的这，你要把把这个东西给他，就是呃你选择一个合适的一个一个 start element 然后你通过一个呃 opening 啊，或者是一些呃就是一些形态学的一些一些呃操作，你可以一点点的就是呃给他给他啊。就是得到就可以可以把这些键盘的一个结构给它去掉去掉完之后然后又有一些就是比如说这些有些没有彻底的一个一个去掉会留下一些比较长的一个一个啊。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:07:00": {
+      "recording": "recMorphSeg",
+      "start": "01:07:00",
+      "end": "01:07:56",
+      "excerpt": "Feature 然后我们怎么样一步步的，后面的话就是把这些残的 feature 就把它给给再去掉。然后如果一些字母啊，就是因为你去掉完之后，一些字母又给它就是把把些字母给它误删掉，误删掉，你怎么样又又又又把它就是哦，还原回来，就是给它还原回来。这里面其实他他提了好好几个就是思路，我是觉得就是非常好，Anyway 这个。你们可以课后课后就是去去去啊看一下，我这个 ppt里面应该讲的非常清楚，就是他怎么一步一步的，就是来把这个啊就是实现他他想要的一个一个一个啊结果，这个就对，最后就是你可以得到，就是啊这个图片，就是把把这个啊键盘啊，就是把键盘这些，就是这个计算器，然后最后我们只提取出，就是它这里面的一个一个字母的一个一个一个一个啊信息，对，这个其实用了好多一个啊。啊生态学创业的一个一个方法。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:08:10": {
+      "recording": "recMorphSeg",
+      "start": "01:08:10",
+      "end": "01:08:37",
+      "excerpt": "对，接下来就是呃我们会讲就是一个一个呃图像的一个分割，就是因为图像分割其实在在在呃图像处理里面就是也是非常重要，就是也也是呃非常非常呃重要，就是 image segmentation 就是我们呃什么是 image segmentation 就是呃图像分割，分割就是 assignment assign assign pixels or to regions or objects。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:08:37": {
+      "recording": "recMorphSeg",
+      "start": "01:08:37",
+      "end": "01:09:43",
+      "excerpt": "就是他会把一些就是呃类似的一些一些像素给他，就是呃收集起来，就是把它放在一个 region 或者说一个他的一个一个objects里面就是一个一个区域或者说一个 unit里面，呃，它的一个一个啊 typical 的一个一个呃 outputs 就比如说它可以是一个啊 binary 的一个一个 mask。就是是前景或者背景，或者说是一个 label 的一个一个 map，它是比如是一个一个一个边界，或者说就是 label map，或者说是是它呃几个几个不同的一个物体，然后或者 region 的一个一个一个啊 boundary，就是一个一个一个区域的一个一个一个啊边界。当然就是啊我们可以用用很多就是特征，就是图像特征来来来去啊来去分割我们的一个一个物体，就比如说我们的一个。啊， intensity 或者 boundary 就是它的一个边界，或者说它的一个一个一个啊连通，就是我们好多时候可以可以应用很多很多，就是这个呃这样，里面，它的很多的一个不同的一个一个特征。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:09:44": {
+      "recording": "recMorphSeg",
+      "start": "01:09:44",
+      "end": "01:10:25",
+      "excerpt": "然后在这节课里面，就是我们会会介绍一些，就比如说我们对一些点、线，还有一个边界的一个一个呃探测，一些 basic matter。然后一些啊你做做一些阈值可以怎么去去设定阈值然后去去分呃分割不同的。一个一个一个物体，就是这个也是啊，就是啊怎么去去去啊设计一个合适的一个一个啊阈值，然后啊 region 的一个一个啊 growth 就比如这些区域的一个生长，或者说一些啊 morphological 的一个一个啊 water shares 就是像一些分水岭的一些一些一些啊状态，这个就是一些啊常规的，就是一些一些基本的一些啊就是分割的一个一个一个方法。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:10:26": {
+      "recording": "recMorphSeg",
+      "start": "01:10:26",
+      "end": "01:11:29",
+      "excerpt": "然后当然有些更好的 advanced method 这个我们可能固定去，就有些就有 clustering 或者说有 model fitting 就是你可以去去 fit一个 model 或者说你去一些啊统计学的一些一些一些啊方法，就是你可以去预测，这个是对，我们不想要，我们我们大概前面的话就是会啊会介绍，就是前面前面啊这几个。然后就是呃fundamental就是一个呃information呃in general呃就是呃not sufficient比如说我们这里面有一个呃。呃，就是 constant 的一个一个呃 intensity，或者说就是这个呃 texture，就是你你可以看，就是这里面像这个就很明显，就是说啊这两个，哎，它的一个就是就是它的一个灰度就是啊不一样，我们可以很容易的就是把它就是啊分割出来，就是把把它的边界给它分割出来，然后这两个它是基于它的纹理纹理不一样，就是你可能它的平均灰度，这两个平均灰度可能是是一样的，就是你就直接算灰度的话，它是灰度是是一样的。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:11:30": {
+      "recording": "recMorphSeg",
+      "start": "01:11:30",
+      "end": "01:12:30",
+      "excerpt": "但是它这里面主要是它的一个一个整个的一个一个纹理，就是啊啊整个啊纹理就是呃不太一样，就是啊 an edge map contains gaps and a texture 的一个一个 response 就是我们好多时候去分割我们的一个边界的时候，好多时候，有时候这样又不是连续，就是不一定，是是啊连续，有时候你要把一些离散的一些边界给它，就是啊连接起来，就是啊连接起来。然后，这个啊 count 就是说我们好多时候就是啊，就比如说一些我们得到的一些边界，哎，我们要怎么样去啊转化为，就是对对物体的一个啊，就是一个一个啊就是计数啊，或者说去去看它，把不同边界给它啊勾勒出来。有时候要需要做做一些 actions 就比如说我们把把一些啊连续的一个边界，你通过模某些方法给它就是连起来，给它连起来，把一些就是整个物体的一个一个边界就给它就是做一个完整的一个一个呃勾勒。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:12:32": {
+      "recording": "recMorphSeg",
+      "start": "01:12:32",
+      "end": "01:13:24",
+      "excerpt": "然后就是呃第一个第一个我们刚讲的是一个，就是点线，还有一个一个边界的一个一个一个判断，其实我们前面有提到过，就是我们对对呃边界的一个一个一个探测，就是像我们呃前面其实包括呃空间域啊，或者说频域的一个滤波器里面，就是我们介绍很多，就比如说呃边界，好多时候它是一个呃高频的一个信息，或者说我们可以通过这个。梯度的一个方法，就是去去算它的一个边界。比如这个之前是讲，就是比如说 first order 或者 second order 的一个一个 derivative，就是就是比如说 first order derivative，它会 produce big edges at ranks，就是在在斜坡的时候，就是一阶的一个导数啊，就是它会有一个比较厚的一个 edge。 second order derivative is are nonzeros at the onset and the end of the.",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:13:24": {
+      "recording": "recMorphSeg",
+      "start": "01:13:24",
+      "end": "01:14:26",
+      "excerpt": "All right 就是就是斜坡的话，就是 audio 的话，它是它一个斜坡的开始跟跟它的一个结束的一个一个啊地方，它并不是0，它并不是0，然后它，而且它会有一个就是呃呃就是它有个一正一负。就是它有个 double 的一个一个 response 然后 second order response stronger at isolate point and thinner 的一个 length and first order 的一个一个比如，这这是我们前面其实呃讲的一些。然后呃就比如说我们这里面去做一个呃在这里面做一个点的一个一个一个探测。就做一个点的一个一个看，就比如说这里面的一个一个单独的一个点，然后如果说我们去，我们可以去算它的一个一个二阶的一个导数，可以去算它二阶导数，比如说是是这样子。是是这直接算算它的一个一个二阶导数，然后我们可以取个阈值，就是说这里面，就比如说你取百分之九十几的一个阈值，其实最后的话你会发现就是这这这边的话就是给它保留，这边就是一，其他都是0。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:14:26": {
+      "recording": "recMorphSeg",
+      "start": "01:14:26",
+      "end": "01:15:21",
+      "excerpt": "就是你可以通过这个方法，因为在在点的话，就是它对就是它对一个二阶导数的一个一个响应，是非常剧烈非常剧烈的话。就是你通过这个方法就是可以把他的这个就是给他就是呃分割出来或者是给他isolated出来就是我们这个点的一个位置。然后我们呃线的话就是线探测的话，我们其实之前也讲，就是我们一些线的一个边界，我们可以就是一些呃用拉普拉斯的一个一个一个呃算子，就是用拉普拉斯算子，就是其实拉普拉斯算它其实就是一个啊二。一个一个导数，它就有一个你 has double 的一个一个 response 就是 positive and negative values at the beginning and end of the edges 就是我们如果说去看，对，拉布拉，从通过这个，然后去看这个的话，就是你可以看到它其实是有有有个亮的，有个就是黑的一个一个一个白，就是它有一正一负，就是它会得到一个一个负值。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:15:22": {
+      "recording": "recMorphSeg",
+      "start": "01:15:22",
+      "end": "01:15:59",
+      "excerpt": "啊，如果说我们将来也可以取它的一个一个最后的值，它的一个绝对值，或者说只取它的一个一个一个正值，就是 line should begin with respect to the size of detector 如果说我们就取取它的一个一个正值的话，就是就是正的数字给它保留下来，负的就给它去掉的话，它会会比较一个一个就是更细的一个一个线，相对这个 absolute 来说，它会会有一个更细的线。然后就是呃拉布拉它当然是一个一个就是它它是呃各项的是是一样的一个一个一项就是各项是是通信。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:16:00": {
+      "recording": "recMorphSeg",
+      "start": "01:16:00",
+      "end": "01:17:05",
+      "excerpt": "然后我们也可以设计一些就是direction dependent filters，就是localize a one pixel thick lines and other orientations。所以我们也可以设计设计一些就是啊不是各项同性的，你可以看到，就比如说。啊，这边，或者说就是啊这样子，或者说啊，你可以看就是比如说这个有有有这个45度 horizontal，啊，这个四度然后这个是啊 vertical，或者说是这样负的45度，就是你可以设计一些，就是这样子一个啊边缘检测的算子，然后再在不同的一个一个啊方向。然后当然我们的，就是你可以看到，就是我们去 apply 就是相当于不同的一个一个一个算子的话，就是它根据它的一个一个方向，你可以就是有选，有选择性的去去就是去去分割出不同的一个一个线，或者说不同方向的一个一个一个线，这个是取决于。有一个需求，我们也可以去设计一些，就是沿着不同方向去去探索啊这个线。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:17:07": {
+      "recording": "recMorphSeg",
+      "start": "01:17:07",
+      "end": "01:18:59",
+      "excerpt": "然后就是第三个就是一个边界的一个一个探的就是呃H的一个一个呃Detection就是呃那我们这里面呃第一个是给了一些就是呃边界的一个模型就是边界模型这里面我们分的就是像这呃三个呃不同的一个模型就是呃这个边界有些边界可能就非常明显就是一个step edge step edge的话就是呃就是一个一个呃直接就像一个台阶一样。这个其实编辑概念就就是只只有一条，老乡这个是一个斜坡，就是像一个一个一个斜坡，就是从从黑的慢慢啊变成亮，就是这个是个斜坡，然后这个是一个呃 loop edge 就是 loop edge 的话就是有点像就是呃中间慢慢的就是变亮，啊，变亮完之后会慢慢的一个一个变暗，就是这个就有有有点像像这个呃就是这样子的一个一个。边界，然后我们之前就是去去去检测这样边界的话，就一般来说就是我们会用就是就是这个梯度，就比如说这个一阶的一个梯度，或者说就是就是一阶导数或者二阶的一个一个导数，我们知道就是一阶导数就是它在这个这个斜坡这样子的一个情况下，就是它它会比较粗，然后二阶的话，它就有一个一个 double 的一个 response，然后有时候我们会选，就比如说过零点。有过理解我们是算为他的一个一个呃边界。然后就是呃 at point 的一个 detection 就是 measure of the first derivative 然后呃 same change of the second derivative 我们发现就是 second derivative produce two values for an edge 就是啊好多时候是我们啊不想要，然后是 is zero crossing may 啊 maybe used to locate the centers of the fake edges 就是我们可以用这个 double response 它的一个一个过零点来去啊 locate.",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:19:00": {
+      "recording": "recMorphSeg",
+      "start": "01:19:00",
+      "end": "01:20:02",
+      "excerpt": "就是我们的一个啊二级的一个一个中间的一个一个啊位置。但是我们就是啊，其实在这个啊，我们去检测这个啊边界的时候，其实它对啊就是噪声啊就特别敏感。或者说我们去算它的一阶导数或者二阶导数的时候，其实对噪声啊非常非常的敏感。就比如说我们这里面当然是啊理想的一个情况，就是理想情况，就是理想的这样子的一个一个斜坡，然后它的一个啊一阶导数，然后它的二阶导数，一个double的一个response。然后然后这个下面我们其实只有只加了一点点的噪声，就是只加了一点点的噪声，我们用眼睛甚至看不见。但是我们去算它的一个一阶导数或者二阶导数的时候，就是就很明显，就是说它这里面的一个一个一个算算它的一个 derivative 就是不明显的一个一个噪声的一个一个一个干扰，就是我们再去做就是算这个 derivative 的话，就是其实，就。对噪声非常非常的一个一个敏感。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:20:02": {
+      "recording": "recMorphSeg",
+      "start": "01:20:02",
+      "end": "01:20:59",
+      "excerpt": "然后的话就是我们继续继续在这里面就是加加噪声，你可以看就是在原始图里面，其实噪声加的并不多并不多，就是加一点点，但是。你会发现我们的一个，一阶导数、二阶导数，就二阶导数就更敏感，就完全就是它的一个数值淹没在这个噪声里面，就是在噪声噪声里面，就是好多时候我们去检测这个边界的时候，我们并不能直接直接用我们的一个这个就是梯度的一个一个一个或者说这个导数直接去计算。然后像像这个，我们再再给它，就是再加多一点噪声，其实用眼睛来看，肉眼来看，其实我们还是可以看到这这个一个明显的一个边界，但是我们。如果说还是用这个导数的一个情，就是去算它的一个一个一个意见或导数，完全就就就就看不见，或者说完全就没办法区分出来，就是它真实的一个一个边界是在哪里，所以说就是这里面的话就是啊，非常重要的话就是我们在去。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:21:00": {
+      "recording": "recMorphSeg",
+      "start": "01:21:00",
+      "end": "01:22:08",
+      "excerpt": "计算导数的时候，就是我们需要对对这个 image 做个 smoothing 就是啊 image smoothing for noise 的一个 reduction the results are very sensitive to to noise 然后呃我们就另外一个就是我们 detection of 啊 candidate一个一个啊 edge point 就是我们再去啊双导数完之后，哎，我们需要就是啊去。啊，决定就是哪些数值，哎，是属于边界，哪些数值不是属于边界，就是啊，identification就是selection of the points that are true members of the set of points are compromised in the edges，就是我们要去做这样子的一个一个呃处理。对，然后 anyway 这个是一些呃，包括一些梯度，这个其实前面讲过，就是梯度反正有 x 跟跟 y 的一个梯度，然后它有些就是算子，就是有些算子，这个就是非常简单的，像这个一阶的一个一个比如 this 就是哦 robots 的一个 operator 就是这个有一个呃比如沿 y 方向沿 x 方向算的梯度。啊，这个也是啊，也是15度方向，就是算的一个梯度。你可以用不同那个算子去去算，就整个图片的一个一个梯度。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:22:08": {
+      "recording": "recMorphSeg",
+      "start": "01:22:08",
+      "end": "01:23:40",
+      "excerpt": "然后我们当然也可以，就是啊，像 say hello 的话，就是我们在在加了一些权重，就是在在中间，就是啊，加了啊更大的一个一个一个一个啊权重，这个就是啊，有点像你做了一个一个一个啊稍微做一点点啊 smoothing。当然你也可以选择就是啊，不同方向，就是啊，这个像这个是45度方向，它的一个就就是一些。啊，常常非常常见的一个一个gradient的一个一个啊operator，然后就是你用这些啊，就是说没有，比如说你x或y方向，就是它算出来的一个一个梯度就是会啊不太一样，就比如说我们在这个啊沿这个y方向的话，就像像啊叫垂直的一个竖条，它就消失了，然后沿x方向的话，像啊像这些呃。就这个啊就是像水平方向的话就就消失掉那我们可以这两个就可以把绝对值可以加起来可以加起来就在两个方向里面就是呃都有。然后呃当然这里面的话就是我们直接直接去去 apply 这个 super filter 的话，其其实还是有一些很多的一个噪声，像像这些，就是有有好多个，就是不同点。如果说我们去做 smooth 就是说我们先对这个图片，我们先做 smooth，先先先平滑完之后，然后再去用这个 super filter 的话，就是它的一个效果啊，就是说它真正的话就是。真正边界的位置，就是真正边界的位置，就是它才会更啊清晰清晰啊，非常多，非常。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:23:41": {
+      "recording": "recMorphSeg",
+      "start": "01:23:41",
+      "end": "01:23:59",
+      "excerpt": "对，然后我当然也可以用用，就是45度的一个一个方向，45度方向就是在在这个啊在某些特定的方向，那就是一些，anyway 这个是一些gradient 的一个一个一个 future 然后我们后面的话就是简单的话就是我们再去得到，就是就。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:24:00": {
+      "recording": "recMorphSeg",
+      "start": "01:24:00",
+      "end": "01:25:33",
+      "excerpt": "比如说得到这样子的一个啊，就是像它梯度的一个图片的话，我们要决定要决定哪些哪些像素它是真的属于边界，哪些像素它并不属于边界。然后最简单的方法就比如说我们就是做一个阈值的一个处理，就比如说这里面的话，啊，that the observable at 就 twenty three percent of the maximum 的一个一个啊 value。就是说我们把把它就是。啊，这叫，应该我不知道是33%还是什么，就是如果说呃就是最大值的33%就给它，就是呃比比较高的话就把它保留，比较低的话就给它去掉，就是我们就是可以得到一个一个呃 title 的一个一个一个呃 gradient 就是就把那些小的一些一些呃呃噪点或者说给它去掉，然后我们对这个图片我们也可以这个是，哎。哈，这个是是原始没有做 smoothing 点，这个是做 smoothing 的一个 smoothing 完之后，然后再再再做一个 grading。那个在做什么，他可能会把，就是这边的这些，就是大概都给他那个去掉，那个就是一个我们去去去去选，去决定这个边界的一个一个一个位置。然后就是呃，那我们前面讲的就是说呃，我们再再去做做呃边界检测的话，我们用用这个梯度，用这个梯度。但是这个啊，你算我们算算它的一个一个梯度的话，它对啊，就是对呃，对对噪声非常敏感。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:25:33": {
+      "recording": "recMorphSeg",
+      "start": "01:25:33",
+      "end": "01:26:22",
+      "excerpt": "我们需要先那个就是先先做平滑，先做平滑，然后我们这里面的话其实呃，这里面有一个做法，就是说我们把这个平滑的这个操作，就是把这个平滑操作。直接就是给他，就是呃我们有做一个一个算子，就是把把这个变化操作直接给他计算在我们这个算子里面，就是呃这里面用的是一个，就是 the two essential approximation the second order。这个呃 by Laplacian 的一个一个呃 operate 我们这里面是呃介介绍一个呃 Laplacian 和 Gaussian 呃 Gaussian 的一个一个一个操作，就是啊反正两个人就是 argument 呃，that the operator could be trained in the skill to detect edges is Laplacian of the Gaussian 就是它的主要的一个一个一个呃做法是，就是我们一般来说就是。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:26:23": {
+      "recording": "recMorphSeg",
+      "start": "01:26:23",
+      "end": "01:27:22",
+      "excerpt": "之前我们讲，就是我们算一个啊27度的话，就是我们先比如说用这个高斯高斯去去剪辑我们的一个原始图片，现在就是给它做一个低通的一个滤波，给它做一个低通的一个一个滤波，去抑制它的一个噪声。但是我们也可以怎么做呢？我们也可以先直接对这个啊高斯，就高斯算一个，就是二阶的一个一个啊。导数给他算一个二阶导数，然后我们以这个啊这个为啊为卷积呢，去卷积原始的一个图片，就是这个相当就是我们在在。啊做的话我们直接去。设计一个这样子的一个一个啊卷积核，是以高斯高斯函数为为呃就是啊为这个 kernel，然后去它的二阶导数，就是二阶导数去去啊直接去算。然后我们可以得到，就比如说我们对这个高斯函数，高斯函数我们做做做它的一个二阶的一个导数，它其实会得到一个这样子的一个一个一个呃图。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recMorphSeg@01:27:22": {
+      "recording": "recMorphSeg",
+      "start": "01:27:22",
+      "end": "01:28:15",
+      "excerpt": "我们如果说去啊去看。你看这样子的一个一个一个，就是你可以看，就是这个我们谈了好多人也叫 maximum 啊，就是墨西哥的帽子，像一个一个帽子一样，就是它这里面的话就是中间比较亮，但是它有一个这边的话会有一个小于0，然后有一个就是过零点，这就是整个整个像一个墨西哥墨西哥的一个帽子一样，就是我们去 apply 就是这样子的一个一个算子的话，就是我们就又又对图片又平滑，又可以就是得到它的一个一个增强，或者说去算它的一个一个梯度。就是得到一个叫呃边界增强的一个一个呃结果。就Anyway，就是我们呃先先下课，我们那个下节课我们会会呃去讲这个呃任务交互器的一些一些一些特点，我们先下课。",
+      "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
     }
   }
 }

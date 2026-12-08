@@ -86,7 +86,7 @@
       "id": "quiz-format",
       "category": "arrangement",
       "title": "Quiz 形式与期末的关系",
-      "body": "9月11日口头说明 Quiz 大约三次、以选择题考基本概念；后续 Quiz 复盘又说期末可能使用相同题目。应重看错题背后的概念，不把“可能复用”当成题目必然重复或完整题库承诺。转写中的总题数不够清楚，本网站不据此给出确定数量。",
+      "body": "9月11日口头说明 Quiz 大约三次、以选择题考基本概念；后续 Quiz 复盘又说期末可能使用相同题目。应重看错题背后的概念，不把“可能复用”当成题目必然重复或完整题库承诺。转写中的总题数不够清楚，本网站不据此给出确定数量。 本次续讲开头00:00–00:19再次说Quiz涵盖各章，期末可能选用其中部分题目；没有给出新的确定题数或保证重题。",
       "anchors": [
         {
           "deck": "lec1",
@@ -96,7 +96,8 @@
       "status": null,
       "sourceIds": [
         "rec0911@40:52",
-        "recFourier@01:30"
+        "recFourier@01:30",
+        "recMorphSeg@00:00"
       ],
       "sourceType": "录音+课件"
     },
@@ -2118,18 +2119,28 @@
       "id": "morph-opening-closing-properties",
       "category": "teacher",
       "title": "老师强调：开闭运算的包含关系、单调性与幂等性",
-      "body": "老师在01:11:19把这些性质称为“非常重要”：开运算A∘B⊆A，闭运算A⊆A•B；同一结构元下，输入的包含关系会保留。固定结构元重复开运算或重复闭运算，第二次以后结果不变，称为幂等性（idempotence）。例如同一张二值图连续做两次相同3×3开运算，结果与一次一致；单独重复腐蚀可能继续缩小前景，重复膨胀可能继续扩大，具体取决于图形和结构元。",
+      "body": "老师在01:11:19把这些性质称为“非常重要”：开运算A∘B⊆A，闭运算A⊆A•B；同一结构元下，输入的包含关系会保留。固定结构元重复开运算或重复闭运算，第二次以后结果不变，称为幂等性（idempotence）。例如同一张二值图连续做两次相同3×3开运算，结果与一次一致；单独重复腐蚀可能继续缩小前景，重复膨胀可能继续扩大，具体取决于图形和结构元。 本次39:48–42:09把同样的性质扩展到灰度图：开运算后每个像素不大于原值，闭运算后不小于原值。固定SE重复开或闭仍然幂等；改变SE大小或交替开闭不属于“同一运算重复”。",
       "anchors": [
         {
           "deck": "lec8",
           "page": 35
+        },
+        {
+          "deck": "lec8",
+          "page": 102
+        },
+        {
+          "deck": "lec8",
+          "page": 103
         }
       ],
       "status": "老师明确强调",
       "sourceIds": [
         "recColorMorph@01:11:19",
         "recColorMorph@01:11:43",
-        "recColorMorph@01:13:00"
+        "recColorMorph@01:13:00",
+        "recMorphSeg@39:48",
+        "recMorphSeg@41:00"
       ],
       "sourceType": "录音+课件",
       "teacherEvidence": [
@@ -2173,7 +2184,7 @@
       "id": "morph-reconstruction-mask",
       "category": "teacher",
       "title": "老师强调：形态学重建由mask限制每一步生长或收缩",
-      "body": "01:42:54老师明确说形态学重建重要，随后强调mask约束。测地膨胀每步先膨胀、再与G取交集，结果不能长到G外；测地腐蚀每步先腐蚀、再与G取并集，结果仍必须包含G。例：在字母的一条笔画上放一个marker，按字形mask做重建，生长沿mask内可达的部分传播，不会随意填进背景。",
+      "body": "11月20日老师强调形态学重建与mask约束，本次01:27又把marker和mask称为最重要的概念。测地膨胀每步先膨胀再与G取交集，始终不能长出G；测地腐蚀每步先腐蚀再与G取并集，始终包含G。重建把这一步反复做到结果不变。例：mask里有两个断开的字母，只在其中一个放marker，就只重建这个可达字母，不会自动填满整个mask。灰度版本把交/并分别换成逐像素min/max。",
       "anchors": [
         {
           "deck": "lec8",
@@ -2190,15 +2201,49 @@
         {
           "deck": "lec8",
           "page": 76
+        },
+        {
+          "deck": "lec8",
+          "page": 77
+        },
+        {
+          "deck": "lec8",
+          "page": 78
+        },
+        {
+          "deck": "lec8",
+          "page": 79
+        },
+        {
+          "deck": "lec8",
+          "page": 126
+        },
+        {
+          "deck": "lec8",
+          "page": 128
+        },
+        {
+          "deck": "lec8",
+          "page": 130
+        },
+        {
+          "deck": "lec8",
+          "page": 131
         }
       ],
-      "status": "教师明确强调；应用留后续课堂",
+      "status": "教师明确强调；本次已补二值与灰度重建",
       "sourceIds": [
         "recColorMorph@01:42:54",
         "recColorMorph@01:43:51",
         "recColorMorph@01:44:50",
         "recColorMorph@01:46:00",
-        "recColorMorph@01:47:23"
+        "recColorMorph@01:47:23",
+        "recMorphSeg@01:27",
+        "recMorphSeg@03:24",
+        "recMorphSeg@05:25",
+        "recMorphSeg@01:00:21",
+        "recMorphSeg@01:01:26",
+        "recMorphSeg@01:02:33"
       ],
       "sourceType": "录音+课件",
       "teacherEvidence": [
@@ -2211,6 +2256,11 @@
           "kind": "emphasis",
           "sourceId": "recColorMorph@01:44:50",
           "quote": "这个就是我们心态区重建最重要的一个一个一个，就是我们去定义的一个一个mask"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "recMorphSeg@01:27",
+          "quote": "最重要的一个概念，我们这里面其实引入了两个，一个是我们的一个mark，还有一个是mask"
         }
       ]
     },
@@ -2561,21 +2611,33 @@
     {
       "id": "morph-not-yet-reconstruction-apps",
       "category": "scope",
-      "title": "本次讲到Lec8 P76；P77–142尚无对应课堂讲解",
-      "body": "11月20日录音在01:47:23–01:48:09讲完测地膨胀/腐蚀的对偶与有限步收敛，并把应用留待后续。Lec8 P77–142保留完整课件，当前只显示PPT；这只是录音覆盖边界，不是老师说这些内容不考。",
+      "title": "形态学续讲范围：重建应用与灰度形态学已补齐",
+      "body": "11月20日录音只讲到Lec8 P76；本次续讲已补P77–132的重建应用、灰度形态学与灰度重建。P133–141计算器案例被老师推荐课后研读，这些页保留原PPT供研读；P142为章节总结。旧的“P77–142尚无讲解”说明已由本次录音更新，这仍不等于新增任何考试排除范围。",
       "anchors": [
         {
           "deck": "lec8",
-          "page": 76
+          "page": 77
         },
         {
           "deck": "lec8",
-          "page": 77
+          "page": 132
+        },
+        {
+          "deck": "lec8",
+          "page": 133
+        },
+        {
+          "deck": "lec8",
+          "page": 142
         }
       ],
-      "status": "本次未讲；后续录音再补",
+      "status": "覆盖边界已按后续录音更新",
       "sourceIds": [
-        "recColorMorph@01:47:23"
+        "recMorphSeg@03:24",
+        "recMorphSeg@01:00:21",
+        "recMorphSeg@01:04:49",
+        "recMorphSeg@01:05:34",
+        "recMorphSeg@01:07:00"
       ],
       "sourceType": "录音+课件"
     },
@@ -2608,6 +2670,596 @@
         "recColorMorph@01:36:50",
         "recColorMorph@01:37:37",
         "recColorMorph@01:41:25"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-geodesic-erosion-correction",
+      "category": "scope",
+      "title": "教师纠错：测地腐蚀示意图有一个像素应保留",
+      "body": "02:38–03:24老师指出上次测地腐蚀示意图少保留了一个像素，并说会更正PPT。读Lec8 P74–75时应按“先腐蚀，再与mask取并集”逐格检查；mask中的点不能被删掉。转写没有指出该像素的精确坐标，本站不凭空标注具体位置；这是图示纠错，不是新增考试范围声明。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 74
+        },
+        {
+          "deck": "lec8",
+          "page": 75
+        }
+      ],
+      "status": "教师明确纠错；具体像素以图式核验",
+      "sourceIds": [
+        "recMorphSeg@01:27",
+        "recMorphSeg@02:38"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-opening-reconstruction-preserve",
+      "category": "teacher",
+      "title": "老师强调：用原图作mask，恢复腐蚀后幸存对象的结构",
+      "body": "普通开运算只做一次腐蚀和膨胀，可能改变剩余对象轮廓。重建开运算先腐蚀取marker，再在原图mask内迭代膨胀；二值图中，腐蚀后仍留有种子的连通对象可恢复原轮廓，完全消失的对象不会复活。例：51×1竖线先选出含长竖笔画的字母种子，再恢复整个字母；灰度情况同样利用原图约束生长，但不能声称任意微小灰度细节都无损恢复。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 80
+        },
+        {
+          "deck": "lec8",
+          "page": 81
+        },
+        {
+          "deck": "lec8",
+          "page": 83
+        },
+        {
+          "deck": "lec8",
+          "page": 132
+        }
+      ],
+      "status": "教师明确强调恢复幸存结构的思路",
+      "sourceIds": [
+        "recMorphSeg@06:28",
+        "recMorphSeg@07:26",
+        "recMorphSeg@08:24",
+        "recMorphSeg@09:53",
+        "recMorphSeg@11:00",
+        "recMorphSeg@01:03:55",
+        "recMorphSeg@01:04:49"
+      ],
+      "sourceType": "录音+课件",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "recMorphSeg@01:04:49",
+          "quote": "这个就是它的一个一个，整个非常非常重要的思想"
+        }
+      ]
+    },
+    {
+      "id": "morph-fill-border-background",
+      "category": "class",
+      "title": "自动填洞：先找到外部背景，再取补",
+      "body": "把图像边界上的背景像素作为marker，在原图补集内做膨胀重建，得到与外界连通的背景E。E的补集就是填洞后的图；若只想取洞本身，再与原图补集相交。例：字母O的中心黑洞与外界不连通，不会被背景重建访问，所以取补后被填满。所谓无需种子，是无需逐洞手点种子，算法仍自动建立了边界marker。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 85
+        },
+        {
+          "deck": "lec8",
+          "page": 86
+        },
+        {
+          "deck": "lec8",
+          "page": 87
+        },
+        {
+          "deck": "lec8",
+          "page": 88
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@12:00",
+        "recMorphSeg@13:00",
+        "recMorphSeg@14:00",
+        "recMorphSeg@15:26"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-clear-border-objects",
+      "category": "class",
+      "title": "清边界：删掉整个触边对象，不只擦掉边界一圈",
+      "body": "把边界上的前景作marker，原图作mask，重建所有与边界相连的前景对象，再从原图中减去。例：细胞图里一个被画面截断的细胞碰到边界，即使它的大部分仍在画面中央，也会作为同一连通对象整体删除；完整且不触边的细胞保留。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 89
+        },
+        {
+          "deck": "lec8",
+          "page": 90
+        },
+        {
+          "deck": "lec8",
+          "page": 91
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@16:51",
+        "recMorphSeg@18:00",
+        "recMorphSeg@18:53"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-gray-extrema",
+      "category": "class",
+      "title": "灰度形态学：腐蚀取局部最小，膨胀取局部最大",
+      "body": "对常用零高度平坦结构元，腐蚀是在SE覆盖范围内取最小值，膨胀取最大值。例：邻域[30,100,200]腐蚀得30，膨胀得200，因此前者常让亮小点变弱、暗结构扩展，后者相反。非平坦SE还带高度：腐蚀先减去对应高度再取最小，膨胀先加再取最大；SE不是普通卷积权重。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 92
+        },
+        {
+          "deck": "lec8",
+          "page": 93
+        },
+        {
+          "deck": "lec8",
+          "page": 94
+        },
+        {
+          "deck": "lec8",
+          "page": 98
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@19:56",
+        "recMorphSeg@21:03",
+        "recMorphSeg@21:36",
+        "recMorphSeg@23:00",
+        "recMorphSeg@24:24",
+        "recMorphSeg@25:53"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-gray-open-close-smoothing",
+      "category": "class",
+      "title": "灰度开闭：开抑制小亮结构，闭填平小暗结构",
+      "body": "灰度开运算先腐蚀后膨胀，通常抑制比SE小的亮细节；闭运算先膨胀后腐蚀，通常抑制小暗细节。例：一幅图既有白色小点又有黑色小孔，可先开去白点、再闭填黑孔；SE太大也会删除真实小结构。45:26转写开头的black与后文和公式相反，应按开去小亮、闭去小暗理解。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 99
+        },
+        {
+          "deck": "lec8",
+          "page": 100
+        },
+        {
+          "deck": "lec8",
+          "page": 101
+        },
+        {
+          "deck": "lec8",
+          "page": 104
+        },
+        {
+          "deck": "lec8",
+          "page": 110
+        },
+        {
+          "deck": "lec8",
+          "page": 111
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@25:53",
+        "recMorphSeg@26:41",
+        "recMorphSeg@38:19",
+        "recMorphSeg@38:46",
+        "recMorphSeg@42:10",
+        "recMorphSeg@44:00",
+        "recMorphSeg@45:26"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-gradient-scale",
+      "category": "class",
+      "title": "形态学梯度：膨胀减腐蚀，突出局部灰度落差",
+      "body": "形态学梯度为(f⊕B)−(f⊖B)。平坦区域局部最大与最小相近，结果接近0；边界附近二者差大，形成亮轮廓。例：一侧灰度20、另一侧100，跨过边界的窗口可得到约80的响应。SE尺寸影响响应的空间宽度；它不像沿单一方向求导那样直接给出梯度方向。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 112
+        },
+        {
+          "deck": "lec8",
+          "page": 113
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@46:40",
+        "recMorphSeg@47:52"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-tophat-background",
+      "category": "class",
+      "title": "顶帽/底帽：把被开闭运算去掉的细节取回来",
+      "body": "白顶帽为原图−开运算，提取小亮细节；黑底帽为闭运算−原图，提取小暗细节。米粒案例先用足够大的SE做开运算，估计缓慢变化的背景，再从原图相减，最后阈值分割。例：暗处米粒和亮处米粒原始灰度不同，扣除各自背景后更容易用统一阈值；SE要能排除目标而保留背景尺度。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 114
+        },
+        {
+          "deck": "lec8",
+          "page": 115
+        },
+        {
+          "deck": "lec8",
+          "page": 116
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@47:52",
+        "recMorphSeg@49:25",
+        "recMorphSeg@51:00"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-granulometry",
+      "category": "class",
+      "title": "粒度谱看尺寸分布，不直接等于物体计数",
+      "body": "对原图分别用越来越大的SE做开运算，记录每次剩余像素面积或灰度和，再看相邻尺度的下降量。某个尺度下降大，说明大量结构在该尺度附近被滤掉。课件示例在半径19、27附近有峰，表示两个主导尺寸；不是19个或27个颗粒，峰高也不能不经校准直接当个数。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 117
+        },
+        {
+          "deck": "lec8",
+          "page": 118
+        },
+        {
+          "deck": "lec8",
+          "page": 119
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@52:24",
+        "recMorphSeg@53:25",
+        "recMorphSeg@54:30",
+        "recMorphSeg@55:13"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-texture-separation",
+      "category": "class",
+      "title": "纹理分割：先去小暗斑，再把大暗斑连成片",
+      "body": "课件暗斑纹理例先用半径30的闭运算填掉约半径25的小暗斑，保留较大暗斑；再用半径60的开运算压低大暗斑之间的亮间隙，使其连成暗区域，最后用形态学梯度提取两类纹理的分界。P122的英文叙述与P123图及录音矛盾，应按后者和开运算定义理解，不要写成开运算让暗斑消失。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 120
+        },
+        {
+          "deck": "lec8",
+          "page": 121
+        },
+        {
+          "deck": "lec8",
+          "page": 122
+        },
+        {
+          "deck": "lec8",
+          "page": 123
+        },
+        {
+          "deck": "lec8",
+          "page": 124
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@56:28",
+        "recMorphSeg@57:33",
+        "recMorphSeg@59:00"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "morph-keyboard-self-study",
+      "category": "scope",
+      "title": "计算器去反光案例：老师推荐课后研读，没有说不考",
+      "body": "01:05:34–01:07:56老师说这个例子非常好、非常有用，但不逐步展开，建议课后看PPT。Lec8 P133–141展示利用不同方向SE、重建顶帽和后续重建，去掉按键反光并恢复字符。这几页保留原课件供研读；“课后看”是讲授深度说明，不能改写成不考或不需要理解。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 133
+        },
+        {
+          "deck": "lec8",
+          "page": 134
+        },
+        {
+          "deck": "lec8",
+          "page": 138
+        },
+        {
+          "deck": "lec8",
+          "page": 141
+        }
+      ],
+      "status": "课后推荐研读；本次未逐步展开",
+      "sourceIds": [
+        "recMorphSeg@01:05:34",
+        "recMorphSeg@01:07:00"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-output-and-cues",
+      "category": "class",
+      "title": "分割把像素归入区域；边缘图还不等于完整对象",
+      "body": "分割（segmentation）可输出二值mask、多类别label map或区域边界，线索包括灰度、纹理、边界与连通性。例：细胞图中“细胞/背景”是二值分割；给每个独立细胞不同编号才便于计数。边缘图可能有缺口、纹理响应或未闭合轮廓，不能直接把亮边缘点的个数当细胞数。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 2
+        },
+        {
+          "deck": "lec9",
+          "page": 3
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@01:08:10",
+        "recMorphSeg@01:08:37",
+        "recMorphSeg@01:09:44",
+        "recMorphSeg@01:10:26",
+        "recMorphSeg@01:11:30"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-derivative-responses",
+      "category": "class",
+      "title": "边缘模型与导数：一阶看变化，二阶看变化如何改变",
+      "body": "Step edge是突然跳变，ramp edge是逐渐过渡，roof edge是先变亮再变暗的窄峰。一阶导数对整段ramp有响应，形成较宽的边；二阶导数常在过渡两侧产生一正一负，可利用零交叉定位。例：[0,0,25,50,75,100,100]的一阶差分是[0,25,25,25,25,0]，二阶是[25,0,0,0,−25]，可直观看出两类响应。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 4
+        },
+        {
+          "deck": "lec9",
+          "page": 9
+        },
+        {
+          "deck": "lec9",
+          "page": 10
+        },
+        {
+          "deck": "lec9",
+          "page": 11
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@01:12:32",
+        "recMorphSeg@01:13:24",
+        "recMorphSeg@01:17:07"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-point-line-detection",
+      "category": "class",
+      "title": "点与线检测：看局部响应，也看方向和亮暗极性",
+      "body": "孤立亮点会产生很强的二阶响应；方向线模板则更容易响应与模板匹配的细线。例：中心200、8邻域全20，按P5中心−8、周围+1的核得到8×20−8×200=−1440，取绝对值得1440；均匀20区域为0。对响应取绝对值会保留正负两侧，只留正值可能让示例线更细，但会漏掉相反极性的结构，不能当通用策略。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 5
+        },
+        {
+          "deck": "lec9",
+          "page": 6
+        },
+        {
+          "deck": "lec9",
+          "page": 7
+        },
+        {
+          "deck": "lec9",
+          "page": 8
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@01:13:24",
+        "recMorphSeg@01:14:26",
+        "recMorphSeg@01:15:22",
+        "recMorphSeg@01:16:00"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-smoothing-before-derivative",
+      "category": "teacher",
+      "title": "老师强调：导数很怕噪声，边缘检测先做平滑",
+      "body": "老师用逐渐加噪的边缘图反复说明：肉眼仍能看到边界时，一阶、尤其二阶导数图也可能已经被噪声淹没。基本流程是先平滑降噪，再找候选边缘，再定位并筛选。例：墙面先适度平滑，细砖纹变弱，再做Sobel更容易突出大轮廓；平滑过强也会丢掉真实细边。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 12
+        },
+        {
+          "deck": "lec9",
+          "page": 13
+        },
+        {
+          "deck": "lec9",
+          "page": 14
+        },
+        {
+          "deck": "lec9",
+          "page": 20
+        }
+      ],
+      "status": "教师明确强调降噪步骤",
+      "sourceIds": [
+        "recMorphSeg@01:19:00",
+        "recMorphSeg@01:20:02",
+        "recMorphSeg@01:21:00",
+        "recMorphSeg@01:22:08"
+      ],
+      "sourceType": "录音+课件",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "recMorphSeg@01:20:02",
+          "quote": "所以说就是这里面的话就是啊，非常重要的话就是我们在去。"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "recMorphSeg@01:21:00",
+          "quote": "计算导数的时候，就是我们需要对对这个 image 做个 smoothing 就是啊 image smoothing for noise 的一个 reduction the results are very sensitive to to noise"
+        }
+      ]
+    },
+    {
+      "id": "seg-gradient-direction",
+      "category": "class",
+      "title": "梯度方向与边缘走向垂直，两个方向应结合看",
+      "body": "梯度由两个方向的灰度变化组成，幅值反映变化强度，方向指向灰度增长最快的方向。Roberts、Prewitt、Sobel是离散近似；标准Sobel在垂直于差分方向的邻域中按1、2、1加权，带有一定平滑作用。例：一条竖直的明暗分界，左右变化大、上下变化小，因此主要由水平方向求导响应；不要把“沿x求导”误当成“只看水平线”。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 15
+        },
+        {
+          "deck": "lec9",
+          "page": 16
+        },
+        {
+          "deck": "lec9",
+          "page": 17
+        },
+        {
+          "deck": "lec9",
+          "page": 18
+        },
+        {
+          "deck": "lec9",
+          "page": 19
+        },
+        {
+          "deck": "lec9",
+          "page": 21
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@01:21:00",
+        "recMorphSeg@01:22:08",
+        "recMorphSeg@01:23:41"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-gradient-threshold",
+      "category": "class",
+      "title": "梯度阈值是在筛变化幅度，33%只是本页示例",
+      "body": "Lec9 P22对Sobel梯度幅值采用最大值的33%作为阈值，保留较强响应；录音百分比识别不清时以课件标注为准。例：该梯度图最大幅值200，阈值就是66，比较的是梯度幅值而不是原始图像灰度。这不是所有图像通用的最佳阈值，且平滑后的梯度分布会改变筛选结果。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 20
+        },
+        {
+          "deck": "lec9",
+          "page": 22
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@01:22:08",
+        "recMorphSeg@01:24:00"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-log-convolution",
+      "category": "class",
+      "title": "LoG：把高斯平滑与拉普拉斯合成一个卷积核",
+      "body": "LoG（Laplacian of Gaussian）利用∇²(Gσ*f)=(∇²Gσ)*f：先用高斯平滑再求拉普拉斯，与用高斯的拉普拉斯核卷积原图等价。例：平滑先压低零碎噪声，再突出边缘附近的二阶变化；Mexican hat形状同时具有正负响应。P25绘图/离散核与P24解析式采用相反的整体符号，零交叉位置不变。P25给出的x²+y²=2σ²是核自身的零环位置，不是任意图像卷积后的边缘都在同一圆上。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 23
+        },
+        {
+          "deck": "lec9",
+          "page": 24
+        },
+        {
+          "deck": "lec9",
+          "page": 25
+        }
+      ],
+      "status": "一般内容整理",
+      "sourceIds": [
+        "recMorphSeg@01:25:33",
+        "recMorphSeg@01:26:23",
+        "recMorphSeg@01:27:22"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-current-coverage",
+      "category": "scope",
+      "title": "本次分割讲到P25；P26–121待后续录音补充",
+      "body": "分割授课从01:08:10开始，01:27:22–01:28:15讲到P25的Mexican hat核后下课。P1–25为本次录音覆盖；P26起LoG进一步性质，以及后面的Canny、阈值分割、区域生长和watershed等，当前没有本次逐段讲解。它们在章节目录中被提及不等于已讲完，也不能由此推断不考。封面日期不单独用作录音授课日期。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 2
+        },
+        {
+          "deck": "lec9",
+          "page": 25
+        },
+        {
+          "deck": "lec9",
+          "page": 26
+        }
+      ],
+      "status": "录音覆盖至P25；后续以新录音更新",
+      "sourceIds": [
+        "recMorphSeg@01:08:10",
+        "recMorphSeg@01:09:44",
+        "recMorphSeg@01:10:26",
+        "recMorphSeg@01:27:22"
       ],
       "sourceType": "录音+课件"
     }

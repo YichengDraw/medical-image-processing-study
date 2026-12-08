@@ -79,7 +79,7 @@ def build():
                 assert all(sid in data['sources'] for sid in n['sourceIds'])
                 assert n.get('paragraphs') and all(isinstance(t, str) and t.strip() for t in n['paragraphs'])
                 validate_key_sentence(n, f'{did}/{i}')
-                if did in ('lec5', 'lec6', 'lec8'):
+                if did in ('lec5', 'lec6', 'lec8', 'lec9'):
                     assert n['sourceIds'], 'New explanation lacks classroom provenance'
                 text = tuple(n['paragraphs'])
                 assert text not in unique, 'Repeated generic note: ' + did + '/' + str(i)
