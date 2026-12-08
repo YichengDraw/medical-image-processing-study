@@ -1589,85 +1589,63 @@
         "page": 11,
         "title": "带转发单元的完整流水数据通路",
         "searchText": "带转发单元的完整流水数据通路\nDatapath with Forwarding\n\n\n\n\n                           52\nIF/ID ID/EX EX/MEM MEM/WB PC Control Registers ALU Data memory Forwarding unit WB M EX",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "coverageReason": "no_matching_recording",
+        "coverageLabel": "对应录音未覆盖 · 仅课件"
       },
       {
         "page": 12,
         "title": "Load-use：载入数据需要多等一拍",
-        "searchText": "Load-use：载入数据需要多等一拍\nLoad-Use Data Hazard\n\n\n                  Need to stall\n                  for one cycle\n\n\n\n\n                                  53\nlw $2,20($1) and $4,$2,$5 or $8,$2,$6 add $9,$4,$2 slt $1,$6,$7 CC4 MEM EX need stall",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "Load-use：载入数据需要多等一拍\nLoad-Use Data Hazard\n\n\n                  Need to stall\n                  for one cycle\n\n\n\n\n                                  53\nlw $2,20($1) and $4,$2,$5 or $8,$2,$6 add $9,$4,$2 slt $1,$6,$7 CC4 MEM EX need stall"
       },
       {
         "page": 13,
         "title": "在 ID 阶段检测 load-use 依赖",
-        "searchText": "在 ID 阶段检测 load-use 依赖\nLoad-Use Hazard Detection\n• Hazard detection: operates during the ID stage\n• ALU operand register numbers in ID stage are\n  given by\n   • IF/ID.RegisterRs\n   • IF/ID.RegisterRt\n• Load-use hazard when\n   • ID/EX.MemRead and\n       ((ID/EX.RegisterRt = IF/ID.RegisterRs) or\n       (ID/EX.RegisterRt = IF/ID.RegisterRt))\n• If detected, stall and insert bubble\n\n\n                                                   54\n",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "在 ID 阶段检测 load-use 依赖\nLoad-Use Hazard Detection\n• Hazard detection: operates during the ID stage\n• ALU operand register numbers in ID stage are\n  given by\n   • IF/ID.RegisterRs\n   • IF/ID.RegisterRt\n• Load-use hazard when\n   • ID/EX.MemRead and\n       ((ID/EX.RegisterRt = IF/ID.RegisterRs) or\n       (ID/EX.RegisterRt = IF/ID.RegisterRt))\n• If detected, stall and insert bubble\n\n\n                                                   54\n"
       },
       {
         "page": 14,
         "title": "Stall：保持 PC、IF/ID 并插入 bubble",
-        "searchText": "Stall：保持 PC、IF/ID 并插入 bubble\nHow to Stall the Pipeline\n• Force control values in ID/EX register to 0\n   • EX, MEM and WB do nop (no-operation)\n• Prevent update of PC and IF/ID register\n   • Using instruction is decoded again\n   • Following instruction is fetched again\n• 1-cycle stall allows MEM to read data for lw\n   • Can subsequently forward to EX stage\n\n\n\n\n                                                 55\n",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "Stall：保持 PC、IF/ID 并插入 bubble\nHow to Stall the Pipeline\n• Force control values in ID/EX register to 0\n   • EX, MEM and WB do nop (no-operation)\n• Prevent update of PC and IF/ID register\n   • Using instruction is decoded again\n   • Following instruction is fetched again\n• 1-cycle stall allows MEM to read data for lw\n   • Can subsequently forward to EX stage\n\n\n\n\n                                                 55\n"
       },
       {
         "page": 15,
         "title": "停顿时序：等待的指令与向后传播的泡泡",
-        "searchText": "停顿时序：等待的指令与向后传播的泡泡\nStall/Bubble in the Pipeline\n\n\n\n\n                               56\nlw and becomes nop bubble CC4 CC5 EX MEM WB forwarding",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "停顿时序：等待的指令与向后传播的泡泡\nStall/Bubble in the Pipeline\n\n\n\n\n                               56\nlw and becomes nop bubble CC4 CC5 EX MEM WB forwarding"
       },
       {
         "page": 16,
         "title": "完整冒险检测电路：停顿与转发配合",
-        "searchText": "完整冒险检测电路：停顿与转发配合\nDatapath with Hazard Detection\n\n\n\n\n                             57\nHazard detection unit ID/EX.MemRead PCWrite IF/IDWrite MUX zero Forwarding unit",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "完整冒险检测电路：停顿与转发配合\nDatapath with Hazard Detection\n\n\n\n\n                             57\nHazard detection unit ID/EX.MemRead PCWrite IF/IDWrite MUX zero Forwarding unit"
       },
       {
         "page": 17,
         "title": "用指令调度减少停顿",
-        "searchText": "用指令调度减少停顿\nStalls and Performance\n• Stalls reduce performance\n  • But are required to get correct results\n• Compiler can arrange code to avoid hazards\n  and stalls\n  • Requires knowledge of the pipeline structure\n\n\n\n\n                                                   58\n",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "用指令调度减少停顿\nStalls and Performance\n• Stalls reduce performance\n  • But are required to get correct results\n• Compiler can arrange code to avoid hazards\n  and stalls\n  • Requires knowledge of the pipeline structure\n\n\n\n\n                                                   58\n"
       },
       {
         "page": 18,
         "title": "MEM 才确定分支：清掉三条错误路径指令",
-        "searchText": "MEM 才确定分支：清掉三条错误路径指令\nBranch Hazards\n• If branch outcome determined in MEM\n\n\n\n\n                                        Discard / Flush\n\n\n\n\n                PC\n\n                                                 59\n40 beq $1,$3,28 44 and 48 or 52 add 72 lw Discard Flush PC CC1 CC9",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "MEM 才确定分支：清掉三条错误路径指令\nBranch Hazards\n• If branch outcome determined in MEM\n\n\n\n\n                                        Discard / Flush\n\n\n\n\n                PC\n\n                                                 59\n40 beq $1,$3,28 44 and 48 or 52 add 72 lw Discard Flush PC CC1 CC9"
       },
       {
         "page": 19,
         "title": "控制冒险：等待、提前判断、延迟槽与预测",
-        "searchText": "控制冒险：等待、提前判断、延迟槽与预测\nControl Hazards\n• When the flow of instruction is not sequential (PC = PC + 4);\n  incurred by change of flow instructions\n    • Unconditional branches (j, jal, jr)\n    • Conditional branches (beq, bne)\n    • Exceptions\n• Possible approaches\n    • Stall (impacts CPI)\n    • Move decision point as early in the pipeline as possible, thereby\n      reducing the number of stall cycles\n    • Delay decision (requires compiler support)\n    • Predict and hope for the best!\n\n\n\n\n                                                                          60\n",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "控制冒险：等待、提前判断、延迟槽与预测\nControl Hazards\n• When the flow of instruction is not sequential (PC = PC + 4);\n  incurred by change of flow instructions\n    • Unconditional branches (j, jal, jr)\n    • Conditional branches (beq, bne)\n    • Exceptions\n• Possible approaches\n    • Stall (impacts CPI)\n    • Move decision point as early in the pipeline as possible, thereby\n      reducing the number of stall cycles\n    • Delay decision (requires compiler support)\n    • Predict and hope for the best!\n\n\n\n\n                                                                          60\n"
       },
       {
         "page": 20,
         "title": "提前到 ID 判断分支与计算目标",
-        "searchText": "提前到 ID 判断分支与计算目标\nReducing Branch Delay\n• Move hardware to determine outcome during\n  ID stage to reduce cost of the taken branch\n  • Target address adder\n  • Register comparator\n• Example: branch taken\n   36: sub $10, $4, $8\n   40: beq $1, $3, 7\n   44: and $12, $2, $5\n   48: or $13, $2, $6\n   52: add $14, $4, $2\n   56: slt $15, $6, $7\n   ...\n   72: lw $4, 50($7)\n\n                                                61\n",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "提前到 ID 判断分支与计算目标\nReducing Branch Delay\n• Move hardware to determine outcome during\n  ID stage to reduce cost of the taken branch\n  • Target address adder\n  • Register comparator\n• Example: branch taken\n   36: sub $10, $4, $8\n   40: beq $1, $3, 7\n   44: and $12, $2, $5\n   48: or $13, $2, $6\n   52: add $14, $4, $2\n   56: slt $15, $6, $7\n   ...\n   72: lw $4, 50($7)\n\n                                                61\n"
       },
       {
         "page": 21,
         "title": "分支跳转 Clock 3：比较寄存器并算出目标 72",
-        "searchText": "分支跳转 Clock 3：比较寄存器并算出目标 72\nExample: Branch Taken\n\n\n\n\n                        62\nClock3 and IF beq ID sub EX IF.Flush 44 28 72 comparator target adder",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "分支跳转 Clock 3：比较寄存器并算出目标 72\nExample: Branch Taken\n\n\n\n\n                        62\nClock3 and IF beq ID sub EX IF.Flush 44 28 72 comparator target adder"
       },
       {
         "page": 22,
         "title": "分支跳转 Clock 4：从目标取指并清空错误指令",
-        "searchText": "分支跳转 Clock 4：从目标取指并清空错误指令\nExample: Branch Taken\n\n\n\n\n                        63\nClock4 lw IF Bubble nop ID beq EX sub MEM PC72 PC76",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "分支跳转 Clock 4：从目标取指并清空错误指令\nExample: Branch Taken\n\n\n\n\n                        63\nClock4 lw IF Bubble nop ID beq EX sub MEM PC72 PC76"
       },
       {
         "page": 23,
@@ -1709,12 +1687,16 @@
       {
         "page": 1,
         "title": "Cache与存储层次：第7讲",
-        "searchText": "Cache与存储层次：第7讲\n1\nComputer System Architecture\nLecture 7 - Cache & Memory Hierarchy\nDecember 2026\n\n封面写Computer System Architecture，Lecture 7 - Cache & Memory Hierarchy，December 2026。"
+        "searchText": "Cache与存储层次：第7讲\n1\nComputer System Architecture\nLecture 7 - Cache & Memory Hierarchy\nDecember 2026\n\n封面写Computer System Architecture，Lecture 7 - Cache & Memory Hierarchy，December 2026。",
+        "coverageReason": "no_matching_recording",
+        "coverageLabel": "对应录音未覆盖 · 仅课件"
       },
       {
         "page": 2,
         "title": "存储技术：速度、容量与成本",
-        "searchText": "存储技术：速度、容量与成本\nMemory Technologies\nTechnolog\ny\nAccess Time\nCost ($/GB)\nCapacity\nSRAM\n0.5ns - 2.5ns\n$500 - \n$1000\nSmall\nDRAM\n50ns - 70ns\n$10 - $20\nMedium\nFlash\n5µs - 50µs\n$0.75 - \n$1.00\nLarge\nDisk\n5ms - 20ms\n$0.05 - \n$0.10\nVery \nLarge\nSRAM (Left) vs. DRAM (Right) Circuit Architecture\nTrade-off between latency & capacity: Bigger is slower!\nQ: Why do we need a memory hierarchy?\n\n左侧表比较SRAM、DRAM、Flash、Disk的访问时间与成本容量，右侧为SRAM与DRAM电路；底部写容量与延迟权衡。该表为课件数据。"
+        "searchText": "存储技术：速度、容量与成本\nMemory Technologies\nTechnolog\ny\nAccess Time\nCost ($/GB)\nCapacity\nSRAM\n0.5ns - 2.5ns\n$500 - \n$1000\nSmall\nDRAM\n50ns - 70ns\n$10 - $20\nMedium\nFlash\n5µs - 50µs\n$0.75 - \n$1.00\nLarge\nDisk\n5ms - 20ms\n$0.05 - \n$0.10\nVery \nLarge\nSRAM (Left) vs. DRAM (Right) Circuit Architecture\nTrade-off between latency & capacity: Bigger is slower!\nQ: Why do we need a memory hierarchy?\n\n左侧表比较SRAM、DRAM、Flash、Disk的访问时间与成本容量，右侧为SRAM与DRAM电路；底部写容量与延迟权衡。该表为课件数据。",
+        "coverageReason": "no_matching_recording",
+        "coverageLabel": "对应录音未覆盖 · 仅课件"
       },
       {
         "page": 3,
@@ -1813,48 +1795,66 @@
       },
       {
         "page": 22,
-        "title": "相联Cache：多个候选位置（待后续课堂）",
-        "searchText": "相联Cache：多个候选位置（待后续课堂）\nfully associative\nA block can be placed in any \nlocation in the cache.\n•\nAllow flexibility\n•\n1 comparator per entry\n•\nIncrease time & hardware cost\nn-way set-associative\nEach set consists of n \nelements. A block maps to a \nunique set and can be placed in \nany element of it. \n•\nCombination (practical)\n•\nn comparators in total \nAssociative Cache\nQ: How to reduce conflict misses?\nA 4-way set-associative \ncache \n\n左框介绍全相联、n-way组相联，右侧画4路组相联的Tag并行比较与4-to-1 MUX。"
+        "title": "相联Cache：多个候选位置",
+        "searchText": "相联Cache：多个候选位置\nfully associative\nA block can be placed in any \nlocation in the cache.\n•\nAllow flexibility\n•\n1 comparator per entry\n•\nIncrease time & hardware cost\nn-way set-associative\nEach set consists of n \nelements. A block maps to a \nunique set and can be placed in \nany element of it. \n•\nCombination (practical)\n•\nn comparators in total \nAssociative Cache\nQ: How to reduce conflict misses?\nA 4-way set-associative \ncache \n\n左框介绍全相联、n-way组相联，右侧画4路组相联的Tag并行比较与4-to-1 MUX。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       },
       {
         "page": 23,
-        "title": "三种映射方式的放置范围（待后续课堂）",
-        "searchText": "三种映射方式的放置范围（待后续课堂）\nAssociative Cache\nQ: How to reduce conflict misses?\nIn a set-associative cache, the set containing a memory block is given by:\n(Block number) modulo (Number of sets in the cache)\n\n三幅图比较Direct mapped、Set associative、Fully associative；底部组号=块号mod组数。"
+        "title": "三种映射方式的放置范围",
+        "searchText": "三种映射方式的放置范围\nAssociative Cache\nQ: How to reduce conflict misses?\nIn a set-associative cache, the set containing a memory block is given by:\n(Block number) modulo (Number of sets in the cache)\n\n三幅图比较Direct mapped、Set associative、Fully associative；底部组号=块号mod组数。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       },
       {
         "page": 24,
-        "title": "替换策略：无效行、LRU与随机（待后续课堂）",
-        "searchText": "替换策略：无效行、LRU与随机（待后续课堂）\nAssociative Cache - Replacement Policy\nQ: How to decide which block to replace?\n•\nDirect-mapped cache: No choice\n•\nFully associative cache: All blocks are candidates for replacement\n•\nSet-associative cache: Choose among the entries in the selected set\n•\nPrefer non-valid entry, if there exists one\n•\nLeast Recently Used (LRU) scheme\n            Replace the entry that has been unused for the longest time\n            Must keep track of the order\n            Hard to implement as associativity increases\n•\nAlternative: random replacement\n            Gives approximately the same performance as LRU for high \nassociativity\n\n上框按映射方式列替换候选，下框优先无效行，然后LRU，另有随机替换。"
+        "title": "替换策略：无效行、LRU与随机",
+        "searchText": "替换策略：无效行、LRU与随机\nAssociative Cache - Replacement Policy\nQ: How to decide which block to replace?\n•\nDirect-mapped cache: No choice\n•\nFully associative cache: All blocks are candidates for replacement\n•\nSet-associative cache: Choose among the entries in the selected set\n•\nPrefer non-valid entry, if there exists one\n•\nLeast Recently Used (LRU) scheme\n            Replace the entry that has been unused for the longest time\n            Must keep track of the order\n            Hard to implement as associativity increases\n•\nAlternative: random replacement\n            Gives approximately the same performance as LRU for high \nassociativity\n\n上框按映射方式列替换候选，下框优先无效行，然后LRU，另有随机替换。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       },
       {
         "page": 25,
-        "title": "直接映射例题：0、8、0、6、8（待后续课堂）",
-        "searchText": "直接映射例题：0、8、0、6、8（待后续课堂）\nAssociative Cache Example\n•\nDirect mapped cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行直接映射，序列0、8、0、6、8全部Miss；0与8竞争行0，6去行2。"
+        "title": "直接映射例题：0、8、0、6、8",
+        "searchText": "直接映射例题：0、8、0、6、8\nAssociative Cache Example\n•\nDirect mapped cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行直接映射，序列0、8、0、6、8全部Miss；0与8竞争行0，6去行2。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       },
       {
         "page": 26,
-        "title": "两路组相联与LRU例题（待后续课堂）",
-        "searchText": "两路组相联与LRU例题（待后续课堂）\nAssociative Cache Example\n•\n2-way set-associative cache\n•\nLRU replacement\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n两路组相联、LRU；0、8、6都去组0，序列0、8、0、6、8结果Miss、Miss、Hit、Miss、Miss。"
+        "title": "两路组相联与LRU例题",
+        "searchText": "两路组相联与LRU例题\nAssociative Cache Example\n•\n2-way set-associative cache\n•\nLRU replacement\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n两路组相联、LRU；0、8、6都去组0，序列0、8、0、6、8结果Miss、Miss、Hit、Miss、Miss。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       },
       {
         "page": 27,
-        "title": "全相联例题与相联度权衡（待后续课堂）",
-        "searchText": "全相联例题与相联度权衡（待后续课堂）\nAssociative Cache Example\nIncreasing the degree of associativity usually decreases the \nmiss rate, but may potentially increase the hit time.\n•\nFully associative cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行全相联相同序列结果Miss、Miss、Hit、Miss、Hit；底部提醒相联度增加通常降miss rate但可能增hit time。"
+        "title": "全相联例题与相联度权衡",
+        "searchText": "全相联例题与相联度权衡\nAssociative Cache Example\nIncreasing the degree of associativity usually decreases the \nmiss rate, but may potentially increase the hit time.\n•\nFully associative cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行全相联相同序列结果Miss、Miss、Hit、Miss、Hit；底部提醒相联度增加通常降miss rate但可能增hit time。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       },
       {
         "page": 28,
-        "title": "多级Cache：L1、L2、L3（待后续课堂）",
-        "searchText": "多级Cache：L1、L2、L3（待后续课堂）\nMultilevel Caches\nQ: How to reduce the miss penalty?\n•\nMultiple levels of caches, rather than \njust a cache and main memory.\n•\nPrimary cache\n            Attached to CPU\n            Small & fast\n•\nSecond-level cache\n            Normally on the same chip\n            Service misses from primary \ncache\n            Larger & slower\n•\nThird-level cache\n            Often shared between cores\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n左侧解释L1小而快、L2处理L1缺失、L3常跨核共享；右侧Nehalem芯片图含Shared L3 Cache。"
+        "title": "多级Cache：L1、L2、L3",
+        "searchText": "多级Cache：L1、L2、L3\nMultilevel Caches\nQ: How to reduce the miss penalty?\n•\nMultiple levels of caches, rather than \njust a cache and main memory.\n•\nPrimary cache\n            Attached to CPU\n            Small & fast\n•\nSecond-level cache\n            Normally on the same chip\n            Service misses from primary \ncache\n            Larger & slower\n•\nThird-level cache\n            Often shared between cores\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n左侧解释L1小而快、L2处理L1缺失、L3常跨核共享；右侧Nehalem芯片图含Shared L3 Cache。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       },
       {
         "page": 29,
-        "title": "多级Cache性能例题（待后续课堂）",
-        "searchText": "多级Cache性能例题（待后续课堂）\nMultilevel Caches Example\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n例题4GHz所以0.25ns一拍；主存100ns为400拍，L2的5ns为20拍；课件算单级CPI9、双级CPI3.4。"
+        "title": "多级Cache性能例题",
+        "searchText": "多级Cache性能例题\nMultilevel Caches Example\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n例题4GHz所以0.25ns一拍；主存100ns为400拍，L2的5ns为20拍；课件算单级CPI9、双级CPI3.4。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       },
       {
         "page": 30,
         "title": "本讲框架：层次、映射与性能",
-        "searchText": "本讲框架：层次、映射与性能\n01\nMemory Hierarchy Problem\n02\nCache Basics\n03\nCache Design & Performance\n04\nAssociative Cache\n05\nMultilevel Cache\nSummary\n\n五行总结Memory Hierarchy Problem、Cache Basics、Cache Design & Performance、Associative Cache、Multilevel Cache。"
+        "searchText": "本讲框架：层次、映射与性能\n01\nMemory Hierarchy Problem\n02\nCache Basics\n03\nCache Design & Performance\n04\nAssociative Cache\n05\nMultilevel Cache\nSummary\n\n五行总结Memory Hierarchy Problem、Cache Basics、Cache Design & Performance、Associative Cache、Multilevel Cache。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "后续预习 · 仅课件"
       }
     ]
   },

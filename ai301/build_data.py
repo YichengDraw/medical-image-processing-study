@@ -79,6 +79,7 @@ def build():
             page['examIds'] = [e['id'] for e in guide['entries'] if {'deck': did, 'page': expected} in e['anchors']]
             if page['note'] is not None:
                 note = page['note']
+                assert not page.get('coverageReason') and not page.get('coverageLabel'), f'Stale slide-only label on explained page: {did}/{expected}'
                 assert note.get('visualReviewed') is True
                 assert note.get('audioSupported', True) is True
                 assert note.get('sourceIds'), f'Missing classroom provenance: {did}/{expected}'
