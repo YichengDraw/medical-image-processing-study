@@ -1,0 +1,425 @@
+[
+  {
+    "page": 3,
+    "paragraphs": [
+      "上一讲解决了指令怎样在流水线里重叠执行，这一讲接着看：CPU要用的数据怎样及时送到。右边金字塔越靠近CPU，容量越小、访问越快；越往下，能装的东西越多，取一次也更慢。存储层次（Memory Hierarchy）的做法，是把接下来常用的数据留在较快的一层，让大部分访问尽量就近完成。",
+      "例如反复使用同一组数据时，第一次把它们从主存取到Cache，后面就有机会直接在Cache找到。左侧两项目标因此连在一起：大容量由下层提供，常见访问的速度靠上层改善。开头录音正在承接“怎样挑出接下来需要的数据”，后面会用局部性回答。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s001"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 0,
+      "text": "存储层次（Memory Hierarchy）的做法，是把接下来常用的数据留在较快的一层，让大部分访问尽量就近完成。"
+    }
+  },
+  {
+    "page": 4,
+    "paragraphs": [
+      "沿上方三行看数据怎么搬：大量内容放在磁盘，需要的部分复制到DRAM主存，更常用的部分再复制到SRAM做的Cache。下方图从上到下表示速度降低、容量增大、每bit成本降低；CPU在最上方，访问近处数据更省时间。",
+      "老师用借书来解释这三层：图书馆对应磁盘，家中书架对应主存，桌面对应Cache。每次读书都去图书馆很慢，借回家就省掉往返；正在频繁读的那本再放到桌上，伸手就能拿到。",
+      "桌面空间有限，所以要把暂时不用的书放回书架，给更需要的书腾位置。Cache也要不断选择保留哪些块、换入哪些块。层次结构的关键就是用少量快速空间接住常见访问。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s002",
+      "ai301-r11-s003",
+      "ai301-r11-s005",
+      "ai301-r11-s006",
+      "ai301-r11-s007",
+      "ai301-r11-s008",
+      "ai301-r11-s009",
+      "ai301-r11-s010",
+      "ai301-r11-s011",
+      "ai301-r11-s012"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 2,
+      "text": "层次结构的关键就是用少量快速空间接住常见访问。"
+    }
+  },
+  {
+    "page": 5,
+    "paragraphs": [
+      "这一页回答上一页留下的问题：怎样猜接下来要用什么？左框是时间局部性（Temporal Locality）：刚用过的东西，短时间内很可能再用。比如循环反复执行同几条指令，或者每轮都更新同一个累计值，把它们留在Cache里就容易再次命中。",
+      "右框是空间局部性（Spatial Locality）：刚访问的地址附近，接下来也很可能被访问。例如顺序取指通常沿PC、PC+4、PC+8前进；遍历数组时，也常常接着读下一个元素。因此搬入一个数据时，顺带搬入附近的一整块，可能省掉后续访存。",
+      "借书的对应关系是：一本书会反复读，体现时间局部性；同一书架附近的相关书可能一起用，体现空间局部性。老师最后提醒，这两种局部性提供的是预测依据，实际收益取决于程序的访问方式。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s015",
+      "ai301-r11-s016",
+      "ai301-r11-s017",
+      "ai301-r11-s018",
+      "ai301-r11-s019",
+      "ai301-r11-s020",
+      "ai301-r11-s021",
+      "ai301-r11-s023",
+      "ai301-r11-s024",
+      "ai301-r11-s025",
+      "ai301-r11-s026",
+      "ai301-r11-s027"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 0,
+      "text": "左框是时间局部性（Temporal Locality）：刚用过的东西，短时间内很可能再用。"
+    }
+  },
+  {
+    "page": 6,
+    "paragraphs": [
+      "先看右图两个蓝色小块：下方是主存里的块，上方是Cache里对应的副本。块（Block，也叫Line）是Cache与主存之间搬运数据的单位。比如规定一块16 bytes，那么一次缺失要调入的是这一整块，CPU当前可能只需要其中一个word。",
+      "再沿左侧流程走：CPU请求数据，先查Cache；找到就是命中（Hit），可以直接返回；找不到就是缺失（Miss），需要从主存取来并更新Cache。命中率=命中次数÷总访问次数，缺失率=1−命中率。例如10次访问命中8次，命中率就是80%。",
+      "Miss penalty（缺失代价）是缺失后额外等候的时间，主要包括从下层取回所需块的等待与传输。命中率越高，需要付这笔额外时间的次数越少；第21页会把两项合起来算平均访问时间。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s028",
+      "ai301-r11-s029",
+      "ai301-r11-s030",
+      "ai301-r11-s031",
+      "ai301-r11-s032",
+      "ai301-r11-s033",
+      "ai301-r11-s034"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 0,
+      "text": "块（Block，也叫Line）是Cache与主存之间搬运数据的单位。"
+    }
+  },
+  {
+    "page": 7,
+    "paragraphs": [
+      "现在开始解决“去Cache哪里找”。直接映射（Direct-mapped）为每个内存块规定唯一位置：Cache行号=内存块号mod Cache行数。图里Cache有8行，所以只需看块号的低3位，就知道它该放在哪一行。",
+      "沿灰色连线看，00001、01001、10001、11001的低3位都是001，因此块1、9、17、25都只能放在行1；蓝色几块的低3位都是101，都去行5。本页每块只有一个word，图中5位数按word/块地址理解。",
+      "查找因此很简单：每次只查一个位置。代价是位置冲突：刚把块1放进行1，下一次要块25，也只能占行1，块1便被替换；以后再要块1，又得重新取。其他行即使空着，直接映射的规则也把这两个块限制在同一行。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s035",
+      "ai301-r11-s036",
+      "ai301-r11-s037",
+      "ai301-r11-s038",
+      "ai301-r11-s040",
+      "ai301-r11-s041",
+      "ai301-r11-s042",
+      "ai301-r11-s043",
+      "ai301-r11-s044",
+      "ai301-r11-s045"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 0,
+      "text": "直接映射（Direct-mapped）为每个内存块规定唯一位置：Cache行号=内存块号mod Cache行数。"
+    }
+  },
+  {
+    "page": 8,
+    "paragraphs": [
+      "上一页用index找到唯一位置，这一页接着问：这个位置现在装的到底是哪一块？例如灰色的00001和11001都去行001，低3位只说明位置，剩下的高2位才能区分身份。这部分叫Tag（标记）。",
+      "行001装块00001时，记录Tag=00；换成块11001时，数据和Tag一起更新成对应的新内容。Index负责找到行，Tag负责确认这一行里的块是不是本次要找的块。",
+      "还要加Valid bit（有效位）：1表示该行有可用的块，0表示这一行暂时没有有效内容。初始Cache为空时，行里即使残留某些比特，也必须看Valid=0来判定这次访问缺失。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s077",
+      "ai301-r11-s078",
+      "ai301-r11-s079",
+      "ai301-r11-s080",
+      "ai301-r11-s081",
+      "ai301-r11-s082",
+      "ai301-r11-s083",
+      "ai301-r11-s084"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 1,
+      "text": "Index负责找到行，Tag负责确认这一行里的块是不是本次要找的块。"
+    }
+  },
+  {
+    "page": 9,
+    "paragraphs": [
+      "这张硬件图使用32位字节地址、1024行Cache、每块1 word=4 bytes。先拆地址：最低2位Byte offset在一个word的4个字节中选位置；中间10位Index选择1024行中的一行；剩下20位Tag标识这一行应当装的内存块。",
+      "沿图里的Index线进入表格，先选中灰色那一行，再把该行存的Tag与请求地址的Tag送进“=”比较器。比较结果和Valid一起进入最下面的AND门。有效位为1，而且Tag相等，才算命中。右侧Data线送出该行的32位数据。",
+      "例如两个请求的Index相同、Tag不同，它们会找到同一行，但只有Tag与当前内容匹配的请求能命中。地址的三部分各司其职：Offset找块内位置，Index找Cache行，Tag验明块的身份。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s085",
+      "ai301-r11-s086",
+      "ai301-r11-s087",
+      "ai301-r11-s088",
+      "ai301-r11-s089",
+      "ai301-r11-s090",
+      "ai301-r11-s091",
+      "ai301-r11-s092",
+      "ai301-r11-s093",
+      "ai301-r11-s094"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 1,
+      "text": "有效位为1，而且Tag相等，才算命中。"
+    }
+  },
+  {
+    "page": 10,
+    "paragraphs": [
+      "老师在这里让大家花一两分钟完成一次完整模拟：Cache有8行，初始全空，每块1 word，依次访问22、26、22、26、16、3、16、18。上表给出访问序列，下表是等待填写的Cache状态；V列的N表示Valid=0。",
+      "本题的22等数是word/块地址，直接用“块号mod 8”找行。每步先拆成高2位Tag和低3位Index，再查对应行的Valid与Tag；命中就读取，缺失就把新块放入该行并更新Tag、Valid。例如22=10|110，应查行110。后面五页按同一顺序展开。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s095",
+      "ai301-r11-s096",
+      "ai301-r11-s097"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 1,
+      "text": "每步先拆成高2位Tag和低3位Index，再查对应行的Valid与Tag；命中就读取，缺失就把新块放入该行并更新Tag、Valid。"
+    }
+  },
+  {
+    "page": 11,
+    "paragraphs": [
+      "第一次访问块22。把10110拆成10|110：Tag=10，Index=110，也就是第6行。由于Cache初始为空，该行V=N，因此本次是Miss。",
+      "从主存取回块22后，图中蓝色行变成V=Y、Tag=10、Data=Memory[10110₂]。这三个字段一起记录“这一行现在有效，装的是块22及其内容”。其余7行保持原状。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s096",
+      "ai301-r11-s097",
+      "ai301-r11-s098"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 0,
+      "text": "由于Cache初始为空，该行V=N，因此本次是Miss。"
+    }
+  },
+  {
+    "page": 12,
+    "paragraphs": [
+      "第二次访问块26，也就是11010₂。拆成11|010后，去查第2行：这里还是V=N，所以再次Miss。取回数据后，第2行变为V=Y、Tag=11、Data=Memory[11010₂]。",
+      "下表保留着上一页的第6行，它仍然装块22。22和26分别映射到行110与010，各占一个位置，所以这一步可以把两块同时保存在Cache里。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s099",
+      "ai301-r11-s100"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 1,
+      "text": "22和26分别映射到行110与010，各占一个位置，所以这一步可以把两块同时保存在Cache里。"
+    }
+  },
+  {
+    "page": 13,
+    "paragraphs": [
+      "第三次又访问22。Index=110找到第6行，图中V=Y，而且存的Tag=10正好等于请求的高2位10，所以Hit。第四次访问26，同理去行010，V=Y且Tag=11匹配，也得到Hit。",
+      "这两次直接返回已有数据，Cache表保持不变。判命中要把两项一起检查：该行有效，而且Tag匹配。这样才能把“找到一个位置”推进到“确认找到需要的块”。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s100",
+      "ai301-r11-s101",
+      "ai301-r11-s102",
+      "ai301-r11-s103",
+      "ai301-r11-s104"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 1,
+      "text": "判命中要把两项一起检查：该行有效，而且Tag匹配。"
+    }
+  },
+  {
+    "page": 14,
+    "paragraphs": [
+      "接着核对16、3、16这三次，老师把它们留给大家课后自己验证。第一次16=10|000，行000原本无效，所以Miss，填入Tag=10；块3=00|011，去空着的行011，也Miss，填入Tag=00。",
+      "第二次访问16时，行000仍然有效、Tag仍是10，因此Hit。图中蓝色的行000和011就是本页新填的两个位置，先前的行010和110继续保留26与22。做到这里，前7次访问的结果是Miss、Miss、Hit、Hit、Miss、Miss、Hit。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s105",
+      "ai301-r11-s095"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 1,
+      "text": "第二次访问16时，行000仍然有效、Tag仍是10，因此Hit。"
+    }
+  },
+  {
+    "page": 15,
+    "paragraphs": [
+      "最后一次访问18=10|010，Index把我们带到行010。左表这一行已经有效，但它存的是块26，Tag=11；新请求的Tag=10，两者不相等，所以这次Miss。图中的两块争用同一个位置，需要用18替换26。",
+      "对照右表红字：Data换成Memory[10010₂]，Tag从11改成10，Valid继续为Y。老师特别提醒，替换数据时要同时更新Tag，让记录的身份与新内容一致。如果下一次又访问26，这一行已经换了内容，还会再次Miss。",
+      "整个8次序列共有3次Hit、5次Miss，命中率3/8=37.5%。本页直观看到的位置冲突代价是：Cache尚有空行，两个映射到同一行的块仍会互相替换。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s106",
+      "ai301-r11-s107",
+      "ai301-r11-s108",
+      "ai301-r11-s109",
+      "ai301-r11-s110"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 1,
+      "text": "老师特别提醒，替换数据时要同时更新Tag，让记录的身份与新内容一致。"
+    }
+  },
+  {
+    "page": 16,
+    "paragraphs": [
+      "块变大后，先分清“字节地址”和“块号”。题目给64行Cache，每块16 bytes，问字节地址1200映射到哪里。先算它属于哪个块：floor(1200/16)=75；再算Cache行号：75 mod 64=11。先按块大小找块，再按行数找位置。",
+      "下方32位地址也按同样逻辑拆开：一块16 bytes，需要4位Offset；64行需要6位Index；剩下32−4−6=22位作为Tag。因此从高到低是22位Tag、6位Index、4位Offset。",
+      "这个地址正好是块75的起点，所以Offset=0；块内随后15个字节都与它映射到同一行，靠Offset区分。课件这里的“Block address=75”指内存块号，“Block number=11”指它进入的Cache行号，做题时把两者分开记。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s111",
+      "ai301-r11-s112",
+      "ai301-r11-s113",
+      "ai301-r11-s114",
+      "ai301-r11-s115",
+      "ai301-r11-s116",
+      "ai301-r11-s117",
+      "ai301-r11-s118"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 0,
+      "text": "先按块大小找块，再按行数找位置。"
+    }
+  },
+  {
+    "page": 17,
+    "paragraphs": [
+      "看下方曲线：横轴是块大小，纵轴是Miss rate；4K、16K、64K、256K分别代表固定的Cache总容量。先沿一根曲线看，块从小变大时，一次带来更多相邻数据，空间局部性得到利用，缺失率往往先下降。",
+      "继续增大块，Cache能容纳的独立块数就减少，位置竞争更激烈。有些块里的相邻数据还没来得及使用，整块就被替换了。图中4K那条曲线在块较大时明显回升，显示“小Cache配过大的块”会增加缺失。",
+      "还有一笔图外的时间成本：每次Miss都得搬更大的块，传输时间可能更长，Miss penalty也随之增加。选块大小时要一起权衡空间局部性的收益、可容纳块数和搬运时间。例如总容量不变，块大小翻倍，可放的块数就减半。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s119",
+      "ai301-r11-s120",
+      "ai301-r11-s121",
+      "ai301-r11-s122",
+      "ai301-r11-s124",
+      "ai301-r11-s125",
+      "ai301-r11-s126",
+      "ai301-r11-s127",
+      "ai301-r11-s128",
+      "ai301-r11-s129",
+      "ai301-r11-s131",
+      "ai301-r11-s132"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 2,
+      "text": "选块大小时要一起权衡空间局部性的收益、可容纳块数和搬运时间。"
+    }
+  },
+  {
+    "page": 18,
+    "paragraphs": [
+      "有了Miss判断，接下来要决定CPU怎么办。本课采用的处理方式是暂停流水线、冻结相关寄存器状态，等主存把缺失的块送到Cache，再恢复执行。主存访问可能要多个周期，这段等待就是处理器实际付出的代价。",
+      "取指Cache缺失（Instruction cache miss）时，先请求主存读出包含目标指令的块，填入Cache，再重新取这条指令。数据Cache缺失（Data cache miss）时，例如lw需要的数据没命中，也要等数据返回后才能继续。",
+      "这和上一讲load-use停顿衔接起来：两者都在等所需数据，但等待对象与控制范围要按当时模型判断。上一讲让前面的lw继续完成MEM，这一页处理的是MEM或取指所需的Cache块本身尚未就绪。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s133",
+      "ai301-r11-s134",
+      "ai301-r11-s135",
+      "ai301-r11-s136",
+      "ai301-r11-s137"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 0,
+      "text": "本课采用的处理方式是暂停流水线、冻结相关寄存器状态，等主存把缺失的块送到Cache，再恢复执行。"
+    }
+  },
+  {
+    "page": 19,
+    "paragraphs": [
+      "前面主要讨论读，现在看写命中：CPU要改的数据已经在Cache里。若只改Cache，主存里的副本就暂时保留旧值；这一页给出两种管理办法。",
+      "写直达（Write-through）每次都更新Cache，同时把写入送往主存。好处是规则直接，代价是主存写得慢。Write buffer（写缓冲）让CPU先把写入交给队列，再继续执行；缓冲区负责随后写主存，缓冲区满时CPU仍要等待。",
+      "写回（Write-back）先只更新Cache，并用Dirty bit（脏位）记录该块被改过；等这个脏块被替换时，再把新内容写回主存。读过但没改过的干净块，替换时可以直接丢弃。这样把多次修改合并到较少的主存写入中，但需要管理脏位与替换过程。",
+      "例如某个值从5改成6、再改成7：Write-through要把两次更新都送往主存；Write-back可以先在Cache里改到7，等需要替换时再回写。两种方案的核心差别是“什么时候把Cache里的修改同步到主存”。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s138",
+      "ai301-r11-s139",
+      "ai301-r11-s140",
+      "ai301-r11-s141",
+      "ai301-r11-s142",
+      "ai301-r11-s143",
+      "ai301-r11-s144",
+      "ai301-r11-s145",
+      "ai301-r11-s146",
+      "ai301-r11-s147"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 3,
+      "text": "两种方案的核心差别是“什么时候把Cache里的修改同步到主存”。"
+    }
+  },
+  {
+    "page": 20,
+    "paragraphs": [
+      "这一页换成写未命中：CPU要修改的块当前只在主存里，Cache没有它。此时首先要决定，是否把这个块调进Cache。写分配（Write allocate）先取回整块，放入Cache，再修改其中目标位置；不写分配（No write allocate）直接把写入交给下层，Cache里不分配这一块。",
+      "老师的例子是把一整页内存清零：程序准备把内容全写成0，近期又不打算读取旧值。这类访问中，先把旧内容读进Cache的收益可能很小，因此可以考虑No write allocate。选择依据仍是程序后续会怎样使用这些数据。",
+      "把两页连起来记：Write-through / Write-back决定已有Cache内容被修改后，何时更新主存；Write allocate / No write allocate决定写未命中后，是否把该块放进Cache。一个管同步时机，一个管分配位置。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s148",
+      "ai301-r11-s149",
+      "ai301-r11-s150",
+      "ai301-r11-s151",
+      "ai301-r11-s152"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 2,
+      "text": "一个管同步时机，一个管分配位置。"
+    }
+  },
+  {
+    "page": 21,
+    "paragraphs": [
+      "评价Cache最终要看平均访问时间AMAT（Average Memory Access Time）：AMAT=Hit time+Miss rate×Miss penalty。每次访问都要先查Cache，所以Hit time每次都付；只有发生Miss的那一部分访问，才额外付缺失代价。",
+      "下方例题采用“每条指令平均0.05次缺失”的口径：基础访问1拍，缺失额外20拍，所以按图中算法得到1+0.05×20=2拍。一拍1 ns，对应每条指令平均2 ns的访存时间。代入前先统一题目按“每次访问”还是“每条指令”计数。",
+      "因此改进方向包括降低缺失率、缩短缺失代价，也要照顾命中时间。老师结尾预告：允许一个块有更多可放位置的相联Cache，以及用多级Cache缩短下层等待，会放到下一次讲。本次正式讲解到这里。"
+    ],
+    "sourceIds": [
+      "ai301-r11-s153",
+      "ai301-r11-s154",
+      "ai301-r11-s155",
+      "ai301-r11-s156",
+      "ai301-r11-s157",
+      "ai301-r11-s158"
+    ],
+    "visualReviewed": true,
+    "audioSupported": true,
+    "keySentence": {
+      "paragraph": 0,
+      "text": "每次访问都要先查Cache，所以Hit time每次都付；只有发生Miss的那一部分访问，才额外付缺失代价。"
+    }
+  }
+]

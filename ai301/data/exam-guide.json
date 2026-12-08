@@ -1809,40 +1809,22 @@
     {
       "id": "pipeline-current-recording-coverage",
       "category": "scope",
-      "title": "课堂进度：11月23日讲到 Part3 P10 的修正转发条件",
-      "status": "按录音内容定位课堂进度",
-      "sourceType": "三次流水线课堂录音",
-      "body": "11月9日讲到流水线三类冒险；11月16日完成 Lec6 后半并进入 Part2 P1–6；11月23日接续 Part2 P10–21 的写回修正、sw、流水线图和控制，再讲 Part3 P1–10 的数据冒险与转发。Part2 P7–9 的对应录音待补，保留原课件；Part3 P11–27 作为后续预习。当天末尾宣布 Quiz 3 范围截至此次已讲内容，可在明确考核要求中查看原话。",
+      "title": "最新流水线录音：讲到 Part3 P22 的 IF.Flush",
+      "status": "授课进度",
+      "sourceType": "录音结束位置与课件内容核对",
+      "body": "11月23日录音覆盖Part3 P1–10；最新流水线录音58:19–01:48:23继续讲Part3 P12–22（印刷页53–63），止于IF.Flush。Part2 P7–9、Part3 P11缺少直接对应讲解；Part3 P23–27保留课件预习。11月23日Quiz 3通知仍按当时截止P10的范围保留。",
       "anchors": [
         {
-          "deck": "lec6p2",
-          "page": 10
-        },
-        {
-          "deck": "lec6p2",
-          "page": 21
+          "deck": "lec6p3",
+          "page": 22
         },
         {
           "deck": "lec6p3",
-          "page": 10
-        },
-        {
-          "deck": "lec6p3",
-          "page": 11
+          "page": 23
         }
       ],
       "sourceIds": [
-        "ai301-r07-s157",
-        "ai301-r07-s158",
-        "ai301-r08-s110",
-        "ai301-r08-s164",
-        "ai301-r08-s165",
-        "ai301-r08-s166",
-        "ai301-r09-s004",
-        "ai301-r09-s065",
-        "ai301-r09-s156",
-        "ai301-r09-s157",
-        "ai301-r09-s158"
+        "ai301-r10-s119"
       ]
     },
     {
@@ -1908,14 +1890,26 @@
     {
       "id": "pipeline-load-use-key",
       "category": "teacher",
-      "title": "老师强调：load-use 卡在结果产生得太晚",
-      "body": "老师把关键原因明确归结为产生数据与使用数据的时点：ALU 运算在 EX 结束后已有结果，而 lw 必须等 MEM 访问完成。紧随其后的消费者原本在更早的 EX 时刻就需要该值，旁路不能把未来结果送回过去。因此课件这条 lw→sub 在具备相应转发的五级模型中仍要停一拍。",
-      "status": "老师强调或课堂提问",
+      "title": "老师强调：Load-use 先停一拍，再转发",
+      "body": "紧邻 lw 的指令若在 EX 就要使用加载值，本课五级流水线必须先等一拍：lw 在 MEM 末才得到数据，下一条原本在同拍 EX 开始就需要它。例子中 and 的 EX 从CC4推到CC5，再由MEM/WB转发。老师反复说明，即使支持转发，这一拍也需要保留。",
+      "status": "老师反复强调",
       "sourceType": "课堂录音与原始课件",
       "anchors": [
         {
           "deck": "lec6",
           "page": 13
+        },
+        {
+          "deck": "lec6p3",
+          "page": 12
+        },
+        {
+          "deck": "lec6p3",
+          "page": 13
+        },
+        {
+          "deck": "lec6p3",
+          "page": 15
         }
       ],
       "sourceIds": [
@@ -1929,13 +1923,21 @@
         "ai301-r08-s035",
         "ai301-r08-s036",
         "ai301-r08-s037",
-        "ai301-r08-s038"
+        "ai301-r08-s038",
+        "ai301-r10-s044",
+        "ai301-r10-s046",
+        "ai301-r10-s055"
       ],
       "teacherEvidence": [
         {
           "kind": "emphasis",
           "sourceId": "ai301-r08-s038",
           "quote": "So this is the key reason. Why the time is not enough for the second, and we have to wait."
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r10-s055",
+          "quote": "so even if you support forwarding，you need to stop。So forwarding cannot solve all the problem."
         }
       ]
     },
@@ -1966,9 +1968,9 @@
     {
       "id": "pipeline-branch-early-id",
       "category": "class",
-      "title": "分支等待：提前到 ID 判断能减少损失",
-      "body": "beq 需要比较寄存器并计算目标地址，前端却必须尽早决定下一次取指位置。课件提出增加硬件，把比较和目标计算提前到 ID。随后保守等待图中的 beq 与正确后继指令取指起点相隔 400 ps，正常间隔是 200 ps，因此额外代价为 200 ps、一拍。不能把这张图概括为所有分支都固定停一拍；晚一级判断或操作数尚未就绪都会改变时序。",
-      "status": "课堂讲解整理",
+      "title": "课堂整理：把分支判断提前到 ID，代价减为一拍",
+      "body": "在ID增加目标地址加法器与寄存器比较器：40+4+7×4=72，比较$1与$3决定是否去72。逐位XOR后归约OR为0表示相等。结果在ID得到后，IF.Flush把取错的and变成nop；本图比较数据已就绪，因此只损失一条取指，三拍减为一拍。 前次Lec6 P16的200 ps一级示例中，保守等待也额外花一拍、200 ps；图示均需先确认判断阶段和数据何时可用。",
+      "status": "课堂例图整理",
       "sourceType": "课堂录音与原始课件",
       "anchors": [
         {
@@ -1978,6 +1980,18 @@
         {
           "deck": "lec6",
           "page": 16
+        },
+        {
+          "deck": "lec6p3",
+          "page": 20
+        },
+        {
+          "deck": "lec6p3",
+          "page": 21
+        },
+        {
+          "deck": "lec6p3",
+          "page": 22
         }
       ],
       "sourceIds": [
@@ -1996,7 +2010,14 @@
         "ai301-r08-s059",
         "ai301-r08-s060",
         "ai301-r08-s061",
-        "ai301-r08-s062"
+        "ai301-r08-s062",
+        "ai301-r10-s109",
+        "ai301-r10-s112",
+        "ai301-r10-s115",
+        "ai301-r10-s116",
+        "ai301-r10-s117",
+        "ai301-r10-s118",
+        "ai301-r10-s119"
       ]
     },
     {
@@ -2240,7 +2261,7 @@
     {
       "id": "quiz3-nov23-scope",
       "category": "explicit",
-      "title": "Quiz 3：下周测验，复习到本次讲完的转发条件",
+      "title": "Quiz 3（11月23日通知）：范围截至转发条件",
       "body": "老师在 11 月 23 日下课前通知，下周进行 Quiz 3，范围截至本次已讲内容。此次新增部分包括 Part2 的写回修正、sw、流水线图和控制信号，以及 Part3 的数据冒险与转发，截止 Part3 P10（课件页码 51）的修正转发条件。",
       "anchors": [
         {
@@ -2277,7 +2298,7 @@
           "quote": "So the range is only up to what I have talked about up to now."
         }
       ],
-      "status": "老师明确通知 · 11月23日"
+      "status": "历史考核通知 · 截止Part3 P10"
     },
     {
       "id": "pipeline-carry-writeback-destination",
@@ -2563,10 +2584,351 @@
         }
       ],
       "status": "老师反复强调"
+    },
+    {
+      "id": "load-use-detect-and-stall-controls",
+      "category": "class",
+      "title": "课堂整理：Load-use 如何检测，怎样停住一拍",
+      "body": "检测 ID/EX.MemRead 与前后寄存器编号：本页简化式为 MemRead AND（ID/EX.Rt=IF/ID.Rs OR ID/EX.Rt=IF/ID.Rt）。命中后PCWrite=0、IF/IDWrite=0，控制MUX选零送入ID/EX；已有lw继续访存。以lw写$2、紧邻and读$2为例，and重复ID，下一拍才进入EX。",
+      "anchors": [
+        {
+          "deck": "lec6p3",
+          "page": 13
+        },
+        {
+          "deck": "lec6p3",
+          "page": 14
+        },
+        {
+          "deck": "lec6p3",
+          "page": 16
+        }
+      ],
+      "sourceIds": [
+        "ai301-r10-s050",
+        "ai301-r10-s051",
+        "ai301-r10-s053",
+        "ai301-r10-s061",
+        "ai301-r10-s076",
+        "ai301-r10-s078",
+        "ai301-r10-s079"
+      ],
+      "sourceType": "录音与课件整理",
+      "status": "课堂内容整理"
+    },
+    {
+      "id": "pipeline-controller-input-output",
+      "category": "class",
+      "title": "课堂整理：按判断条件找输入，按动作找输出",
+      "body": "老师用转发单元与冒险检测单元总结同一个设计过程：判断式用到的信息都接成输入，要实施的操作接成输出。例如load-use检测要读MemRead和三个寄存器编号，输出则控制PC、IF/ID和零控制MUX。",
+      "anchors": [
+        {
+          "deck": "lec6p3",
+          "page": 16
+        }
+      ],
+      "sourceIds": [
+        "ai301-r10-s081",
+        "ai301-r10-s082",
+        "ai301-r10-s083"
+      ],
+      "sourceType": "录音中的设计方法总结",
+      "status": "课堂方法整理"
+    },
+    {
+      "id": "branch-mem-flush-three",
+      "category": "class",
+      "title": "课堂整理：MEM 才判分支，猜错需清三条",
+      "body": "地址40的beq先按不跳执行，44、48、52三条已依次进入流水线；到MEM才发现应去72，就清除三条错误路径指令。目标lw在CC5取指，本图的错误预测代价是三周期。图中28是字节位移，等于后页立即数7左移两位。",
+      "anchors": [
+        {
+          "deck": "lec6p3",
+          "page": 18
+        }
+      ],
+      "sourceIds": [
+        "ai301-r10-s089",
+        "ai301-r10-s090",
+        "ai301-r10-s092",
+        "ai301-r10-s093",
+        "ai301-r10-s095"
+      ],
+      "sourceType": "录音与课件例图",
+      "status": "课堂例图整理"
+    },
+    {
+      "id": "cache-locality",
+      "category": "class",
+      "title": "时间与空间局部性：为什么搬来的数据还能再用",
+      "body": "时间局部性是反复访问同一数据或指令，例如循环里的累计值；空间局部性是接着访问相邻地址，例如顺序遍历数组。两者指导Cache保留与成块搬运，实际收益取决于访问模式。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 5
+        },
+        {
+          "deck": "lec7",
+          "page": 6
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s016",
+        "ai301-r11-s017",
+        "ai301-r11-s021",
+        "ai301-r11-s023",
+        "ai301-r11-s027"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "课堂整理"
+    },
+    {
+      "id": "cache-address-fields",
+      "category": "class",
+      "title": "先找行，再验Tag：32位地址怎样拆",
+      "body": "本讲1024行、每块4 bytes的直接映射Cache：Offset=2位，Index=10位，Tag=20位。Index选行后，同时检查Valid=1和Tag匹配。换成64行、每块16 bytes，则依次为4、6、22位。先分清字节地址与块地址。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 9
+        },
+        {
+          "deck": "lec7",
+          "page": 16
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s085",
+        "ai301-r11-s086",
+        "ai301-r11-s087",
+        "ai301-r11-s088",
+        "ai301-r11-s094",
+        "ai301-r11-s115",
+        "ai301-r11-s116",
+        "ai301-r11-s118"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "课堂整理"
+    },
+    {
+      "id": "cache-eight-access-question",
+      "category": "teacher",
+      "title": "课堂留时练习：8次直接映射访问",
+      "body": "老师在50:43给出1–2分钟：8行Cache，初始空，每块1 word，依次访问块号22、26、22、26、16、3、16、18。每步填写Valid、Tag、Data并判断命中。题在P10，逐步讲解在P11–15；结果为M、M、H、H、M、M、H、M，命中率3/8=37.5%。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 10
+        },
+        {
+          "deck": "lec7",
+          "page": 11
+        },
+        {
+          "deck": "lec7",
+          "page": 12
+        },
+        {
+          "deck": "lec7",
+          "page": 13
+        },
+        {
+          "deck": "lec7",
+          "page": 14
+        },
+        {
+          "deck": "lec7",
+          "page": 15
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s095",
+        "ai301-r11-s096",
+        "ai301-r11-s099",
+        "ai301-r11-s104",
+        "ai301-r11-s105",
+        "ai301-r11-s106",
+        "ai301-r11-s109"
+      ],
+      "sourceType": "课堂原文中的明确强调或提问",
+      "status": "课堂留时练习",
+      "teacherEvidence": [
+        {
+          "kind": "question",
+          "sourceId": "ai301-r11-s095",
+          "quote": "you can take one or two minutes to see how the cash is going to be filled up，and if there will be any conflict，so if there will be two blocks competing for the same slots in the cash。"
+        }
+      ]
+    },
+    {
+      "id": "cache-replacement-tag-emphasis",
+      "category": "teacher",
+      "title": "老师提醒：换了数据，Tag也要一起换",
+      "body": "块18与26都映射到行010。18到来时该行的Valid虽然为1，但原Tag=11与请求Tag=10不同，所以Miss；替换后Data换成块18，Tag也必须改成10，Valid继续为1。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 15
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s107",
+        "ai301-r11-s108",
+        "ai301-r11-s109",
+        "ai301-r11-s110"
+      ],
+      "sourceType": "课堂原文中的明确强调或提问",
+      "status": "老师明确提醒",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r11-s109",
+          "quote": "also remember to change the tag of this location"
+        }
+      ]
+    },
+    {
+      "id": "cache-multiword-mapping",
+      "category": "class",
+      "title": "多字块例题：1200怎样映射到行11",
+      "body": "64行Cache、每块16 bytes，字节地址1200先除以16并向下取整，得到内存块75；再算75 mod 64=11，得到Cache行号。Offset=1200 mod 16=0。按这个顺序，把“在哪个块”与“放在哪一行”分开解决。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 16
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s111",
+        "ai301-r11-s112",
+        "ai301-r11-s113",
+        "ai301-r11-s114"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "课堂例题"
+    },
+    {
+      "id": "cache-block-size-tradeoff",
+      "category": "class",
+      "title": "块越大，什么时候开始吃亏",
+      "body": "增大块能利用空间局部性，但固定总容量下会减少Cache行数、加剧位置竞争；每次搬运更多字节也可能增加Miss penalty。P17曲线展示的是Miss rate，传输时间是另一个需要一起考虑的因素。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 17
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s120",
+        "ai301-r11-s121",
+        "ai301-r11-s125",
+        "ai301-r11-s126",
+        "ai301-r11-s128",
+        "ai301-r11-s129"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "课堂整理"
+    },
+    {
+      "id": "cache-miss-pipeline",
+      "category": "class",
+      "title": "Cache缺失怎样接回流水线",
+      "body": "本课先用暂停相关状态更新的模型处理Cache miss：向主存请求缺失块，等数据填入Cache，再重启取指或继续数据访问。与load-use停顿比较时，要先看等待的是寄存器依赖还是缺失的存储块。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 18
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s134",
+        "ai301-r11-s135",
+        "ai301-r11-s136",
+        "ai301-r11-s137"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "课堂整理"
+    },
+    {
+      "id": "cache-write-policies",
+      "category": "class",
+      "title": "写策略两组问题：同步时机与是否分配",
+      "body": "写命中：Write-through将每次修改送往主存，Write-back先改Cache并置Dirty，替换脏块时回写。写未命中：Write allocate先调块再改，No write allocate直接更新下层。写缓冲可让CPU先继续，缓冲区满时仍须等待。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 19
+        },
+        {
+          "deck": "lec7",
+          "page": 20
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s140",
+        "ai301-r11-s141",
+        "ai301-r11-s143",
+        "ai301-r11-s144",
+        "ai301-r11-s145",
+        "ai301-r11-s148",
+        "ai301-r11-s149",
+        "ai301-r11-s150"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "课堂整理"
+    },
+    {
+      "id": "cache-amat",
+      "category": "class",
+      "title": "AMAT：每次付基础时间，缺失再加罚时",
+      "body": "AMAT=Hit time+Miss rate×Miss penalty。Hit time每次访问都要付，Miss penalty是缺失才额外付的时间。课件例题按每条指令平均0.05次缺失、基础访问1拍计算1+0.05×20=2拍；每拍1 ns，对应每条指令平均2 ns的访存时间。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 21
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s154",
+        "ai301-r11-s155",
+        "ai301-r11-s156"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "课堂公式与课件例题"
+    },
+    {
+      "id": "cache-recording-boundary",
+      "category": "scope",
+      "title": "本次Cache讲到AMAT；相联与多级Cache留待下次",
+      "body": "这份录音从层次结构承接段开始，支持Lecture7 P3–21；P1–2只有课件。老师结尾明确说相联与多级Cache下周继续，因此P22–30保留原课件供预习。实际授课日期未见明确记录，页面使用原录音标题和时间戳。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 3
+        },
+        {
+          "deck": "lec7",
+          "page": 21
+        },
+        {
+          "deck": "lec7",
+          "page": 22
+        },
+        {
+          "deck": "lec7",
+          "page": 28
+        }
+      ],
+      "sourceIds": [
+        "ai301-r11-s001",
+        "ai301-r11-s157",
+        "ai301-r11-s158"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "实际讲授范围"
     }
   ],
-  "note": "考试要求、老师强调与提问、一般整理分别标注；原话附录音时间，方便回查。11月23日续讲 Part2 P10–21 和 Part3 P1–10，Quiz 3 的范围通知见明确考核要求。",
+  "note": "最新两份录音已补充流水线Part3 P12–22与Lecture7 P3–21。老师强调、留时练习和一般整理分别标注，原话附录音时间；11月23日Quiz 3通知保留为历史范围。",
   "navigationDefault": "exam-and-teacher",
   "navigationNote": "下个考点严格取当前页之后的代表页，不回绕。默认含明确考核要求、真实Quiz复盘和有证据的老师强调/提问；一般整理与课件练习另行选择。",
-  "summary": "75条 · 考试安排、老师强调与提问、一般整理 · 9份课堂转写"
+  "summary": "88条 · 考核通知、老师强调与提问、一般整理 · 11份课堂转写"
 }

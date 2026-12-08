@@ -49,6 +49,22 @@
       "dateBasis": "依据用户所说“今天”的课堂录音及本次会话的北京时间日期。",
       "sourceDocxSha256": "d1c590def40d6c634622a9c46290ae2e139b16b83b1a8bce09ebb218802f8485",
       "scope": "Lec6 Part2 P10–21；Lec6 Part3 P1–10，正式讲授至01:44:31；01:44:36–01:45:16为Quiz 3范围通知。课间及无关片段已略去。"
+    },
+    "ai301-r10": {
+      "title": "流水线冒险处理课堂录音（授课日期未注明）",
+      "file": "export_1796694393849.docx",
+      "date": null,
+      "dateBasis": "转写文件未标授课日期；文件导出时间不作上课日期。",
+      "sourceDocxSha256": "c3a18db16a80aa8ac0e5deee849e78e9a703eeeeb34109f3c94b7226be664bcd",
+      "scope": "正式讲授 58:19–01:48:23，对应 Lecture 6 Part3 P12–22（课件印刷页53–63）；P11未找到针对总图的讲授，P23–27未在本次展开。前58分钟零散非授课内容排除。"
+    },
+    "ai301-r11": {
+      "title": "Cache原理与直接映射课堂录音（授课日期未注明）",
+      "file": "export_1796694291547.docx",
+      "date": null,
+      "dateBasis": "DOCX元数据只确认导出于2026-12-08；实际授课日期未注明，按内容接在流水线冒险课后。",
+      "sourceDocxSha256": "61f14cabcfa625b826e187ced4f94ab7a3b84e3b71f1910592c1fbc9a01c83e7",
+      "scope": "02:36–29:00、39:04–01:29:08为可定位的讲授；支持Lecture7 P3–21。29:00–39:04课间片段不公开；P22–30在结尾预告下次讲授。"
     }
   },
   "sources": {
@@ -11379,6 +11395,1626 @@
       ],
       "segmentIndex": 158,
       "segmentIndexBase": 1
+    },
+    "ai301-r10-s042": {
+      "recording": "ai301-r10",
+      "start": "59:00",
+      "end": "59:59",
+      "excerpt": "Call the load use data hazard so uh from the naming of this data hazard you can tell that uh the data dependency it is between a loading operation and the using of that piece of data so. Uh，when a load instruction，it is going to write a register，and the subsequently next instruction tries to read on the same register，Uh，that this is when the load use data hazard would occur，so uh，as you can see here，Uh，this first instruction here，Uh，we have a。Loading into the register number two，and uh in the clock cycle four，uh this is corresponding to the end stage of this first instruction。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 86,
+      "segmentIndex": 42
+    },
+    "ai301-r10-s043": {
+      "recording": "ai301-r10",
+      "start": "01:00:00",
+      "end": "01:00:37",
+      "excerpt": "Production，so as you can see that we highlight the white portion of the data memory，that means at clock cycle4 this instruction is reading from the data memory。But for this second instruction, and it is using the data in register2 as one of its ALU input operator. So as you can see here, this piece of data in.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 88,
+      "segmentIndex": 43
+    },
+    "ai301-r10-s044": {
+      "recording": "ai301-r10",
+      "start": "01:00:37",
+      "end": "01:01:18",
+      "excerpt": "Register to it is actually required by this and instruction before the yes stage, so because they need to serve as an input into the ALU, so this data it is required at this point, but it is only available after. talk cycle for. Uh，So as you can see here，Uh，we have discussed that if you draw the line，Uh，to illustrate data dependence，then every time you have a dependency line which is going against the flow of time。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 90,
+      "segmentIndex": 44
+    },
+    "ai301-r10-s046": {
+      "recording": "ai301-r10",
+      "start": "01:01:38",
+      "end": "01:02:03",
+      "excerpt": "Right hand side point and ended up at a point that is to the left left of it. 啊，so if they come into this kind of situation forwarding cannot do any help and we need to store the. for one cycle.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 94,
+      "segmentIndex": 46
+    },
+    "ai301-r10-s048": {
+      "recording": "ai301-r10",
+      "start": "01:02:55",
+      "end": "01:03:45",
+      "excerpt": "Low use header detection unit，it should operate when the instruction that makes use of the data is at the ID stage. Uh，So，Uh，for an instruction which is at ID stage，Uh，we know that the register offers RS and RT，Uh，they can be taken from the previous pipeline register，Which is a pipeline register in between，Uh，IF stage and ID stage，Uh，so if we want to extract。Some of the information about one instruction in the I D stage and you should look at.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 98,
+      "segmentIndex": 48
+    },
+    "ai301-r10-s050": {
+      "recording": "ai301-r10",
+      "start": "01:04:43",
+      "end": "01:05:13",
+      "excerpt": "啊，so we can write out the condition for low use data hazard as something like this。Uh，so first。啊，the information about that loading instruction it is in the I D E X pipeline register。Uh, so first we need to check this uh control signal. Uh，memory reading。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 102,
+      "segmentIndex": 50
+    },
+    "ai301-r10-s051": {
+      "recording": "ai301-r10",
+      "start": "01:05:15",
+      "end": "01:05:46",
+      "excerpt": "Uh，So we need to check this uh memory reading signal because uh this one actually tells us whether this instruction is loading because the only instruction that read data memory is loading uh for all the other. Uh, uh, storing, uh, and or, uh, etc, and also, uh, EQ. There's nothing to do with the memory reading.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 104,
+      "segmentIndex": 51
+    },
+    "ai301-r10-s053": {
+      "recording": "ai301-r10",
+      "start": "01:06:08",
+      "end": "01:06:54",
+      "excerpt": "Uh，and secondly，we need to check whether there is a match between the loading destination and either source into the ALU。So you can see that on the left side part of this equality checking, this is where we put the loading destination of the instruction in EXH, and here on the right side of the equality checking we put down the two. Uh possible register number to be read.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 108,
+      "segmentIndex": 53
+    },
+    "ai301-r10-s054": {
+      "recording": "ai301-r10",
+      "start": "01:06:54",
+      "end": "01:07:21",
+      "excerpt": "啊，so so，啊，you can see that this include. Both possibilities that your hazard is happening inside RS or perhaps happening inside RT. 啊，so this checking is to see if there is any match between the loading destination and the register source of the next instruction。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 110,
+      "segmentIndex": 54
+    },
+    "ai301-r10-s055": {
+      "recording": "ai301-r10",
+      "start": "01:07:26",
+      "end": "01:08:25",
+      "excerpt": "Uh，And if eventually after checking all these uh condition，you get a result of one，that meaning that uh you fall into the low use in a hazard，and in this case，Uh，the instruction need to be stop for one clock cycle。And after this呃 stallin forwarding logic can handle the dependency and execution proceeds. 啊小。Uh，the thing is that if you get load use data hazard，then there's no way that you can avoid any slowing，at least uh，it need to be stop，and this is on the assumption that you also support forwarding，so even if you support forwarding，you need to stop。So forwarding cannot solve all the problem.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 112,
+      "segmentIndex": 55
+    },
+    "ai301-r10-s056": {
+      "recording": "ai301-r10",
+      "start": "01:08:34",
+      "end": "01:09:05",
+      "excerpt": "Uh，so if you want to stop the pipeline，Uh，then what kind of operation we need to perform？啊，so when we saw the pipeline，actually the execution memory access and write back stages，all these are actually executing instructions that have no effect。Represented by this, not N, O, P.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 114,
+      "segmentIndex": 56
+    },
+    "ai301-r10-s058": {
+      "recording": "ai301-r10",
+      "start": "01:09:41",
+      "end": "01:10:11",
+      "excerpt": "For example, we have memory read, memory write. Register right so all these control signals for E X M E M and W B stages all these signals are set to zero. So consequently, consequently here is no memory can be written, and also no register file can be written.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 118,
+      "segmentIndex": 58
+    },
+    "ai301-r10-s060": {
+      "recording": "ai301-r10",
+      "start": "01:10:42",
+      "end": "01:11:37",
+      "excerpt": "So by setting these control values into all zeros actually anything happened inside your pipeline cannot make any essential change into the state so no harm. Down to the memory and no harm down to the register file, and secondly, if the instruction inside the decoding stage is stop, then you cannot only stop one instruction, that means. Uh，the next instruction after it，which is currently at the fashion stage，that one must also be solved。So，Uh，if you want to stop an instruction，you also need to stop everything that is behind that instruction。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 122,
+      "segmentIndex": 60
+    },
+    "ai301-r10-s061": {
+      "recording": "ai301-r10",
+      "start": "01:11:38",
+      "end": "01:12:09",
+      "excerpt": "嗯，啊，so this operation can be performed by preventing the program counter and the if id pipeline register from changing their values。 so if the program counter remain as the original value，then when the. Next uh pop house is coming, then you are going to read from the same location in the instruction memory.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 124,
+      "segmentIndex": 61
+    },
+    "ai301-r10-s062": {
+      "recording": "ai301-r10",
+      "start": "01:12:09",
+      "end": "01:12:46",
+      "excerpt": "So it seems that you saw the pipeline because you are reading the same location twice, right? And also, if you disallow any change to the ISID pipeline register. Uh, then you are going to decode the same instruction for twice, so it seems that you are stalling the pipeline, but essentially it is still in operation, but you are performing a same operation for two times, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 126,
+      "segmentIndex": 62
+    },
+    "ai301-r10-s064": {
+      "recording": "ai301-r10",
+      "start": "01:13:37",
+      "end": "01:13:59",
+      "excerpt": "嗯。Uh, so this one cycle storing allows the NEM to read data from the. Memory，and after this solving，the forwarding logic can successfully handle the dependence，and your execution can。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 130,
+      "segmentIndex": 64
+    },
+    "ai301-r10-s067": {
+      "recording": "ai301-r10",
+      "start": "01:15:16",
+      "end": "01:15:49",
+      "excerpt": "So this end instruction in the second pipeline story, it is turned into knots starting from the EX stage, right? And consequently, all the other instructions. After this add instruction. 他们也需要延迟一个周期，所以如果你延迟这个，然后延迟一切之后。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 136,
+      "segmentIndex": 67
+    },
+    "ai301-r10-s068": {
+      "recording": "ai301-r10",
+      "start": "01:15:52",
+      "end": "01:16:27",
+      "excerpt": "Uh，so the hazard will force the an instruction and also the next or instruction。To repeat what they do in motorcycle three for one more time inside motorcycle four. Uh，so in the clock cycle three，this add instruction it is uh reading from the register file，but later on this is turned into knots，so uh by adding bubbles。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 138,
+      "segmentIndex": 68
+    },
+    "ai301-r10-s069": {
+      "recording": "ai301-r10",
+      "start": "01:16:28",
+      "end": "01:16:59",
+      "excerpt": "So you can see that in this clock cycle4, the same instruction M, it is going to do the same thing as clock cycle3. So in cycle4, it is again reading from the register files, or say it is duplicating its own ID stage. Uh，and similarly，this next instruction after an instruction，this or instruction，Uh，it is。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 140,
+      "segmentIndex": 69
+    },
+    "ai301-r10-s070": {
+      "recording": "ai301-r10",
+      "start": "01:17:00",
+      "end": "01:17:29",
+      "excerpt": "Actually performing the instruction fetch for twice uh the first time is happening at the cycle three and then at cycle four it duplicate its operation in the previous cycle so so again fetch. into the. 呃呃fetch the instruction from the instruction memory.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 142,
+      "segmentIndex": 70
+    },
+    "ai301-r10-s071": {
+      "recording": "ai301-r10",
+      "start": "01:17:34",
+      "end": "01:18:34",
+      "excerpt": "So in terms of the waste of time, you can see that this end instruction it is first fetch and equal starting from clock cycle two, but the next stage it is delayed until clock cycle five. Uh，And same thing，this also affect the next instruction or. So it is first fetch in clock cycle three but it's equally it's also delayed until clock cycle one so um if you. If you try to understand the whole picture from a greater scale, then it seems that everything. After this end instruction, and also including this end instruction, everything they are delayed for one cycle.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 144,
+      "segmentIndex": 71
+    },
+    "ai301-r10-s073": {
+      "recording": "ai301-r10",
+      "start": "01:19:20",
+      "end": "01:19:59",
+      "excerpt": "Uh，so from here you can see that if you want to check whether the condition is true or false，these are all you need。So from the IDES pipeline register，you need to take the control signal，memory reading，and also the destination register。Uh，that is from this part of register，and then from I F I D part of register，Uh，you are going to take the two objects，R S and R T，so，Uh，all these they are five bits。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 148,
+      "segmentIndex": 73
+    },
+    "ai301-r10-s074": {
+      "recording": "ai301-r10",
+      "start": "01:20:00",
+      "end": "01:20:39",
+      "excerpt": "Uh，register number and this memory reading is only one bit，so。效果。Anything up here in your checking condition must. Uh, be supplied into the detection unit as input. Uh, so you can see in this of black lines here, we are going to supply the RSR register numbers, uh, from IFID pipeline register, uh, and also, uh, this is supplying the destination.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 150,
+      "segmentIndex": 74
+    },
+    "ai301-r10-s076": {
+      "recording": "ai301-r10",
+      "start": "01:21:19",
+      "end": "01:21:52",
+      "excerpt": "啊，we are going to support。We are going to support what we have discussed here, so prevent update of PC and IID register, and also setting all the control values in yes and end WB into zeros. So this is all the operations need to be supported by the unit.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 154,
+      "segmentIndex": 76
+    },
+    "ai301-r10-s077": {
+      "recording": "ai301-r10",
+      "start": "01:21:56",
+      "end": "01:22:13",
+      "excerpt": "Uh so as you can see here this detection unit is. Controls the writing of the program counter, this PC right? And also it controls the writing into IFID pipeline register.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 156,
+      "segmentIndex": 77
+    },
+    "ai301-r10-s078": {
+      "recording": "ai301-r10",
+      "start": "01:22:13",
+      "end": "01:22:51",
+      "excerpt": "Here we have IFID right? These are the two control signals to prevent updates of these two values. So if you detect that there is indeed a low use data hazard happening. Then you are going to disable the writing of PC and also disable the writing of IP partner register, and another thing is to setting all the control values for EX and EM and WB into all zeros.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 158,
+      "segmentIndex": 78
+    },
+    "ai301-r10-s079": {
+      "recording": "ai301-r10",
+      "start": "01:22:52",
+      "end": "01:23:46",
+      "excerpt": "啊，so you can see that here we have a multi factor啊，to perform selection。The selection it is between the actual control values which is taken from the instruction and all the rules so you choose between the actual control values and all the rules again this is determined by whether you have a low use in the header or not so if here is a header happening. Then because you are going to stop the pipeline, so add these bubbles for EX and EM and also WB, so that is essentially done by choosing zero in this multiplier to be the control values for those three stages.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 160,
+      "segmentIndex": 79
+    },
+    "ai301-r10-s081": {
+      "recording": "ai301-r10",
+      "start": "01:24:16",
+      "end": "01:24:47",
+      "excerpt": "So you may have already observed that every time there is some kind of detection unit or control unit, the logic is quite similar. So previously we have this forwarding unit and now we have this hazard detection unit, so. First, you can determine what kind of data is going to be input into this unit just by looking at the checking condition.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 164,
+      "segmentIndex": 81
+    },
+    "ai301-r10-s082": {
+      "recording": "ai301-r10",
+      "start": "01:24:47",
+      "end": "01:25:09",
+      "excerpt": "So again, whatever data you require to determine the true or false for this condition, so whatever data you require. Here they must be appear as input into the unit, right? And then in terms of the output.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 166,
+      "segmentIndex": 82
+    },
+    "ai301-r10-s083": {
+      "recording": "ai301-r10",
+      "start": "01:25:10",
+      "end": "01:25:50",
+      "excerpt": "So you need to consider what kind of operation you are going to perform, if the forwarding is true or say if the load use data hazard is true. So for each of the possible operation. Uh，in terms of forwarding or uh stalling，then you need to uh place uh corresponding controls as the output，so the design logic，uh，they are very much the same。一定。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 168,
+      "segmentIndex": 83
+    },
+    "ai301-r10-s084": {
+      "recording": "ai301-r10",
+      "start": "01:25:57",
+      "end": "01:26:27",
+      "excerpt": "啊So we know that呃story of. Because they reduce the performance of your whole system, but they are required to get correct results because without necessary stalling, then the ALU it might be working on an outdated version of data, so not working on the newly updated current version of the data.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 170,
+      "segmentIndex": 84
+    },
+    "ai301-r10-s085": {
+      "recording": "ai301-r10",
+      "start": "01:26:27",
+      "end": "01:27:07",
+      "excerpt": "And in that case, it will finally get a wrong result, right? So uh although the compiler generally relies uh upon the hardware to resolve hazards and to ensure that the execution is correct uh it can also arrange hope to avoid hazard and stops. 嗯。But啊。There's no guarantee to avoid hazard and stall for a hundred percent as we have just seen.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 172,
+      "segmentIndex": 85
+    },
+    "ai301-r10-s086": {
+      "recording": "ai301-r10",
+      "start": "01:27:07",
+      "end": "01:27:31",
+      "excerpt": "So in some cases, we can only kind of reduce the bad effect. So reduce the delay and reduce the penalty. And so for. Most of the time, we cannot do a hundred percent elimination of all the hazard and solid.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 174,
+      "segmentIndex": 86
+    },
+    "ai301-r10-s087": {
+      "recording": "ai301-r10",
+      "start": "01:27:32",
+      "end": "01:28:00",
+      "excerpt": "And also this one requires knowledge of the pipeline structure, but I don't think we have enough time to discuss in detail about how it's going to do the job. 一。Okay so that's for data has apart and we also briefly introduce about.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 176,
+      "segmentIndex": 87
+    },
+    "ai301-r10-s089": {
+      "recording": "ai301-r10",
+      "start": "01:28:28",
+      "end": "01:28:56",
+      "excerpt": "actually after the m e m stage of that instruction. So, uh, for this example, this uh BEQ instruction, we can only tell whether it is going to take the branch or not take the branch uh after thought cycle four. So that is with.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 180,
+      "segmentIndex": 89
+    },
+    "ai301-r10-s090": {
+      "recording": "ai301-r10",
+      "start": "01:28:57",
+      "end": "01:29:33",
+      "excerpt": "And original non optimized data path. 嗯。So, uh, if we first predict that uh this branch it is not taken, then at every clock cycle we will increment the program counter by four and fetch the instruction to fill into the pipeline. So, uh, let's say in the instruction memory this is at the address uh forty, and every time in the next clock cycle we increment.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 182,
+      "segmentIndex": 90
+    },
+    "ai301-r10-s092": {
+      "recording": "ai301-r10",
+      "start": "01:30:00",
+      "end": "01:30:59",
+      "excerpt": "Without any intervention, these three instructions sequentially after the BQ will start their execution before cycle four. Also, in other words, they are going to enter the pipeline and start their fetching, decoding, and all the other operations. Before we know the actual outcome of the branching. Because that information is only available after clock cycle four, but for all these time before clock cycle four, we are doing all these fetching, decoding and execution already. Uh，however，Uh，it turns out that，Uh，we are not lucky enough，and our prediction is wrong，so we predict that。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 186,
+      "segmentIndex": 92
+    },
+    "ai301-r10-s093": {
+      "recording": "ai301-r10",
+      "start": "01:31:00",
+      "end": "01:31:42",
+      "excerpt": "Branch is not taken，and we fetch each of these instruction by PC plus four，but uh it turns out that uh the branch should be taken，and uh branch uh branch target address is actually at the address uh seventy two，and this is uh loading instruction，this one is the correct。Place to go, so our prediction is wrong. So in this case, if our prediction is wrong, then that means all these three instructions they should not.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 188,
+      "segmentIndex": 93
+    },
+    "ai301-r10-s094": {
+      "recording": "ai301-r10",
+      "start": "01:31:43",
+      "end": "01:32:08",
+      "excerpt": "Uh, you place here right? So, uh, they must be discarded or say flush. 啊，so，啊，simply speaking，you need to pretend that。They have never appeared inside the pipeline because your prediction is wrong.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 190,
+      "segmentIndex": 94
+    },
+    "ai301-r10-s095": {
+      "recording": "ai301-r10",
+      "start": "01:32:08",
+      "end": "01:32:54",
+      "excerpt": "These instructions they should not be fetched, decoded and executed in the first place because they are based on one of your wrong prediction. And now you realize that actually you should fetch this instruction at address72. So all these three wrong instructions they need to be discarded or say flush out of your pipeline. So the real execution should continue at the branch target, which is uh this loading at seventy-two in our example. 嗯。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 192,
+      "segmentIndex": 95
+    },
+    "ai301-r10-s097": {
+      "recording": "ai301-r10",
+      "start": "01:33:17",
+      "end": "01:33:32",
+      "excerpt": "So generally speaking, whenever the flow of instruction is not sequential. Sequential meaning that the next PC is equal to the current PC plus four. This is what we define sequential.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 196,
+      "segmentIndex": 97
+    },
+    "ai301-r10-s099": {
+      "recording": "ai301-r10",
+      "start": "01:34:00",
+      "end": "01:34:48",
+      "excerpt": "Equal branch or not equal，those belong to conditional branch，but those unconditional branches，jumping，jumping and link，jump register，those kind of unconditional branch，of course they will also modify the flow of your instruction execution。Uh，so they may also lead to control hazard and another type，Uh，exceptions or say interrupts。So，Uh，this type of，Uh，exceptions and interrupts，they are some kind of，Uh，problem，Uh，problem or。Uh，special cases when you are executing your program。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 200,
+      "segmentIndex": 99
+    },
+    "ai301-r10-s100": {
+      "recording": "ai301-r10",
+      "start": "01:34:48",
+      "end": "01:35:25",
+      "excerpt": "So for example，you get uh divide by zero，uh error，or say you receive an input from the keyboard。So divide by zero，that is an exception，and keyboard input，that is an interrupt。So when you are executing your original flow of instructions，some events happen，and you need to go to somewhere else to handle。What is just happening?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 202,
+      "segmentIndex": 100
+    },
+    "ai301-r10-s102": {
+      "recording": "ai301-r10",
+      "start": "01:35:54",
+      "end": "01:36:23",
+      "excerpt": "There might be a change of the control flow, then you just. Saw the whole pipeline and wait, so wait until the for example conditional branch to tell you whether it is going to go to72 or44. So you saw the entire pipeline and wait until the exact outcome of the branch is available.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 206,
+      "segmentIndex": 102
+    },
+    "ai301-r10-s104": {
+      "recording": "ai301-r10",
+      "start": "01:36:55",
+      "end": "01:37:40",
+      "excerpt": "Uh，cycle per instruction，so uh。Uh，Something speaking，it will make your whole system quite slow because you don't want to make any prediction，Uh，you are afraid that your prediction is wrong，so you just do nothing and wait until the correct result is on your hand，and then continue。啊。And a more or say a less conservative approach is to make some kind of prediction, and you hope that your prediction result can be correct for most of the time.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 210,
+      "segmentIndex": 104
+    },
+    "ai301-r10-s105": {
+      "recording": "ai301-r10",
+      "start": "01:37:41",
+      "end": "01:38:39",
+      "excerpt": "But uh it depends cannot be uh lucky all the time right uh and also we may try to uh move the decision point earlier in the pipeline so for example if we cannot eliminate all the. Bubbles cannot eliminate all the story, then what about trying to wait for less time? So if originally we need to start for three cycles, then what about adding some hardware to reduce this penalty into one cycle? That's also a good thing, so if you hope to accelerate or say increase the effectiveness of your system and you can afford the price of more hardware and more complexity in your design.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 212,
+      "segmentIndex": 105
+    },
+    "ai301-r10-s106": {
+      "recording": "ai301-r10",
+      "start": "01:38:40",
+      "end": "01:39:12",
+      "excerpt": "And you can try to move the decision point earlier inside the pipeline to reduce the penalty. 意义。啊，so. The control hazards generally they occur that. Frequently than the data hazard, so uh but the problem is that there is nothing as effective as forwarding for control hazards.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 214,
+      "segmentIndex": 106
+    },
+    "ai301-r10-s107": {
+      "recording": "ai301-r10",
+      "start": "01:39:20",
+      "end": "01:39:51",
+      "excerpt": "Uh，So just like what I have just mentioned，we can try to move hardware to determine the branch outcome during the decoding stage to reduce the cost of the taken branch，so。If we can determine the right outcome earlier in the pipeline, then consequently fewer instructions need to be flushed or say to be discarded.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 216,
+      "segmentIndex": 107
+    },
+    "ai301-r10-s108": {
+      "recording": "ai301-r10",
+      "start": "01:39:52",
+      "end": "01:40:40",
+      "excerpt": "And in that case, the penalty of making wrong prediction will be not that heavy, right? And if we want to move the hardware to determine the output earlier, then there are two actions that we need to perform. Earlier，the first is to compute the branch target address，right？So the correct branch target address，it is it should be72 at the instruction memory，but if you need to wait until the end stage to retrieve this branch target address，then you cannot do anything earlier。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 218,
+      "segmentIndex": 108
+    },
+    "ai301-r10-s109": {
+      "recording": "ai301-r10",
+      "start": "01:40:40",
+      "end": "01:41:22",
+      "excerpt": "So first we need to compute the branch target address in the ID stage actually, and the second thing to do is to evaluating the branch decision, uh... Or in other words, you cannot wait until uh. Yes, or any end to tell whether you are going to take a branch. You need to make this decision earlier at the decoding stage, so your hardware should support both operation to be happened earlier, and in that case.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 220,
+      "segmentIndex": 109
+    },
+    "ai301-r10-s110": {
+      "recording": "ai301-r10",
+      "start": "01:41:22",
+      "end": "01:42:01",
+      "excerpt": "You can try to lower down the penalty of wrong prediction. So uh let's say this uh this this is actually the same example so uh at address forty we get this uh branch on equal and we try to predict that uh it's not going to take the branch and every time increase the pc by four. But eventually it turns out that we need to go to address seventy two so that's the example.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 222,
+      "segmentIndex": 110
+    },
+    "ai301-r10-s111": {
+      "recording": "ai301-r10",
+      "start": "01:42:03",
+      "end": "01:42:36",
+      "excerpt": "So in terms of the first action computing the branch target address。Uh, we know that we already have the program counter value, and also we have the uh immediate field inside the IMID pipeline register. Uh, so that means the two sources of your calculation, uh, it is actually ready at the decoding stage.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 224,
+      "segmentIndex": 111
+    },
+    "ai301-r10-s112": {
+      "recording": "ai301-r10",
+      "start": "01:42:36",
+      "end": "01:43:19",
+      "excerpt": "So if you want to calculate the target address, the first thing you need, uh, it is the. P C right uh and the second thing it is the offset because we are doing uh P C relative addressing right so uh both information they are available in the decoding stage so that means you can simply. Move the target address either from the EX stage into ID stage, so you just move the piece of hardware to perform this target address calculation earlier into the ID stage to calculate the target earlier.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 226,
+      "segmentIndex": 112
+    },
+    "ai301-r10-s113": {
+      "recording": "ai301-r10",
+      "start": "01:43:19",
+      "end": "01:43:59",
+      "excerpt": "And for the second task, evaluating the branch decision. So actually, many of the branches they rely on very simple tests of equality or the sign of results. Uh, and turns out that this kind of simple test they actually do not require. The entire functionality of ALU。So uh they can somehow be done using a few gates so it do not require the whole.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 228,
+      "segmentIndex": 113
+    },
+    "ai301-r10-s114": {
+      "recording": "ai301-r10",
+      "start": "01:44:00",
+      "end": "01:44:30",
+      "excerpt": "Functionality of complete value，so for example，if we have a BQ，then the task is to compare the two register RS and RT whether they are equal to each other，and we want to do this in the ID stage，right？And. A shortcut to check equality, we can perform bit wise exclusive or.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 230,
+      "segmentIndex": 114
+    },
+    "ai301-r10-s115": {
+      "recording": "ai301-r10",
+      "start": "01:44:31",
+      "end": "01:45:46",
+      "excerpt": "Right? So you have32 bit for RS and another32 bit for RT. And for each of the bits at the corresponding position, you perform exclusive or. And then you get also a third to the result of zeros and ones, and then you perform four operation on all the results to see if. You get a0 or you get a1，and if you get a0，then that means the equality holds，so something like that。So as you can see，if you want to check the equality of IS and RT，actually you don't require the whole functionality of ALU，so you only need some。Exc or uh and or so these kind of gates uh logical gates can help you to accomplish this task right so you can uh place uh those hardware inside the ID D stage to uh generate the branch outcome inside ID stage.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 232,
+      "segmentIndex": 115
+    },
+    "ai301-r10-s116": {
+      "recording": "ai301-r10",
+      "start": "01:45:57",
+      "end": "01:46:25",
+      "excerpt": "so嗯after we move. The branch execution into the decoding stage，you can see that uh the branch delay it can be uh greatly reduced，right？So previously，if we make a wrong prediction，then the penalty is uh three cycles，or say we need to discard three instructions inside the pipeline，and after this uh.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 234,
+      "segmentIndex": 116
+    },
+    "ai301-r10-s117": {
+      "recording": "ai301-r10",
+      "start": "01:46:25",
+      "end": "01:46:51",
+      "excerpt": "Earlier operation the penalty is reduced into only one instruction so only one instruction becomes bubbles or say nops inside the pipeline. And here, this end instruction, we wrongly fetch that end instruction into the pipeline. So that cycle will be wasted.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 236,
+      "segmentIndex": 117
+    },
+    "ai301-r10-s118": {
+      "recording": "ai301-r10",
+      "start": "01:46:52",
+      "end": "01:47:33",
+      "excerpt": "And the fetching of end instruction will be discarded or say flushed out of the. pipeline and. Uh, we fetch the correct instruction here, which is the loading. Uh，and to flush the instruction in the IFS，we can add a control line called IF flush，as you can see here，and the function of this one is to set the instruction field uh of IF ID parameter register into all devotes。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 238,
+      "segmentIndex": 118
+    },
+    "ai301-r10-s119": {
+      "recording": "ai301-r10",
+      "start": "01:47:34",
+      "end": "01:48:23",
+      "excerpt": "So consequently, it seems that you have, you have not flashed that an instruction, right? And the clearing operation transform the fast instruction into a null, so it does not take any action and does not change any of the stage. So the penalty is only one cycle, and only the fetching of this end instruction is wasted. So that's the good thing brought by using more hardware to finish the branch in ID stage. 啊，OK，and let's stop here。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 240,
+      "segmentIndex": 119
+    },
+    "ai301-r11-s001": {
+      "recording": "ai301-r11",
+      "start": "02:36",
+      "end": "03:21",
+      "excerpt": "因为。So we try to decide which kind of data they are going to be applied in the future, and we try to place them, for example, in the cache, so that if our prediction is correct, then the next time. If you request for that piece of data, it can directly fetch it from the memory, and there's no need to visit the disk, right? So we need some kind of mechanism to choose these needed data and place them in the cache, for example.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 2,
+      "segmentIndex": 0
+    },
+    "ai301-r11-s002": {
+      "recording": "ai301-r11",
+      "start": "03:31",
+      "end": "04:13",
+      "excerpt": "Also the basic working principle of a memory hierarchy is actually not that complex. Also the first step we store everything on the disk, which is a type of nonvolatile memory. Uh，and then some of the needed icons，they are going to be taken from the disk into the d rank，that is the main。And for a later staff we may also copy some of the more needed items from the event into a smaller app rank that is the cash.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 4,
+      "segmentIndex": 1
+    },
+    "ai301-r11-s003": {
+      "recording": "ai301-r11",
+      "start": "04:14",
+      "end": "04:35",
+      "excerpt": "Uh, so at this point we can draw an analogy, uh, with borrowing a book from the library. So, uh, let's say now you want to, uh, learn a language by yourself. Uh, so in some old school manner, uh, you may need to, uh, read some books, uh, some textbooks.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 6,
+      "segmentIndex": 2
+    },
+    "ai301-r11-s005": {
+      "recording": "ai301-r11",
+      "start": "05:00",
+      "end": "05:18",
+      "excerpt": "Again，and take that book。So from this，you can see that it is quite inconvenient and takes you a lot of time，right？So a better way to do this is that you can try to borrow that book out of the library and take it home。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 10,
+      "segmentIndex": 4
+    },
+    "ai301-r11-s006": {
+      "recording": "ai301-r11",
+      "start": "05:19",
+      "end": "05:41",
+      "excerpt": "So if you're able to borrow that book out of the library and put it on your bookshelf，then the next time if you want to read the same book。Uh, don't need to walk to the library again. So, uh, you just need to go to the bookshelf and locate that book, and then you can start reading.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 12,
+      "segmentIndex": 5
+    },
+    "ai301-r11-s007": {
+      "recording": "ai301-r11",
+      "start": "05:42",
+      "end": "06:08",
+      "excerpt": "Uh, so from this step, a lot of time and workflow is uh safe actually, uh, help you to uh increase the efficiency a lot. And one step further, if you indeed require to be. This book very very frequently, then you may choose to put it on your desk instead of the bookshelf.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 14,
+      "segmentIndex": 6
+    },
+    "ai301-r11-s008": {
+      "recording": "ai301-r11",
+      "start": "06:09",
+      "end": "06:35",
+      "excerpt": "So then in that case, if you want to read it very often, you can just take it by your hand on the desk and even do not need to leave your seat. So in this case, more convenient and also more efficient. Here with the bookshelf, right? But the problem is that the desk is capacity is quite limited.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 16,
+      "segmentIndex": 7
+    },
+    "ai301-r11-s009": {
+      "recording": "ai301-r11",
+      "start": "06:35",
+      "end": "06:59",
+      "excerpt": "So, so for example, it can only allocate twenty or fifty books. So you cannot put everything you need. On the desk uh on that limited capacity so so you need to make a choice what kinds of uh objects they are more required more needed you you are trying to uh put those.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 18,
+      "segmentIndex": 8
+    },
+    "ai301-r11-s010": {
+      "recording": "ai301-r11",
+      "start": "07:00",
+      "end": "07:29",
+      "excerpt": "On the desk and put those uh less frequently use items on the bookshelf uh that is holding our uh. Uh，they manage right？Uh，and in this kind of uh analogy，actually you can think of the library，Uh，as the disk，and you can think of your bookshelf as the memory，and think of your desk and the cash。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 20,
+      "segmentIndex": 9
+    },
+    "ai301-r11-s011": {
+      "recording": "ai301-r11",
+      "start": "07:30",
+      "end": "07:59",
+      "excerpt": "So then you can understand why we say that the cash is the fastest type of memory, but the capacity is quite small, and also because you can only allocate a few numbers of books on your desk. So very frequently you are going to place some of your books back to the bookshelf and then take other books onto the desk. So in between the bookshelf.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 22,
+      "segmentIndex": 10
+    },
+    "ai301-r11-s012": {
+      "recording": "ai301-r11",
+      "start": "08:00",
+      "end": "08:18",
+      "excerpt": "And that's there are transferring of the books and this is corresponding to how we are going to transfer the data in between cash and memory. 嗯，that operation is also quite often。嗯。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 24,
+      "segmentIndex": 11
+    },
+    "ai301-r11-s015": {
+      "recording": "ai301-r11",
+      "start": "09:48",
+      "end": "10:19",
+      "excerpt": "啊，ok，so just now we mention that we try to put those more needed items to a closer place，for example，in the cash。But then, a very natural question is: that what kind of item should be copied to the faster memory levels? So how can we predict that some of the items they are likely to be useful in the future?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 30,
+      "segmentIndex": 14
+    },
+    "ai301-r11-s016": {
+      "recording": "ai301-r11",
+      "start": "10:20",
+      "end": "10:59",
+      "excerpt": "Uh，and here uh we have uh the principle of locality，uh two types of this one，uh the first one is the chemical locality and the second one is the spatial locality。So for the chemical locality，uh we have the assumption uh saying that icons that are accessed recently，they are likely to be accessed again soon in the future。Uh so uh for example uh if you have a good structure in your instruction then uh if you go through.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 32,
+      "segmentIndex": 15
+    },
+    "ai301-r11-s017": {
+      "recording": "ai301-r11",
+      "start": "11:00",
+      "end": "11:39",
+      "excerpt": "One of the instruction now，it is very likely that you are going to revisit the same part of instructions uh in the future uh，and also uh some of the variables uh they are going to be used uh repeatedly uh for example. Uh, let's say uh if you have uh variable uh store the global maximum or global minimum or a global average some kind of stuff. So it is likely that those variables they are not going to be used for only once.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 34,
+      "segmentIndex": 16
+    },
+    "ai301-r11-s018": {
+      "recording": "ai301-r11",
+      "start": "11:40",
+      "end": "11:59",
+      "excerpt": "So uh probably you are going to revisit those values uh in the future. Uh，so in that case，the temporal locality can help。And if we go back to our uh analogy of following the book，so the temporal locality will work。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 36,
+      "segmentIndex": 17
+    },
+    "ai301-r11-s019": {
+      "recording": "ai301-r11",
+      "start": "12:00",
+      "end": "12:26",
+      "excerpt": "If your assumption is that once you borrow a book from the library, you are going to open it to read for multiple times, right? So after you borrow a book from the library, so you are not going to just read it for once. It is very likely that you may read it for many, many times.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 38,
+      "segmentIndex": 18
+    },
+    "ai301-r11-s020": {
+      "recording": "ai301-r11",
+      "start": "12:26",
+      "end": "12:59",
+      "excerpt": "Over a certain amount of time, right? So in that case, based on the central locality, you may go into decide that this item is it is likely to be useful in the future, then you may choose to put it in a faster every level. And the second one for the spatial locality here our assumption is that items near those access recently are likely to be accessed soon.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 40,
+      "segmentIndex": 19
+    },
+    "ai301-r11-s021": {
+      "recording": "ai301-r11",
+      "start": "13:00",
+      "end": "13:43",
+      "excerpt": "嗯，so for example sequential instruction fetch，so if you do not have any jumping or conditional branching，then every time you are going to fetch the sequentially next instruction，so increment PC by four，right？So, uh, if you're currently, uh, at a specific address, then it is very likely that, uh, you are going to visit the next, uh, instruction. So, uh, PC plus four, and also PC plus eight plus twelve, uh, etc.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 42,
+      "segmentIndex": 20
+    },
+    "ai301-r11-s023": {
+      "recording": "ai301-r11",
+      "start": "14:00",
+      "end": "14:35",
+      "excerpt": "So uh if you have an array stored in the memory then in some of the loops you may go into uh retrieve each of the elements one by one and then perform some operations right. Then the assumption is that if you access let's say the. At the view of this area, then perhaps you are on, you are also going to access element one and two and three and make that phone.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 46,
+      "segmentIndex": 22
+    },
+    "ai301-r11-s024": {
+      "recording": "ai301-r11",
+      "start": "14:36",
+      "end": "14:59",
+      "excerpt": "Uh，and uh，back to our analogy，uh，how we can apply spatial locality。So，let's say，if you borrow a book about uh，some kind of programming language，uh，let's say，uh，java，for example。Uh, then uh possibly you will also be interested.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 48,
+      "segmentIndex": 23
+    },
+    "ai301-r11-s025": {
+      "recording": "ai301-r11",
+      "start": "15:00",
+      "end": "15:32",
+      "excerpt": "In other books on the same topic，so an other books on people plus or an other books on Java，and it is very likely that those books that you are interested in，they will be organized in the same region in the library，right？So usually the contents about the same topic，they will not be far away from each other。So for the ease of access.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 50,
+      "segmentIndex": 24
+    },
+    "ai301-r11-s026": {
+      "recording": "ai301-r11",
+      "start": "15:34",
+      "end": "16:05",
+      "excerpt": "Uh, then based on that assumption. Uh，you may also want to borrow some other books on the same topic out of the library and place on your bookshelf，right？Uh，that is applying the uh principle of spatial accounts。But uh the problem is that this temporal locality and spatial locality they are only some kind of ideal assumptions.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 52,
+      "segmentIndex": 25
+    },
+    "ai301-r11-s027": {
+      "recording": "ai301-r11",
+      "start": "16:05",
+      "end": "16:38",
+      "excerpt": "So you can consider these as some of the predictions of your access pattern, but your actual access pattern of your program do not necessarily follow temporal locality and spatial locality. Because these are not restrictions, not limitations. They are only ideal assumptions. So they can only offer some kind of reference. They are not the both standard.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 54,
+      "segmentIndex": 26
+    },
+    "ai301-r11-s028": {
+      "recording": "ai301-r11",
+      "start": "16:56",
+      "end": "17:32",
+      "excerpt": "ok so呃now we know that the cash memory. Is the level of memory hierarchy that is closest to the processor，and the next step is to understand how does cash really work。So the first terminology，the block，this one is the unit of data transfer between the cache and memory and the main memory。And the size of the block can be variable.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 56,
+      "segmentIndex": 27
+    },
+    "ai301-r11-s029": {
+      "recording": "ai301-r11",
+      "start": "17:32",
+      "end": "18:11",
+      "excerpt": "So, for example, you may have a block size equal to one word, or you may also have a block size equal to two words or16 bytes, so something like that. Uh，and no matter how large is your block，once you define it as a block，that this is the unit of data transfer，Uh，that is every time if you。Want to fetch something from the memory into the cache, then you are going to perform that operation for the whole block. 来。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 58,
+      "segmentIndex": 28
+    },
+    "ai301-r11-s030": {
+      "recording": "ai301-r11",
+      "start": "18:20",
+      "end": "18:49",
+      "excerpt": "Uh，and when the processor requests for uh data item，it will first perform the checking in the cache。And if luckily the requested item can be found in the cache, then this is a case known as cache hit. 啊，so we can calculate the heat ratio by divide the.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 60,
+      "segmentIndex": 29
+    },
+    "ai301-r11-s031": {
+      "recording": "ai301-r11",
+      "start": "18:50",
+      "end": "19:40",
+      "excerpt": "number of heat over the total number of data accesses. 啊。However，if you are not lucky enough，and the piece of data that the processor is requesting cannot be found in the cache，then in that case，this piece of data need to be fetched from the main memory into the cache。Uh，and uh，this case it is known as uh hash list。So the miss ratio of course is one minus the heat ratio or say the number of losses over the number of photo accesses.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 62,
+      "segmentIndex": 30
+    },
+    "ai301-r11-s032": {
+      "recording": "ai301-r11",
+      "start": "19:47",
+      "end": "20:12",
+      "excerpt": "Uh，the problem of cashness is that because you need to fetch the data from the main memory to the cash，and the data transfer this uh indeed takes. Time right and this extra time taken to transfer the data in between this is known as the miss penalty. so.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 64,
+      "segmentIndex": 31
+    },
+    "ai301-r11-s033": {
+      "recording": "ai301-r11",
+      "start": "20:17",
+      "end": "21:03",
+      "excerpt": "Uh，so the general operation flow of the cash is that first，Uh，the CPU or say processor initiate，Uh，request on a specific data item，and it is going to check whether the requested item is in the cash，and if it is in the cash，and that is the good case，you can directly return。Uh，but if the data cannot be found in the cache，then you fall into a cashness，and you need to wait until the data is fetched from the main memory，and this extra time you need to wait，wait on waiting。呃，it's called the facility。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 66,
+      "segmentIndex": 32
+    },
+    "ai301-r11-s034": {
+      "recording": "ai301-r11",
+      "start": "21:09",
+      "end": "21:42",
+      "excerpt": "So of course we prefer a system that can give a higher hit rate, because if you have a high hit rate then that will reduce the need to access the main memory and this data transfer, this data access in between cash memory, it is really time-consuming. So if you can achieve high head rates then you can significantly speed up your system right.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 68,
+      "segmentIndex": 33
+    },
+    "ai301-r11-s035": {
+      "recording": "ai301-r11",
+      "start": "21:53",
+      "end": "22:12",
+      "excerpt": "Then the next question is, after the processor initiates a request on a piece of data, how can we know whether this item it is in the cache? And if it is in the cache, how can we locate it in the cache?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 70,
+      "segmentIndex": 34
+    },
+    "ai301-r11-s036": {
+      "recording": "ai301-r11",
+      "start": "22:14",
+      "end": "22:53",
+      "excerpt": "Uh，So the answer to this question，Uh，actually depends on the design of your cash or say，Uh，the structure how you are going to，Uh，organize your cash and main memory，And，Uh，here we first，Uh，discussed about the simplest way to organize a cash。Which is called direct math. Uh so uh in this kind of direct that cash each memory location is mapped to exactly one location in the cache.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 72,
+      "segmentIndex": 35
+    },
+    "ai301-r11-s037": {
+      "recording": "ai301-r11",
+      "start": "22:54",
+      "end": "23:39",
+      "excerpt": "Uh so in other words if uh specific uh let me. Uh，if a specific piece of data is locating in the cache，then it can only appear in one position，and it is impossible to find it anywhere else in the cache。So from the definition, you can just notice that the good thing, the advantage of this kind of direct back cash is that it is quite simple if you want to find a data item because the location is.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 74,
+      "segmentIndex": 36
+    },
+    "ai301-r11-s038": {
+      "recording": "ai301-r11",
+      "start": "23:40",
+      "end": "24:37",
+      "excerpt": "Determine so only one possible location is that icon is in the cache, so if you want to find it, it is very easy, but the bad thing of this direct match is that. 啊。It is going to result in many conflict pieces so conflict pieces meaning that you have more than one memory blocks competing for a single location in the cache. Uh，well see an actual example about this one，and uh，if multiple memory blocks they are competing for a single location in the cache，then uh frequent overwriting is going to be uh happen，that means。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 76,
+      "segmentIndex": 37
+    },
+    "ai301-r11-s040": {
+      "recording": "ai301-r11",
+      "start": "25:19",
+      "end": "25:59",
+      "excerpt": "Reduce the efficiency of your whole system, right? Uh，so if we use this direct map scheme，we can assign the cash location based on the area of the block in the memory，uh，using a very simple，uh，module operation，so uh，just like uh this one，so uh，if you want to calculate the location of a specific. Block in the memory，you just calculate the block address module，the number of blocks in the cache。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 80,
+      "segmentIndex": 39
+    },
+    "ai301-r11-s041": {
+      "recording": "ai301-r11",
+      "start": "26:09",
+      "end": "26:51",
+      "excerpt": "Uh, so as you can see here, uh, this is uh all the data we have in the main memory, and we have a cache uh with eight entries or say eight cache locations. Uh，and in the memory，Uh，we have a block size equal to one word，so，Uh，each block only take the size of one word。And here we can directly use the lower bits of the memory address to serve as the cash index.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 82,
+      "segmentIndex": 40
+    },
+    "ai301-r11-s042": {
+      "recording": "ai301-r11",
+      "start": "26:52",
+      "end": "27:19",
+      "excerpt": "So here, the four memory blocks in gray color, they all have the lower three bits. Zero zero one, so all the four blocks they are going to be mapped into the cash location zero zero one. And for all the four blocks in blue color, they have the lower three bits one zero one, and these are going to be mapped into the cash location one zero one.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 84,
+      "segmentIndex": 41
+    },
+    "ai301-r11-s043": {
+      "recording": "ai301-r11",
+      "start": "27:20",
+      "end": "27:56",
+      "excerpt": "So this is what we have. Discuss about the conflict, so conflict meaning that in this case you have four primary blocks, they are competing for a single location in the cache, right? And this may result in frequent overwriting in the sense that, for example, first this00001 is patched into the cache and it takes the place of location0001, and later on.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 86,
+      "segmentIndex": 42
+    },
+    "ai301-r11-s044": {
+      "recording": "ai301-r11",
+      "start": "27:56",
+      "end": "28:12",
+      "excerpt": "The processor initiates another request on this. Uh, one one zero zero one right? But after you have this request, this one one zero zero one uh... It is also mapped into the same location.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 88,
+      "segmentIndex": 43
+    },
+    "ai301-r11-s045": {
+      "recording": "ai301-r11",
+      "start": "28:12",
+      "end": "28:38",
+      "excerpt": "There is no other choice because in this direct map uh scheme. Every member block have they only have one choice in the cash location, right? So this one is also going to compete for this location, and the result is that the first member block00001 is will be over written and thrown back to the main memory.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 90,
+      "segmentIndex": 44
+    },
+    "ai301-r11-s077": {
+      "recording": "ai301-r11",
+      "start": "39:04",
+      "end": "39:27",
+      "excerpt": "Okay，so in a direct map design，because each cash location it can actually contain the contents coming from multiple different locations in the memory，right？Then the next problem is how can we know if the data now existing in the cache is.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 154,
+      "segmentIndex": 76
+    },
+    "ai301-r11-s078": {
+      "recording": "ai301-r11",
+      "start": "39:27",
+      "end": "39:55",
+      "excerpt": "It is corresponding to the data I am requesting, or in other ways, we need to, in other words, we need to figure out whether this cash location contains the piece of data we are looking for, right? So this requires us to kind of identify. The data icon existing in the cash.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 156,
+      "segmentIndex": 77
+    },
+    "ai301-r11-s079": {
+      "recording": "ai301-r11",
+      "start": "40:00",
+      "end": "40:43",
+      "excerpt": "啊，我们需要存储的block address，to identify the particular block now existing in the cache。Uh，For example，if now it is this block00001，and occupying this cash location001，then I need to kind of record record the identity of this block，right？Uh，but one trick is that，Uh，we noticed that actually every block coming into this cash location001，they actually share the same cash index，or in other words，they share the same lower three bits，right？",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 158,
+      "segmentIndex": 78
+    },
+    "ai301-r11-s080": {
+      "recording": "ai301-r11",
+      "start": "40:43",
+      "end": "41:06",
+      "excerpt": "So，Uh，no matter it is the first one or the second one。Great one or the third great one or the fourth great one occupy this cash location zero one the lower three bits are zero one right啊。So, uh, it actually doesn't make sense if we want to store the lower bits.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 160,
+      "segmentIndex": 79
+    },
+    "ai301-r11-s081": {
+      "recording": "ai301-r11",
+      "start": "41:07",
+      "end": "41:47",
+      "excerpt": "So, uh, we only need to store the higher bits because it is the higher bits that make them different. So, Uh, for the uh first one we have the higher two bits upper two bits in zero zero, and for the second one in gray color zero one, and third one one zero last one one one. So you can see that uh if we take the upper two bits from the five bits address then each of this uh block in gray color they have their own identity to distinguish uh from all the other block.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 162,
+      "segmentIndex": 80
+    },
+    "ai301-r11-s082": {
+      "recording": "ai301-r11",
+      "start": "41:47",
+      "end": "42:53",
+      "excerpt": "Competing for location zero zero one right so uh for example if now it is this first one to occupy this location uh you can uh store uh two. Tag，I think that now it is this00 to occupy this position，and then later on，you fetch this11001 into this location，you can override the data and also change the tag from00 into11 to indicate that now it is11001 to occupy this location，right？Uh，so so we use the lower bits in this five bit example，in the lower three bits are the cash index and the rest of the address，or say the upper two bits of this address，they become the tag to identify，to record their identity in the corresponding hash location，right？嗯。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 164,
+      "segmentIndex": 81
+    },
+    "ai301-r11-s083": {
+      "recording": "ai301-r11",
+      "start": "42:55",
+      "end": "43:17",
+      "excerpt": "Uh，and also we need a way to record whether. Dashboard contains meaningful information or not? So based on this reason, we have a valid beat. So one beat of record to indicate whether this entry contains a valid address.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 166,
+      "segmentIndex": 82
+    },
+    "ai301-r11-s084": {
+      "recording": "ai301-r11",
+      "start": "43:17",
+      "end": "44:04",
+      "excerpt": "So if the valid beat is equal to one, then that means now in this cache location we have some meaningful or say valid data stored in this. And if the value is equal to zero, then you may have something in this cash location in this cash slot, but they are not meaningful or say invalid. So no matter what you are going to read from this cash location, they are not going to be. 有失败。啊，so that's the motivation to have attack and uh let it be。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 168,
+      "segmentIndex": 83
+    },
+    "ai301-r11-s085": {
+      "recording": "ai301-r11",
+      "start": "44:13",
+      "end": "44:24",
+      "excerpt": "Okay，and here you can see that if we have a32-bit memory address，it can actually be split into three parts。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 170,
+      "segmentIndex": 84
+    },
+    "ai301-r11-s086": {
+      "recording": "ai301-r11",
+      "start": "44:24",
+      "end": "44:59",
+      "excerpt": "For the first part，we have the tag that is corresponding to the upper20 bits of the32-bit address，and this tag is used to identify the block。Uh，so，嗯，all the blocks competing for the same location，they are going to have their own identifier，that is the tag，right？And the second part，it is the cash index，uh，taking up10 bits，and the cash index，uh，is responsible。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 172,
+      "segmentIndex": 85
+    },
+    "ai301-r11-s087": {
+      "recording": "ai301-r11",
+      "start": "45:00",
+      "end": "45:34",
+      "excerpt": "For telling us where to look in the cache, or say which specific location are we going to place this block into the cache? And because this design is direct math right, so here's only one answer to this question: only one possible location in the cache to allocate this block, and that is the10 feet. Cash index and also we have two bits five offset so bit zero and bit one.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 174,
+      "segmentIndex": 86
+    },
+    "ai301-r11-s088": {
+      "recording": "ai301-r11",
+      "start": "45:35",
+      "end": "46:30",
+      "excerpt": "Uh，this is actually telling us which part of the block we need，because uh this uh seven two bit address，it is actually a byte address，and uh the thirty bits，they are defining the work，and the bit zero and bit one，they are actually referring to uh which byte，which one。Out of the four bikes are you looking at in this work? Uh，So you can see that in this example we have a total of a thousand and uh twenty-four entries uh in the cash，and the block size is equal to one word，so uh that means the unit of data transfer is only one word。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 176,
+      "segmentIndex": 87
+    },
+    "ai301-r11-s089": {
+      "recording": "ai301-r11",
+      "start": "46:30",
+      "end": "47:04",
+      "excerpt": "And1024, this one is equal to2 to the power of10, right? So that means if you want to map into one of these1024 locations, you need10 bits of arrows. That's why we have a cache index. Of the length campfires because we have a total of a thousand and twenty four entries in the cash so campfires are required to index the cash right.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 178,
+      "segmentIndex": 88
+    },
+    "ai301-r11-s090": {
+      "recording": "ai301-r11",
+      "start": "47:05",
+      "end": "47:59",
+      "excerpt": "And then the remaining twenty bits are not counting the bit zero and bit one for white outside, so the remaining twenty bits they are naturally becoming the tag of this block to identify this block, so which block is currently occupying this cash location. 啊，then it now the processor initiates a request on a specific data icon，and the processor that say request for it offers you a thirty two bit address，and ask you to read that piece of data to the processor。啊，那first呃thing to do is that first you need to use the index part to determine which。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 180,
+      "segmentIndex": 89
+    },
+    "ai301-r11-s091": {
+      "recording": "ai301-r11",
+      "start": "48:00",
+      "end": "48:43",
+      "excerpt": "Specific cash location are going to check, and let's say after the calculation you find out that if this block is in the cache then it can only appear here right? And next step is to check whether here is something meaningful occupying this position, and if here is. Whether this information is just a piece of data I'm requesting, right? So then what we need to do is to compare the tag from the target cache entry and the tag of the requested data item.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 182,
+      "segmentIndex": 90
+    },
+    "ai301-r11-s092": {
+      "recording": "ai301-r11",
+      "start": "48:43",
+      "end": "49:09",
+      "excerpt": "So in this location here is a stored value of the tag saying that which data is now occupying this position. And in your request data uh this part uh the are protected base. It is the type of this requested data item, so you compare the two to see if they are equal.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 184,
+      "segmentIndex": 91
+    },
+    "ai301-r11-s093": {
+      "recording": "ai301-r11",
+      "start": "49:09",
+      "end": "49:38",
+      "excerpt": "Right? So if they are equal, mean that it is just the piece of data I am requesting now occupying this location in the catch, and that's a perfect case. But one more thing to check, that is the benefit, right? Because we say that only when the benefit is equal to one, that means now in this cash location we have some meaningful data.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 186,
+      "segmentIndex": 92
+    },
+    "ai301-r11-s094": {
+      "recording": "ai301-r11",
+      "start": "49:39",
+      "end": "50:36",
+      "excerpt": "So you can see we have an end gate here and the two inputs into the end gate, the first one is the value of validity. So it must equal to one for this one to be a key. And the second input into the end gate, you can see this. Uh，this is actually an equal sign here，so uh，the second requirement is that the tag of the incoming requested data item is equal to the tag of this uh cash location，so uh，if you can have a match between the two，and also you have a one to be the better piece。然后goals are satisfied，finally you can say that for this they have a request，get a cash。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 188,
+      "segmentIndex": 93
+    },
+    "ai301-r11-s095": {
+      "recording": "ai301-r11",
+      "start": "50:43",
+      "end": "51:39",
+      "excerpt": "So next, uh let's uh walk to a complete example together. uh this is uh this is a direct map cash with uh8 entries. Uh，each entry can allocate uh one block，and each block has a size of one word，right？And this is the sequence of your memory access. 啊，so the professor ask for all is data one by one。Uh，and you can take one or two minutes to see how the cash is going to be filled up，and if there will be any conflict，so if there will be two blocks competing for the same slots in the cash。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 190,
+      "segmentIndex": 94
+    },
+    "ai301-r11-s096": {
+      "recording": "ai301-r11",
+      "start": "52:56",
+      "end": "53:38",
+      "excerpt": "So for the first let me access the. Processor is requesting for the word at memory address twenty two uh or say one zero one one zero and because uh initially the cash is totally empty so you have nothing in the cash so uh of course for the first data access you must get a miss in the cash. Right, and because here we have eight entries in the cache, so that means you need three bits to index into the cache.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 192,
+      "segmentIndex": 95
+    },
+    "ai301-r11-s097": {
+      "recording": "ai301-r11",
+      "start": "53:39",
+      "end": "54:28",
+      "excerpt": "Eight is equal to two to the power of three, so for the index part we have three bits, and that is the lower three bits one one zero to be the cache index. So for this block uh twenty two it must map into the cash location one one zero that is the target. Find the block address and take the module over eight, so you can verify that this block family two must be allocated into location one one zero in the cache, and for the upper two bits one zero that is the tag of this block.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 194,
+      "segmentIndex": 96
+    },
+    "ai301-r11-s098": {
+      "recording": "ai301-r11",
+      "start": "54:29",
+      "end": "54:51",
+      "excerpt": "Uh，so then，uh，this piece of data will be fetched from the main memory and placed in the corresponding cash location one one zero。So the tag it becomes one zero，uh，and also the benefits。Uh, it's becoming one.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 196,
+      "segmentIndex": 97
+    },
+    "ai301-r11-s099": {
+      "recording": "ai301-r11",
+      "start": "54:56",
+      "end": "55:21",
+      "excerpt": "呃again for the second attempt to. Access Mary address twenty six, we again get a cash miss and fetch the corresponding data from the main memory into the cache. This time at location zero one zero, right? And the time becomes one one, method becomes one.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 198,
+      "segmentIndex": 98
+    },
+    "ai301-r11-s100": {
+      "recording": "ai301-r11",
+      "start": "55:25",
+      "end": "55:40",
+      "excerpt": "啊，so then next，if you want to revisit the two blocks。啊改。This is just for showing you how to check whether you get a cash heat.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 200,
+      "segmentIndex": 99
+    },
+    "ai301-r11-s101": {
+      "recording": "ai301-r11",
+      "start": "55:40",
+      "end": "55:59",
+      "excerpt": "So this is a case of cash heat that's basically designed right. So if you try to revisit block22 and take this five bit address, split it into tag part and index part. So one.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 202,
+      "segmentIndex": 100
+    },
+    "ai301-r11-s102": {
+      "recording": "ai301-r11",
+      "start": "56:00",
+      "end": "56:31",
+      "excerpt": "Zero for the tag，one one zero for the index，and the index is responsible for telling which cash location it is going to be allocated in。So you directly check one one zero because there's no other choice for a direct map cash。So just go to110 to check, and we need to check for both the value and also the tag.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 204,
+      "segmentIndex": 101
+    },
+    "ai301-r11-s103": {
+      "recording": "ai301-r11",
+      "start": "56:31",
+      "end": "56:59",
+      "excerpt": "For the value, we require a one, and we get the one here. For the tag, we require a match. In between the tag here and the tag of the incoming request data item, so now both of them are one zero, and also the validity is one. So all the conditions for a cash heats they are all satisfied, right? So.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 206,
+      "segmentIndex": 102
+    },
+    "ai301-r11-s104": {
+      "recording": "ai301-r11",
+      "start": "57:00",
+      "end": "57:34",
+      "excerpt": "Uh，If you，if you still remember the end date，Uh，we have and we have both inputs，Uh，are equal to one，and finally you can clear that for this second access at about twenty two，Uh，you get a cash hit。And similarly you can verify that a second visit at block twenty six also while you cache it. And then these several.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 208,
+      "segmentIndex": 103
+    },
+    "ai301-r11-s105": {
+      "recording": "ai301-r11",
+      "start": "57:35",
+      "end": "57:54",
+      "excerpt": "Memory accesses, you can verify that they are going to be placed into the cache entries in this way. After plus, you can try to verify by yourself. And then let's look at a case of conflict.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 210,
+      "segmentIndex": 104
+    },
+    "ai301-r11-s106": {
+      "recording": "ai301-r11",
+      "start": "57:55",
+      "end": "58:18",
+      "excerpt": "so let's say for the left hand side this is the current state of my cash. And now the incoming request is for lock呃eighteen and the five big address one zero zero one zero right. Uh, uh, so the same thing, I split into tag and uh cash index.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 212,
+      "segmentIndex": 105
+    },
+    "ai301-r11-s107": {
+      "recording": "ai301-r11",
+      "start": "58:19",
+      "end": "58:43",
+      "excerpt": "The cash index is zero one zero, so this one can only appear in cash location zero one zero. And then I go to this location to check the validity is okay, it is a one, and then the tag we have a one one recorded here. But the type of my incoming requested data item it is one zero.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 214,
+      "segmentIndex": 106
+    },
+    "ai301-r11-s108": {
+      "recording": "ai301-r11",
+      "start": "58:43",
+      "end": "59:30",
+      "excerpt": "so one zero is not equal to one one that means here is someone else currently occupying the location this one is going to enter right so or say this. Block one zero zero one zero and the previous block one one zero one zero they are now competing for this location zero one zero right. So this is what we call conflict, and what kind of operations are going to do? We are going to overwrite the original data in this calculation by the new data.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 216,
+      "segmentIndex": 107
+    },
+    "ai301-r11-s109": {
+      "recording": "ai301-r11",
+      "start": "59:30",
+      "end": "59:59",
+      "excerpt": "So for the data part, the new data of this log18 is going to replace the original data. Of this original block，and after you do this replacement，also remember to change the tag of this location，so because the tag it is just the identity about who is now occupying this position，right？So you should.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 218,
+      "segmentIndex": 108
+    },
+    "ai301-r11-s110": {
+      "recording": "ai301-r11",
+      "start": "01:00:00",
+      "end": "01:00:35",
+      "excerpt": "From over my team, then you are changing actually changing the owner of this application. So also need to replace the original one one into a new tag one zero. So and for the better beats nothing. Different so it is you equal to one so after you change both the data and the path so you are performing this overriding operation. 行。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 220,
+      "segmentIndex": 109
+    },
+    "ai301-r11-s111": {
+      "recording": "ai301-r11",
+      "start": "01:00:42",
+      "end": "01:01:25",
+      "excerpt": "Okay，so for all the previous examples，we are actually discussing about a block size equal to one word，but actually we can have larger block size。So，for example，in this. Question we can have a block size of sixty bytes or say four words that is also possible and this is asking to what what number does this by address thousand and two hundred map into right. So to solve this kind of problem, the first step is that you need to calculate the block address.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 222,
+      "segmentIndex": 110
+    },
+    "ai301-r11-s112": {
+      "recording": "ai301-r11",
+      "start": "01:01:26",
+      "end": "01:02:05",
+      "excerpt": "In other words, you first need to determine for this byte address1000 and200, which block does this byte belong to? Right，and because we know that each block contains sixteen bytes，right？So if you want to know the block address，you just divide the byte address。啊，小千跟two hundred by the number of buys in the block that is。Safety，and also rounding down，right？",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 224,
+      "segmentIndex": 111
+    },
+    "ai301-r11-s113": {
+      "recording": "ai301-r11",
+      "start": "01:02:05",
+      "end": "01:02:46",
+      "excerpt": "For this example，there's no need for rounding，but if there is some reminder in your division，you just omit the reminder，that is rounding down。So uh for the first step, uh we know that this uh by address thousand and two hundred it is uh belonging to uh block seventy five right? And the second step, uh if I know that this data is in block seventy five then. Uh，how can we know where to place this lock in the cache？啊。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 226,
+      "segmentIndex": 112
+    },
+    "ai301-r11-s114": {
+      "recording": "ai301-r11",
+      "start": "01:02:52",
+      "end": "01:03:34",
+      "excerpt": "Uh，so based on what we have talked about in this part，you can calculate the cash location by a very. Very simple module operation so take the block address modular the number of blocks in the cache. Uh，so in this case the block address is equal to uh seventy five，and we have uh sixty four blocks in total，so then this uh block seventy five it is going to map into uh location uh eleven in the cash。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 228,
+      "segmentIndex": 113
+    },
+    "ai301-r11-s115": {
+      "recording": "ai301-r11",
+      "start": "01:03:38",
+      "end": "01:04:13",
+      "excerpt": "So if you try to look up the structure of the32-bit memory address, you can see that first now we have byte offset of four bits. 啊。啊戴丽斯你。We need to choose one bite out of16 bites, so16 equals to2 to the power of4, so we need4 bits to choose one out of16.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 230,
+      "segmentIndex": 114
+    },
+    "ai301-r11-s116": {
+      "recording": "ai301-r11",
+      "start": "01:04:14",
+      "end": "01:04:42",
+      "excerpt": "And for the bite of that part and for the index part, because we have a total of64 rocks. So sixty four is equal to two to the power of six. So if you want to define, if you want to represent a single location in this cache, then you have sixty four choices.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 232,
+      "segmentIndex": 115
+    },
+    "ai301-r11-s117": {
+      "recording": "ai301-r11",
+      "start": "01:04:42",
+      "end": "01:04:59",
+      "excerpt": "That means you need six bits of data to represent. Uh, specific location one out of sixty-four, right? So for the uh index part, it takes up uh six bits. And all the.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 234,
+      "segmentIndex": 116
+    },
+    "ai301-r11-s118": {
+      "recording": "ai301-r11",
+      "start": "01:05:00",
+      "end": "01:05:36",
+      "excerpt": "Twenty two，they all belong to the text，so this is how we can divide the thirty two big memory address also into three parts，but the size of each part is different，that is because. The size of our blog now becomes forwards. Originally, we have only one word, right? And in terms of the optimal block size.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 236,
+      "segmentIndex": 117
+    },
+    "ai301-r11-s119": {
+      "recording": "ai301-r11",
+      "start": "01:05:37",
+      "end": "01:05:59",
+      "excerpt": "Again, here is a trade off. So in this figure, the x axis it is the box size and the y axis is the misrate. And for each of the curve we have here, they are each corresponding to a different cache size.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 238,
+      "segmentIndex": 118
+    },
+    "ai301-r11-s120": {
+      "recording": "ai301-r11",
+      "start": "01:06:01",
+      "end": "01:06:31",
+      "excerpt": "啊，so for example this one is corresponding to a cash of four k and this one a cash of two hundred and fifty six k。Uh, so you can see that uh when the block size uh increases initially we can see a decrease in the this rate right? So I am referring to this part here.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 240,
+      "segmentIndex": 119
+    },
+    "ai301-r11-s121": {
+      "recording": "ai301-r11",
+      "start": "01:06:32",
+      "end": "01:06:59",
+      "excerpt": "So the mystery can be lower down because uh in this stage larger blocks can exploit spatial locality uh better. 啊。But the problem is that if the block size keep increases you can see that later on it is possible that your uh miss rate well.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 242,
+      "segmentIndex": 120
+    },
+    "ai301-r11-s122": {
+      "recording": "ai301-r11",
+      "start": "01:07:03",
+      "end": "01:07:59",
+      "excerpt": "And especially when your cash is filled up with larger blocks so if the block size becomes a significant fraction of the cash size or in other words if the block size is too large relative to the cash size then you are not going to have a good cash performance for this one i'm talking about. Let's say this curve so the total size of the cash is only four K and at this point you have a block size equal to two hundred and fifty six. so it is already a quite significant portion of the total cash so uh so uh in this scenario the block size is actually becoming too large relative to the cash size and you can see that you almost have a.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 244,
+      "segmentIndex": 121
+    },
+    "ai301-r11-s124": {
+      "recording": "ai301-r11",
+      "start": "01:08:30",
+      "end": "01:08:59",
+      "excerpt": "Uh，so for the first reason，Uh，if we assume that our total size of the cash is fixed，Uh，so that means I am just looking at one curve at this moment，right？So for example，this blue curve，Uh，corresponding to a cash of60K。So the total size of the cash is six, and if I'm going to increase the block size, uh, all the way.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 248,
+      "segmentIndex": 123
+    },
+    "ai301-r11-s125": {
+      "recording": "ai301-r11",
+      "start": "01:09:00",
+      "end": "01:09:40",
+      "excerpt": "From sixteen to two hundred and fifty-six, then of course the total number of blocks will decrease right? Because the total space is a fixed number, so if you increase the size of individual, then you'll have fewer numbers of the blocks. So if you have fewer number of the blocks then that means you will be serious competition for an entry or in other words you will have more conflicts among the data blocks competing for a single location.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 250,
+      "segmentIndex": 124
+    },
+    "ai301-r11-s126": {
+      "recording": "ai301-r11",
+      "start": "01:09:41",
+      "end": "01:10:18",
+      "excerpt": "呃，and. Uh in that case a block will be overwritten before many of its words are accessed so uh in this case the special locality among the words in the block uh decreases so for the special. We assume that if I access one data item, then the other data item that are close to it are likely to be accessed in the future, right? But now, if you have many conflicts.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 252,
+      "segmentIndex": 125
+    },
+    "ai301-r11-s127": {
+      "recording": "ai301-r11",
+      "start": "01:10:18",
+      "end": "01:10:39",
+      "excerpt": "Even before the other data is going to be accessed in the future, they are going to be thrown back to the menu. So in this case, we actually do not make use of the spatial locality. So the benefits in the mystery become smaller.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 254,
+      "segmentIndex": 126
+    },
+    "ai301-r11-s128": {
+      "recording": "ai301-r11",
+      "start": "01:10:41",
+      "end": "01:11:19",
+      "excerpt": "Only when the block size is considered to be small relative to the cache size, we can take the advantage of special locality. And呃the second reason is about the this panel. So we know that the block it is actually the unit of data transfer in between cash and memory right so if you increase the size of the block then that means you are increasing the unit of data transfer in between the two.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 256,
+      "segmentIndex": 127
+    },
+    "ai301-r11-s129": {
+      "recording": "ai301-r11",
+      "start": "01:11:21",
+      "end": "01:11:57",
+      "excerpt": "But the miss penalty is partly determined by the time required to perform this data transfer, the time required to fetch the block from the memory and load it into the cache. So naturally you can imagine that in every time you need to transfer a larger amount of data, then it is possible that you need more time to finish this transfer. So for larger block size, we are also expecting a higher scalability.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 258,
+      "segmentIndex": 128
+    },
+    "ai301-r11-s131": {
+      "recording": "ai301-r11",
+      "start": "01:12:15",
+      "end": "01:12:38",
+      "excerpt": "A significant portion of the cash size, and also the increase in the miss penalty overwhelms the decrease in the miss rate. So finally you may have bad cash performance. So again this is some kind of trade off actually.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 262,
+      "segmentIndex": 130
+    },
+    "ai301-r11-s132": {
+      "recording": "ai301-r11",
+      "start": "01:12:39",
+      "end": "01:12:56",
+      "excerpt": "We can see trade off almost everywhere in this course, and this is also one of them. So. Uh, so we can try to choose the optimal box size. Uh, it cannot be too small and it cannot be too large.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 264,
+      "segmentIndex": 131
+    },
+    "ai301-r11-s133": {
+      "recording": "ai301-r11",
+      "start": "01:13:05",
+      "end": "01:13:29",
+      "excerpt": "嗯。好，next question，how we are going to handle cash misses？Uh, so if we are lucky enough to have a cache hit, then the data can directly be returned from the cache and the processor uh proceeds its execution normally right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 266,
+      "segmentIndex": 132
+    },
+    "ai301-r11-s134": {
+      "recording": "ai301-r11",
+      "start": "01:13:30",
+      "end": "01:14:09",
+      "excerpt": "Uh, but cache misses they are also very often and. If there are cash pieces, we need to stop the processor pipeline. Uh，and this is done by freezing the contents of temporary and programmer visible registers。So you do not allow any updates，any modification into this register。So seeing。From outside, it seems that the whole thing is stopped, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 268,
+      "segmentIndex": 133
+    },
+    "ai301-r11-s135": {
+      "recording": "ai301-r11",
+      "start": "01:14:09",
+      "end": "01:15:15",
+      "excerpt": "Uh，And then，Uh，during this，Uh，story，we need to wait，Uh，while the request data is fetched from the memory into the cache，And。Uh, it is possible to have uh instruction cache miss and data cache miss. So uh we have instruction memory and data memory, so correspondingly we have instruction cache and data cache right? So uh if we have an instruction cache miss. 呃，first呃，to get the proper instruction into the cash，we must be able to make the memory to perform呃，read呃，and then呃，we wait for the memory。to respond and uh this is actually need to wait for a long time because this main memory access actually will consume uh multiple clock cycles so quite time-consuming.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 270,
+      "segmentIndex": 134
+    },
+    "ai301-r11-s136": {
+      "recording": "ai301-r11",
+      "start": "01:15:16",
+      "end": "01:15:59",
+      "excerpt": "Uh，and then after you have the result，Uh，write the words containing the design instruction，Uh，into the cache。Uh，And finally，if everything is ready，Uh，we can restart the instruction execution as the first step，so you can restart，Uh，the workflow inside the pipeline，Uh，this include refreshing the instruction。And at this time because you have already fetch the missing instruction from the instruction memory into the instruction cache.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 272,
+      "segmentIndex": 135
+    },
+    "ai301-r11-s137": {
+      "recording": "ai301-r11",
+      "start": "01:16:00",
+      "end": "01:16:29",
+      "excerpt": "So then you can just uh take it inside the instruction cache and the same thing for data cache miss uh we need to store the processor wait for several uh clock cycles until the memory response with the piece of data right. 啊。And that is for how to。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 274,
+      "segmentIndex": 136
+    },
+    "ai301-r11-s138": {
+      "recording": "ai301-r11",
+      "start": "01:16:35",
+      "end": "01:17:03",
+      "excerpt": "Uh，that is for how to handle uh cash this when you are doing really，but uh we may also perform uh some writing operation to the data。啊但。Uh what we are going to do is we perform uh writing operation on a piece of data and we get uh cash keys.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 276,
+      "segmentIndex": 137
+    },
+    "ai301-r11-s139": {
+      "recording": "ai301-r11",
+      "start": "01:17:04",
+      "end": "01:17:40",
+      "excerpt": "So if we write the data into only the cache without changing the main memory, then we say that the cache and main memory become inconsistent, inconsistent meaning that the value of this data in the memory will be different from its value in the cache. So uh inconsistent。Uh，and here we have uh two different schemes，Uh，right through and right back。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 278,
+      "segmentIndex": 138
+    },
+    "ai301-r11-s140": {
+      "recording": "ai301-r11",
+      "start": "01:17:41",
+      "end": "01:18:21",
+      "excerpt": "So for the right through the thing to do is that we always want to write the data into both the memory and the cache at the same time. So this right through scene is simple to implement, but. The problem is that it will slow down the processor a lot, because once you need to write a piece of data, you need to perform this writing in both the cache and the memory, and writing in the memory will take a long time.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 280,
+      "segmentIndex": 139
+    },
+    "ai301-r11-s141": {
+      "recording": "ai301-r11",
+      "start": "01:18:23",
+      "end": "01:18:57",
+      "excerpt": "And if you want to kind of reduce this long latency, you can try to apply write buffer to store the data while it's waiting to be written to the memory, right? So that is because the writing operation into the cache and the writing operation into the buffer. They are at comparable speed, so of course much more quickly than writing to the main memory.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 282,
+      "segmentIndex": 140
+    },
+    "ai301-r11-s142": {
+      "recording": "ai301-r11",
+      "start": "01:18:58",
+      "end": "01:19:25",
+      "excerpt": "Uh, and then once you. You have put the data into the buffer, the professor, it can continue the execution immediately, and it is the work of the buffer to perform the writing into the memory. And after the buffer finish its work, the entry in the buffer will be free or say released.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 284,
+      "segmentIndex": 141
+    },
+    "ai301-r11-s143": {
+      "recording": "ai301-r11",
+      "start": "01:19:26",
+      "end": "01:20:08",
+      "excerpt": "And uh, if the buffer is full when the processor reaches a right, uh, then the processor must wait, must stop until there is any empty position in the buffer. Right, so this is a kind of technique to kind of reduce the long latency due to main memory, right? So the processor can just assign the work to the buffer, and the buffer is going to. Finish the job and process that just continue the original execution immediately, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 286,
+      "segmentIndex": 142
+    },
+    "ai301-r11-s144": {
+      "recording": "ai301-r11",
+      "start": "01:20:14",
+      "end": "01:20:37",
+      "excerpt": "Uh，And alternatively，Uh，we might also use the right back so，Uh，this one is different，this one only updates the block in the cash and keep track of whether each block is dirty，dirty meaning that the contents of this piece of data uh has been modified。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 288,
+      "segmentIndex": 143
+    },
+    "ai301-r11-s145": {
+      "recording": "ai301-r11",
+      "start": "01:20:37",
+      "end": "01:21:16",
+      "excerpt": "So uh if the data it is only read but not written then it is still clean uh but uh if a piece of data is in the cache and uh some kind of writing operation is happening for this data then it becomes dirty right. So when a dirty block is going to be replaced right back to the memory. So this kind of write-back scheme, it can improve the performance so more efficiently compared with right through.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 290,
+      "segmentIndex": 144
+    },
+    "ai301-r11-s146": {
+      "recording": "ai301-r11",
+      "start": "01:21:16",
+      "end": "01:21:59",
+      "excerpt": "But the problem is that it is much more complex to implement again. There is a trade-off here, so if you want to. If you try to, if you want to have better performance or say better efficiency, then you need to pay the price of complexity, right? Uh，So in summary of this one，the right to policy，Uh，this one ensure consistency but at the cost of speed，and alternatively for right back，we can defer defer the right。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 292,
+      "segmentIndex": 145
+    },
+    "ai301-r11-s147": {
+      "recording": "ai301-r11",
+      "start": "01:22:00",
+      "end": "01:22:38",
+      "excerpt": "Into memory until it is replaced, so this is faster because for most of the time you do not need to perform writing into the memory, so you kind of avoid the most time-consuming part, so this makes make this one faster. But it requires you to think of how to track which logs are modified with the dirty bees. So you need to think of an approach to record this one.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 294,
+      "segmentIndex": 146
+    },
+    "ai301-r11-s148": {
+      "recording": "ai301-r11",
+      "start": "01:22:53",
+      "end": "01:23:28",
+      "excerpt": "AND THE. Right to and right back, they are different things to deal with. Right here, right? And we may also have right knees. Uh, so uh right is uh meaning that uh if the processor uh initiates a request to write on a piece of data that but that piece of data is currently only in the memory not in the cache then uh what we are going to do.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 296,
+      "segmentIndex": 147
+    },
+    "ai301-r11-s149": {
+      "recording": "ai301-r11",
+      "start": "01:23:29",
+      "end": "01:24:15",
+      "excerpt": "Again, there are two different strategies, and the key question to ask is that whether or not to bring the data from the memory into the cache. So because we are missing the data in the cache, so it is only in the memory, so you need to decide. Whether you are going to take the data into the cache first So based on this difference we have two strategies either right out. Okay or no right allocate so actually from the name you can already tell the difference so for the right allocate this strategy if you get a right miss.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 298,
+      "segmentIndex": 148
+    },
+    "ai301-r11-s150": {
+      "recording": "ai301-r11",
+      "start": "01:24:16",
+      "end": "01:24:59",
+      "excerpt": "First you need to fetch the words from the memory into the cache，and after it is fetch and place into the cache，you can do overwriting on the data。嗯嗯。Uh，and for uh no right out page，Uh，strategy，Uh，this means that you update the portion of the block in memory without placing it into the cache。So the key question is allocate in the cash or not, right? So.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 300,
+      "segmentIndex": 149
+    },
+    "ai301-r11-s151": {
+      "recording": "ai301-r11",
+      "start": "01:25:00",
+      "end": "01:25:35",
+      "excerpt": "The motivation of having this no right allocate strategy is that sometimes the program often writes a whole block before perform any read. For example, sometimes the operating system initialize a page of memory into zero, so you clear up all the previous contents. Of a certain region in the memory that is possible, that is a possible application of initiated by the operating system.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 302,
+      "segmentIndex": 150
+    },
+    "ai301-r11-s152": {
+      "recording": "ai301-r11",
+      "start": "01:25:36",
+      "end": "01:26:15",
+      "excerpt": "Right? In that case, all you want to do is to write zero into the memory, but you do not want to read anything into the cache. Right? So if this is your application. Then it does not make any sense to fetch the data into the cache, because you do not want to read any. Of the data you just want to uh clear down into the rule if this is your application right so uh sometimes uh it can be more uh suitable to use uh no right allergy.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 304,
+      "segmentIndex": 151
+    },
+    "ai301-r11-s153": {
+      "recording": "ai301-r11",
+      "start": "01:26:21",
+      "end": "01:26:59",
+      "excerpt": "So after understanding how a cash works, for the next step we hope to design the cash for better performance. 啊，better performance啊，meaning that啊，first we want the。Uh，heat rate to be higher or say the miss rate to be lower，Uh，and from the user side，Uh，we hope that the the memory access，Uh，can be efficient，Right？And before we try to think of designing a cash with better.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 306,
+      "segmentIndex": 152
+    },
+    "ai301-r11-s154": {
+      "recording": "ai301-r11",
+      "start": "01:27:00",
+      "end": "01:27:31",
+      "excerpt": "Performance，the first thing to do is to evaluate the performance。So what is a good performance and what is a bad one？This can be done by calculating the average memory access time，or shortened as AMAT。Uh, this one is equal to the time for heat plus the miss rate times the miss penalty.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 308,
+      "segmentIndex": 153
+    },
+    "ai301-r11-s155": {
+      "recording": "ai301-r11",
+      "start": "01:27:32",
+      "end": "01:27:59",
+      "excerpt": "So how to understand this one? The time for heat, this is the latency that you need to pay for every memory access, no matter it's in the cache or not in the cache, you need to pay the time for heat. Uh and then uh for any access you may have uh heat or miss and for those parts uh resulting in a cash miss you are going.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 310,
+      "segmentIndex": 154
+    },
+    "ai301-r11-s156": {
+      "recording": "ai301-r11",
+      "start": "01:28:00",
+      "end": "01:28:25",
+      "excerpt": "To take the this penalty into this calculation. And our final goal is to minimize the MAT by reducing the miss rate or the miss penalty. And later on, we'll see what kind of techniques can we apply to reduce the miss rate and miss penalty.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 312,
+      "segmentIndex": 155
+    },
+    "ai301-r11-s157": {
+      "recording": "ai301-r11",
+      "start": "01:28:25",
+      "end": "01:28:41",
+      "excerpt": "For example, we can allow some type of associativity. Uh, into the design. So now we only allow each of the block in the memory to go to a specific location in the cache.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 314,
+      "segmentIndex": 156
+    },
+    "ai301-r11-s158": {
+      "recording": "ai301-r11",
+      "start": "01:28:41",
+      "end": "01:29:08",
+      "excerpt": "Then what about we allow it to enter two locations or four locations or say any locations? So uh this one can reduce the miss rate and to reduce the miss penalty. Uh, we can design. 呃，multi level of caching，呃，so，呃，will cover those parts，呃，next week，okay，so，that's all。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
+      "paragraphIndex": 316,
+      "segmentIndex": 157
     }
   }
 }

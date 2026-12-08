@@ -25,8 +25,8 @@ for(const d of data.decks){
     }
   });
 }
-assert.equal(data.decks.length,10);assert.equal(pages,300);assert.equal(notes,197);
-assert.equal(Object.keys(data.recordings).length,9);
+assert.equal(data.decks.length,11);assert.equal(pages,330);assert.equal(notes,227);
+assert.equal(Object.keys(data.recordings).length,11);
 assert.equal(data.coverage.slidesOnlyPages,pages-notes);
 assert.equal(data.coverage.slidesOnlyPages,103);
 assert.deepEqual(data.assessment,{},'Do not inherit medical assessment percentages');
@@ -37,7 +37,7 @@ assert.ok(data.slides.lec5[22].note,'Repeated P23 diagram explicitly reuses cont
 assert.ok(data.slides.lec5[32].note,'November 9 recording completes the end of Lecture 5');
 assert.equal(data.slides.lec6[0].note,null,'Cover has no standalone classroom explanation');
 for(let p=2;p<=20;p++)assert.ok(data.slides.lec6[p-1].note,'The two recordings now cover Lec6 P2–20');
-assert.equal(data.decks.at(-1).id,'lec6p3','The forwarding part follows the pipelined datapath lecture');
+assert.deepEqual(data.decks.slice(-3).map(d=>d.id),['lec6p2','lec6p3','lec7'],'Cache follows the two pipelined datapath parts');
 assert.equal(data.slides.lec6p2.length,21);
 for(let p=1;p<=6;p++)assert.ok(data.slides.lec6p2[p-1].note,'The November 16 recording covers datapath P1–6');
 for(let p=7;p<=9;p++)assert.equal(data.slides.lec6p2[p-1].note,null,'P7–9 retain their existing PDF-only coverage');
@@ -48,9 +48,16 @@ assert.equal(data.recordings['ai301-r07'].date,'2026-11-09');
 assert.equal(data.recordings['ai301-r09'].date,'2026-11-23');
 assert.equal(data.slides.lec6p3.length,27);
 for(let p=1;p<=10;p++)assert.ok(data.slides.lec6p3[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r09-')),'Forwarding P1–10 has November 23 classroom evidence');
-for(let p=11;p<=27;p++)assert.equal(data.slides.lec6p3[p-1].note,null,'P11–27 retain the uploaded slides for preview');
+assert.equal(data.slides.lec6p3[10].note,null,'P11 overview has no directly matched recorded explanation');
+for(let p=12;p<=22;p++)assert.ok(data.slides.lec6p3[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r10-')),'The newer recording covers load-use through early branch resolution');
+for(let p=23;p<=27;p++)assert.equal(data.slides.lec6p3[p-1].note,null,'Dynamic branch prediction and exception handling remain slide-only');
+assert.equal(data.slides.lec7.length,30);
+for(const p of [1,2,...Array.from({length:9},(_,i)=>i+22)])assert.equal(data.slides.lec7[p-1].note,null,'Cache preview pages do not acquire invented classroom coverage');
+for(let p=3;p<=21;p++)assert.ok(data.slides.lec7[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r11-')),'Cache explanation is linked to its own recording');
+for(const rid of ['ai301-r10','ai301-r11'])assert.equal(data.recordings[rid].date,null,'An export date must not become an unverified lecture date');
 const crypto=require('node:crypto');
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../ai301/assets/pdfs/lec6p3.pdf'))).digest('hex'),JSON.parse(fs.readFileSync(path.join(__dirname,'../ai301/data/review-manifest.json'),'utf8')).decks.find(d=>d.id==='lec6p3').sourcePdfSha256,'New PDF is byte-identical to the reviewed source');
+assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../ai301/assets/pdfs/lec7.pdf'))).digest('hex'),'71c7ee2f9c6e6b555cf9387a92d309ddb9dc036ca9037b9cd701ee31737b565c','Lecture 7 preserves the supplied PDF bytes');
 const quiz3=data.examGuide.entries.find(e=>e.id==='quiz3-nov23-scope');
 assert.equal(quiz3.category,'explicit');
 assert.ok(quiz3.anchors.some(a=>a.deck==='lec6p3'&&a.page===10),'Quiz scope links to the final page actually covered');

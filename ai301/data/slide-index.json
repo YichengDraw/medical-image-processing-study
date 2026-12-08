@@ -129,6 +129,19 @@
       "firstSlide": "数据冒险：谁产生新值，谁要用它",
       "audio": true,
       "audioSources": []
+    },
+    {
+      "id": "lec7",
+      "group": "Lecture 7",
+      "label": "Cache & Memory Hierarchy",
+      "cn": "存储层次、直接映射、读写策略与Cache性能",
+      "file": "AI301_Lecture7.pdf",
+      "color": "#537db6",
+      "pages": 30,
+      "path": "ai301/assets/pdfs/lec7.pdf",
+      "firstSlide": "Cache与存储层次：第7讲",
+      "audio": true,
+      "audioSources": []
     }
   ],
   "slides": {
@@ -1690,6 +1703,158 @@
         "searchText": "MIPS 异常处理：CP0、EPC 与 Cause\nHandling Exceptions\n• In MIPS, exceptions managed by a System\n  Control Coprocessor (CP0)\n• Save PC of offending instruction\n  • In MIPS: Exception Program Counter (EPC)\n• Transfer control to OS\n• Save indication of the problem\n  • In MIPS: Cause register\n\n\n\n\n                                               68\n",
         "coverageReason": "not_yet_taught",
         "coverageLabel": "后续预习 · 仅课件"
+      }
+    ],
+    "lec7": [
+      {
+        "page": 1,
+        "title": "Cache与存储层次：第7讲",
+        "searchText": "Cache与存储层次：第7讲\n1\nComputer System Architecture\nLecture 7 - Cache & Memory Hierarchy\nDecember 2026\n\n封面写Computer System Architecture，Lecture 7 - Cache & Memory Hierarchy，December 2026。"
+      },
+      {
+        "page": 2,
+        "title": "存储技术：速度、容量与成本",
+        "searchText": "存储技术：速度、容量与成本\nMemory Technologies\nTechnolog\ny\nAccess Time\nCost ($/GB)\nCapacity\nSRAM\n0.5ns - 2.5ns\n$500 - \n$1000\nSmall\nDRAM\n50ns - 70ns\n$10 - $20\nMedium\nFlash\n5µs - 50µs\n$0.75 - \n$1.00\nLarge\nDisk\n5ms - 20ms\n$0.05 - \n$0.10\nVery \nLarge\nSRAM (Left) vs. DRAM (Right) Circuit Architecture\nTrade-off between latency & capacity: Bigger is slower!\nQ: Why do we need a memory hierarchy?\n\n左侧表比较SRAM、DRAM、Flash、Disk的访问时间与成本容量，右侧为SRAM与DRAM电路；底部写容量与延迟权衡。该表为课件数据。"
+      },
+      {
+        "page": 3,
+        "title": "存储层次：把常用数据放近一些",
+        "searchText": "存储层次：把常用数据放近一些\nMemory Hierarchy\nQ: How to balance latency & capacity?\nGoals:\n•\nTo present the user with as much \nmemory as is available in the \ncheapest technology at the speed \noffered by the fastest technology\n•\nTo keep most of the needed data \nin faster levels\n\n左侧列存储层次两项目标；右侧金字塔顶部接CPU，越往下横向容量越大、到CPU访问时间越长。"
+      },
+      {
+        "page": 4,
+        "title": "磁盘、主存、Cache：图书馆到桌面",
+        "searchText": "磁盘、主存、Cache：图书馆到桌面\nMemory Hierarchy\nQ: How does the memory hierarchy work?\n•\nStore everything on disk\n•\nCopy needed items from disk to smaller DRAM (Main memory)\n•\nCopy more needed items from DRAM to smaller SRAM (Cache)\n\n上方三行按disk→DRAM→SRAM描述复制；下图列速度、容量、每bit成本与技术，右图对应桌面、书架和图书馆。"
+      },
+      {
+        "page": 5,
+        "title": "两种局部性：重复访问与相邻访问",
+        "searchText": "两种局部性：重复访问与相邻访问\nTemporal Locality\nItems accessed recently are likely \nto be accessed again soon.\nExamples:\n•\ninstructions in a loop\n•\nvariables used repeatedly\nSpatial Locality\nItems near those accessed \nrecently are likely to be accessed \nsoon.\nExamples:\n•\nsequential instruction fetch\n•\narray data access\nPrinciple of Locality\nQ: What kind of items should be copied to faster memory levels?\n\n左右双框分别是Temporal与Spatial locality，例子为循环指令/重复变量、顺序取指/数组访问。"
+      },
+      {
+        "page": 6,
+        "title": "Cache基本流程：块、命中与缺失",
+        "searchText": "Cache基本流程：块、命中与缺失\nCache Basics\nQ: How does a cache work?\nBlock (Line)\nThe unit of data transferred \nbetween cache and main memory.\nCache Hit\nThe accessed data is found in \ncache.\nHit ratio = hits/accesses\nCache Miss\nOperation Flow\nCPU Request → Check Cache →\n(Hit: return) / (Miss: fetch & \nupdate)\nThe accessed data is not found in \ncache.\nMiss ratio = 1 - Hit ratio; Miss penalty\n\n左侧四框是Block、Hit、Miss、Operation Flow；右图蓝块标出主存与Cache之间的块传输。原课件左框底部有文字拥挤，讲解保留完整概念。"
+      },
+      {
+        "page": 7,
+        "title": "直接映射：一个块只有一个可放位置",
+        "searchText": "直接映射：一个块只有一个可放位置\nDirect-mapped Cache\nQ: How do we know if a data item is in the cache? If it is, how do we find it?\n•\nEach memory location is mapped directly to exactly one location in the \ncache\n•\nPros: simple to find a data item\n•\nCons: may lead to conflict misses (frequent overwriting)\n•\nLocation: (Block address) modulo (Number of blocks in the cache)\nThe lower 3 bits are \nused as the cache \nindex. \n\nCache上方8行从000到111，下方32个内存块中灰色低3位001、蓝色低3位101分别汇到对应行。"
+      },
+      {
+        "page": 8,
+        "title": "Tag与Valid：当前位置装的是谁",
+        "searchText": "Tag与Valid：当前位置装的是谁\nDirect-mapped Cache\nQ: How do we know if the data in the cache corresponds to a requested item?\n•\n1 cache location → N possible memory locations \n•\nTag: identify the particular block stored in a cache location\n•\nValid bit: indicate whether an entry contains a valid address\nThe upper 2 bits \nare used as the \ntag. \n\n沿用8行映射图，文字改为用高2位Tag识别同一Cache行对应的多个内存块，另列Valid bit。"
+      },
+      {
+        "page": 9,
+        "title": "地址拆分：20位Tag、10位Index、2位Offset",
+        "searchText": "地址拆分：20位Tag、10位Index、2位Offset\nDirect-mapped Cache\nQ: How do we know if the data in the cache corresponds to a requested item?\n•\n1 cache location → N possible memory locations \n•\nTag: identify the particular block stored in a cache location\n•\nValid bit: indicate whether an entry contains a valid address\n\n32位字节地址分20位Tag、10位Index、2位Byte offset；表有1024行、Valid/Tag/Data三类字段，底部比较器与Valid接AND输出Hit，Data为32位。"
+      },
+      {
+        "page": 10,
+        "title": "课堂练习：8次访问怎样改变Cache",
+        "searchText": "课堂练习：8次访问怎样改变Cache\nDirect-mapped Cache Example\n•\n8 blocks in the cache\n•\nInitially empty\n•\nA sequence of 8 memory \nreferences\n\n上表完整8次访问22、26、22、26、16、3、16、18及5位二进制；下表8行初始Valid全N。"
+      },
+      {
+        "page": 11,
+        "title": "第1次访问22：填入行110",
+        "searchText": "第1次访问22：填入行110\nDirect-mapped Cache Example\n\n22=10|110，标Miss；蓝色行110填V=Y、Tag=10、Memory[10110₂]。"
+      },
+      {
+        "page": 12,
+        "title": "第2次访问26：填入行010",
+        "searchText": "第2次访问26：填入行010\nDirect-mapped Cache Example\n\n26=11|010，标Miss；新蓝色行010填V=Y、Tag=11，之前行110保留。"
+      },
+      {
+        "page": 13,
+        "title": "再次访问22与26：两次命中",
+        "searchText": "再次访问22与26：两次命中\nDirect-mapped Cache Example\n\n上表22、26两次都Hit；下方行010与110保持有效及相应Tag。"
+      },
+      {
+        "page": 14,
+        "title": "继续访问16、3、16：缺失、缺失、命中",
+        "searchText": "继续访问16、3、16：缺失、缺失、命中\nDirect-mapped Cache Example\n\n上表16、3、16分别Miss、Miss、Hit；行000填Tag10，行011填Tag00，行010与110保留。"
+      },
+      {
+        "page": 15,
+        "title": "最后访问18：替换行010中的26",
+        "searchText": "最后访问18：替换行010中的26\nDirect-mapped Cache Example\n\n18=10|010为Miss。左右两表对照，右图行010红字Tag从11换10、Data从块26换块18，Valid仍Y。"
+      },
+      {
+        "page": 16,
+        "title": "多字块：先算块号，再算Cache行号",
+        "searchText": "多字块：先算块号，再算Cache行号\nMultiword Cache Block\nQ: Is it beneficial to increase the block size?\n•\nBlock address = [1200/16] = 75\n•\nBlock number = 75 modulo 64 = 11\n\n题目64块、16 bytes/块、byte address1200；公式1200/16=75，75 mod64=11；地址条为22位Tag、6位Index、4位Offset。"
+      },
+      {
+        "page": 17,
+        "title": "块大小的权衡：局部性、冲突与搬运时间",
+        "searchText": "块大小的权衡：局部性、冲突与搬运时间\nMultiword Cache Block\nQ: Is it beneficial to increase the block size?\n•\nLarger blocks exploit spatial locality to lower miss rates. \n•\nIf block size is too large relative to cache size, cache performance decreases.\nCompetition of blocks may increase miss rates.\nLonger transfer time will increase miss penalty.\n\n横轴Block size16–256，纵轴Miss rate；4K、16K、64K、256K四条Cache容量曲线。4K在块很大时缺失率回升明显；文字另提更长传输会增加miss penalty。"
+      },
+      {
+        "page": 18,
+        "title": "Cache缺失：等待取块后恢复流水线",
+        "searchText": "Cache缺失：等待取块后恢复流水线\nHandling Cache Misses\n•\nOn cache hit, CPU proceeds normally\n•\nOn cache miss, stall the CPU pipeline\nFreeze the contents of temporary and programmer-visible registers\nWait while fetching the requested block from memory\n•\nInstruction cache miss:\nInstruct the main memory to perform a read\nWait for the memory to respond \nRestart instruction fetch\n•\nData cache miss:\nStall the processor until the memory responds with the data\n\n按命中/缺失写流程：缺失暂停状态更新并等块；下方分Instruction cache miss与Data cache miss。"
+      },
+      {
+        "page": 19,
+        "title": "写命中：Write-through与Write-back",
+        "searchText": "写命中：Write-through与Write-back\nHandling Writes\nQ: What to do on data-write hit?\n•\nIf write the data into only the data cache without changing main memory\nCache and memory would be inconsistent\n•\nWrite-through scheme\nAlways write the data into both the memory and the cache\nSimple but slow down the processor considerably\nUse a write buffer to store the data while it’s waiting to be written to memory\n•\nWrite-back scheme\nOnly update the block in cache, and keep track of whether each block \nis dirty\nWhen a dirty block is replaced, write it back to memory\nImprove performance but complex to implement\n\n按Write-through和Write-back两段列处理流程；前者有Write buffer，后者有Dirty追踪及替换时回写。"
+      },
+      {
+        "page": 20,
+        "title": "写未命中：是否分配Cache块",
+        "searchText": "写未命中：是否分配Cache块\nHandling Writes\nQ: What to do on data-write miss?\n•\nWhether or not bring the data from memory into cache\n•\nWrite allocate strategy\nThe block is fetched from memory and allocated in the cache\nThe appropriate portion of the block is overwritten\n•\nNo write allocate strategy\nUpdate the portion of the block in memory but not put it in the cache\nSometimes programs write entire blocks of data\n\n上方先问是否把数据从内存调入Cache，分别列Write allocate与No write allocate。"
+      },
+      {
+        "page": 21,
+        "title": "AMAT：平均访问时间怎么算",
+        "searchText": "AMAT：平均访问时间怎么算\nCache Performance\nQ: How to evaluate and improve cache performance?\n•\nAMAT: Average Memory Access Time\n•\nAMAT = Time for a hit + Miss rate × Miss penalty\nGoal: To minimize AMAT by reducing miss rate and/or miss penalty.\n\nAMAT公式上方，课件例题1ns一拍、miss penalty20拍、0.05缺失比例、访问1拍，解为2拍；底部提出降低miss rate/penalty。"
+      },
+      {
+        "page": 22,
+        "title": "相联Cache：多个候选位置（待后续课堂）",
+        "searchText": "相联Cache：多个候选位置（待后续课堂）\nfully associative\nA block can be placed in any \nlocation in the cache.\n•\nAllow flexibility\n•\n1 comparator per entry\n•\nIncrease time & hardware cost\nn-way set-associative\nEach set consists of n \nelements. A block maps to a \nunique set and can be placed in \nany element of it. \n•\nCombination (practical)\n•\nn comparators in total \nAssociative Cache\nQ: How to reduce conflict misses?\nA 4-way set-associative \ncache \n\n左框介绍全相联、n-way组相联，右侧画4路组相联的Tag并行比较与4-to-1 MUX。"
+      },
+      {
+        "page": 23,
+        "title": "三种映射方式的放置范围（待后续课堂）",
+        "searchText": "三种映射方式的放置范围（待后续课堂）\nAssociative Cache\nQ: How to reduce conflict misses?\nIn a set-associative cache, the set containing a memory block is given by:\n(Block number) modulo (Number of sets in the cache)\n\n三幅图比较Direct mapped、Set associative、Fully associative；底部组号=块号mod组数。"
+      },
+      {
+        "page": 24,
+        "title": "替换策略：无效行、LRU与随机（待后续课堂）",
+        "searchText": "替换策略：无效行、LRU与随机（待后续课堂）\nAssociative Cache - Replacement Policy\nQ: How to decide which block to replace?\n•\nDirect-mapped cache: No choice\n•\nFully associative cache: All blocks are candidates for replacement\n•\nSet-associative cache: Choose among the entries in the selected set\n•\nPrefer non-valid entry, if there exists one\n•\nLeast Recently Used (LRU) scheme\n            Replace the entry that has been unused for the longest time\n            Must keep track of the order\n            Hard to implement as associativity increases\n•\nAlternative: random replacement\n            Gives approximately the same performance as LRU for high \nassociativity\n\n上框按映射方式列替换候选，下框优先无效行，然后LRU，另有随机替换。"
+      },
+      {
+        "page": 25,
+        "title": "直接映射例题：0、8、0、6、8（待后续课堂）",
+        "searchText": "直接映射例题：0、8、0、6、8（待后续课堂）\nAssociative Cache Example\n•\nDirect mapped cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行直接映射，序列0、8、0、6、8全部Miss；0与8竞争行0，6去行2。"
+      },
+      {
+        "page": 26,
+        "title": "两路组相联与LRU例题（待后续课堂）",
+        "searchText": "两路组相联与LRU例题（待后续课堂）\nAssociative Cache Example\n•\n2-way set-associative cache\n•\nLRU replacement\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n两路组相联、LRU；0、8、6都去组0，序列0、8、0、6、8结果Miss、Miss、Hit、Miss、Miss。"
+      },
+      {
+        "page": 27,
+        "title": "全相联例题与相联度权衡（待后续课堂）",
+        "searchText": "全相联例题与相联度权衡（待后续课堂）\nAssociative Cache Example\nIncreasing the degree of associativity usually decreases the \nmiss rate, but may potentially increase the hit time.\n•\nFully associative cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行全相联相同序列结果Miss、Miss、Hit、Miss、Hit；底部提醒相联度增加通常降miss rate但可能增hit time。"
+      },
+      {
+        "page": 28,
+        "title": "多级Cache：L1、L2、L3（待后续课堂）",
+        "searchText": "多级Cache：L1、L2、L3（待后续课堂）\nMultilevel Caches\nQ: How to reduce the miss penalty?\n•\nMultiple levels of caches, rather than \njust a cache and main memory.\n•\nPrimary cache\n            Attached to CPU\n            Small & fast\n•\nSecond-level cache\n            Normally on the same chip\n            Service misses from primary \ncache\n            Larger & slower\n•\nThird-level cache\n            Often shared between cores\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n左侧解释L1小而快、L2处理L1缺失、L3常跨核共享；右侧Nehalem芯片图含Shared L3 Cache。"
+      },
+      {
+        "page": 29,
+        "title": "多级Cache性能例题（待后续课堂）",
+        "searchText": "多级Cache性能例题（待后续课堂）\nMultilevel Caches Example\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n例题4GHz所以0.25ns一拍；主存100ns为400拍，L2的5ns为20拍；课件算单级CPI9、双级CPI3.4。"
+      },
+      {
+        "page": 30,
+        "title": "本讲框架：层次、映射与性能",
+        "searchText": "本讲框架：层次、映射与性能\n01\nMemory Hierarchy Problem\n02\nCache Basics\n03\nCache Design & Performance\n04\nAssociative Cache\n05\nMultilevel Cache\nSummary\n\n五行总结Memory Hierarchy Problem、Cache Basics、Cache Design & Performance、Associative Cache、Multilevel Cache。"
       }
     ]
   },
