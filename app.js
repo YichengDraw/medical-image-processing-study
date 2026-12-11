@@ -297,6 +297,44 @@ function preloadAdjacent(pdf,pageNum,totalPages){
   pdf.getPage(next).catch(()=>{});
  }
 }
+/* Live scrubbing: never cancel an in-flight frame; always render the latest wanted page next. */
+const scrubState={busy:false,want:0,done:0};
+function scrubTo(v){
+ v=clamp(v,1,S.deck.pages);
+ if(v===S.page&&scrubState.done===v)return;
+ S.page=v;
+ S.annotations?.setPage({course:courseId,deck:S.deck.id,page:v});
+ indexUpdate(true);headUpdate();notes();
+ scrubState.want=v;scrubRender();
+}
+async function scrubRender(){
+ if(scrubState.busy)return;
+ scrubState.busy=true;
+ try{
+  while(S.scrubbing&&scrubState.want&&scrubState.want!==scrubState.done){
+   const v=scrubState.want;
+   const pdf=await loadPDF(S.deck);
+   const page=await pdf.getPage(v);
+   if(!S.scrubbing)break;
+   const stage=$("#slide-stage"),canvas=$("#pdf-canvas"),cs=getComputedStyle(stage);
+   const w=Math.max(160,stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2);
+   const h=Math.max(160,stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2);
+   const base=page.getViewport({scale:1});
+   const factor=(S.fit==="width"?w/base.width:Math.min(w/base.width,h/base.height))*S.zoom;
+   const viewport=page.getViewport({scale:factor});
+   const off=document.createElement("canvas");
+   off.width=Math.round(viewport.width);off.height=Math.round(viewport.height);
+   await page.render({canvasContext:off.getContext("2d",{alpha:false}),viewport,background:"#ffffff"}).promise;
+   if(!S.scrubbing)break;
+   canvas.width=off.width;canvas.height=off.height;
+   canvas.style.width=viewport.width+"px";canvas.style.height=viewport.height+"px";
+   canvas.getContext("2d",{alpha:false}).drawImage(off,0,0);
+   const pe=$("#pdf-page");pe.style.width=viewport.width+"px";pe.style.height=viewport.height+"px";
+   scrubState.done=v;
+  }
+ }catch(e){console.warn("scrub render",e)}
+ finally{scrubState.busy=false}
+}
 async function draw(){
  const generation=++S.seq,canvas=$("#pdf-canvas"),stage=$("#slide-stage"),loading=$("#pdf-loading"),error=$("#pdf-error");
  if(typeof clearTimeout==="function")clearTimeout(S.loadingTimer);
@@ -617,17 +655,27 @@ function bind(){
  const scrub=$("#page-scrubber");
  if(scrub){
   let t=null;
+  const startScrub=()=>{
+   if(S.scrubbing)return;
+   S.scrubbing=true;
+   S.seq++;if(S.task){try{S.task.cancel()}catch{}S.task=null}
+   clearTimeout(S.loadingTimer);$("#pdf-loading")?.classList.add("hidden");
+   S.textLayer?.clear($("#pdf-text-layer"));S.annotations?.beforeSlideRender();
+  };
+  scrub.addEventListener("pointerdown",startScrub);
   scrub.addEventListener("input",()=>{
    const v=Number(scrub.value);
-   updateScrubber(v);showScrubBubble(v);
-   $("#page-input").value=v;
-   clearTimeout(t);t=setTimeout(()=>{if(v!==S.page)navigate(S.deck.id,v,false)},140);
+   startScrub();
+   showScrubBubble(v);
+   if(t)return;
+   t=requestAnimationFrame(()=>{t=null;scrubTo(Number(scrub.value))});
   });
   scrub.addEventListener("change",()=>{
-   clearTimeout(t);
+   if(t){cancelAnimationFrame(t);t=null}
    const v=Number(scrub.value);
    $("#scrub-bubble")?.classList.add("hidden");
-   if(v!==S.page)navigate(S.deck.id,v);else routeWrite(S.deck.id,v);
+   S.scrubbing=false;scrubState.want=0;scrubState.done=0;
+   navigate(S.deck.id,v);
   });
   scrub.addEventListener("pointerup",()=>$("#scrub-bubble")?.classList.add("hidden"));
   scrub.addEventListener("blur",()=>$("#scrub-bubble")?.classList.add("hidden"));
@@ -670,7 +718,7 @@ function bind(){
 }
 (async function init(){
  try{
-  const response=await fetch(course.data+"?v=20261211-minimal-2");if(!response.ok)throw Error("课程索引请求失败："+response.status);
+  const response=await fetch(course.data+"?v=20261211-minimal-3");if(!response.ok)throw Error("课程索引请求失败："+response.status);
   S.data=await response.json();if(S.data.schemaVersion!==2)throw Error("课程数据版本未更新，请刷新页面");
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
   if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();
