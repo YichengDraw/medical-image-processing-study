@@ -23,7 +23,7 @@ function noteSourceScope(d,p){
 }
 const course=courses[courseId];
 const stateKey=courseId+"-state";
-const S={data:null,deck:null,page:1,cache:new Map(),pending:new Map(),task:null,textLayer:null,annotations:null,seq:0,fit:"page",zoom:1,noteFontSize:15,panelWidth:null,libTab:"decks",indexFilter:"all",loadingTimer:null,lastRenderedDeck:null,examHighlightId:null,panel:true,star:new Set(),matches:[],sel:0,libraryCollapsed:false,theme:"light",focusIncludeClass:true,examCategory:"all",modalReturnFocus:null,modalBackground:null};
+const S={data:null,deck:null,page:1,cache:new Map(),pending:new Map(),task:null,textLayer:null,annotations:null,seq:0,fit:"page",zoom:1,noteFontSize:15,panelWidth:null,libTab:"decks",indexFilter:"all",collapsedNodes:new Set(),initializedTrees:new Set(),loadingTimer:null,lastRenderedDeck:null,examHighlightId:null,panel:true,star:new Set(),matches:[],sel:0,libraryCollapsed:false,theme:"light",focusIncludeClass:true,examCategory:"all",modalReturnFocus:null,modalBackground:null};
 let saved={};try{saved=JSON.parse(localStorage.getItem(stateKey)||"{}")||{}}catch{}
 if(Array.isArray(saved.bookmarks))S.star=new Set(saved.bookmarks);
 if(saved.panel!==undefined)S.panel=!!saved.panel;
@@ -96,16 +96,47 @@ function switchCourse(id){
  if(id!=="bmeb316")url.searchParams.set("course",id);else url.searchParams.delete("course");
  url.hash="";location.assign(url.href);
 }
+function makeDeckButton(d){
+ const b=document.createElement("button");b.className="deck-button";b.dataset.deck=d.id;
+ b.innerHTML='<span class="deck-color" style="background:'+esc(d.color)+'"></span><span class="deck-lines"><span class="deck-name">'+esc(d.group+" · "+d.label.replace(/ · .*/,""))+'</span><span class="deck-desc">'+esc(d.cn)+'</span></span><span class="deck-number">'+d.pages+'</span>';
+ b.addEventListener("click",()=>navigate(d.id,1));
+ return b;
+}
 function navInit(){
- const nav=$("#deck-list");nav.innerHTML="";
- S.data.decks.forEach(d=>{
-  const b=document.createElement("button");b.className="deck-button";b.dataset.deck=d.id;
-  b.innerHTML='<span class="deck-color" style="background:'+esc(d.color)+'"></span><span class="deck-lines"><span class="deck-name">'+esc(d.group+" · "+d.label.replace(/ · .*/,""))+'</span><span class="deck-desc">'+esc(d.cn)+'</span></span><span class="deck-number">'+d.pages+'</span>';
-  b.addEventListener("click",()=>navigate(d.id,1));nav.appendChild(b);
- });
+ const nav=$("#deck-list");if(!nav)return;
+ nav.innerHTML="";
+ const groups=S.data.deckGroups;
+ if(Array.isArray(groups)&&groups.length&&typeof document.createElement==="function"){
+  const byId=new Map(S.data.decks.map(d=>[d.id,d]));
+  groups.forEach((g,idx)=>{
+   const wrap=document.createElement("div");wrap.className="deck-group";wrap.dataset.groupIdx=String(idx);
+   const head=document.createElement("button");head.type="button";head.className="deck-group-head";
+   head.innerHTML='<span class="tree-caret" aria-hidden="true">▾</span><span class="deck-group-title">'+esc(g.title)+'</span>';
+   head.setAttribute("aria-expanded","true");
+   head.addEventListener("click",()=>{
+    const collapsed=wrap.classList.toggle("collapsed");
+    head.setAttribute("aria-expanded",String(!collapsed));
+   });
+   const items=document.createElement("div");items.className="deck-group-items";
+   (g.decks||[]).forEach(id=>{const d=byId.get(id);if(d)items.appendChild(makeDeckButton(d))});
+   wrap.appendChild(head);wrap.appendChild(items);nav.appendChild(wrap);
+  });
+ }else{
+  S.data.decks.forEach(d=>nav.appendChild(makeDeckButton(d)));
+ }
  if($("#deck-counter"))$("#deck-counter").textContent=String(S.data.decks.length);
 }
-function navUpdate(){document.querySelectorAll?.(".deck-button")?.forEach(e=>e.classList.toggle("active",e.dataset.deck===S.deck.id))}
+function navUpdate(){
+ document.querySelectorAll?.(".deck-button")?.forEach(e=>e.classList.toggle("active",e.dataset.deck===S.deck.id));
+ document.querySelectorAll?.(".deck-group")?.forEach(g=>{
+  const has=Boolean(g.querySelector?.('.deck-button.active'));
+  g.classList.toggle("has-active",has);
+  if(has&&g.classList.contains("collapsed")){
+   g.classList.remove("collapsed");
+   g.querySelector?.(".deck-group-head")?.setAttribute("aria-expanded","true");
+  }
+ });
+}
 function pageExamEntries(p){
  const ids=p?.examIds||[],all=S.data?.examGuide?.entries||[];
  if(!ids.length||!all.length)return [];
@@ -127,41 +158,162 @@ function updateIndexFilterUI(){
   b.setAttribute?.("aria-pressed",String(active));
  });
 }
-function pageIndex(){
+function collectOutlineKeys(deckId,nodes,prefix="",out=[]){
+ (nodes||[]).forEach((n,i)=>{
+  const k=deckId+":"+(prefix?prefix+".":"")+i;
+  out.push({key:k,node:n});
+  if(n.children?.length)collectOutlineKeys(deckId,n.children,prefix?prefix+"."+i:String(i),out);
+ });
+ return out;
+}
+function initDeckTreeState(deckId,pageNum){
+ const outline=S.data?.outlines?.[deckId];
+ if(!outline||S.initializedTrees.has(deckId))return;
+ S.initializedTrees.add(deckId);
+ collectOutlineKeys(deckId,outline).forEach(({key:k,node})=>{
+  const contains=pageNum>=node.start&&pageNum<=node.end;
+  if(!contains)S.collapsedNodes.add(k);
+  else S.collapsedNodes.delete(k);
+ });
+}
+function updateTreeToggleButton(){
+ const btn=$("#tree-toggle-all");if(!btn||!S.deck)return;
+ const outline=S.data?.outlines?.[S.deck.id];
+ btn.classList?.toggle("hidden",!outline||S.indexFilter!=="all");
+ if(!outline)return;
+ const all=collectOutlineKeys(S.deck.id,outline);
+ const anyExpanded=all.some(({key:k})=>!S.collapsedNodes.has(k));
+ btn.textContent=anyExpanded?"⊟":"⊞";
+ btn.title=anyExpanded?"收起全部，只看整讲大纲框架":"展开全部章节与页面";
+ btn.setAttribute?.("aria-label",anyExpanded?"收起全部章节":"展开全部章节");
+}
+function toggleAllTreeNodes(){
+ if(!S.deck)return;
+ const outline=S.data?.outlines?.[S.deck.id];if(!outline)return;
+ const all=collectOutlineKeys(S.deck.id,outline);
+ const anyExpanded=all.some(({key:k})=>!S.collapsedNodes.has(k));
+ all.forEach(({key:k})=>{if(anyExpanded)S.collapsedNodes.add(k);else S.collapsedNodes.delete(k)});
+ pageIndex(false);
+}
+function makePageRow(p,badge,starred){
+ const b=document.createElement("button");
+ const hasNote=pageHasAudio(S.deck,p);
+ b.className="page-index-entry"+(hasNote?"":" slides-only");
+ b.dataset.page=String(p.page);
+ let badges="";
+ if(badge||starred){
+  badges='<span class="idx-badges">'+(badge?'<span class="idx-dot '+badge+'" title="'+(badge==="explicit"?"明确考点":badge==="quiz"?"Quiz 复盘":"老师强调")+'"></span>':'')+(starred?'<span class="idx-star" title="已收藏">★</span>':'')+'</span>';
+ }
+ b.innerHTML='<span class="idx-num">'+String(p.page).padStart(2,"0")+'</span><span class="idx-title">'+esc(p.title)+'</span>'+badges;
+ b.title="P"+p.page+" · "+p.title+(hasNote?"":"（仅课件）");
+ b.addEventListener("click",()=>navigate(S.deck.id,p.page));
+ return b;
+}
+function rangeRollup(slides,start,end){
+ let best="",hasStar=false;
+ const rank={explicit:0,quiz:1,teacher:2};
+ for(let pg=start;pg<=end;pg++){
+  const p=slides[pg-1];if(!p)continue;
+  const b=pageFocusBadge(p);
+  if(b&&(!best||rank[b]<rank[best]))best=b;
+  if(S.star.has(key(S.deck.id,pg)))hasStar=true;
+ }
+ return {badge:best,hasStar};
+}
+function buildOutlineNode(node,depth,nodeKey,slides,matchedSet,filtering){
+ let matchCount=0;
+ for(let pg=node.start;pg<=node.end;pg++)if(matchedSet.has(pg))matchCount++;
+ if(!matchCount)return null;
+ const wrap=document.createElement("div");
+ const collapsed=!filtering&&S.collapsedNodes.has(nodeKey);
+ wrap.className="tree-node depth-"+depth+(collapsed?" collapsed":"");
+ wrap.dataset.nodeKey=nodeKey;
+ wrap.dataset.start=String(node.start);
+ wrap.dataset.end=String(node.end);
+ const {badge,hasStar}=rangeRollup(slides,node.start,node.end);
+ const rangeLabel=node.start===node.end?String(node.start):node.start+"–"+node.end;
+ const rollup=(badge||hasStar)?'<span class="tree-rollup">'+(badge?'<span class="idx-dot '+badge+'"></span>':'')+(hasStar?'<span class="idx-star">★</span>':'')+'</span>':"";
+ const row=document.createElement("button");
+ row.type="button";row.className="tree-row depth-"+depth;
+ row.setAttribute("aria-expanded",String(!collapsed));
+ row.title=node.title+"（P"+rangeLabel+"）";
+ row.innerHTML='<span class="tree-caret" aria-hidden="true">▾</span><span class="tree-label">'+esc(node.title)+'</span><span class="tree-meta">'+rollup+'<span class="tree-range">'+rangeLabel+'</span></span>';
+ row.addEventListener("click",()=>{
+  const isNowCollapsed=wrap.classList.toggle("collapsed");
+  row.setAttribute("aria-expanded",String(!isNowCollapsed));
+  if(!filtering){
+   if(isNowCollapsed)S.collapsedNodes.add(nodeKey);else S.collapsedNodes.delete(nodeKey);
+   updateTreeToggleButton();
+  }
+ });
+ const box=document.createElement("div");box.className="tree-children";
+ if(node.children?.length){
+  node.children.forEach((child,idx)=>{
+   const childEl=buildOutlineNode(child,depth+1,nodeKey+"."+idx,slides,matchedSet,filtering);
+   if(childEl)box.appendChild(childEl);
+  });
+ }else{
+  for(let pg=node.start;pg<=node.end;pg++){
+   if(!matchedSet.has(pg))continue;
+   const p=slides[pg-1];if(!p)continue;
+   box.appendChild(makePageRow(p,pageFocusBadge(p),S.star.has(key(S.deck.id,pg))));
+  }
+ }
+ wrap.appendChild(row);wrap.appendChild(box);
+ return wrap;
+}
+function pageIndex(autoReveal=true){
  const el=$("#page-index");if(!el||typeof document.createElement!=="function")return;
  el.innerHTML="";
  const slides=S.data.slides[S.deck.id]||[];
- let shown=0;
+ const matchedSet=new Set();
  slides.forEach(p=>{
   const badge=pageFocusBadge(p),starred=S.star.has(key(S.deck.id,p.page));
   if(S.indexFilter==="focus"&&!badge)return;
   if(S.indexFilter==="star"&&!starred)return;
-  shown++;
-  const b=document.createElement("button");
-  const hasNote=pageHasAudio(S.deck,p);
-  b.className="page-index-entry"+(hasNote?"":" slides-only");
-  b.dataset.page=p.page;
-  let badges="";
-  if(badge||starred){
-   badges='<span class="idx-badges">'+(badge?'<span class="idx-dot '+badge+'" title="'+(badge==="explicit"?"明确考点":badge==="quiz"?"Quiz 复盘":"老师强调")+'"></span>':'')+(starred?'<span class="idx-star" title="已收藏">★</span>':'')+'</span>';
-  }
-  b.innerHTML='<span class="idx-num">'+String(p.page).padStart(2,"0")+'</span><span class="idx-title">'+esc(p.title)+'</span>'+badges;
-  b.title="P"+p.page+" · "+p.title+(hasNote?"":"（仅课件）");
-  b.addEventListener("click",()=>navigate(S.deck.id,p.page));
-  el.appendChild(b);
+  matchedSet.add(p.page);
  });
- if(!shown){
+ const outline=S.data?.outlines?.[S.deck.id];
+ const filtering=S.indexFilter!=="all";
+ if(matchedSet.size){
+  if(Array.isArray(outline)&&outline.length){
+   initDeckTreeState(S.deck.id,S.page);
+   outline.forEach((sec,idx)=>{
+    const nodeEl=buildOutlineNode(sec,0,S.deck.id+":"+idx,slides,matchedSet,filtering);
+    if(nodeEl)el.appendChild(nodeEl);
+   });
+  }else{
+   slides.forEach(p=>{
+    if(!matchedSet.has(p.page))return;
+    el.appendChild(makePageRow(p,pageFocusBadge(p),S.star.has(key(S.deck.id,p.page))));
+   });
+  }
+ }else{
   const empty=document.createElement("div");empty.className="page-index-empty";
   empty.textContent=S.indexFilter==="star"?"本讲还没有收藏页面。\n按 S 或点右上角 ☆ 收藏。":"本讲没有标记的考点或老师强调页。";
   el.appendChild(empty);
  }
  updateIndexFilterUI();
- indexUpdate(true);
+ updateTreeToggleButton();
+ indexUpdate(autoReveal,autoReveal);
 }
-function indexUpdate(scroll=false){
- const el=$("#page-index");if(!el||!el.children)return;
- [...el.children].forEach(b=>{if(b.dataset?.page)b.classList.toggle("active",Number(b.dataset.page)===S.page)});
- if(scroll)el.querySelector?.(".active")?.scrollIntoView?.({block:"nearest",behavior:"instant"});
+function indexUpdate(scroll=false,autoReveal=true){
+ const el=$("#page-index");if(!el||!el.querySelectorAll)return;
+ el.querySelectorAll(".tree-node").forEach(node=>{
+  const start=Number(node.dataset.start),end=Number(node.dataset.end);
+  const contains=S.page>=start&&S.page<=end;
+  node.classList.toggle("has-active",contains);
+  if(autoReveal&&contains&&node.classList.contains("collapsed")){
+   node.classList.remove("collapsed");
+   node.querySelector?.(":scope > .tree-row")?.setAttribute("aria-expanded","true");
+   if(node.dataset.nodeKey)S.collapsedNodes.delete(node.dataset.nodeKey);
+  }
+ });
+ el.querySelectorAll(".page-index-entry").forEach(b=>{
+  if(b.dataset?.page)b.classList.toggle("active",Number(b.dataset.page)===S.page);
+ });
+ updateTreeToggleButton();
+ if(scroll)el.querySelector?.(".page-index-entry.active")?.scrollIntoView?.({block:"nearest",behavior:"instant"});
 }
 function nextDeckAfter(id){
  const decks=S.data?.decks||[],idx=decks.findIndex(x=>x.id===id);
@@ -691,6 +843,7 @@ function bind(){
  $("#copy-note")?.addEventListener("click",copyNote);
  document.querySelectorAll?.(".lib-tab")?.forEach(b=>b.addEventListener("click",()=>setLibTab(b.dataset.libTab)));
  document.querySelectorAll?.(".index-filter")?.forEach(b=>b.addEventListener("click",()=>{S.indexFilter=b.dataset.indexFilter||"all";pageIndex()}));
+ $("#tree-toggle-all")?.addEventListener("click",toggleAllTreeNodes);
  $("#search-trigger").addEventListener("click",()=>{openModal("#search-modal");$("#search-box").focus();refreshSearch()});
  $("#search-box").addEventListener("input",refreshSearch);
  $("#search-star-btn")?.addEventListener("click",()=>{
@@ -718,7 +871,7 @@ function bind(){
 }
 (async function init(){
  try{
-  const response=await fetch(course.data+"?v=20261211-minimal-3");if(!response.ok)throw Error("课程索引请求失败："+response.status);
+  const response=await fetch(course.data+"?v=20261211-tree-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
   S.data=await response.json();if(S.data.schemaVersion!==2)throw Error("课程数据版本未更新，请刷新页面");
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
   if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();

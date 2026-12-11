@@ -16,6 +16,7 @@ SITE = ROOT.parent
 sys.path.insert(0, str(SITE))
 from exam_evidence import validate_teacher_evidence
 from note_highlights import validate_key_sentence
+from outline_validation import validate_outline_file
 
 
 def load(name):
@@ -27,11 +28,15 @@ def build():
     provenance = load('sources.json')
     guide = load('exam-guide.json')
     review = load('review-manifest.json')
+    outline = load('outline.json')
+    validate_outline_file(outline, index['decks'], 'AI301')
     data = {
         'title': 'AI301 · Computer System Architecture',
         'schemaVersion': 2,
         'revision': review['revision'],
         'decks': copy.deepcopy(index['decks']),
+        'deckGroups': copy.deepcopy(outline['deckGroups']),
+        'outlines': copy.deepcopy(outline['outlines']),
         'slides': {},
         'assessment': index.get('assessment', {}),
         'sources': provenance['sources'],

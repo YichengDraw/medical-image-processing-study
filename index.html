@@ -18,7 +18,7 @@
       }
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211-minimal-3">
+  <link rel="stylesheet" href="styles.css?v=20261211-tree-1">
   <link rel="stylesheet" href="pdf-text-layer.css?v=20261203-annotations-1">
   <link rel="stylesheet" href="annotations.css?v=20261203-annotations-1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
@@ -27,7 +27,7 @@
   <script defer src="pdf-text-layer.js?v=20261203-annotations-1"></script>
   <script defer src="annotation-store.js?v=20261203-annotations-1"></script>
   <script defer src="annotations.js?v=20261203-annotations-1"></script>
-  <script defer src="app.js?v=20261211-minimal-3"></script>
+  <script defer src="app.js?v=20261211-tree-2"></script>
 </head>
 <body>
   <div id="app">
@@ -48,10 +48,13 @@
       </div>
 
       <div id="pages-pane" class="lib-pane hidden">
-        <div class="index-filters" role="group" aria-label="筛选本讲页面">
-          <button type="button" class="index-filter active" data-index-filter="all" aria-pressed="true">全部</button>
-          <button type="button" class="index-filter" data-index-filter="focus" aria-pressed="false">仅考点</button>
-          <button type="button" class="index-filter" data-index-filter="star" aria-pressed="false">★ 收藏</button>
+        <div class="index-toolbar">
+          <div class="index-filters" role="group" aria-label="筛选本讲页面">
+            <button type="button" class="index-filter active" data-index-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="index-filter" data-index-filter="focus" aria-pressed="false">仅考点</button>
+            <button type="button" class="index-filter" data-index-filter="star" aria-pressed="false">★ 收藏</button>
+          </div>
+          <button id="tree-toggle-all" class="tree-toggle-btn" type="button" aria-label="折叠或展开全部框架" title="收起全部，只看大纲框架">⊟</button>
         </div>
         <div id="page-index" class="page-index"></div>
       </div>

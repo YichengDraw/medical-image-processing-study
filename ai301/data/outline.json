@@ -1,0 +1,681 @@
+{
+  "deckGroups": [
+    {
+      "title": "一、导论与数字逻辑",
+      "decks": [
+        "lec1",
+        "lab1",
+        "lec2",
+        "lab2"
+      ]
+    },
+    {
+      "title": "二、指令集与运算器",
+      "decks": [
+        "lec3",
+        "lec4"
+      ]
+    },
+    {
+      "title": "三、处理器与流水线",
+      "decks": [
+        "lec5",
+        "lec6",
+        "lec6p2",
+        "lec6p3"
+      ]
+    },
+    {
+      "title": "四、存储层次与 Cache",
+      "decks": [
+        "lec7"
+      ]
+    }
+  ],
+  "outlines": {
+    "lec1": [
+      {
+        "end": 5,
+        "start": 1,
+        "title": "1. 计算机演进与系统分类"
+      },
+      {
+        "end": 9,
+        "start": 6,
+        "title": "2. 体系结构八大设计思想"
+      },
+      {
+        "end": 12,
+        "start": 10,
+        "title": "3. 程序之下：软硬件层次"
+      },
+      {
+        "children": [
+          {
+            "end": 14,
+            "start": 13,
+            "title": "五大部件与处理器结构"
+          },
+          {
+            "end": 19,
+            "start": 15,
+            "title": "程序加载与指令执行"
+          }
+        ],
+        "end": 19,
+        "start": 13,
+        "title": "4. 硬件组成与程序执行"
+      },
+      {
+        "end": 23,
+        "start": 20,
+        "title": "5. 芯片工艺、性能与功耗墙"
+      }
+    ],
+    "lab1": [
+      {
+        "children": [
+          {
+            "end": 2,
+            "start": 1,
+            "title": "练习概览与目录"
+          },
+          {
+            "end": 4,
+            "start": 3,
+            "title": "Q1 计算机类型"
+          },
+          {
+            "end": 5,
+            "start": 5,
+            "title": "Q2 高级语言到机器码"
+          }
+        ],
+        "end": 5,
+        "start": 1,
+        "title": "1. 导览与计算机基础"
+      },
+      {
+        "end": 8,
+        "start": 6,
+        "title": "2. 存储容量、带宽与单位"
+      },
+      {
+        "children": [
+          {
+            "end": 9,
+            "start": 9,
+            "title": "CPI 基本概念"
+          },
+          {
+            "end": 11,
+            "start": 10,
+            "title": "Q4 代码序列性能比较"
+          },
+          {
+            "end": 13,
+            "start": 12,
+            "title": "Q5 多处理器性能比较"
+          }
+        ],
+        "end": 13,
+        "start": 9,
+        "title": "3. CPU 性能与 CPI 评估"
+      },
+      {
+        "end": 17,
+        "start": 14,
+        "title": "4. 芯片良率与晶粒成本"
+      },
+      {
+        "end": 19,
+        "start": 18,
+        "title": "5. 并行加速比与效率"
+      }
+    ],
+    "lec2": [
+      {
+        "end": 3,
+        "start": 1,
+        "title": "1. 课程导入与前情回顾"
+      },
+      {
+        "end": 10,
+        "start": 4,
+        "title": "2. 数字信号与进制补码"
+      },
+      {
+        "children": [
+          {
+            "end": 18,
+            "start": 11,
+            "title": "逻辑门与组合电路设计"
+          },
+          {
+            "end": 22,
+            "start": 19,
+            "title": "延迟、扇出与驱动能力"
+          },
+          {
+            "end": 27,
+            "start": 23,
+            "title": "译码器与多路选择器"
+          }
+        ],
+        "end": 27,
+        "start": 11,
+        "title": "3. 组合逻辑与常用组件"
+      },
+      {
+        "children": [
+          {
+            "end": 33,
+            "start": 28,
+            "title": "时序状态与 SR 锁存器"
+          },
+          {
+            "end": 37,
+            "start": 34,
+            "title": "D 锁存器与触发器"
+          },
+          {
+            "end": 41,
+            "start": 38,
+            "title": "并行与移位寄存器"
+          }
+        ],
+        "end": 41,
+        "start": 28,
+        "title": "4. 时序电路与存储元件"
+      }
+    ],
+    "lab2": [
+      {
+        "end": 2,
+        "start": 1,
+        "title": "1. 实验导览与补码加法"
+      },
+      {
+        "children": [
+          {
+            "end": 3,
+            "start": 3,
+            "title": "布尔表达式真值表"
+          },
+          {
+            "end": 5,
+            "start": 4,
+            "title": "逻辑门与NAND实现XOR"
+          },
+          {
+            "end": 6,
+            "start": 6,
+            "title": "4选1MUX构造全加器"
+          }
+        ],
+        "end": 6,
+        "start": 3,
+        "title": "2. 组合逻辑与电路构造"
+      },
+      {
+        "children": [
+          {
+            "end": 7,
+            "start": 7,
+            "title": "SR锁存器延迟波形"
+          },
+          {
+            "end": 8,
+            "start": 8,
+            "title": "4位奇偶校验波形"
+          },
+          {
+            "end": 9,
+            "start": 9,
+            "title": "计数器译码毛刺"
+          }
+        ],
+        "end": 9,
+        "start": 7,
+        "title": "3. 锁存器与波形毛刺分析"
+      },
+      {
+        "children": [
+          {
+            "end": 11,
+            "start": 10,
+            "title": "移位装载与74HC194"
+          },
+          {
+            "end": 12,
+            "start": 12,
+            "title": "异步计数器时序图"
+          }
+        ],
+        "end": 12,
+        "start": 10,
+        "title": "4. 移位寄存器与异步计数器"
+      }
+    ],
+    "lec3": [
+      {
+        "end": 11,
+        "start": 1,
+        "title": "1. ISA 与 MIPS 概览"
+      },
+      {
+        "children": [
+          {
+            "end": 14,
+            "start": 12,
+            "title": "算术指令与寄存器"
+          },
+          {
+            "end": 19,
+            "start": 15,
+            "title": "主存编址、端序与数组"
+          },
+          {
+            "end": 23,
+            "start": 20,
+            "title": "立即数、补码与符号扩展"
+          },
+          {
+            "end": 30,
+            "start": 24,
+            "title": "R/I 格式与机器码编码"
+          }
+        ],
+        "end": 30,
+        "start": 12,
+        "title": "2. 算术访存与指令编码"
+      },
+      {
+        "children": [
+          {
+            "end": 36,
+            "start": 31,
+            "title": "按位逻辑与移位指令"
+          },
+          {
+            "end": 40,
+            "start": 37,
+            "title": "条件分支、循环与基本块"
+          },
+          {
+            "end": 44,
+            "start": 41,
+            "title": "比较指令与边界检查"
+          }
+        ],
+        "end": 44,
+        "start": 31,
+        "title": "3. 逻辑移位与分支控制"
+      },
+      {
+        "children": [
+          {
+            "end": 48,
+            "start": 45,
+            "title": "调用约定与跳转返回"
+          },
+          {
+            "end": 54,
+            "start": 49,
+            "title": "叶子过程与递归实现"
+          },
+          {
+            "end": 56,
+            "start": 55,
+            "title": "过程帧与程序内存布局"
+          }
+        ],
+        "end": 56,
+        "start": 45,
+        "title": "4. 过程调用、栈与内存布局"
+      },
+      {
+        "end": 65,
+        "start": 57,
+        "title": "5. 字符、大常数与寻址方式"
+      },
+      {
+        "end": 67,
+        "start": 66,
+        "title": "6. 编译链接与处理器概览"
+      }
+    ],
+    "lec4": [
+      {
+        "children": [
+          {
+            "end": 4,
+            "start": 1,
+            "title": "ALU 概览与指令编码"
+          },
+          {
+            "end": 6,
+            "start": 5,
+            "title": "1位到32位ALU构建"
+          },
+          {
+            "end": 9,
+            "start": 7,
+            "title": "串行瓶颈与超前进位"
+          }
+        ],
+        "end": 9,
+        "start": 1,
+        "title": "1. ALU 硬件构建与进位加速"
+      },
+      {
+        "end": 13,
+        "start": 10,
+        "title": "2. 整数加减法与溢出处理"
+      },
+      {
+        "end": 19,
+        "start": 14,
+        "title": "3. 整数乘法硬件与指令"
+      },
+      {
+        "end": 25,
+        "start": 20,
+        "title": "4. 整数除法硬件与指令"
+      },
+      {
+        "children": [
+          {
+            "end": 30,
+            "start": 26,
+            "title": "IEEE 754 浮点编码"
+          },
+          {
+            "end": 35,
+            "start": 31,
+            "title": "浮点加乘法硬件实现"
+          },
+          {
+            "end": 37,
+            "start": 36,
+            "title": "MIPS 浮点寄存器与指令"
+          }
+        ],
+        "end": 37,
+        "start": 26,
+        "title": "5. 浮点数编码、运算与指令"
+      }
+    ],
+    "lec5": [
+      {
+        "end": 3,
+        "start": 1,
+        "title": "1. 单周期概述与硬件基础"
+      },
+      {
+        "children": [
+          {
+            "end": 6,
+            "start": 4,
+            "title": "取指与寄存器读取"
+          },
+          {
+            "end": 7,
+            "start": 7,
+            "title": "R型运算通路"
+          },
+          {
+            "end": 9,
+            "start": 8,
+            "title": "lw/sw 访存通路"
+          },
+          {
+            "end": 12,
+            "start": 10,
+            "title": "分支与跳转通路"
+          }
+        ],
+        "end": 12,
+        "start": 4,
+        "title": "2. 分步搭建指令数据通路"
+      },
+      {
+        "end": 18,
+        "start": 13,
+        "title": "3. 合并数据通路与多路选择"
+      },
+      {
+        "children": [
+          {
+            "end": 21,
+            "start": 19,
+            "title": "两级 ALU 控制器"
+          },
+          {
+            "end": 23,
+            "start": 22,
+            "title": "主控制器接入通路"
+          },
+          {
+            "end": 28,
+            "start": 24,
+            "title": "典型指令控制流与总表"
+          },
+          {
+            "end": 30,
+            "start": 29,
+            "title": "加入 Jump 完整通路"
+          }
+        ],
+        "end": 30,
+        "start": 19,
+        "title": "4. 控制单元设计与完整实现"
+      },
+      {
+        "end": 33,
+        "start": 31,
+        "title": "5. 关键路径分析与单周期总结"
+      }
+    ],
+    "lec6": [
+      {
+        "end": 4,
+        "start": 1,
+        "title": "1. 流水线思想与五级阶段"
+      },
+      {
+        "end": 7,
+        "start": 5,
+        "title": "2. 流水线性能与加速比"
+      },
+      {
+        "end": 8,
+        "start": 8,
+        "title": "3. ISA 对流水线的支持"
+      },
+      {
+        "children": [
+          {
+            "end": 9,
+            "start": 9,
+            "title": "三类冒险总览"
+          },
+          {
+            "end": 10,
+            "start": 10,
+            "title": "结构冒险：存储分离"
+          },
+          {
+            "end": 14,
+            "start": 11,
+            "title": "数据冒险：转发与重排"
+          },
+          {
+            "end": 19,
+            "start": 15,
+            "title": "控制冒险：停顿与分支预测"
+          }
+        ],
+        "end": 19,
+        "start": 9,
+        "title": "4. 三类冒险与化解策略"
+      },
+      {
+        "end": 20,
+        "start": 20,
+        "title": "5. 流水线全景总结"
+      }
+    ],
+    "lec6p2": [
+      {
+        "end": 3,
+        "start": 1,
+        "title": "1. 五级通路与流水寄存器"
+      },
+      {
+        "end": 5,
+        "start": 4,
+        "title": "2. 指令时间线与读图视角"
+      },
+      {
+        "children": [
+          {
+            "end": 11,
+            "start": 6,
+            "title": "lw 逐级执行与写回修正"
+          },
+          {
+            "end": 14,
+            "start": 12,
+            "title": "sw 逐级执行（EX–WB）"
+          }
+        ],
+        "end": 14,
+        "start": 6,
+        "title": "3. lw/sw 逐周期数据通路"
+      },
+      {
+        "end": 17,
+        "start": 15,
+        "title": "4. 多周期与单周期流水线图"
+      },
+      {
+        "end": 21,
+        "start": 18,
+        "title": "5. 流水线控制与完整通路"
+      }
+    ],
+    "lec6p3": [
+      {
+        "children": [
+          {
+            "end": 5,
+            "start": 1,
+            "title": "冒险成因与转发机制"
+          },
+          {
+            "end": 8,
+            "start": 6,
+            "title": "转发电路与判断条件"
+          },
+          {
+            "end": 11,
+            "start": 9,
+            "title": "双重冒险与完整通路"
+          }
+        ],
+        "end": 11,
+        "start": 1,
+        "title": "1. 数据冒险与数据转发"
+      },
+      {
+        "children": [
+          {
+            "end": 16,
+            "start": 12,
+            "title": "硬件检测与停顿机制"
+          },
+          {
+            "end": 17,
+            "start": 17,
+            "title": "指令调度减少停顿"
+          }
+        ],
+        "end": 17,
+        "start": 12,
+        "title": "2. Load-use 停顿与调度"
+      },
+      {
+        "end": 22,
+        "start": 18,
+        "title": "3. 控制冒险与提前判分支"
+      },
+      {
+        "end": 25,
+        "start": 23,
+        "title": "4. 动态分支预测（后续预习）"
+      },
+      {
+        "end": 27,
+        "start": 26,
+        "title": "5. 异常与中断处理（后续预习）"
+      }
+    ],
+    "lec7": [
+      {
+        "end": 6,
+        "start": 1,
+        "title": "1. 存储层次与局部性原理"
+      },
+      {
+        "children": [
+          {
+            "end": 9,
+            "start": 7,
+            "title": "映射规则与地址拆分"
+          },
+          {
+            "end": 15,
+            "start": 10,
+            "title": "课堂访存追踪演练"
+          },
+          {
+            "end": 17,
+            "start": 16,
+            "title": "多字块与块大小权衡"
+          }
+        ],
+        "end": 17,
+        "start": 7,
+        "title": "2. 直接映射与块大小设计"
+      },
+      {
+        "end": 21,
+        "start": 18,
+        "title": "3. 缺失、写策略与AMAT性能"
+      },
+      {
+        "children": [
+          {
+            "end": 24,
+            "start": 22,
+            "title": "相联结构与替换策略"
+          },
+          {
+            "end": 27,
+            "start": 25,
+            "title": "三种映射对比与例题"
+          }
+        ],
+        "end": 27,
+        "start": 22,
+        "title": "4. 相联映射与替换（预习）"
+      },
+      {
+        "end": 30,
+        "start": 28,
+        "title": "5. 多级Cache与总结（预习）"
+      }
+    ]
+  }
+}

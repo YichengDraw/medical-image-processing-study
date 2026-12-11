@@ -16,6 +16,7 @@ SITE = ROOT.parent
 sys.path.insert(0, str(SITE))
 from exam_evidence import validate_teacher_evidence
 from note_highlights import validate_key_sentence
+from outline_validation import validate_outline_file
 EXPECTED_PAGES = {'lec1': 43, 'lec2': 44, 'lec3': 36, 'lec4': 30,
                   'lec5': 34, 'lec6': 49, 'lec7': 37, 'lec8': 50,
                   'lec9': 58, 'lec10': 57}
@@ -31,13 +32,16 @@ def load(name):
 
 
 def build():
-    index, provenance, guide, review = map(load, (
-        'slide-index.json', 'sources.json', 'exam-guide.json', 'review-manifest.json'))
+    index, provenance, guide, review, outline = map(load, (
+        'slide-index.json', 'sources.json', 'exam-guide.json', 'review-manifest.json', 'outline.json'))
+    validate_outline_file(outline, index['decks'], 'HUM053')
     data = {
         'title': 'HUM053 · 中国哲学导论',
         'schemaVersion': 2,
         'revision': review['revision'],
         'decks': copy.deepcopy(index['decks']),
+        'deckGroups': copy.deepcopy(outline['deckGroups']),
+        'outlines': copy.deepcopy(outline['outlines']),
         'slides': {},
         'assessment': copy.deepcopy(index.get('assessment', {'exam': 50})),
         'assessmentLabels': copy.deepcopy(index.get('assessmentLabels', {'exam': '随堂考试'})),

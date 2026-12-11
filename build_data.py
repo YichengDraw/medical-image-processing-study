@@ -12,6 +12,7 @@ import hashlib
 import json
 from exam_evidence import validate_teacher_evidence
 from note_highlights import validate_key_sentence
+from outline_validation import validate_outline_file
 
 ROOT = Path(__file__).resolve().parent
 
@@ -25,9 +26,13 @@ def build():
     provenance = load('data/sources.json')
     guide = load('data/exam-guide.json')
     review = load('data/review-manifest.json')
+    outline = load('data/outline.json')
+    validate_outline_file(outline, index['decks'], 'BMEB316')
     data = {
         'title': 'BMEB316 · Medical Image Processing', 'schemaVersion': 2,
         'revision': review['revision'], 'decks': copy.deepcopy(index['decks']),
+        'deckGroups': copy.deepcopy(outline['deckGroups']),
+        'outlines': copy.deepcopy(outline['outlines']),
         'slides': {}, 'assessment': index['assessment'],
         'sources': provenance['sources'], 'recordings': provenance['recordings'],
         'examGuide': guide, 'coverage': review['coverage'],

@@ -75,4 +75,42 @@ assert.equal(vm.runInContext('S.zoom',ctx),2.4,'Zoom clamps safely');
 assert.equal(vm.runInContext('S.noteFontSize',ctx),18.5,'Font size clamps safely');
 assert.equal(nodes.get('#zoom-reset').textContent,'240%');
 assert.equal(document.documentElement.style.vars['--note-font-size'],'18.5px');
-console.log('PASS: UX enhancements (prev focus symmetry, escaped search snippets, on-page exam strips, zoom/font clamping, next-deck link).');
+
+// 3. Verify hierarchical deckGroups & outlines cover every single page across all 3 courses
+let totalOutlinedPages=0,totalOutlinedDecks=0;
+for(const [name,file] of [['bmeb316','data/content.json'],['ai301','ai301/data/content.json'],['hum053','hum053/data/content.json']]){
+  const data=JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
+  assert.ok(Array.isArray(data.deckGroups)&&data.deckGroups.length>=3,name+': deckGroups required');
+  assert.deepEqual(data.deckGroups.flatMap(g=>g.decks),data.decks.map(d=>d.id),name+': deckGroups covers all decks in order');
+  for(const d of data.decks){
+    const sections=data.outlines[d.id];
+    assert.ok(Array.isArray(sections)&&sections.length>=2,name+'/'+d.id+': outline required');
+    const checkRange=(list,start,end)=>{
+      let cur=start;
+      for(const s of list){
+        assert.equal(s.start,cur,name+'/'+d.id+' '+s.title+': contiguous start');
+        assert.ok(s.end>=s.start&&s.end<=end,name+'/'+d.id+' '+s.title+': valid end');
+        if(s.children){assert.ok(s.children.length>=2);checkRange(s.children,s.start,s.end)}
+        cur=s.end+1;
+      }
+      assert.equal(cur-1,end,name+'/'+d.id+': covers up to '+end);
+    };
+    checkRange(sections,1,d.pages);
+    totalOutlinedDecks++;
+    totalOutlinedPages+=d.pages;
+  }
+}
+assert.equal(totalOutlinedDecks,32);
+assert.equal(totalOutlinedPages,1741);
+
+// 4. Verify initDeckTreeState only opens active page branch and toggleAllTreeNodes folds/unfolds all
+ctx.fixture.outlines={lec1:[{title:'1. 导入',start:1,end:1},{title:'2. 重点',start:2,end:2}]};
+vm.runInContext('S.initializedTrees.clear();S.collapsedNodes.clear();initDeckTreeState("lec1",1)',ctx);
+assert.equal(vm.runInContext('S.collapsedNodes.has("lec1:0")',ctx),false,'Active branch starts expanded');
+assert.equal(vm.runInContext('S.collapsedNodes.has("lec1:1")',ctx),true,'Other branches start collapsed for framework overview');
+vm.runInContext('S.deck=fixture.decks[0];toggleAllTreeNodes()',ctx);
+assert.equal(vm.runInContext('S.collapsedNodes.has("lec1:0")&&S.collapsedNodes.has("lec1:1")',ctx),true,'Toggle collapses all when any branch is open');
+vm.runInContext('toggleAllTreeNodes()',ctx);
+assert.equal(vm.runInContext('S.collapsedNodes.size',ctx),0,'Second toggle expands all');
+
+console.log('PASS: UX enhancements (prev focus symmetry, escaped search snippets, on-page exam strips, zoom/font clamping, next-deck link, 32 decks / 1741 pages hierarchical outlines & tree state).');
