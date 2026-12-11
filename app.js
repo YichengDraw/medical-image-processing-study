@@ -179,7 +179,7 @@ function headUpdate(){
  if($("#lecture-progress-bar"))$("#lecture-progress-bar").style.width=(100*S.page/d.pages).toFixed(2)+"%";
  $("#page-input").value=S.page;$("#page-input").max=d.pages;
  $("#page-total").textContent="/ "+d.pages;$("#prev-slide").disabled=S.page<=1;$("#next-slide").disabled=S.page>=d.pages;
- $("#pdf-link").href=d.path;$("#pdf-link").download=d.id+".pdf";
+ $("#pdf-link")&&($("#pdf-link").href=d.path);
  const star=S.star.has(key(d.id,S.page));$("#star-btn").textContent=star?"★":"☆";$("#star-btn").classList.toggle("starred",star);
  const hasAudio=pageHasAudio(d,p);
  $("#toggle-panel").style.display=hasAudio?"":"none";$("#toggle-panel").textContent=S.panel?"隐藏讲解":"显示讲解";
@@ -191,8 +191,34 @@ function headUpdate(){
   ndBtn.classList.toggle("hidden",!nd);
   if(nd){ndBtn.textContent="下一讲 · "+nd.group+" →";ndBtn.title="进入 "+nd.group+" · "+nd.cn}
  }
+ updateScrubber();
  updateFocusButton();
  document.title=p.title+" · "+d.group+" | "+course.code;
+}
+function updateScrubber(previewPage){
+ const r=$("#page-scrubber");if(!r||!S.deck)return;
+ const total=S.deck.pages,v=previewPage||S.page;
+ r.max=String(total);
+ if(!previewPage)r.value=String(S.page);
+ const pct=total>1?((v-1)/(total-1))*100:0;
+ r.style?.setProperty?.("--pct",pct.toFixed(2)+"%");
+}
+function renderScrubTicks(){
+ const el=$("#scrub-ticks");if(!el||!S.deck)return;
+ const total=S.deck.pages,slides=S.data.slides[S.deck.id]||[];
+ el.innerHTML=slides.map(p=>{
+  const b=pageFocusBadge(p);if(!b)return "";
+  const pct=total>1?((p.page-1)/(total-1))*100:0;
+  return '<i class="scrub-tick '+b+'" style="left:'+pct.toFixed(2)+'%"></i>';
+ }).join("");
+}
+function showScrubBubble(v){
+ const bub=$("#scrub-bubble");if(!bub||!S.deck)return;
+ const p=S.data.slides[S.deck.id][v-1];if(!p)return;
+ const total=S.deck.pages,pct=total>1?((v-1)/(total-1))*100:0;
+ bub.textContent="P"+v+" · "+p.title;
+ bub.style.left=pct+"%";
+ bub.classList.remove("hidden");
 }
 function sourceMarkup(ids,external=[]){
  const records=S.data.recordings||{},sources=S.data.sources||{};
@@ -362,7 +388,7 @@ function navigate(id,p,write=true){
  const changed=S.deck?.id!==d.id;S.deck=d;S.page=clamp(Math.round(Number(p)||1),1,d.pages);
  if(changed)S.zoom=1;
  S.annotations?.setPage({course:courseId,deck:d.id,page:S.page});
- if(changed){navUpdate();pageIndex();applyLayoutPrefs()}
+ if(changed){navUpdate();pageIndex();applyLayoutPrefs();renderScrubTicks()}
  indexUpdate(true);headUpdate();notes();draw();
  if(write)routeWrite(id,S.page);
  save();if(typeof window!=="undefined"&&window.innerWidth<750)closeLibrary();
@@ -588,6 +614,24 @@ function bind(){
  $("#page-input").addEventListener("change",e=>navigate(S.deck.id,e.target.value));
  $("#page-input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.currentTarget.blur();navigate(S.deck.id,e.currentTarget.value)}});
  $("#zoom-reset")?.addEventListener("click",()=>setZoom(1));
+ const scrub=$("#page-scrubber");
+ if(scrub){
+  let t=null;
+  scrub.addEventListener("input",()=>{
+   const v=Number(scrub.value);
+   updateScrubber(v);showScrubBubble(v);
+   $("#page-input").value=v;
+   clearTimeout(t);t=setTimeout(()=>{if(v!==S.page)navigate(S.deck.id,v,false)},140);
+  });
+  scrub.addEventListener("change",()=>{
+   clearTimeout(t);
+   const v=Number(scrub.value);
+   $("#scrub-bubble")?.classList.add("hidden");
+   if(v!==S.page)navigate(S.deck.id,v);else routeWrite(S.deck.id,v);
+  });
+  scrub.addEventListener("pointerup",()=>$("#scrub-bubble")?.classList.add("hidden"));
+  scrub.addEventListener("blur",()=>$("#scrub-bubble")?.classList.add("hidden"));
+ }
  $("#slide-stage")?.addEventListener("wheel",e=>{
   if(!e.ctrlKey&&!e.metaKey)return;
   e.preventDefault();setZoom(S.zoom+(e.deltaY<0?0.15:-0.15));
@@ -596,7 +640,7 @@ function bind(){
  $("#font-dec")?.addEventListener("click",()=>adjustFontSize(-1));
  $("#toggle-panel").addEventListener("click",togglePanel);
  $("#star-btn").addEventListener("click",toggleStarCurrent);
- $("#copy-note").addEventListener("click",copyNote);
+ $("#copy-note")?.addEventListener("click",copyNote);
  document.querySelectorAll?.(".lib-tab")?.forEach(b=>b.addEventListener("click",()=>setLibTab(b.dataset.libTab)));
  document.querySelectorAll?.(".index-filter")?.forEach(b=>b.addEventListener("click",()=>{S.indexFilter=b.dataset.indexFilter||"all";pageIndex()}));
  $("#search-trigger").addEventListener("click",()=>{openModal("#search-modal");$("#search-box").focus();refreshSearch()});
@@ -626,7 +670,7 @@ function bind(){
 }
 (async function init(){
  try{
-  const response=await fetch(course.data+"?v=20261211-minimal-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
+  const response=await fetch(course.data+"?v=20261211-minimal-2");if(!response.ok)throw Error("课程索引请求失败："+response.status);
   S.data=await response.json();if(S.data.schemaVersion!==2)throw Error("课程数据版本未更新，请刷新页面");
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
   if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();

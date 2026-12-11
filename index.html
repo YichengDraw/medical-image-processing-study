@@ -18,7 +18,7 @@
       }
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211-minimal-1">
+  <link rel="stylesheet" href="styles.css?v=20261211-minimal-2">
   <link rel="stylesheet" href="pdf-text-layer.css?v=20261203-annotations-1">
   <link rel="stylesheet" href="annotations.css?v=20261203-annotations-1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
@@ -27,13 +27,12 @@
   <script defer src="pdf-text-layer.js?v=20261203-annotations-1"></script>
   <script defer src="annotation-store.js?v=20261203-annotations-1"></script>
   <script defer src="annotations.js?v=20261203-annotations-1"></script>
-  <script defer src="app.js?v=20261211-minimal-1"></script>
+  <script defer src="app.js?v=20261211-minimal-2"></script>
 </head>
 <body>
   <div id="app">
     <aside id="library" class="library" aria-label="课程目录">
       <div class="library-head">
-        <div class="brand-icon"><span class="brand-grid"><i></i><i></i><i></i><i></i></span></div>
         <div class="brand-text"><span id="brand-code" class="eyebrow">SUSTech · BMEB316</span><strong id="brand-name">医学图像处理</strong></div>
         <button id="library-collapse" class="icon-btn desktop-only" aria-label="收起左侧目录" title="收起目录（]）">‹</button>
         <button id="library-close" class="icon-btn mobile-only" aria-label="收起目录">✕</button>
@@ -64,21 +63,18 @@
           <button id="menu-trigger" class="icon-btn library-trigger" aria-label="收起左侧目录" aria-expanded="true" title="收起/展开目录（]）">☰</button>
           <select id="course-select" class="course-select" aria-label="切换课程" title="切换课程"><option value="bmeb316">医学图像处理</option><option value="ai301">计算机体系结构</option><option value="hum053">中国哲学导论</option></select>
           <div class="breadcrumbs">
-            <span class="crumb-sep">/</span>
             <span id="crumb-lecture" class="crumb-current">Lecture 1</span>
-            <span class="crumb-dot">·</span>
             <h1 id="slide-title" class="topbar-title">正在读取课件…</h1>
             <span id="slide-summary" class="coverage-pill hidden"></span>
           </div>
         </div>
         <div class="top-right">
-          <button id="search-trigger" class="top-btn" title="搜索全课程（/）"><span>⌕</span><span class="btn-label">搜索</span></button>
-          <button id="exam-top-trigger" class="top-btn exam-top-trigger" title="查看全部考点与老师强调（E）">考核中心</button>
+          <button id="search-trigger" class="icon-btn" aria-label="搜索" title="搜索全课程（/）">⌕</button>
+          <button id="exam-top-trigger" class="top-btn exam-top-trigger" title="全部考点与老师强调（E）">考点</button>
           <button id="star-btn" class="icon-btn star-btn" aria-label="收藏当前页" title="收藏当前页（S）">☆</button>
           <button id="theme-toggle" class="icon-btn theme-switch" aria-label="切换暗色模式" aria-pressed="false" title="切换暗色模式">☾</button>
           <button id="toggle-panel" class="top-btn" title="显隐右侧讲解（[）">隐藏讲解</button>
         </div>
-        <div class="topbar-progress" aria-hidden="true"><div id="lecture-progress-bar" class="progress-fill"></div></div>
       </header>
 
       <main class="workspace">
@@ -97,36 +93,23 @@
               <div id="pdf-error" class="pdf-error hidden">课件无法载入。请确认网络及 PDF 文件路径。</div>
             </div>
             <div class="slide-controls">
-              <div class="nav-cluster">
-                <button id="prev-slide" class="nav-arrow" aria-label="上一页" title="上一页（←）">‹</button>
-                <div class="page-control"><input id="page-input" type="number" min="1" value="1" aria-label="跳转到第几页" title="输入页码回车跳转（G）"><span id="page-total" class="total-pages">/ —</span></div>
-                <button id="next-slide" class="nav-arrow" aria-label="下一页" title="下一页（→）">›</button>
+              <button id="prev-slide" class="nav-arrow" aria-label="上一页" title="上一页（←）">‹</button>
+              <div id="scrubber" class="scrubber">
+                <div id="scrub-ticks" class="scrub-ticks" aria-hidden="true"></div>
+                <input id="page-scrubber" type="range" min="1" max="1" value="1" step="1" aria-label="拖动定位页面" title="拖动快速定位；橙点 = 考点页">
+                <div id="scrub-bubble" class="scrub-bubble hidden" aria-hidden="true"></div>
               </div>
-              <span class="spacer"></span>
-              <div class="focus-cluster">
-                <button id="prev-focus" class="ctrl-link" title="上个考点（P）">← 上个考点</button>
-                <button id="next-focus" class="ctrl-link primary-link" title="下个考点（N）">下个考点 →</button>
-                <button id="next-deck-btn" class="ctrl-link next-deck-btn hidden" title="继续学习下一讲">下一讲 →</button>
-              </div>
-              <div class="control-split"></div>
-              <div class="util-cluster">
-                <button id="annotations-open" class="ctrl-chip" title="查看与管理批注；划词点 Comment，右键插红字">批注</button>
-                <a id="pdf-link" href="#" target="_blank" rel="noopener" class="ctrl-chip" title="下载原版 PDF">PDF ↗</a>
-              </div>
+              <button id="next-slide" class="nav-arrow" aria-label="下一页" title="下一页（→）">›</button>
+              <div class="page-control"><input id="page-input" type="number" min="1" value="1" aria-label="跳转到第几页" title="输入页码回车跳转（G）"><span id="page-total" class="total-pages">/ —</span></div>
+              <button id="next-focus" class="ctrl-link primary-link" title="下个考点（N；P 返回上个）">下个考点 →</button>
+              <button id="next-deck-btn" class="ctrl-link next-deck-btn hidden" title="继续学习下一讲">下一讲 →</button>
+              <button id="annotations-open" class="ctrl-chip" title="我的批注；划词点 Comment，右键插红字">批注</button>
             </div>
           </section>
 
           <div id="split-resizer" class="split-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整右侧讲解栏宽度" title="拖动调宽 · 双击恢复默认"></div>
 
           <aside id="companion-panel" class="companion-panel" aria-label="逐页讲解侧栏">
-            <div class="companion-bar">
-              <span id="companion-loc" class="companion-loc">Lecture 1 · P1</span>
-              <div class="companion-actions">
-                <button id="font-dec" class="tiny-btn" aria-label="缩小字号" title="缩小字号">A−</button>
-                <button id="font-inc" class="tiny-btn" aria-label="放大字号" title="放大字号">A+</button>
-                <button id="copy-note" class="tiny-btn copy-btn" title="复制本页讲解">复制</button>
-              </div>
-            </div>
             <div class="companion-scroll">
               <div id="page-exam-strip" class="page-exam-strip hidden" aria-label="本页重点与考点"></div>
               <div id="guide-container" class="guide-container"></div>
