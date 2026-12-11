@@ -18,16 +18,16 @@
       }
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261124-key-sentence">
+  <link rel="stylesheet" href="styles.css?v=20261211-ux-human-2">
   <link rel="stylesheet" href="pdf-text-layer.css?v=20261203-annotations-1">
   <link rel="stylesheet" href="annotations.css?v=20261203-annotations-1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
   <script defer src="assets/vendor/pdf.min.js"></script>
-  <script defer src="focus-navigation.js?v=20261123"></script>
+  <script defer src="focus-navigation.js?v=20261211-ux-human-1"></script>
   <script defer src="pdf-text-layer.js?v=20261203-annotations-1"></script>
   <script defer src="annotation-store.js?v=20261203-annotations-1"></script>
   <script defer src="annotations.js?v=20261203-annotations-1"></script>
-  <script defer src="app.js?v=20261208-ai301-medical-1"></script>
+  <script defer src="app.js?v=20261211-ux-human-1"></script>
 </head>
 <body>
   <div id="app">
@@ -43,7 +43,15 @@
       <div class="nav-header"><span>课程目录</span><span id="deck-counter" class="nav-count">—</span></div>
       <nav id="deck-list" class="deck-list"></nav>
       <div class="page-index-wrap">
-        <div class="page-index-heading"><span>本讲索引</span><button id="index-collapse" aria-label="折叠本讲索引" class="subtle-btn">−</button></div>
+        <div class="page-index-heading">
+          <span>本讲索引</span>
+          <div class="index-filters" role="group" aria-label="筛选本讲页面">
+            <button type="button" class="index-filter active" data-index-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="index-filter" data-index-filter="focus" aria-pressed="false" title="只看本讲有考点或老师强调的页">考点</button>
+            <button type="button" class="index-filter" data-index-filter="star" aria-pressed="false" title="只看本讲已收藏的页">★</button>
+          </div>
+          <button id="index-collapse" aria-label="折叠本讲索引" class="subtle-btn">−</button>
+        </div>
         <div id="page-index" class="page-index"></div>
       </div>
       <div class="library-bottom">
@@ -61,9 +69,10 @@
         </div>
         <div class="top-right">
           <span id="note-status" class="status-info">—</span>
-          <button id="exam-top-trigger" class="text-action exam-top-trigger" title="查看全部考核口径、Quiz复盘和课堂重点">考核中心</button>
+          <button id="exam-top-trigger" class="text-action exam-top-trigger" title="查看全部考核口径、Quiz复盘和课堂重点（E）">考核中心</button>
+          <button id="shortcuts-btn" class="icon-btn shortcuts-btn" aria-label="查看快捷键" title="键盘快捷键（?）">?</button>
           <button id="theme-toggle" class="icon-btn theme-switch" aria-label="切换暗色模式" aria-pressed="false" title="切换暗色模式">☾</button>
-          <button id="star-btn" class="icon-btn star-btn" aria-label="收藏当前页" title="收藏当前页">☆</button>
+          <button id="star-btn" class="icon-btn star-btn" aria-label="收藏当前页" title="收藏当前页（S）">☆</button>
           <button id="toggle-panel" class="text-action" title="切换侧栏快捷键 [">隐藏讲解</button>
           <div class="avatar" aria-label="Study Mode">S</div>
         </div>
@@ -83,11 +92,17 @@
             <div class="slides-topline">
               <span class="section-cap"><span class="cap-indicator"></span> ORIGINAL SLIDES</span>
               <div class="viewer-actions">
+                <div class="zoom-group" role="group" aria-label="缩放课件">
+                  <button id="zoom-out" class="mini-btn zoom-btn" aria-label="缩小课件" title="缩小（-）">−</button>
+                  <button id="zoom-reset" class="mini-btn zoom-val" aria-label="重置缩放" title="重置为 100%（0）">100%</button>
+                  <button id="zoom-in" class="mini-btn zoom-btn" aria-label="放大课件" title="放大（+）">+</button>
+                </div>
                 <button id="annotations-open" class="mini-btn" title="查看、编辑和备份批注；选中文字后点击 Comment">批注</button>
-                <button id="fit-mode" class="mini-btn" title="自适应屏幕或宽度">适应页面</button>
+                <button id="fit-mode" class="mini-btn" title="自适应屏幕或宽度（F）">适应页面</button>
                 <a id="pdf-link" href="#" target="_blank" rel="noopener" class="mini-btn" title="下载原版 PDF">原始 PDF ↗</a>
               </div>
             </div>
+            <div id="slide-exam-strip" class="page-exam-strip slide-exam-strip hidden" aria-label="本页考点提示"></div>
             <div id="slide-stage" class="slide-stage" tabindex="0">
               <div id="pdf-loading" class="pdf-loading"><div class="spinner"></div><span>正在渲染课件…</span></div>
               <div id="pdf-page" aria-busy="true">
@@ -99,23 +114,37 @@
               <div id="pdf-error" class="pdf-error hidden">课件无法载入。请确认网络及 PDF 文件路径。</div>
             </div>
             <div class="slide-controls">
-              <button id="prev-slide" class="nav-arrow" aria-label="上一页">‹</button>
-              <div class="page-control"><span class="page-label">PAGE</span><input id="page-input" type="number" min="1" value="1" aria-label="跳转到第几页"><span id="page-total" class="total-pages">/ —</span></div>
-              <button id="next-slide" class="nav-arrow" aria-label="下一页">›</button>
+              <button id="prev-slide" class="nav-arrow" aria-label="上一页" title="上一页（← / K）">‹</button>
+              <div class="page-control"><span class="page-label">PAGE</span><input id="page-input" type="number" min="1" value="1" aria-label="跳转到第几页" title="输入页码回车跳转（G）"><span id="page-total" class="total-pages">/ —</span></div>
+              <button id="next-slide" class="nav-arrow" aria-label="下一页" title="下一页（→ / J）">›</button>
               <div class="control-split"></div>
               <span class="shortcut-hint"><kbd>←</kbd><kbd>→</kbd> 翻页</span>
               <span class="spacer"></span>
               <button id="first-slide" class="secondary-link" title="回到本讲首页">首页</button>
-              <button id="next-focus" class="secondary-link" title="从当前页向后查找考核/课堂重点，不回绕">下个考点 ↗</button>
+              <button id="prev-focus" class="secondary-link focus-nav-btn" title="从当前页向前查找上一个考核/课堂重点（P）">← 上个考点</button>
+              <button id="next-focus" class="secondary-link focus-nav-btn" title="从当前页向后查找考核/课堂重点，不回绕（N）">下个考点 ↗</button>
+              <button id="next-deck-btn" class="secondary-link next-deck-btn hidden" title="继续学习下一讲">下一讲 →</button>
             </div>
           </section>
 
+          <div id="split-resizer" class="split-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整右侧讲解栏宽度" title="拖动调整讲解栏宽度 · 双击恢复默认"></div>
+
           <aside id="companion-panel" class="companion-panel" aria-label="逐页讲解侧栏">
-            <div class="companion-top"><span class="section-cap"><span class="cap-indicator cyan"></span> STUDY COMPANION</span><span id="source-badge" class="source-badge">课件解读</span></div>
+            <div class="companion-top">
+              <span class="section-cap"><span class="cap-indicator cyan"></span> STUDY COMPANION</span>
+              <div class="companion-tools">
+                <div class="font-size-group" role="group" aria-label="调节讲解字号">
+                  <button id="font-dec" class="mini-btn font-btn" aria-label="缩小讲解字号" title="缩小讲解字号">A−</button>
+                  <button id="font-inc" class="mini-btn font-btn" aria-label="放大讲解字号" title="放大讲解字号">A+</button>
+                </div>
+                <span id="source-badge" class="source-badge">课件解读</span>
+              </div>
+            </div>
             <div class="companion-scroll">
+              <div id="page-exam-strip" class="page-exam-strip hidden" aria-label="本页重点与考点"></div>
               <div id="guide-container" class="guide-container"></div>
             </div>
-            <div class="companion-footer"><span>按当前页图示讲解 · 录音出处收在文末</span><button id="copy-note" class="small-copy">复制讲解</button></div>
+            <div class="companion-footer"><span>对照左侧课件看重点 · 录音原话收在文末</span><button id="copy-note" class="small-copy">复制讲解</button></div>
           </aside>
         </div>
         <footer class="app-footer"><span id="course-footer">Medical Image Processing / Yiming Li</span><span>由课程课件与课堂录音转写整理 · 非官方学习网站</span></footer>
@@ -124,7 +153,22 @@
 
     <div id="scrim" class="scrim hidden"></div>
     <div id="search-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="全课程搜索" tabindex="-1">
-      <div class="search-modal"><div class="modal-head"><span>⌕</span><input id="search-box" type="search" autocomplete="off" spellcheck="false" placeholder="搜索 Nyquist、卷积、位深、相位…"><button id="search-close" class="icon-btn" aria-label="关闭搜索">ESC</button></div><div id="search-results" class="search-results"></div><div id="search-footer" class="modal-footer">可搜索课件原文及伴读笔记 · Enter 跳转 · Esc 关闭</div></div>
+      <div class="search-modal"><div class="modal-head"><span>⌕</span><input id="search-box" type="search" autocomplete="off" spellcheck="false" placeholder="搜索 Nyquist、卷积、位深、相位…"><button id="search-star-btn" class="mini-btn search-star-btn" type="button" title="查看所有已收藏页面">★ 收藏</button><button id="search-close" class="icon-btn" aria-label="关闭搜索">ESC</button></div><div id="search-results" class="search-results"></div><div id="search-footer" class="modal-footer">可搜索课件原文及伴读笔记 · Enter 跳转 · Esc 关闭</div></div>
+    </div>
+    <div id="shortcuts-popover" class="shortcuts-popover hidden" role="dialog" aria-label="键盘快捷键速查">
+      <div class="shortcuts-head"><strong>快捷键速查</strong><button id="shortcuts-close" class="icon-btn" type="button" aria-label="关闭快捷键说明">✕</button></div>
+      <div class="shortcuts-grid">
+        <div><kbd>←</kbd> <kbd>→</kbd> / <kbd>K</kbd> <kbd>J</kbd><span>上一页 / 下一页</span></div>
+        <div><kbd>P</kbd> / <kbd>N</kbd><span>上个考点 / 下个考点</span></div>
+        <div><kbd>/</kbd><span>全课程搜索</span></div>
+        <div><kbd>E</kbd><span>打开考核中心</span></div>
+        <div><kbd>S</kbd><span>收藏当前页</span></div>
+        <div><kbd>G</kbd><span>输入页码跳转</span></div>
+        <div><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd><span>放大 / 缩小 / 100%</span></div>
+        <div><kbd>F</kbd><span>适应页面 / 宽度</span></div>
+        <div><kbd>[</kbd> / <kbd>]</kbd><span>显隐右侧讲解 / 左侧目录</span></div>
+        <div><kbd>Ctrl</kbd>+<kbd>滚轮</kbd><span>课件区域缩放</span></div>
+      </div>
     </div>
     <div id="exam-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="exam-title" tabindex="-1">
       <div class="exam-modal exam-hub">

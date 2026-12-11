@@ -34,5 +34,16 @@
     if(i<0||!Number.isFinite(p))return null;
     return build(decks,entries,includeClass).find(x=>x.order>i||(x.order===i&&x.page>p))||null;
   }
-  return {build,next};
+  function prev(decks,entries,currentDeck,currentPage,includeClass=true){
+    const i=decks.findIndex(d=>d.id===currentDeck);
+    const p=Number(currentPage);
+    if(i<0||!Number.isFinite(p))return null;
+    const list=build(decks,entries,includeClass);
+    for(let k=list.length-1;k>=0;k--){
+      const x=list[k];
+      if(x.order<i||(x.order===i&&x.page<p))return x;
+    }
+    return null;
+  }
+  return {build,next,prev};
 });
