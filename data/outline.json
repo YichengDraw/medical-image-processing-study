@@ -1038,119 +1038,131 @@
     ],
     "lec9": [
       {
-        "end": 3,
+        "title": "1. 图像分割概述",
         "start": 1,
-        "title": "1. 图像分割概述"
+        "end": 3
       },
       {
-        "children": [
-          {
-            "end": 8,
-            "start": 4,
-            "title": "导数响应与点线检测"
-          },
-          {
-            "end": 14,
-            "start": 9,
-            "title": "边缘模型与噪声影响"
-          },
-          {
-            "end": 22,
-            "start": 15,
-            "title": "梯度算子与边缘提取"
-          }
-        ],
-        "end": 22,
+        "title": "2. 点线与基础边缘检测",
         "start": 4,
-        "title": "2. 点线与基础边缘检测"
+        "end": 22,
+        "children": [
+          {
+            "title": "导数响应与点线检测",
+            "start": 4,
+            "end": 8
+          },
+          {
+            "title": "边缘模型与噪声影响",
+            "start": 9,
+            "end": 14
+          },
+          {
+            "title": "梯度算子与边缘提取",
+            "start": 15,
+            "end": 22
+          }
+        ]
       },
       {
-        "end": 31,
+        "title": "3. LoG 与 DoG 算子",
         "start": 23,
-        "title": "3. LoG与DoG算子"
+        "end": 31
       },
       {
-        "children": [
-          {
-            "end": 40,
-            "start": 32,
-            "title": "最优准则与Canny算法"
-          },
-          {
-            "end": 46,
-            "start": 41,
-            "title": "滞后阈值与算子对比"
-          }
-        ],
-        "end": 46,
+        "title": "4. Canny 边缘检测",
         "start": 32,
-        "title": "4. Canny边缘检测（待讲）"
-      },
-      {
+        "end": 46,
         "children": [
           {
-            "end": 53,
-            "start": 47,
-            "title": "局部与区域边缘连接"
+            "title": "最优准则与非极大值抑制",
+            "start": 32,
+            "end": 39
           },
           {
-            "end": 63,
-            "start": 54,
-            "title": "霍夫变换直线检测"
+            "title": "双阈值滞后连接与对比",
+            "start": 40,
+            "end": 46
           }
-        ],
-        "end": 63,
+        ]
+      },
+      {
+        "title": "5. 边缘连接与霍夫变换",
         "start": 47,
-        "title": "5. 边缘连接与霍夫变换（待讲）"
-      },
-      {
+        "end": 63,
         "children": [
           {
-            "end": 66,
-            "start": 64,
-            "title": "阈值基础与噪声光照"
+            "title": "局部连接与多边形逼近",
+            "start": 47,
+            "end": 53
           },
           {
-            "end": 69,
-            "start": 67,
-            "title": "基本全局阈值"
-          },
-          {
-            "end": 83,
-            "start": 70,
-            "title": "Otsu最优全局阈值"
-          },
-          {
-            "end": 89,
-            "start": 84,
-            "title": "可变阈值分割"
+            "title": "霍夫变换直线检测",
+            "start": 54,
+            "end": 63
           }
-        ],
-        "end": 89,
+        ]
+      },
+      {
+        "title": "6. 阈值分割方法",
         "start": 64,
-        "title": "6. 阈值分割方法（待讲）"
-      },
-      {
+        "end": 89,
         "children": [
           {
-            "end": 93,
-            "start": 90,
-            "title": "区域生长"
+            "title": "阈值基础与噪声光照",
+            "start": 64,
+            "end": 66
           },
           {
-            "end": 98,
-            "start": 94,
-            "title": "区域分裂与合并"
+            "title": "基本全局阈值迭代",
+            "start": 67,
+            "end": 69
           },
           {
-            "end": 121,
-            "start": 99,
-            "title": "形态学分水岭分割"
+            "title": "Otsu 最优与边缘掩膜",
+            "start": 70,
+            "end": 83
+          },
+          {
+            "title": "可变阈值与移动平均",
+            "start": 84,
+            "end": 89
           }
-        ],
-        "end": 121,
+        ]
+      },
+      {
+        "title": "7. 区域生长与分裂合并",
         "start": 90,
-        "title": "7. 区域与分水岭分割（待讲）"
+        "end": 98,
+        "children": [
+          {
+            "title": "区域生长与8连通去背景",
+            "start": 90,
+            "end": 93
+          },
+          {
+            "title": "四叉树分裂与合并",
+            "start": 94,
+            "end": 98
+          }
+        ]
+      },
+      {
+        "title": "8. 分水岭算法与总结（待讲）",
+        "start": 99,
+        "end": 121,
+        "children": [
+          {
+            "title": "形态学分水岭分割",
+            "start": 99,
+            "end": 120
+          },
+          {
+            "title": "本讲知识总结",
+            "start": 121,
+            "end": 121
+          }
+        ]
       }
     ]
   }

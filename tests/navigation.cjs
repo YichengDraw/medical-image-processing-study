@@ -24,11 +24,13 @@ assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',25,true).page,2
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',26,true).page,29);
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',61,true).deck,'lec5');
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',61,true).page,1,'New Quiz scope links to restoration');
-assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',12,false).deck,'lec5');
-assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',12,false).page,1);
-assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec6',15,false).deck,'lec8');
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',12,false).deck,'lec4p2');
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4p2',12,false).page,33,'Highpass H(0,0)=0 Quiz recap appears in lec4p2');
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec6',15,false).deck,'lec6');
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec6',15,false).page,30,'HSI gray pixel Quiz recap appears in lec6');
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec6',83,true).deck,'lec8');
-assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',18,false),null,'Draw-result topic has only one representative');
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',18,false).deck,'lec9','Exam-only advances to Hough transform in lec9');
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',18,false).page,54);
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',142,true).deck,'lec9');
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec9',121,true),null);
 console.log('PASS:',count,'page/scope cases; duplicate, relative-order and end-of-course boundaries.');

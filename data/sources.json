@@ -39,6 +39,11 @@
       "title": "形态学续讲与图像分割课堂录音",
       "file": "export_1796694411063.docx",
       "scope": "00:00–28:04、38:19–01:07:56为形态学续讲（测地腐蚀纠错、重建及灰度形态学）；01:08:10–01:28:15为图像分割基础，讲至LoG／Mexican hat简介。28:04–38:19课间交流不收录。无原始音频，依据自动转写；文件导出日期不等于授课日期，授课日期未由原话证实。"
+    },
+    "recSegProject": {
+      "title": "图像分割续讲、Quiz复盘与汇报安排录音",
+      "file": "图像处理课程分割算法讲授与学生项目汇报.pdf",
+      "scope": "00:41–06:49为Quiz复盘（彩色光源三要素、色度、照明分量、高通零频、同态滤波取对数、HSI灰度点）；06:49–48:55与59:22–01:49:09为图像分割续讲（LoG/DoG、Canny、局部与区域边缘连接、霍夫变换、全局/Otsu/可变阈值、区域生长与分裂合并，分水岭留待下节课）；02:05:44–02:08:55与02:19:21–02:20:19含期末汇报时间与评分标准。课间交流及学生个人汇报内容不收录。无原始音频，依据自动转写。"
     }
   },
   "sources": {
@@ -4774,6 +4779,192 @@
       "end": "01:28:15",
       "excerpt": "我们如果说去啊去看。你看这样子的一个一个一个，就是你可以看，就是这个我们谈了好多人也叫 maximum 啊，就是墨西哥的帽子，像一个一个帽子一样，就是它这里面的话就是中间比较亮，但是它有一个这边的话会有一个小于0，然后有一个就是过零点，这就是整个整个像一个墨西哥墨西哥的一个帽子一样，就是我们去 apply 就是这样子的一个一个算子的话，就是我们就又又对图片又平滑，又可以就是得到它的一个一个增强，或者说去算它的一个一个梯度。就是得到一个叫呃边界增强的一个一个呃结果。就Anyway，就是我们呃先先下课，我们那个下节课我们会会呃去讲这个呃任务交互器的一些一些一些特点，我们先下课。",
       "excerptKind": "对应教师段落的自动转写；术语可能含识别错误，解释以课件及数学定义核对"
+    },
+    "recSegProject@00:41": {
+      "recording": "recSegProject",
+      "start": "00:41",
+      "end": "02:20",
+      "excerpt": "最小平方啊，所以说我们这里面这条选的是 B…What's the basic quantities that are used to describe the quality of the chromatic light source，这个我们选的是 c，radiance、luminance、brightness…what are the characteristics are taken together in chromaticity，这个就是色调和饱和度…which of the following image components characterized by a slow spatial variation，照明分量变化比较慢，反射变化快，所以选 a。"
+    },
+    "recSegProject@02:25": {
+      "recording": "recSegProject",
+      "start": "02:25",
+      "end": "03:12",
+      "excerpt": "an image is filtered using a high pass transfer function with H(0,0)=0，零频分量是0…在傅里叶变换里面，零频分量表示整张图片的均值。设计高通滤波器把零频分量置0的话，最后整张图片就会变得比较暗，average 就会变成0。"
+    },
+    "recSegProject@03:13": {
+      "recording": "recSegProject",
+      "start": "03:13",
+      "end": "04:19",
+      "excerpt": "同态滤波器里面，为什么在频域滤波前取对数？主要就是想让原来相乘的照明分量和物体反射分量变成相加的，这样就可以分别设计参数处理高频和低频，可以同时调整动态范围，也可以增加对比度。"
+    },
+    "recSegProject@04:28": {
+      "recording": "recSegProject",
+      "start": "04:28",
+      "end": "06:49",
+      "excerpt": "RGB 都是 0.4，what is its HSI representation…RGB 是同样的分量，就在灰度轴中间位置，所以 I 等于 0.4，saturation 是 0；一旦 saturation 是 0，hue 色调角就没办法定义…整体上来说这次 Quiz 大家得分还是蛮高的。"
+    },
+    "recSegProject@06:56": {
+      "recording": "recSegProject",
+      "start": "06:56",
+      "end": "09:36",
+      "excerpt": "拉普拉斯算子是二阶导数，对噪声特别敏感，所以先对图像做高斯平滑抑制噪声，再求二阶导数，结合在一起就是 LoG 算子…fundamental idea：Gaussian 模糊图像抑制远小于 σ 尺度的结构，Laplacian 各向同性不需要方向模板。"
+    },
+    "recSegProject@09:37": {
+      "recording": "recSegProject",
+      "start": "09:37",
+      "end": "11:59",
+      "excerpt": "可以去找它的 zero crossing 过零点，比如用 3×3 窗口看相对邻域是否一正一负…如果不取阈值结果会有很多噪声边，取最高响应的前 4% 作为阈值，去掉响应较弱的项，只保留二阶导数变化强烈的真正边界。"
+    },
+    "recSegProject@11:00": {
+      "recording": "recSegProject",
+      "start": "11:00",
+      "end": "13:59",
+      "excerpt": "DoG（Difference of Gaussians）就是用两个不同尺度 σ1 和 σ2 的高斯函数相减来逼近 LoG…σ1/σ2≈1.75 的经验比例更匹配人眼视觉系统的选择性通道；对比 LoG 与 DoG 时按公式选等价 σ 让两者有相同过零点，并在原点归一化到相同幅值。"
+    },
+    "recSegProject@14:00": {
+      "recording": "recSegProject",
+      "start": "14:00",
+      "end": "16:59",
+      "excerpt": "LoG 或 DoG 因为各向同性，会对两个方向的响应做平均，所以在拐角（corner）和 T 型交点（T-junction）响应很弱、位置不准，而且沿边缘方向的分量会引入噪声导致过零点不一定正好落在真实边界上。"
+    },
+    "recSegProject@17:00": {
+      "recording": "recSegProject",
+      "start": "17:00",
+      "end": "19:58",
+      "excerpt": "Canny 定义了最优边缘检测器的三个标准：一是 Good detection，尽量减小假阳性（误把噪声当边）和假阴性（漏检真边）；二是 Good localization，检出的边尽量贴近真实边界；三是 Single response，每条真边只返回单一响应，不要出现多条重影。"
+    },
+    "recSegProject@19:59": {
+      "recording": "recSegProject",
+      "start": "19:59",
+      "end": "23:13",
+      "excerpt": "理论模型是加性高斯白噪声污染的阶跃边缘，Canny 证明高斯一阶导数非常接近信噪比与定位乘积的最优算子（仅差约20%）。推广到二维时因边缘法向未知，用圆对称二维高斯平滑后计算梯度幅值和方向来近似。"
+    },
+    "recSegProject@23:14": {
+      "recording": "recSegProject",
+      "start": "23:14",
+      "end": "24:59",
+      "excerpt": "Canny 检测器四步：一用高斯导数滤波；二求梯度幅值与方向；三做 Non-Maximum Suppression（非极大值抑制），沿法向把粗边界压缩成单像素宽；四用高低双阈值做滞后阈值连接边界。"
+    },
+    "recSegProject@25:00": {
+      "recording": "recSegProject",
+      "start": "25:00",
+      "end": "27:18",
+      "excerpt": "把边界方向离散为四个方向，沿梯度法向把当前像素与前后两个相邻像素比较：只有它比两侧都大才是局部最大值予以保留，否则置 0，这就是非极大值抑制（NMS）。"
+    },
+    "recSegProject@27:19": {
+      "recording": "recSegProject",
+      "start": "27:19",
+      "end": "30:59",
+      "excerpt": "即使做了 NMS，单一阈值很难兼顾：阈值太低满屏零碎噪声，太高边界又断裂。滞后阈值设高阈值 TH 和低阈值 TL（常用 2:1 或 3:1），先得强边缘 gH 与弱边缘 gL（扣除公共像素），高阈值点作为种子，弱边缘点只有和强边缘 8 连通才保留。"
+    },
+    "recSegProject@31:00": {
+      "recording": "recSegProject",
+      "start": "31:00",
+      "end": "35:59",
+      "excerpt": "所有强边缘像素视为有效边缘，中间断裂处靠 8 连通的弱边缘接起来，孤立噪声点则被剔除。对比 LoG 与 Canny，Canny 更好地保留了建筑墙带双边和脑部后界；平时做分割完全可以先拿 MATLAB 的 Canny 当鲁棒基准（baseline）。"
+    },
+    "recSegProject@36:00": {
+      "recording": "recSegProject",
+      "start": "36:00",
+      "end": "39:32",
+      "excerpt": "即使经过滞后阈值，受遮挡、光照不均和噪声影响，检出的边缘仍会断断续续，需要边缘连接：局部（小邻域）、区域（已知区域轮廓）和全局（霍夫变换）。局部算法把邻域内梯度幅值差 ≤ E 且角度差 ≤ A 的点连接起来，但逐像素查全部邻域计算量较大。"
+    },
+    "recSegProject@39:33": {
+      "recording": "recSegProject",
+      "start": "39:33",
+      "end": "43:48",
+      "excerpt": "更快的局部连接算法只算一次梯度幅值和角度，按方向筛选二值化后沿行扫描，把长度不超过 K 的小断口填成 1；要连其他方向可先旋转图像再水平扫描。示例分别做水平和垂直连接，取逻辑或（OR）后再做形态学细化（thinning）。"
+    },
+    "recSegProject@43:50": {
+      "recording": "recSegProject",
+      "start": "43:50",
+      "end": "48:55",
+      "excerpt": "区域边缘连接用多边形逼近（polygon fitting）抓住轮廓主形状，需给定两个起点（如最左和最右点）并按顺序排列边界点，支持开曲线和闭曲线。从 AB 线段出发找垂直距离最远的点 C，若距离超阈值则设为新顶点并拆成 AC、CB 递归细分，直到所有点到线段距离均小于阈值。"
+    },
+    "recSegProject@59:22": {
+      "recording": "recSegProject",
+      "start": "59:22",
+      "end": "01:03:38",
+      "excerpt": "霍夫变换也是一个其实哦，考试我们很经常考的一个概念，然后这个会出现在计算题里面，它主要的核心思想就是把图像边界像素映射到参数空间…两点确定一条直线 y=ax+b，反过来把 (a,b) 当变量，图像上共线的所有点在 (a,b) 参数空间里的直线都会交于同一点 (a',b')，统计交点票数就能找出直线。"
+    },
+    "recSegProject@01:03:39": {
+      "recording": "recSegProject",
+      "start": "01:03:39",
+      "end": "01:07:06",
+      "excerpt": "斜率截距 (a,b) 空间无界，垂直线斜率无穷大，所以改用极坐标方程 x cosθ + y sinθ = ρ，限定 θ 在 [-90°, 90°]，ρ 不超过图像对角线长度 D。图像上每个点在 (ρ,θ) 空间变成一条正弦曲线，两条曲线的交点就代表经过这两点的直线。"
+    },
+    "recSegProject@01:07:07": {
+      "recording": "recSegProject",
+      "start": "01:07:07",
+      "end": "01:14:34",
+      "excerpt": "五点例子里点 1、3、5 的正弦曲线交于 A，点 2、3、4 交于 B，各得 3 票；边缘的 Q、R、S 是 -90° 与 +90° 边界的镜像对称关系，不代表新点。MATLAB 中先 Canny 提取边缘，再用 hough、houghpeaks 取前 5 个最亮峰值，houghlines 画出直线；跑道检测也在 ±90° 附近找峰值连线。"
+    },
+    "recSegProject@01:14:35": {
+      "recording": "recSegProject",
+      "start": "01:14:35",
+      "end": "01:17:03",
+      "excerpt": "霍夫变换需注意参数空间离散网格分辨率：网格太粗，太多不同直线落进同一个格子导致误判偏离；网格太细，稍有偏差的点落进不同格子，噪声下容易漏检直线。这反正也是经常我们就是考试的内容，考试时候我们甚至会给你画一张图，让你判断映射到参数空间大概哪个像素会比较大，对应的 θ 是多少、ρ 是多少。"
+    },
+    "recSegProject@01:17:04": {
+      "recording": "recSegProject",
+      "start": "01:17:04",
+      "end": "01:21:40",
+      "excerpt": "接下来讲阈值分割（Thresholding），直接按灰度值分前景背景或多类；噪声和非均匀光照都会破坏直方图谷底。基本全局阈值法：先选初始 T0，把图分成大于和小于 T 的两类，分别算均值 m1、m2，更新 T=(m1+m2)/2，循环迭代直到收敛，直方图双峰明显时很有效。"
+    },
+    "recSegProject@01:21:40": {
+      "recording": "recSegProject",
+      "start": "01:21:40",
+      "end": "01:25:30",
+      "excerpt": "最优全局阈值介绍大津法（Otsu）。贝叶斯决策需要估计各类的概率密度函数 PDF，分割前很难获得；Otsu 提出只用图像归一化直方图 pi=ni/(MN)，通过最大化类间方差（between-class variance）自动找最优阈值 k*。"
+    },
+    "recSegProject@01:25:31": {
+      "recording": "recSegProject",
+      "start": "01:25:31",
+      "end": "01:31:11",
+      "excerpt": "选定阈值 k 分成 C1([0,k]) 和 C2([k+1,L-1])，计算累积概率 P1(k)、类均值 m1/m2、全局均值 mG 和累积均值 m(k)，类间方差 σB²(k)=[mG·P1(k)-m(k)]² / [P1(k)(1-P1(k))]，遍历所有 k 取使方差最大者。直方图无明显谷底时，Otsu 明显优于基本全局阈值法。"
+    },
+    "recSegProject@01:31:13": {
+      "recording": "recSegProject",
+      "start": "01:31:13",
+      "end": "01:35:44",
+      "excerpt": "噪声大时先平滑可以重新拉出直方图谷底；但当目标极小、背景占绝大多数时，直方图严重不平衡，平滑后 Otsu 也失效。解决办法是先用梯度或拉普拉斯做边缘掩膜，只统计边缘附近的前景与背景像素，直方图变平衡后再用 Otsu 就能抠出小目标。Otsu 也可扩展到多阈值（如双阈值分三类）。"
+    },
+    "recSegProject@01:35:45": {
+      "recording": "recSegProject",
+      "start": "01:35:45",
+      "end": "01:39:39",
+      "excerpt": "光照不均时全局单阈值失效，需用可变阈值：一是图像分块（partitioning）各自做 Otsu；二是利用局部均值和局部标准差（local properties）设判据，能更好分离粘连细胞核；三是沿扫描路径做移动平均（moving averages），特别适合目标相对整图较小且光照不均的文档文字分割。"
+    },
+    "recSegProject@01:39:40": {
+      "recording": "recSegProject",
+      "start": "01:39:40",
+      "end": "01:42:03",
+      "excerpt": "区域生长（Region Growing）从种子点出发按相似性判据向外连通扩展。焊缝裂纹 X 光图示例：先取最高 99.9% 亮像素并腐蚀成单像素种子，再求原图与种子的灰度差图并用 Otsu 找阈值，最后只保留与种子 8 连通的区域，自动剔除不连通的暗背景。"
+    },
+    "recSegProject@01:42:04": {
+      "recording": "recSegProject",
+      "start": "01:42:04",
+      "end": "01:49:09",
+      "excerpt": "区域分裂与合并（Region Splitting and Merging）基于四叉树：不满足判据 Q 的区域就四等分细分，分到不能再分或达到最小块尺寸后，再把满足 Q 的相邻区域合并。天鹅座星云外环例子利用局部方差大于阈值且均值落在区间内定义 Q，比较不同最小块尺寸，16×16 效果最好。后面分水岭算法下节课再讲。"
+    },
+    "recSegProject@01:49:09": {
+      "recording": "recSegProject",
+      "start": "01:48:55",
+      "end": "01:49:10",
+      "excerpt": "对，我们后面还有一个分水岭的算法，这个我们下节课再讲吧，下节课。"
+    },
+    "recSegProject@02:06:03": {
+      "recording": "recSegProject",
+      "start": "02:06:03",
+      "end": "02:08:55",
+      "excerpt": "汇报每人五分钟，五分钟的时候提醒，六分钟肯定要结束。后续还有两次上机课继续做 presentation，最后一次理论课安排第三次 Quiz，剩下时间继续汇报。"
+    },
+    "recSegProject@02:19:21": {
+      "recording": "recSegProject",
+      "start": "02:19:21",
+      "end": "02:20:19",
+      "excerpt": "最后的评分是两部分：同学互评加老师评分，通过助教链接每人给每个项目打分。评分标准大概是：背景介绍占30%，实现情况占40%，整体展示表现占30%，每人五分钟提醒、六分钟结束。"
     }
   }
 }

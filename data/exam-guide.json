@@ -1142,8 +1142,8 @@
     {
       "id": "presentation-time",
       "category": "arrangement",
-      "title": "Final Presentation：每人约5分钟，12月11日、18日开始展示",
-      "body": "11月20日老师重申每人约 5 分钟，计划从 12月11日、18日的上机课开始汇报；若讲不完，最后一周再用理论或上机时间补完。默认按名单/学号从高年级到低年级，想提前汇报可联系助教。录音对最后一周的周次和日期有混说，这里只确认 11日、18日及最后一周补充安排，最终名单与排期以助教通知为准。",
+      "title": "Final Presentation：5分钟提醒/6分钟结束，互评+师评（30/40/30）",
+      "body": "每人汇报约 5 分钟（到 5 分钟提醒，6 分钟强制结束）。最终成绩由同学互评（通过助教打分链接）和老师评分两部分组成，老师口头说明评分权重约为：背景介绍 30%、实现情况 40%、整体展示表现 30%。未完成的汇报顺延到后续两次上机课及最后一次理论课第三次 Quiz 后继续。",
       "anchors": [
         {
           "deck": "lec8",
@@ -1155,7 +1155,9 @@
         "recColorMorph@32:09",
         "recColorMorph@33:28",
         "recColorMorph@35:16",
-        "recColorMorph@36:00"
+        "recColorMorph@36:00",
+        "recSegProject@02:06:03",
+        "recSegProject@02:19:21"
       ],
       "sourceType": "录音+课件"
     },
@@ -3238,30 +3240,354 @@
     {
       "id": "seg-current-coverage",
       "category": "scope",
-      "title": "本次分割讲到P25；P26–121待后续录音补充",
-      "body": "分割从录音 01:08:10 开讲，01:27:22–01:28:15 讲完 P25 的 Mexican hat 核下课，目前进度覆盖 P1–25（课件封面日期不代表实际授课日期）。从 P26 起的 LoG 后续性质，以及后面的 Canny、阈值分割、区域生长和 watershed 等都还没讲到，等后续课程补充；目录里列过不等于已讲完，也不要据此推断不考。",
+      "title": "分割已讲至P98；P99–121分水岭留待下节课",
+      "body": "本次续讲从 LoG/DoG 一路覆盖到 Canny、边缘连接、霍夫变换、全局/Otsu/可变阈值以及区域生长与分裂合并，完整讲完 Lec9 P1–P98。老师结尾明确把形态学分水岭算法（P99–P120 及 P121 总结）留到下节课继续。",
       "anchors": [
         {
           "deck": "lec9",
-          "page": 2
+          "page": 98
         },
         {
           "deck": "lec9",
-          "page": 25
-        },
-        {
-          "deck": "lec9",
-          "page": 26
+          "page": 99
         }
       ],
       "status": "录音覆盖至P25；后续以新录音更新",
       "sourceIds": [
-        "recMorphSeg@01:08:10",
-        "recMorphSeg@01:09:44",
-        "recMorphSeg@01:10:26",
-        "recMorphSeg@01:27:22"
+        "recMorphSeg@01:27:22",
+        "recSegProject@01:49:09"
       ],
       "sourceType": "录音+课件"
+    },
+    {
+      "id": "q-chromatic-quantities",
+      "category": "quiz",
+      "title": "彩色光源三要素（Radiance/Luminance/Brightness）与色度",
+      "body": "Quiz 复盘核对两道彩色基础题：描述彩色光源质量的三个基本物理/感知量是 Radiance（辐射度）、Luminance（光亮度）和 Brightness（主观明度）；色度（Chromaticity）合起来指的是 Hue（色调）和 Saturation（饱和度），不包含亮度 I。",
+      "anchors": [
+        {
+          "deck": "lec6",
+          "page": 8
+        },
+        {
+          "deck": "lec6",
+          "page": 15
+        }
+      ],
+      "status": "课堂 Quiz 复盘",
+      "sourceIds": [
+        "recSegProject@00:41"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "q-illumination-slow",
+      "category": "quiz",
+      "title": "照明分量空间变化缓慢，反射分量变化快",
+      "body": "Quiz 复盘强调：在图像形成模型 f(x,y)=i(x,y)·r(x,y) 中，照明分量（Illumination）通常柔和均匀、空间变化缓慢（对应低频），而物体表面的反射分量（Reflectance）包含边界与纹理细节、变化较快（对应高频）。",
+      "anchors": [
+        {
+          "deck": "lec4p2",
+          "page": 51
+        }
+      ],
+      "status": "课堂 Quiz 复盘",
+      "sourceIds": [
+        "recSegProject@00:41"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "q-highpass-zero-dc",
+      "category": "quiz",
+      "title": "高通滤波器 H(0,0)=0 会让输出图像均值归零",
+      "body": "Quiz 复盘核对：二维傅里叶变换的零频（直流）分量代表整张图的平均灰度。高通滤波器把 H(0,0) 置 0 后，逆变换得到的图像平均灰度会变成 0，整体视觉上明显变暗。",
+      "anchors": [
+        {
+          "deck": "lec4p2",
+          "page": 33
+        },
+        {
+          "deck": "lec4p2",
+          "page": 34
+        }
+      ],
+      "status": "课堂 Quiz 复盘",
+      "sourceIds": [
+        "recSegProject@02:25"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "q-homomorphic-log",
+      "category": "quiz",
+      "title": "同态滤波先取对数：把照明与反射从相乘变相加",
+      "body": "Quiz 复盘核对：同态滤波在做傅里叶变换前先取自然对数，目的是把原本相乘的照明分量与反射分量变成相加，这样就能在频域分别对低频（照明）和高频（反射）设计滤波参数，同时压缩动态范围并增强对比度。",
+      "anchors": [
+        {
+          "deck": "lec4p2",
+          "page": 51
+        },
+        {
+          "deck": "lec4p2",
+          "page": 52
+        }
+      ],
+      "status": "课堂 Quiz 复盘",
+      "sourceIds": [
+        "recSegProject@03:13"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "q-hsi-gray-undefined",
+      "category": "quiz",
+      "title": "HSI 灰度点 RGB=(0.4, 0.4, 0.4)：I=0.4、S=0、H 无定义",
+      "body": "Quiz 复盘重点：当归一化 RGB 三个分量相等（如全为 0.4）时，像素落在无彩色的灰度轴上，因此亮度 I=0.4、饱和度 S=0；一旦 S=0，代表角度的色调 H 失去指向，处于未定义（undefined）状态。",
+      "anchors": [
+        {
+          "deck": "lec6",
+          "page": 30
+        },
+        {
+          "deck": "lec6",
+          "page": 35
+        }
+      ],
+      "status": "课堂 Quiz 复盘",
+      "sourceIds": [
+        "recSegProject@04:28"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-exam-hough-transform",
+      "category": "explicit",
+      "title": "高频考点：霍夫变换参数空间映射与 (θ, ρ) 峰值判断",
+      "body": "老师两次明确指出霍夫变换是考试非常常考的内容，可能出计算题或看图判断参数空间里哪个格子票数最大以及对应的 θ、ρ。重点掌握：极坐标方程 x cosθ + y sinθ = ρ（解决垂直线斜率无穷大问题，θ∈[−90°,90°]、ρ∈[−D,D]），图像点映射为参数空间正弦曲线，共线点曲线交于同一点投票，以及网格分辨率过粗误合并、过细易漏检的权衡。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 54
+        },
+        {
+          "deck": "lec9",
+          "page": 56
+        },
+        {
+          "deck": "lec9",
+          "page": 58
+        },
+        {
+          "deck": "lec9",
+          "page": 63
+        }
+      ],
+      "status": "老师明确说明考试常考",
+      "sourceIds": [
+        "recSegProject@59:22",
+        "recSegProject@01:03:39",
+        "recSegProject@01:07:07",
+        "recSegProject@01:14:35"
+      ],
+      "sourceType": "录音+课件",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "recSegProject@59:22",
+          "quote": "霍夫变换也是一个其实哦，考试我们很经常考的一个概念，然后这个会出现在计算题里面"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "recSegProject@01:14:35",
+          "quote": "这反正也是经常我们就是考试的内容，考试时候我们甚至会给你画一张图，让你判断映射到参数空间大概哪个像素会比较大，对应的 θ 是多少、ρ 是多少。"
+        }
+      ]
+    },
+    {
+      "id": "seg-log-dog-limits",
+      "category": "class",
+      "title": "LoG/DoG 过零点阈值过滤与拐角/T交点失真",
+      "body": "LoG 通过 3×3 窗口找相对邻点异号的过零点，必须配合响应阈值（如最大响应 4%）过滤细碎噪声边；DoG 用双高斯相减逼近 LoG（σ1/σ2≈1.75 贴近人眼视觉通道）。两者共同短板是各向同性平均导致拐角和 T 型交点响应弱、过零点可能偏离真实边缘。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 26
+        },
+        {
+          "deck": "lec9",
+          "page": 28
+        },
+        {
+          "deck": "lec9",
+          "page": 30
+        }
+      ],
+      "status": null,
+      "sourceIds": [
+        "recSegProject@09:37",
+        "recSegProject@11:00",
+        "recSegProject@14:00"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-canny-optimal-hysteresis",
+      "category": "teacher",
+      "title": "老师强调：Canny 三准则、NMS 与高低双阈值滞后连接（推荐基准）",
+      "body": "掌握 Canny 三大最优指标（好检测、准定位、单响应）和四步流程：高斯导数滤波 → 梯度幅值与 4 离散方向 → 非极大值抑制（沿法向只留局部最大，压成单像素细边）→ 双阈值滞后连接（TH:TL 约 2:1–3:1，强边作种子，弱边仅在 8 连通强边时保留）。老师建议做分割任务时可直接先用 Canny 当鲁棒基准。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 32
+        },
+        {
+          "deck": "lec9",
+          "page": 35
+        },
+        {
+          "deck": "lec9",
+          "page": 41
+        },
+        {
+          "deck": "lec9",
+          "page": 46
+        }
+      ],
+      "status": null,
+      "sourceIds": [
+        "recSegProject@17:00",
+        "recSegProject@23:14",
+        "recSegProject@27:19",
+        "recSegProject@31:00"
+      ],
+      "sourceType": "录音+课件",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "recSegProject@31:00",
+          "quote": "平时做分割完全可以先拿 MATLAB 的 Canny 当鲁棒基准（baseline）。"
+        }
+      ]
+    },
+    {
+      "id": "seg-edge-linking-polygon",
+      "category": "class",
+      "title": "局部方向扫描连接与区域多边形递归分裂",
+      "body": "边缘连接分局部、区域和全局三类。局部连接加速版先按梯度幅值与角度筛选，再沿行填补长度不超过 K 的断口（其他方向可旋转后扫描），最后横纵 OR 合并加形态学细化。区域多边形逼近从两起点 AB 出发找垂直距离最远点 C，超阈值就拆成 AC、CB 递归，直到所有边界点贴近多边形。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 47
+        },
+        {
+          "deck": "lec9",
+          "page": 49
+        },
+        {
+          "deck": "lec9",
+          "page": 53
+        }
+      ],
+      "status": null,
+      "sourceIds": [
+        "recSegProject@36:00",
+        "recSegProject@39:33",
+        "recSegProject@43:50"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-otsu-and-edge-mask",
+      "category": "teacher",
+      "title": "Otsu 最大化类间方差与小目标边缘掩膜改进",
+      "body": "Otsu 只依赖归一化直方图，通过最大化类间方差 σB²(k) 自动寻找最优全局阈值，在直方图没有明显谷底时明显优于基本均值迭代法。遇到目标极小、背景压倒性占比导致直方图失衡时，先用梯度或拉普拉斯抠出边缘环掩膜，只统计边缘附近像素让前景背景比例均衡后再跑 Otsu。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 70
+        },
+        {
+          "deck": "lec9",
+          "page": 75
+        },
+        {
+          "deck": "lec9",
+          "page": 79
+        }
+      ],
+      "status": null,
+      "sourceIds": [
+        "recSegProject@01:21:40",
+        "recSegProject@01:25:31",
+        "recSegProject@01:31:13"
+      ],
+      "sourceType": "录音+课件",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "recSegProject@01:31:13",
+          "quote": "先用梯度或拉普拉斯做边缘掩膜，只统计边缘附近的前景与背景像素，直方图变平衡后再用 Otsu 就能抠出小目标。"
+        }
+      ]
+    },
+    {
+      "id": "seg-variable-thresholding",
+      "category": "class",
+      "title": "可变阈值三招：图像分块、局部统计量与移动平均",
+      "body": "光照不均时全局单阈值失效，按场景选三种可变阈值：图像均匀分块各自做 Otsu；利用局部均值和局部标准差设双条件判据（能分离粘连细胞核）；沿行/列/之字形做移动平均递推（特别适合手写或印刷文档这类相对整图很小的目标）。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 84
+        },
+        {
+          "deck": "lec9",
+          "page": 85
+        },
+        {
+          "deck": "lec9",
+          "page": 87
+        }
+      ],
+      "status": null,
+      "sourceIds": [
+        "recSegProject@01:35:45"
+      ],
+      "sourceType": "录音+课件"
+    },
+    {
+      "id": "seg-region-growing-split-merge",
+      "category": "teacher",
+      "title": "区域生长（8连通去背景）与四叉树分裂合并",
+      "body": "区域生长把种子腐蚀成单像素点后，按判据 Q 筛出候选像素并只保留与种子 8 连通的区域（焊缝裂纹示例借此自动去掉不连通的暗背景）。区域分裂合并用四叉树把不满足 Q 的区域递归四等分至最小块下限，再把满足 Q 的相邻块合并（天鹅座星云示例对比 32×32、16×16、8×8，16×16 效果最好）。",
+      "anchors": [
+        {
+          "deck": "lec9",
+          "page": 90
+        },
+        {
+          "deck": "lec9",
+          "page": 95
+        },
+        {
+          "deck": "lec9",
+          "page": 98
+        }
+      ],
+      "status": null,
+      "sourceIds": [
+        "recSegProject@01:39:40",
+        "recSegProject@01:42:04"
+      ],
+      "sourceType": "录音+课件",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "recSegProject@01:42:04",
+          "quote": "不满足判据 Q 的区域就四等分细分，分到不能再分或达到最小块尺寸后，再把满足 Q 的相邻区域合并。"
+        }
+      ]
     }
   ],
   "note": "按课堂原文核验分类：明确考核包括教师明确的考核要求、范围或常考声明，Quiz复盘只保留真实复盘；老师强调与提问逐条附原文证据。一般整理、课件练习、范围和安排独立。已补11月20日彩色处理与形态学录音，旧的未讲范围和安排已按后续证据更新。时间戳来自自动转写；口头日程中的混说单独标明。",
