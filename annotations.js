@@ -228,7 +228,32 @@
       this.toast.setAttribute('role', 'status');
       this.toast.setAttribute('aria-live', 'polite');
       document.body.append(this.toast);
+      this.tip = create('div', 'annotation-tip hidden');
+      this.tip.id = 'annotation-tip';
+      this.tip.setAttribute('role', 'tooltip');
+      this.tip.dataset.annotationUi = '';
+      document.body.append(this.tip);
     }
+
+    commentOf(id) {
+      const record = this.store.all().find(r => r.id === id);
+      return record?.comment?.trim() || '';
+    }
+
+    showTip(target, text) {
+      if (!text || this.isEditing()) return this.hideTip();
+      if (this.tipTarget === target && !this.tip.classList.contains('hidden')) return;
+      this.tipTarget = target;
+      this.tip.textContent = text;
+      this.tip.classList.remove('hidden');
+      const r = target.getBoundingClientRect(), box = this.tip.getBoundingClientRect();
+      const left = cap(r.left + r.width / 2 - box.width / 2, 8, Math.max(8, innerWidth - box.width - 8));
+      const above = r.top - box.height - 8;
+      this.tip.style.left = left + 'px';
+      this.tip.style.top = (above >= 8 ? above : r.bottom + 8) + 'px';
+    }
+
+    hideTip() { this.tipTarget = null; this.tip.classList.add('hidden'); }
 
     outsideDialog(event, dialog) {
       const r = dialog.getBoundingClientRect();
@@ -249,7 +274,25 @@
       document.addEventListener('pointerdown', e => {
         if (!this.menu.contains(e.target)) this.hideMenu();
       });
-      document.addEventListener('scroll', () => { this.selectionBar.classList.add('hidden'); this.hideMenu(); }, true);
+      document.addEventListener('scroll', () => { this.selectionBar.classList.add('hidden'); this.hideMenu(); this.hideTip(); }, true);
+      this.notes.addEventListener('mouseover', e => {
+        const el = e.target.closest('[data-study-highlight],.annotation-dot');
+        if (!el) return this.hideTip();
+        const ids = (el.dataset.annotationIds || el.dataset.annotationId || '').split(' ');
+        this.showTip(el, ids.map(id => this.commentOf(id)).filter(Boolean).join('\n\n'));
+      });
+      this.notes.addEventListener('mouseleave', () => this.hideTip());
+      this.page.addEventListener('mousemove', e => {
+        const dot = e.target.closest('.annotation-dot');
+        if (dot) return this.showTip(dot, this.commentOf(dot.dataset.annotationId));
+        const box = this.page.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+        const hit = [...this.slideRects].reverse().find(([id, rects]) => this.commentOf(id) && rects.some(r => x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height));
+        if (!hit) return this.hideTip();
+        const anchor = this.highlights.querySelector('[data-annotation-id="' + hit[0] + '"]');
+        this.showTip(anchor || this.page, this.commentOf(hit[0]));
+      });
+      this.page.addEventListener('mouseleave', () => this.hideTip());
       window.addEventListener('resize', () => { this.hideSelection(); this.hideMenu(); });
       this.page.addEventListener('contextmenu', e => {
         if (!this.context || this.page.getAttribute('aria-busy') === 'true') return;
@@ -486,7 +529,7 @@
     openEditor(record, options = {}) {
       if (!record) return;
       if (this.library.open) this.library.close();
-      this.hideSelection(); this.hideMenu();
+      this.hideSelection(); this.hideMenu(); this.hideTip();
       this.editing = cloneRecord(record);
       const created = Boolean(options.created);
       const key = options.key || this.ensureKey(record.id);
@@ -595,6 +638,8 @@
 
     renderNotes() {
       if (!this.context) return;
+      this.hideTip();
+      for (const dot of [...this.notes.querySelectorAll('.annotation-dot')]) dot.remove();
       for (const mark of [...this.notes.querySelectorAll('[data-study-highlight]')]) mark.replaceWith(...mark.childNodes);
       this.notes.normalize();
       const index = textIndex(this.notes);
@@ -614,8 +659,9 @@
             mark.dataset.studyHighlight = ''; mark.dataset.annotationIds = records.map(r => r.id).join(' ');
             mark.tabIndex = 0; mark.setAttribute('role', 'button');
             mark.setAttribute('aria-label', '查看批注：' + (records.at(-1).comment || records.at(-1).quote.exact));
-            mark.title = records.map(r => r.comment || '点击添加评语').join('\n');
             fragment.append(mark);
+            const ending = overlaps.find(r => r.record.comment?.trim() && r.range.end === start + b);
+            if (ending) fragment.append(this.makeDot(ending.record, 'inline'));
           }
         }
         node.replaceWith(fragment);
@@ -623,6 +669,7 @@
     }
 
     renderSlide() {
+      this.hideTip();
       this.highlights.replaceChildren(); this.textNotes.replaceChildren(); this.slideRects.clear();
       if (!this.context) return;
       for (const record of this.pageRecords().filter(r => r.surface === 'slide')) {
@@ -635,6 +682,12 @@
             mark.dataset.annotationId = record.id;
             Object.assign(mark.style, { left: rect.x * 100 + '%', top: rect.y * 100 + '%', width: rect.width * 100 + '%', height: rect.height * 100 + '%' });
             this.highlights.append(mark);
+          }
+          const last = rects.reduce((best, r) => !best || r.y > best.y + 0.002 || (Math.abs(r.y - best.y) <= 0.002 && r.x + r.width > best.x + best.width) ? r : best, null);
+          if (last && record.comment?.trim()) {
+            const dot = this.makeDot(record, 'slide');
+            Object.assign(dot.style, { left: (last.x + last.width) * 100 + '%', top: last.y * 100 + '%' });
+            this.textNotes.append(dot);
           }
         } else if (record.type === 'text' && record.text?.trim()) {
           const note = button(record.text, 'slide-text-note');
@@ -649,6 +702,18 @@
           this.bindTextDrag(note, { ...record, x, y });
         }
       }
+    }
+
+    makeDot(record, variant) {
+      const dot = create('button', 'annotation-dot annotation-dot-' + variant);
+      dot.type = 'button';
+      dot.dataset.annotationId = record.id;
+      dot.dataset.annotationUi = '';
+      dot.setAttribute('aria-label', '评语：' + record.comment);
+      dot.addEventListener('click', e => { e.stopPropagation(); this.hideTip(); this.openEditor(this.store.all().find(r => r.id === record.id)); });
+      dot.addEventListener('focus', () => this.showTip(dot, this.commentOf(record.id)));
+      dot.addEventListener('blur', () => this.hideTip());
+      return dot;
     }
 
     bindTextDrag(note, record) {
