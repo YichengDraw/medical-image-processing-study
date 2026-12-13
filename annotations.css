@@ -12,9 +12,14 @@
 .page-explanation mark.study-user-highlight,:root[data-theme="dark"] .page-explanation mark.study-user-highlight{background:#8cff32;color:#102000;font-weight:inherit;padding:.03em 0;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:text}
 .study-user-highlight:hover,.study-user-highlight:focus-visible{outline:1px solid #49a514;outline-offset:2px}
 #guide-container ::selection{background:#8cff3299;color:#102000}
-.annotation-comment{position:fixed;z-index:2000;border:1px solid #4ba31b;border-radius:9px;padding:10px 17px;background:#8cff32;color:#102000;box-shadow:0 5px 24px #0003;font-size:14px;font-weight:750;line-height:1.2}
-.annotation-comment::before{content:"";display:inline-block;width:13px;height:8px;margin-right:8px;transform:skew(-15deg);border-bottom:3px solid #2a530d;background:#baff87}
-.annotation-comment:hover{background:#a5ff60}
+.annotation-selection-bar{position:fixed;z-index:2000;display:inline-flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:0 8px 28px rgba(10,16,28,.24)}
+.annotation-action{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:7px;padding:7px 12px;font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .12s,border-color .12s}
+.annotation-highlight{background:#8cff32;border-color:#4ba31b;color:#102000}
+.annotation-highlight::before{content:"";display:inline-block;width:12px;height:7px;transform:skew(-15deg);border-bottom:2.5px solid #2a530d;background:#c5ff98}
+.annotation-highlight:hover{background:#a5ff60}
+.annotation-comment{background:transparent;color:var(--ink);font-weight:650}
+.annotation-comment:hover{background:var(--hover)}
+.annotation-icon{width:14px;height:14px;flex:none;opacity:.85}
 .annotation-context-menu{position:fixed;z-index:2001;min-width:150px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--paper);box-shadow:0 5px 26px #0003}
 .annotation-context-menu button{display:block;width:100%;padding:12px;border:0;border-radius:6px;background:transparent;color:var(--ink);font-size:14px;text-align:left}
 .annotation-context-menu button:hover,.annotation-context-menu button:focus-visible{background:var(--accent-bg)}
@@ -53,4 +58,4 @@
 #annotations-open{font-size:12px;white-space:nowrap;color:#38701b}
 :root[data-theme="dark"] #annotations-open{color:#a7f376}
 .pdf-loading{z-index:5}
-@media(max-width:750px){.slides-topline{flex-wrap:wrap;gap:10px}.viewer-actions{flex-wrap:wrap}.annotation-dialog{padding:18px}.annotation-library-toolbar{gap:6px}.annotation-library-toolbar select{width:100%;margin:0}.annotation-toast{bottom:12px}.annotation-comment{padding:11px 15px}}
+@media(max-width:750px){.slides-topline{flex-wrap:wrap;gap:10px}.viewer-actions{flex-wrap:wrap}.annotation-dialog{padding:18px}.annotation-library-toolbar{gap:6px}.annotation-library-toolbar select{width:100%;margin:0}.annotation-toast{bottom:12px}.annotation-action{padding:9px 13px}}

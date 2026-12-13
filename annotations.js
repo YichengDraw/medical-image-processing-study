@@ -125,11 +125,23 @@
     }
 
     buildUI() {
-      this.commentButton = button('Comment', 'annotation-comment hidden', () => this.addHighlight());
+      this.selectionBar = create('div', 'annotation-selection-bar hidden');
+      this.selectionBar.id = 'annotation-selection-bar';
+      this.selectionBar.setAttribute('role', 'toolbar');
+      this.selectionBar.setAttribute('aria-label', '划词标注操作');
+      this.selectionBar.addEventListener('pointerdown', e => e.preventDefault());
+
+      this.highlightButton = button('高亮', 'annotation-action annotation-highlight', () => this.addHighlight(false));
+      this.highlightButton.id = 'annotation-highlight';
+      this.highlightButton.title = '直接绿色高亮（不弹窗）';
+
+      this.commentButton = button('', 'annotation-action annotation-comment', () => this.addHighlight(true));
       this.commentButton.id = 'annotation-comment';
-      this.commentButton.title = '绿色高亮，并可添加批注';
-      this.commentButton.addEventListener('pointerdown', e => e.preventDefault());
-      document.body.append(this.commentButton);
+      this.commentButton.title = '绿色高亮并添加评语';
+      this.commentButton.innerHTML = '<svg class="annotation-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.2H6.7L3.3 13.5v-2.8h-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>评语</span>';
+
+      this.selectionBar.append(this.highlightButton, this.commentButton);
+      document.body.append(this.selectionBar);
 
       this.menu = create('div', 'annotation-context-menu hidden');
       this.menu.id = 'annotation-context-menu';
@@ -222,11 +234,14 @@
         this.selectionTimer = setTimeout(() => this.captureSelection(), 80);
       };
       document.addEventListener('selectionchange', scheduleSelection);
-      document.addEventListener('pointerup', scheduleSelection);
+      document.addEventListener('pointerup', e => {
+        if (this.selectionBar.contains(e.target)) return;
+        scheduleSelection();
+      });
       document.addEventListener('pointerdown', e => {
         if (!this.menu.contains(e.target)) this.hideMenu();
       });
-      document.addEventListener('scroll', () => { this.commentButton.classList.add('hidden'); this.hideMenu(); }, true);
+      document.addEventListener('scroll', () => { this.selectionBar.classList.add('hidden'); this.hideMenu(); }, true);
       window.addEventListener('resize', () => { this.hideSelection(); this.hideMenu(); });
       this.page.addEventListener('contextmenu', e => {
         if (!this.context || this.page.getAttribute('aria-busy') === 'true') return;
@@ -298,7 +313,7 @@
     afterSlideRender(state = 'ready') {
       this.page.setAttribute('aria-busy', 'false');
       this.page.dataset.textState = state;
-      this.page.title = state === 'empty' ? '本页没有可提取文字；右键可插入红色文字。' : '选中文字后点击 Comment；右键可插入文字。';
+      this.page.title = state === 'empty' ? '本页没有可提取文字；右键可插入红色文字。' : '选中文字后可点「高亮」或「评语」；右键可插入文字。';
       this.renderSlide();
     }
 
@@ -341,8 +356,9 @@
       const visible = rects.filter(r => r.bottom > 0 && r.top < innerHeight);
       const anchor = visible.at(-1) || range.getBoundingClientRect();
       this.selected = { surface, quote, rects: surface === 'slide' ? normalizedRects(range, this.page) : [], context: { ...this.context } };
-      this.commentButton.classList.remove('hidden');
-      this.placePopup(this.commentButton, anchor.left + Math.min(anchor.width, 120) / 2, anchor.bottom + 8);
+      this.selectionBar.classList.remove('hidden');
+      const barWidth = this.selectionBar.getBoundingClientRect().width;
+      this.placePopup(this.selectionBar, anchor.left + Math.min(anchor.width, 160) / 2 - barWidth / 2, anchor.bottom + 8);
     }
 
     placePopup(element, x, y) {
@@ -351,7 +367,7 @@
       element.style.top = (y + box.height + 8 > innerHeight ? Math.max(8, y - box.height - 30) : Math.max(8, y)) + 'px';
     }
 
-    hideSelection() { this.selected = null; this.commentButton.classList.add('hidden'); }
+    hideSelection() { this.selected = null; this.selectionBar.classList.add('hidden'); }
     hideMenu() { this.menu.classList.add('hidden'); }
 
     newRecord(type, surface) {
@@ -359,16 +375,19 @@
       return { id: crypto.randomUUID(), ...this.context, type, surface, comment: '', createdAt: now, updatedAt: now };
     }
 
-    addHighlight() {
+    addHighlight(openComment = false) {
       const selected = this.selected;
       if (!selected || !samePage(selected.context, this.context)) return;
       const existing = this.pageRecords().find(r => r.type === 'highlight' && r.surface === selected.surface && r.quote?.exact === selected.quote.exact && r.quote?.start === selected.quote.start && r.quote?.end === selected.quote.end);
-      if (existing) { window.getSelection()?.removeAllRanges(); this.openEditor(existing); return; }
-      const record = { ...this.newRecord('highlight', selected.surface), quote: selected.quote, rects: selected.rects };
       this.hideSelection();
       window.getSelection()?.removeAllRanges();
-      this.openEditor(record);
-      this.persist(record, '高亮已保存；批注可留空。');
+      if (existing) {
+        if (openComment) this.openEditor(existing);
+        return;
+      }
+      const record = { ...this.newRecord('highlight', selected.surface), quote: selected.quote, rects: selected.rects };
+      if (openComment) this.openEditor(record);
+      this.persist(record, openComment ? '高亮已保存；评语可留空。' : '高亮已保存。');
       navigator.storage?.persist?.().catch(() => {});
     }
 
@@ -384,10 +403,10 @@
       this.hideSelection(); this.hideMenu();
       this.editing = { ...record };
       const isText = record.type === 'text';
-      this.editorTitle.textContent = isText ? 'PPT 文字' : '高亮与批注';
+      this.editorTitle.textContent = isText ? 'PPT 文字' : '高亮与评语';
       this.quote.classList.toggle('hidden', isText);
       this.quote.textContent = record.quote?.exact || '';
-      this.inputLabel.textContent = isText ? '插入的文字（默认红色）' : '批注（可留空）';
+      this.inputLabel.textContent = isText ? '插入的文字（默认红色）' : '评语（可留空）';
       this.input.placeholder = isText ? '在这页写下你的补充…' : '写下理解、疑问或补充…';
       this.input.value = isText ? record.text || '' : record.comment || '';
       const durable = this.store.status().durable;
@@ -406,9 +425,11 @@
 
     persist(record, message) {
       const version = ++this.saveVersion;
-      this.saveStatus.textContent = '正在保存…';
-      this.saveStatus.classList.remove('error');
       const id = record.id;
+      if (this.editing?.id === id) {
+        this.saveStatus.textContent = '正在保存…';
+        this.saveStatus.classList.remove('error');
+      }
       return this.store.put(record).then(() => {
         if (this.editing?.id === id && this.saveVersion === version) { this.saveStatus.textContent = message; this.saveStatus.classList.remove('error'); }
       }).catch(error => {
@@ -467,7 +488,7 @@
             mark.dataset.studyHighlight = ''; mark.dataset.annotationIds = records.map(r => r.id).join(' ');
             mark.tabIndex = 0; mark.setAttribute('role', 'button');
             mark.setAttribute('aria-label', '查看批注：' + (records.at(-1).comment || records.at(-1).quote.exact));
-            mark.title = records.map(r => r.comment || '点击添加批注').join('\n');
+            mark.title = records.map(r => r.comment || '点击添加评语').join('\n');
             fragment.append(mark);
           }
         }
@@ -540,7 +561,7 @@
     renderLibrary() {
       const records = this.store.all().filter(r => this.scope.value === 'all' || (this.scope.value === 'course' ? r.course === this.context?.course : samePage(r, this.context))).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
       this.list.replaceChildren();
-      if (!records.length) this.list.append(create('p', 'annotation-empty', '还没有标注。选中 PPT 或讲解文字，点击 Comment 即可高亮；PPT 右键可插入红色文字。'));
+      if (!records.length) this.list.append(create('p', 'annotation-empty', '还没有标注。选中 PPT 或讲解文字，点「高亮」直接标绿，点「评语」添加笔记；PPT 右键可插入红色文字。'));
       for (const record of records) {
         const row = create('article', 'annotation-item');
         const metadata = create('div', 'annotation-item-meta', record.course.toUpperCase() + ' · ' + record.deck + ' · P' + record.page + ' · ' + (record.type === 'text' ? 'PPT 文字' : record.surface === 'slide' ? 'PPT 高亮' : '讲解高亮'));
