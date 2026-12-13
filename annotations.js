@@ -2,7 +2,9 @@
 (function (global) {
   'use strict';
   const RED = '#e32636';
+  const MAX_HISTORY = 100;
   const cap = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
+  const cloneRecord = record => record ? JSON.parse(JSON.stringify(record)) : null;
   const samePage = (a, b) => a && b && a.course === b.course && a.deck === b.deck && a.page === b.page;
   const create = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -111,9 +113,15 @@
       this.context = null;
       this.selected = null;
       this.editing = null;
+      this.editorSession = null;
       this.slideRects = new Map();
       this.renderQueued = false;
       this.saveVersion = 0;
+      this.undoStack = [];
+      this.redoStack = [];
+      this.liveIds = new Map();
+      this.keySeq = 0;
+      this.historyQueue = Promise.resolve();
       this.buildUI();
       this.bind();
       this.store.subscribe(event => {
@@ -181,7 +189,7 @@
       this.editor.addEventListener('click', e => {
         if (e.target === this.editor && this.outsideDialog(e, this.editor)) this.closeEditor();
       });
-      this.editor.addEventListener('close', () => { this.editing = null; });
+      this.editor.addEventListener('close', () => { this.editing = null; this.editorSession = null; });
       document.body.append(this.editor);
 
       this.library = create('dialog', 'annotation-dialog annotation-library');
@@ -274,7 +282,19 @@
       });
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') { this.hideMenu(); this.hideSelection(); }
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && this.editor.open) { e.preventDefault(); this.closeEditor(); }
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && this.editor.open) { e.preventDefault(); this.closeEditor(); return; }
+        if ((e.metaKey || e.ctrlKey) && !e.altKey) {
+          const isZ = e.key.toLowerCase() === 'z' || e.code === 'KeyZ';
+          const isCtrlY = !e.metaKey && e.ctrlKey && !e.shiftKey && (e.key.toLowerCase() === 'y' || e.code === 'KeyY');
+          if (!isZ && !isCtrlY) return;
+          const active = document.activeElement;
+          const inInput = /^(INPUT|TEXTAREA|SELECT)$/.test(active?.tagName || '') || active?.isContentEditable;
+          const modalOpen = this.editor.open || !document.querySelector('#search-modal')?.classList.contains('hidden') || !document.querySelector('#exam-modal')?.classList.contains('hidden');
+          if (inInput || modalOpen) return;
+          e.preventDefault();
+          if (isCtrlY || e.shiftKey) this.redo();
+          else this.undo();
+        }
       });
     }
 
@@ -375,6 +395,66 @@
       return { id: crypto.randomUUID(), ...this.context, type, surface, comment: '', createdAt: now, updatedAt: now };
     }
 
+    ensureKey(id) {
+      for (const [key, liveId] of this.liveIds) if (liveId === id) return key;
+      const key = 'h-' + (++this.keySeq);
+      this.liveIds.set(key, id);
+      return key;
+    }
+
+    pushHistory(entry) {
+      this.undoStack.push(entry);
+      if (this.undoStack.length > MAX_HISTORY) this.undoStack.shift();
+      this.redoStack.length = 0;
+    }
+
+    undo() {
+      this.historyQueue = this.historyQueue.then(() => this.stepHistory('undo'));
+      return this.historyQueue;
+    }
+
+    redo() {
+      this.historyQueue = this.historyQueue.then(() => this.stepHistory('redo'));
+      return this.historyQueue;
+    }
+
+    async stepHistory(direction) {
+      const from = direction === 'undo' ? this.undoStack : this.redoStack;
+      const to = direction === 'undo' ? this.redoStack : this.undoStack;
+      const entry = from.pop();
+      if (!entry) return false;
+      const target = direction === 'undo' ? entry.before : entry.after;
+      const fallback = direction === 'undo' ? entry.after : entry.before;
+      const liveId = this.liveIds.get(entry.key);
+      try {
+        if (!target) {
+          if (liveId && this.store.all().some(r => r.id === liveId)) await this.store.remove(liveId);
+          this.liveIds.delete(entry.key);
+        } else {
+          const alive = liveId && this.store.all().some(r => r.id === liveId);
+          const nextId = alive ? liveId : crypto.randomUUID();
+          const payload = cloneRecord(target);
+          delete payload.deletedAt;
+          payload.id = nextId;
+          payload.updatedAt = new Date().toISOString();
+          await this.store.put(payload);
+          this.liveIds.set(entry.key, nextId);
+        }
+        to.push(entry);
+        const ref = target || fallback;
+        if (ref && this.context && ref.course === this.context.course && !samePage(ref, this.context)) {
+          this.options.navigate(ref.deck, ref.page);
+        }
+        this.hideSelection();
+        this.notify((direction === 'undo' ? '已回退：' : '已回进：') + entry.label, false, null, 2200);
+        return true;
+      } catch (error) {
+        from.push(entry);
+        this.notify((direction === 'undo' ? '回退失败：' : '回进失败：') + error.message, true);
+        return false;
+      }
+    }
+
     addHighlight(openComment = false) {
       const selected = this.selected;
       if (!selected || !samePage(selected.context, this.context)) return;
@@ -386,7 +466,12 @@
         return;
       }
       const record = { ...this.newRecord('highlight', selected.surface), quote: selected.quote, rects: selected.rects };
-      if (openComment) this.openEditor(record);
+      const key = this.ensureKey(record.id);
+      if (openComment) {
+        this.openEditor(record, { created: true, key });
+      } else {
+        this.pushHistory({ key, before: null, after: cloneRecord(record), label: '高亮' });
+      }
       this.persist(record, openComment ? '高亮已保存；评语可留空。' : '高亮已保存。');
       navigator.storage?.persist?.().catch(() => {});
     }
@@ -394,14 +479,18 @@
     addText() {
       if (!this.context || !this.insertion) return;
       const record = { ...this.newRecord('text', 'slide'), ...this.insertion, text: '' };
-      this.hideMenu(); this.openEditor(record);
+      this.hideMenu();
+      this.openEditor(record, { created: true, key: this.ensureKey(record.id) });
     }
 
-    openEditor(record) {
+    openEditor(record, options = {}) {
       if (!record) return;
       if (this.library.open) this.library.close();
       this.hideSelection(); this.hideMenu();
-      this.editing = { ...record };
+      this.editing = cloneRecord(record);
+      const created = Boolean(options.created);
+      const key = options.key || this.ensureKey(record.id);
+      this.editorSession = { created, key, before: created ? null : cloneRecord(record), deleted: false };
       const isText = record.type === 'text';
       this.editorTitle.textContent = isText ? 'PPT 文字' : '高亮与评语';
       this.quote.classList.toggle('hidden', isText);
@@ -441,10 +530,37 @@
     closeEditor() {
       if (!this.editor.open) return;
       const record = this.editing;
-      if (record?.type === 'text' && !this.input.value.trim() && this.store.all().some(r => r.id === record.id)) {
-        this.store.remove(record.id).catch(() => this.notify('空文字未能删除，请重试。', true));
+      const session = this.editorSession;
+      const emptyText = record?.type === 'text' && !this.input.value.trim();
+      if (emptyText) {
+        if (this.store.all().some(r => r.id === record.id)) {
+          this.store.remove(record.id).catch(() => this.notify('空文字未能删除，请重试。', true));
+        }
+        if (session && !session.deleted && !session.created && session.before) {
+          this.liveIds.delete(session.key);
+          this.pushHistory({ key: session.key, before: session.before, after: null, label: '删除文字' });
+        }
+      } else if (session && !session.deleted && record) {
+        if (session.created) {
+          this.pushHistory({
+            key: session.key,
+            before: null,
+            after: cloneRecord(record),
+            label: record.type === 'text' ? '插入文字' : (record.comment?.trim() ? '评语' : '高亮'),
+          });
+        } else if (session.before) {
+          const field = record.type === 'text' ? 'text' : 'comment';
+          if ((session.before[field] || '') !== (record[field] || '')) {
+            this.pushHistory({
+              key: session.key,
+              before: session.before,
+              after: cloneRecord(record),
+              label: record.type === 'text' ? '编辑文字' : '编辑评语',
+            });
+          }
+        }
       }
-      this.editor.close(); this.editing = null;
+      this.editor.close(); this.editing = null; this.editorSession = null;
       requestAnimationFrame(() => {
         if (this.editor.open || this.library.open) return;
         const target = [...this.notes.querySelectorAll('[data-study-highlight]')].find(el => el.dataset.annotationIds.split(' ').includes(record?.id))
@@ -456,14 +572,24 @@
 
     async deleteCurrent() {
       if (!this.editing) return;
-      const record = { ...this.editing };
+      const record = cloneRecord(this.editing);
+      const session = this.editorSession;
+      const existed = this.store.all().some(r => r.id === record.id);
       try {
-        if (this.store.all().some(r => r.id === record.id)) await this.store.remove(record.id);
+        if (existed) await this.store.remove(record.id);
+        if (session) session.deleted = true;
+        if (existed) {
+          const key = session?.key || this.ensureKey(record.id);
+          this.liveIds.delete(key);
+          this.pushHistory({
+            key,
+            before: record,
+            after: null,
+            label: record.type === 'text' ? '删除文字' : '删除标注',
+          });
+        }
         this.closeEditor();
-        this.notify('标注已删除。', false, async () => {
-          await this.store.put({ ...record, id: crypto.randomUUID(), updatedAt: new Date().toISOString() });
-          this.notify('已撤销删除。');
-        });
+        if (existed) this.notify('标注已删除。', false, () => this.undo());
       } catch (error) { this.saveStatus.textContent = '删除未保存：' + error.message; this.saveStatus.classList.add('error'); }
     }
 
@@ -546,7 +672,11 @@
       note.addEventListener('pointerup', () => {
         if (!dragging) return;
         ignoreClick = dragging.moved;
-        if (dragging.moved) this.persist({ ...record, x: dragging.nextX, y: dragging.nextY, updatedAt: new Date().toISOString() }, '位置已保存。');
+        if (dragging.moved) {
+          const moved = { ...record, x: dragging.nextX, y: dragging.nextY, updatedAt: new Date().toISOString() };
+          this.pushHistory({ key: this.ensureKey(record.id), before: cloneRecord(record), after: cloneRecord(moved), label: '移动文字' });
+          this.persist(moved, '位置已保存。');
+        }
         dragging = null;
       });
       note.addEventListener('pointercancel', () => { dragging = null; this.renderSlide(); });
@@ -612,12 +742,12 @@
       } catch (error) { this.notify('导入失败：' + error.message, true); }
     }
 
-    notify(message, error = false, undo = null) {
+    notify(message, error = false, undo = null, duration = null) {
       clearTimeout(this.toastTimer);
       this.toast.replaceChildren(create('span', '', message));
       this.toast.classList.toggle('error', error); this.toast.classList.remove('hidden');
       if (undo) this.toast.append(button('撤销', '', () => Promise.resolve(undo()).catch(() => this.notify('撤销失败，请重试。', true))));
-      this.toastTimer = setTimeout(() => this.toast.classList.add('hidden'), error ? 12000 : 6500);
+      this.toastTimer = setTimeout(() => this.toast.classList.add('hidden'), duration ?? (error ? 12000 : 6500));
     }
   }
   global.StudyAnnotations = StudyAnnotations;
