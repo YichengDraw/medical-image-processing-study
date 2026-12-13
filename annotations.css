@@ -59,12 +59,16 @@
 :root[data-theme="dark"] #annotations-open{color:#a7f376}
 .pdf-loading{z-index:5}
 /* Commented highlights: a quiet dot; hover shows the comment instantly. */
-.annotation-dot{display:inline-block;width:7px;height:7px;padding:0;margin:0;border:1.5px solid #fff;border-radius:50%;background:#3d8a14;box-shadow:0 0 0 1px #3d8a1466;cursor:pointer;opacity:.85;transition:transform .12s,opacity .12s}
-.annotation-dot:hover,.annotation-dot:focus-visible{opacity:1;transform:scale(1.35);outline:none}
-.annotation-dot-inline{vertical-align:super;margin-left:2px;width:6px;height:6px;border-width:1px}
-:root[data-theme="dark"] .annotation-dot{border-color:var(--paper);background:#8cff32;box-shadow:0 0 0 1px #8cff3355}
-.annotation-dot-slide{position:absolute;transform:translate(-30%,-55%);pointer-events:auto;z-index:4}
-.annotation-dot-slide:hover,.annotation-dot-slide:focus-visible{transform:translate(-30%,-55%) scale(1.35)}
+.annotation-dot{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;margin:0;border:2px solid #fff;border-radius:50%;background:#3b5bdb;color:#fff;box-shadow:0 2px 8px rgba(30,50,140,.45);cursor:pointer;transition:transform .12s,background .12s}
+.annotation-dot svg{width:11px;height:11px;display:block}
+.annotation-dot:hover,.annotation-dot:focus-visible{background:#2f4bc4;transform:scale(1.15);outline:none}
+.annotation-dot-inline{width:18px;height:18px;margin:0 2px 0 3px;vertical-align:-3px;border-width:1.5px}
+.annotation-dot-inline svg{width:10px;height:10px}
+:root[data-theme="dark"] .annotation-dot{border-color:#121620;background:#5c7cfa;box-shadow:0 2px 10px rgba(92,124,250,.5)}
+.annotation-dot-slide{position:absolute;transform:translate(-25%,-60%);pointer-events:auto;z-index:4}
+.annotation-dot-slide:hover,.annotation-dot-slide:focus-visible{transform:translate(-25%,-60%) scale(1.15)}
+.slide-user-highlight.has-comment{box-shadow:inset 0 -3px 0 #3b5bdb}
+.page-explanation mark.study-user-highlight.has-comment,:root[data-theme="dark"] .page-explanation mark.study-user-highlight.has-comment{box-shadow:inset 0 -2px 0 #3b5bdb}
 .annotation-tip{position:fixed;z-index:2500;max-width:300px;padding:7px 11px;border-radius:8px;background:#1b2130;color:#eef2fb;box-shadow:0 6px 22px #0004;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-theme="dark"] .annotation-tip{background:#eef2fb;color:#172236}
 @media(max-width:750px){.slides-topline{flex-wrap:wrap;gap:10px}.viewer-actions{flex-wrap:wrap}.annotation-dialog{padding:18px}.annotation-library-toolbar{gap:6px}.annotation-library-toolbar select{width:100%;margin:0}.annotation-toast{bottom:12px}.annotation-action{padding:9px 13px}}

@@ -655,7 +655,7 @@
           const records = overlaps.filter(r => r.range.start < start + b && r.range.end > start + a).map(r => r.record);
           if (!records.length) fragment.append(document.createTextNode(node.data.slice(a, b)));
           else {
-            const mark = create('mark', 'study-user-highlight', node.data.slice(a, b));
+            const mark = create('mark', 'study-user-highlight' + (records.some(r => r.comment?.trim()) ? ' has-comment' : ''), node.data.slice(a, b));
             mark.dataset.studyHighlight = ''; mark.dataset.annotationIds = records.map(r => r.id).join(' ');
             mark.tabIndex = 0; mark.setAttribute('role', 'button');
             mark.setAttribute('aria-label', '查看批注：' + (records.at(-1).comment || records.at(-1).quote.exact));
@@ -678,7 +678,7 @@
           const rects = range ? normalizedRects(range, this.page) : record.rects || [];
           this.slideRects.set(record.id, rects);
           for (const rect of rects) {
-            const mark = create('span', 'slide-user-highlight');
+            const mark = create('span', 'slide-user-highlight' + (record.comment?.trim() ? ' has-comment' : ''));
             mark.dataset.annotationId = record.id;
             Object.assign(mark.style, { left: rect.x * 100 + '%', top: rect.y * 100 + '%', width: rect.width * 100 + '%', height: rect.height * 100 + '%' });
             this.highlights.append(mark);
@@ -709,6 +709,7 @@
       dot.type = 'button';
       dot.dataset.annotationId = record.id;
       dot.dataset.annotationUi = '';
+      dot.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.2h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7.2L4 13.8v-2.6H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z" fill="currentColor"/></svg>';
       dot.setAttribute('aria-label', '评语：' + record.comment);
       dot.addEventListener('click', e => { e.stopPropagation(); this.hideTip(); this.openEditor(this.store.all().find(r => r.id === record.id)); });
       dot.addEventListener('focus', () => this.showTip(dot, this.commentOf(record.id)));
