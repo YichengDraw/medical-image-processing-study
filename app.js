@@ -564,7 +564,7 @@ function updateTheme(){
  $("#theme-toggle").setAttribute("aria-pressed",String(dark));
  $("#theme-toggle").title=dark?"切换亮色模式":"切换暗色模式";
  const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.setAttribute("content",dark?"#0b0d12":"#f6f8fc");
+ if(meta)meta.setAttribute("content",dark?"#000000":"#f6f8fc");
 }
 function toggleTheme(){
  S.theme=S.theme==="dark"?"light":"dark";
