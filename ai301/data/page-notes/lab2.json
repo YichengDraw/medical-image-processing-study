@@ -1,1 +1,182 @@
-[]
+[
+  {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这是 AI301《计算机体系结构》第 2 次习题课（Lab 2 - Digital Logic Review）的封面页。",
+      "全套 10 道题紧扣数字逻辑实操，涵盖 8 位补码溢出、布尔真值表、纯 NAND 搭 XOR、4 选 1 MUX 搭全加器，以及 SR 锁存器延迟、奇偶校验、计数器毛刺与移位寄存器时序分析。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "全套 10 道题紧扣数字逻辑实操，涵盖 8 位补码溢出、布尔真值表、纯 NAND 搭 XOR、4 选 1 MUX 搭全加器，以及 SR 锁存器延迟、奇偶校验、计数器毛刺与移位寄存器时序分析。"
+    }
+  },
+  {
+    "page": 2,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q1 考查 8 位补码（two's complement）加法与溢出判断：73₁₀ = 01001001₂，58₁₀ = 00111010₂，按位相加得 8 位结果 10000011。",
+      "8 位有符号补码范围只有 −128 到 +127，这里两个正数相加却冒出了符号位为 1 的结果（最高位进位输入 1 ≠ 进位输出 0），因此发生了有符号溢出，把 10000011 按补码读出实际是 −128 + 3 = −125。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "8 位有符号补码范围只有 −128 到 +127，这里两个正数相加却冒出了符号位为 1 的结果（最高位进位输入 1 ≠ 进位输出 0），因此发生了有符号溢出，把 10000011 按补码读出实际是 −128 + 3 = −125。"
+    }
+  },
+  {
+    "page": 3,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q2 要求为布尔表达式 X = (A + B)(B + C)(C + A) 构造 8 行完整真值表（ABC 从 000 到 111）。",
+      "展开化简可得 X = AB + BC + CA（即三输入多数表决函数）：只要 A、B、C 中至少有两个为 1（011、101、110、111），三个括号都为 1 故 X=1；其余四组（000、001、010、100）至少有一个括号是 0+0=0，故 X=0。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "展开化简可得 X = AB + BC + CA（即三输入多数表决函数）：只要 A、B、C 中至少有两个为 1（011、101、110、111），三个括号都为 1 故 X=1；其余四组（000、001、010、100）至少有一个括号是 0+0=0，故 X=0。"
+    }
+  },
+  {
+    "page": 4,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页集中汇总 8 种基本逻辑门电路符号：OR（或）、NOR（或非）、AND（与）、NAND（与非）、buffer（缓冲器）、NOT（反相器）、XOR（异或）以及 XNOR（同或）。",
+      "记图诀窍很简单：输出端的小圆圈代表取反，AND/OR/buffer/XOR 加上小圆圈就依次变成 NAND/NOR/NOT/XNOR。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "记图诀窍很简单：输出端的小圆圈代表取反，AND/OR/buffer/XOR 加上小圆圈就依次变成 NAND/NOR/NOT/XNOR。"
+    }
+  },
+  {
+    "page": 5,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q3 要求只用 NAND 门拼出 XOR 门（下方真值表：00→0、01→1、10→1、11→0），验证 NAND 门的功能完备性。",
+      "最少只需要 4 个 2 输入 NAND 门：第 1 级算 t = NAND(A, B)，第 2 级并排算 u = NAND(A, t) 与 v = NAND(B, t)，第 3 级算 Q = NAND(u, v)，化简后恰好等于 A⊕B。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "最少只需要 4 个 2 输入 NAND 门：第 1 级算 t = NAND(A, B)，第 2 级并排算 u = NAND(A, t) 与 v = NAND(B, t)，第 3 级算 Q = NAND(u, v)，化简后恰好等于 A⊕B。"
+    }
+  },
+  {
+    "page": 6,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q4 要求用 4 选 1 多路选择器（4:1 MUX，含使能端 E、数据端 D0–D3、选择端 S1/S0）和 NOT 门设计输入为 A、B、Cin、输出为 Sum 与 Cout 的全加器，右侧附有完整真值表。",
+      "把 A、B 分别接到两片 4:1 MUX 的 S1、S0（E 接有效电平），按 AB 的四种组合填数据口即可：Sum 的 (D0, D1, D2, D3) = (Cin, ~Cin, ~Cin, Cin)，Cout 的 (D0, D1, D2, D3) = (0, Cin, Cin, 1)，全程只需一个 NOT 门生成 ~Cin。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "把 A、B 分别接到两片 4:1 MUX 的 S1、S0（E 接有效电平），按 AB 的四种组合填数据口即可：Sum 的 (D0, D1, D2, D3) = (Cin, ~Cin, ~Cin, Cin)，Cout 的 (D0, D1, D2, D3) = (0, Cin, Cin, 1)，全程只需一个 NOT 门生成 ~Cin。"
+    }
+  },
+  {
+    "page": 7,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q5 给出高有效 NOR 型 SR 锁存器（N1 输入 R 与 ~Q 输出 Q，N2 输入 S 与 Q 输出 ~Q），假设每个 NOR 门传播延迟为 10 ns（正好等于波形图中 1 格宽度）。",
+      "追踪波形要逐级累加门延迟：S 变高后，经 10 ns（1 格）N2 先把 ~Q 拉低，再经 10 ns（共 20 ns）N1 才把 Q 拉高；同理第 7 格 R 变高后，先经 10 ns 让 Q 变低、再经 10 ns 让 ~Q 变高；第 9 格进入 S=R=1 禁用态，10 ns 后 Q 与 ~Q 会同时被强制拉成 0。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "追踪波形要逐级累加门延迟：S 变高后，经 10 ns（1 格）N2 先把 ~Q 拉低，再经 10 ns（共 20 ns）N1 才把 Q 拉高；同理第 7 格 R 变高后，先经 10 ns 让 Q 变低、再经 10 ns 让 ~Q 变高；第 9 格进入 S=R=1 禁用态，10 ns 后 Q 与 ~Q 会同时被强制拉成 0。"
+    }
+  },
+  {
+    "page": 8,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q6 给出 3 个 2 输入 XOR 门搭成的 4 位奇偶校验电路（输出 A0⊕A1⊕A2⊕A3）以及 8 个 bit time 的输入波形：4 位里有偶数个 1 时输出低电平 0，奇数个 1 时输出高电平 1。",
+      "逐格数 8 个周期内 (A0, A1, A2, A3) 为 1 的个数依次是 3、2、2、2、3、3、2、0，对应输出波形为 1, 0, 0, 0, 1, 1, 0, 0；因此共有 5 个周期（第 2、3、4、7、8 格）出现偶校验，由输出为 LOW（0）指示。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "逐格数 8 个周期内 (A0, A1, A2, A3) 为 1 的个数依次是 3、2、2、2、3、3、2、0，对应输出波形为 1, 0, 0, 0, 1, 1, 0, 0；因此共有 5 个周期（第 2、3、4、7、8 格）出现偶校验，由输出为 LOW（0）指示。"
+    }
+  },
+  {
+    "page": 9,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q7 的电路是两级下降沿触发 D 触发器串成的 2 位异步行波计数器（QA 输出驱动第二级时钟），外接译码门 G1、G2、G3 期望在状态 00 或 11 时输出 X 为高电平，但实测波形在翻转瞬间出现了毛刺（Glitch）。",
+      "罪魁祸首是异步级联延迟导致 QB 晚于 QA 翻转：11→00 时短暂经过 10 产生向下毛刺，01→10 时短暂经过 00 产生向上毛刺；消除办法是改用同步计数器让两级同时翻转，或在译码门增加时钟选通信号（strobing）屏蔽过渡瞬间。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "罪魁祸首是异步级联延迟导致 QB 晚于 QA 翻转：11→00 时短暂经过 10 产生向下毛刺，01→10 时短暂经过 00 产生向上毛刺；消除办法是改用同步计数器让两级同时翻转，或在译码门增加时钟选通信号（strobing）屏蔽过渡瞬间。"
+    }
+  },
+  {
+    "page": 10,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q8 考查 4 位并入串出移位寄存器 SRG 4 的时序输出：控制线 SHIFT/LOAD' 为低电平时装入并行数据 (D0, D1, D2, D3) = (1, 0, 1, 0)，为高电平时在 CLK 上升沿右移（串行输入 SER=0），Data out 即最右位 Q3。",
+      "顺着图 (b) 的 6 个时钟上升沿推进：第 1 沿装载 1010 输出 0，第 2、3 沿右移依次吐出 1、0（内部变成 0101、0010），第 4 沿重装 1010 输出 0，第 5、6 沿再次吐出 1、0，故 6 拍输出序列为 0, 1, 0, 0, 1, 0。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "顺着图 (b) 的 6 个时钟上升沿推进：第 1 沿装载 1010 输出 0，第 2、3 沿右移依次吐出 1、0（内部变成 0101、0010），第 4 沿重装 1010 输出 0，第 5、6 沿再次吐出 1、0，故 6 拍输出序列为 0, 1, 0, 0, 1, 0。"
+    }
+  },
+  {
+    "page": 11,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q9 要求画出 4 位双向通用移位寄存器 74HC194（并行输入 D0–D3 全为 1）的 Q0–Q3 输出波形；先对应工作模式：CLR'=0 异步清零，(S1, S0)=(1, 1) 并行装载，(0, 1) 右移进 SR SER，(1, 0) 左移进 SL SER，(0, 0) 保持。",
+      "沿图 8-59 的 12 个 CLK 上升沿逐拍追踪：第 1 沿清零得 0000，第 2 沿装载 1111，第 3–6 沿移入全 1 保持 1111，第 7 沿左移进 0 变 1110，第 8 沿重装 1111，第 9 沿右移进 0 变 0111，第 10–11 沿左移进 1 回到 1111，第 12 沿右移进 0 最终得 0111。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "沿图 8-59 的 12 个 CLK 上升沿逐拍追踪：第 1 沿清零得 0000，第 2 沿装载 1111，第 3–6 沿移入全 1 保持 1111，第 7 沿左移进 0 变 1110，第 8 沿重装 1111，第 9 沿右移进 0 变 0111，第 10–11 沿左移进 1 回到 1111，第 12 沿右移进 0 最终得 0111。"
+    }
+  },
+  {
+    "page": 12,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Q10 是 3 个上升沿触发 D 触发器串成的 3 位异步行波计数器（每级 ~Q 既连回自身 D 端实现二分频翻转，又接到下一级时钟输入 C），要求画出 16 个时钟脉冲的 CLK 与 Q0、Q1、Q2 波形。",
+      "因为 ~Q 的上升沿等价于 Q 的下降沿，这是一台模 8 二进制加法计数器：Q0 每拍翻转（频率 f/2），Q1 在 Q0 下降沿翻转（f/4），Q2 在 Q1 下降沿翻转（f/8），16 个脉冲刚好让 (Q2 Q1 Q0) 从 000 到 111 完整走两圈。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "因为 ~Q 的上升沿等价于 Q 的下降沿，这是一台模 8 二进制加法计数器：Q0 每拍翻转（频率 f/2），Q1 在 Q0 下降沿翻转（f/4），Q2 在 Q1 下降沿翻转（f/8），16 个脉冲刚好让 (Q2 Q1 Q0) 从 000 到 111 完整走两圈。"
+    }
+  }
+]

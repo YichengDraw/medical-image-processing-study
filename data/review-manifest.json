@@ -1,12 +1,14 @@
 {
-  "revision": "2026-12-13-segmentation-continuation",
+  "revision": "2026-12-14-slide-based-notes",
   "method": "逐页查看渲染的原始PDF图像，结合课件文本和教师录音转写，人工编写独立页注；出处是内容对应，不是自动识别翻页。",
   "coverage": {
     "visualPages": 973,
-    "explainedPages": 785,
-    "slidesOnlyPages": 188,
+    "explainedPages": 973,
+    "slidesOnlyPages": 0,
     "recordings": 10,
-    "examEntries": 148
+    "examEntries": 148,
+    "audioExplainedPages": 785,
+    "slideBasedPages": 188
   },
   "decks": [
     {
@@ -113,7 +115,8 @@
         97,
         98
       ],
-      "notePages": 98
+      "notePages": 98,
+      "slideBasedPages": []
     },
     {
       "id": "lec2p1",
@@ -175,7 +178,63 @@
         53,
         54
       ],
-      "notePages": 0
+      "notePages": 54,
+      "slideBasedPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
     },
     {
       "id": "lec2p2",
@@ -259,7 +318,8 @@
         75,
         76
       ],
-      "notePages": 76
+      "notePages": 76,
+      "slideBasedPages": []
     },
     {
       "id": "lec3p1",
@@ -334,7 +394,76 @@
         66,
         67
       ],
-      "notePages": 0
+      "notePages": 67,
+      "slideBasedPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ]
     },
     {
       "id": "lec3p2",
@@ -428,7 +557,8 @@
         85,
         86
       ],
-      "notePages": 86
+      "notePages": 86,
+      "slideBasedPages": []
     },
     {
       "id": "lec4p1",
@@ -510,7 +640,8 @@
         73,
         74
       ],
-      "notePages": 74
+      "notePages": 74,
+      "slideBasedPages": []
     },
     {
       "id": "lec4p2",
@@ -579,7 +710,8 @@
         60,
         61
       ],
-      "notePages": 61
+      "notePages": 61,
+      "slideBasedPages": []
     },
     {
       "id": "lec5",
@@ -698,7 +830,7 @@
         110,
         111
       ],
-      "notePages": 77,
+      "notePages": 111,
       "explainedPages": [
         1,
         2,
@@ -779,7 +911,43 @@
         111
       ],
       "classroomCoverage": "P1–76、P111有对应内容；P77–110教师明确不讲不考",
-      "visualReviewMethod": "逐页查看原PDF渲染图；图示、公式及页脚参数与本次/上次录音内容对齐；未讲页不生成课堂讲解。"
+      "visualReviewMethod": "逐页查看原PDF渲染图；图示、公式及页脚参数与本次/上次录音内容对齐；未讲页不生成课堂讲解。",
+      "slideBasedPages": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ]
     },
     {
       "id": "lec6",
@@ -957,7 +1125,8 @@
         83
       ],
       "classroomCoverage": "P1–42保留前次课堂内容；11月20日00:02–31:45补齐P43–83。P1、P42同步更新章节衔接。",
-      "visualReviewMethod": "原有P1–42视觉核对保留；本次逐页渲染并查看P43–83，核对图、公式、颜色通道和对应录音内容。"
+      "visualReviewMethod": "原有P1–42视觉核对保留；本次逐页渲染并查看P43–83，核对图、公式、颜色通道和对应录音内容。",
+      "slideBasedPages": []
     },
     {
       "id": "lec8",
@@ -1107,7 +1276,7 @@
         141,
         142
       ],
-      "notePages": 132,
+      "notePages": 142,
       "explainedPages": [
         1,
         2,
@@ -1456,7 +1625,19 @@
           "keySentenceValidation": "passed",
           "newSourceReferences": "validated against source-patch.json"
         }
-      }
+      },
+      "slideBasedPages": [
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ]
     },
     {
       "id": "lec9",
@@ -2286,7 +2467,7 @@
         },
         "P10理想斜坡的二阶响应在两端突变，虚线仅示意中心，不能误作实际二阶曲线；P19–20右下合并幅值标签重复写gx，正文按两方向|gx|+|gy|解释。"
       ],
-      "notePages": 98,
+      "notePages": 121,
       "explainedPages": [
         1,
         2,
@@ -2387,7 +2568,32 @@
         97,
         98
       ],
-      "classroomCoverage": "两次分割课累计覆盖 P1–P98（点线边缘、LoG/DoG、Canny、边缘连接、霍夫变换、全局/Otsu/可变阈值、区域生长与分裂合并）；P99–P121 分水岭及总结留待下节课。"
+      "classroomCoverage": "两次分割课累计覆盖 P1–P98（点线边缘、LoG/DoG、Canny、边缘连接、霍夫变换、全局/Otsu/可变阈值、区域生长与分裂合并）；P99–P121 分水岭及总结留待下节课。",
+      "slideBasedPages": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ]
     }
   ],
   "limitations": [

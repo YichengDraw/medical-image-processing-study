@@ -1,5 +1,20 @@
 [
   {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这是《中国哲学导论》第七讲的封面页，主题正式转向先秦儒家另一位核心人物——孟子。",
+      "本讲将围绕孟子的人性论展开，重点剖析性善说、仁义内在以及由恻隐、羞恶、辞让、是非构成的“四端”论证。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "本讲将围绕孟子的人性论展开，重点剖析性善说、仁义内在以及由恻隐、羞恶、辞让、是非构成的“四端”论证。"
+    }
+  },
+  {
     "page": 2,
     "title": "以学贯通孔子部分",
     "paragraphs": [

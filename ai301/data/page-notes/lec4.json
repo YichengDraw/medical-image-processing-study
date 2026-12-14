@@ -1,5 +1,20 @@
 [
   {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这是 AI301《计算机体系结构》第 4 讲《算术逻辑单元》（Lecture 4 - Arithmetic and Logic Unit）的封面页。",
+      "这一讲深入处理器算术核心，依次剖析加减法与超前进位、有符号溢出处理、整数乘除法硬件从第一版到合并寄存器的演进，以及浮点数表示入门。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "这一讲深入处理器算术核心，依次剖析加减法与超前进位、有符号溢出处理、整数乘除法硬件从第一版到合并寄存器的演进，以及浮点数表示入门。"
+    }
+  },
+  {
     "page": 2,
     "paragraphs": [
       "这页先给整讲画个路线图，分两条线走：上半场讲整数运算（加减、乘除以及怎么检测溢出 overflow），下半场讲浮点数（实数怎么用二进制编码，再怎么算）。老师特别点出，乘除在硬件底层其实都是加、减和移位拼出来的，因此通常做不到像简单加减那样一拍搞定，需要更多时钟周期。",
@@ -37,6 +52,21 @@
     "keySentence": {
       "paragraph": 0,
       "text": "老师特别强调了旁边两条状态线：overflow 用来报告有符号运算有没有越界，zero 用来指示整条 32 位结果是不是全为 0。"
+    }
+  },
+  {
+    "page": 4,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页汇总 MIPS 算术逻辑指令的机器码编码：R 型指令的 op 全为 000000，靠 6 位 funct 区分 add（100000）、addu（100001）、sub（100010）、subu（100011）、and/or/xor/nor（100100–100111）以及 slt/sltu（101010–101011）。",
+      "I 型指令直接靠 6 位 op 区分 addi（001000）、addiu（001001）、slti/sltiu（001010–001011）、andi/ori/xori（001100–001110）与 lui（001111），可以看到蓝色低位在 R/I 两类间保持了高度规整的对称关系。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页汇总 MIPS 算术逻辑指令的机器码编码：R 型指令的 op 全为 000000，靠 6 位 funct 区分 add（100000）、addu（100001）、sub（100010）、subu（100011）、and/or/xor/nor（100100–100111）以及 slt/sltu（101010–101011）。"
     }
   },
   {
@@ -99,6 +129,291 @@
     "keySentence": {
       "paragraph": 0,
       "text": "因为高一位必须死等低一位算出 CarryOut 才能得出自己的结果，最坏情况下进位要从第 0 位一路串到最高位，所以 n 位加法器的关键路径（critical path）高达 n×CP，其中 CP 是单级进位传播延迟。"
+    }
+  },
+  {
+    "page": 8,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页展示 1 位全加器（Full Adder）的门级电路与布尔表达式：本位和由三输入异或门算出 s₀ = a₀ ⊕ b₀ ⊕ c₀，向高位的进位为 c₁ = a₀b₀ + a₀c₀ + b₀c₀（三个 2 输入与门再接一个 3 输入或门）。",
+      "只要 a₀、b₀、c₀ 三个输入里至少有两个是 1，进位 c₁ 就输出 1，这是搭建任意位宽加法器的基本单元。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页展示 1 位全加器（Full Adder）的门级电路与布尔表达式：本位和由三输入异或门算出 s₀ = a₀ ⊕ b₀ ⊕ c₀，向高位的进位为 c₁ = a₀b₀ + a₀c₀ + b₀c₀（三个 2 输入与门再接一个 3 输入或门）。"
+    }
+  },
+  {
+    "page": 9,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页并排对比行波进位加法器（Ripple-Carry Adder）和超前进位加法器（Carry-Lookahead Adder）：前者必须等低位进位 c₁ 算出来才能算下一位，位宽一大总延迟就线性拉长。",
+      "超前进位引入进位生成项 gᵢ = aᵢbᵢ 和进位传播项 pᵢ = aᵢ + bᵢ，展开得 c₁ = g₀ + p₀c₀、c₂ = g₁ + p₁g₀ + p₁p₀c₀，直接用初始 c₀ 和各位 gᵢ、pᵢ 并行算出各级进位，用更多逻辑门换取更短的延迟路径。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "超前进位引入进位生成项 gᵢ = aᵢbᵢ 和进位传播项 pᵢ = aᵢ + bᵢ，展开得 c₁ = g₀ + p₀c₀、c₂ = g₁ + p₁g₀ + p₁p₀c₀，直接用初始 c₀ 和各位 gᵢ、pᵢ 并行算出各级进位，用更多逻辑门换取更短的延迟路径。"
+    }
+  },
+  {
+    "page": 10,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页用二进制例子 7 + 6（…000111 + …000110 = …001101，即 13）演示逐位相加与进位传递，同时归纳有符号加法的溢出判定规则。",
+      "一正一负相加绝不会溢出；只有两个正数相加结果符号位变成 1，或者两个负数相加结果符号位变成 0 时，才说明结果超出了 32 位补码范围、发生了溢出。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "一正一负相加绝不会溢出；只有两个正数相加结果符号位变成 1，或者两个负数相加结果符号位变成 0 时，才说明结果超出了 32 位补码范围、发生了溢出。"
+    }
+  },
+  {
+    "page": 11,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "整数减法直接转化成加上第二个数的补码，图中以 7 − 6 = 7 + (−6) 为例：0000…0111 加上 1111…1010 得到 0000…0001（+1，最高位溢出的进位舍弃）。",
+      "有符号减法的溢出规律刚好与加法对称：两正相减或两负相减永不溢出；只有负减正结果符号位变成 0（非负），或正减负结果符号位变成 1（负数）时才发生溢出。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "有符号减法的溢出规律刚好与加法对称：两正相减或两负相减永不溢出；只有负减正结果符号位变成 0（非负），或正减负结果符号位变成 1（负数）时才发生溢出。"
+    }
+  },
+  {
+    "page": 12,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页用四行速查表统合加减法溢出条件：当数值进位冲占了符号位、结果无法用 32 位表示时即溢出，对应四种情形——A+B（正+正<0、负+负≥0）与 A−B（正−负<0、负−正≥0）。",
+      "MIPS 通过触发异常（exception/interrupt）来报告溢出，效果类似一次非计划的过程调用，硬件会把出错指令地址保存到异常程序计数器（EPC）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页用四行速查表统合加减法溢出条件：当数值进位冲占了符号位、结果无法用 32 位表示时即溢出，对应四种情形——A+B（正+正<0、负+负≥0）与 A−B（正−负<0、负−正≥0）。"
+    }
+  },
+  {
+    "page": 13,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "不同编程语言对溢出的处理策略不同：像 C 语言默认忽略溢出，因此编译后使用 MIPS 不触发异常的 addu、addiu（课件误拼作 addui）、subu 指令；而 Ada、Fortran 等语言要求报错，就选用会检测溢出的 add、addi、sub。",
+      "一旦触发溢出异常，处理器就把当前 PC 存入 EPC 并跳转到预定义的异常处理程序，处理完后可用 mfc0 指令读回 EPC 决定返回地址。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "不同编程语言对溢出的处理策略不同：像 C 语言默认忽略溢出，因此编译后使用 MIPS 不触发异常的 addu、addiu（课件误拼作 addui）、subu 指令；而 Ada、Fortran 等语言要求报错，就选用会检测溢出的 add、addi、sub。"
+    }
+  },
+  {
+    "page": 14,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "整数乘法比加法复杂，但底层依然靠移位与累加（shifting and adding）实现：图中 0010（被乘数 2）乘以 1011（乘数 11），按乘数每一位是 1 还是 0 依次错位叠加部分积，算出 8 位乘积 00010110（22）。",
+      "两个 n 位整数相乘会得到 2n 位的双倍字长乘积（double precision product），因此硬件上要付出更多面积和时钟周期。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "两个 n 位整数相乘会得到 2n 位的双倍字长乘积（double precision product），因此硬件上要付出更多面积和时钟周期。"
+    }
+  },
+  {
+    "page": 15,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页展示第一版 32 位乘法器硬件框图：配备 64 位可左移被乘数寄存器（Multiplicand，初值放低 32 位）、64 位 ALU、64 位乘积寄存器（Product，初值清零）以及 32 位可右移乘数寄存器（Multiplier）。",
+      "控制测试单元（Control test）每拍查看乘数最低位：为 1 就让 64 位 ALU 把被乘数累加进 Product 并写回，随后被乘数左移 1 位、乘数右移 1 位。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页展示第一版 32 位乘法器硬件框图：配备 64 位可左移被乘数寄存器（Multiplicand，初值放低 32 位）、64 位 ALU、64 位乘积寄存器（Product，初值清零）以及 32 位可右移乘数寄存器（Multiplier）。"
+    }
+  },
+  {
+    "page": 16,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页把第一版乘法器硬件与算法流程图一一对应，每轮循环做三步：第 1 步测试 Multiplier0，若为 1 则执行 1a 将被乘数加到 Product 寄存器，若为 0 则跳过加法；第 2 步将被乘数左移 1 位；第 3 步将乘数右移 1 位。",
+      "底部菱形判断是否已满 32 轮迭代（32nd repetition），未满就继续循环，跑完 32 轮后 Product 中就是完整的 64 位乘积。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页把第一版乘法器硬件与算法流程图一一对应，每轮循环做三步：第 1 步测试 Multiplier0，若为 1 则执行 1a 将被乘数加到 Product 寄存器，若为 0 则跳过加法；第 2 步将被乘数左移 1 位；第 3 步将乘数右移 1 位。"
+    }
+  },
+  {
+    "page": 17,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页是 4 位乘法手算练习：计算 0010 × 0011（即 2×3），按前页第一版算法完整跑 4 轮即可跟踪各寄存器状态。",
+      "初始被乘数 0000 0010、乘数 0011、乘积 0000 0000：第 1 轮末位为 1，乘积加 2 得 0000 0010，被乘数左移变 0000 0100，乘数右移变 0001；第 2 轮末位为 1，乘积加 4 得 0000 0110（6），被乘数变 0000 1000，乘数变 0000；第 3、4 轮末位全 0 不再累加，最终得 8 位结果 0000 0110。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "初始被乘数 0000 0010、乘数 0011、乘积 0000 0000：第 1 轮末位为 1，乘积加 2 得 0000 0010，被乘数左移变 0000 0100，乘数右移变 0001；第 2 轮末位为 1，乘积加 4 得 0000 0110（6），被乘数变 0000 1000，乘数变 0000；第 3、4 轮末位全 0 不再累加，最终得 8 位结果 0000 0110。"
+    }
+  },
+  {
+    "page": 18,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "第一版乘法器明显太浪费——64 位被乘数里总有一半是 0，64 位 ALU 也白算了一半无用位；改进版乘法器（Refined Multiplication Hardware）直接把被乘数和 ALU 砍回 32 位。",
+      "核心巧思是把越用越短的乘数初始塞进 64 位 Product 寄存器的低 32 位，每拍把被乘数加到 Product 高 32 位后再把整个 64 位 Product 右移 1 位，实现“乘积左长、乘数右缩”的空间复用，省掉一半电路面积。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "核心巧思是把越用越短的乘数初始塞进 64 位 Product 寄存器的低 32 位，每拍把被乘数加到 Product 高 32 位后再把整个 64 位 Product 右移 1 位，实现“乘积左长、乘数右缩”的空间复用，省掉一半电路面积。"
+    }
+  },
+  {
+    "page": 19,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "为了接住 64 位乘积，MIPS 专门设置了两个 32 位寄存器：HI 存高 32 位，LO 存低 32 位。",
+      "执行 mult rs, rt（有符号）或 multu rs, rt（无符号）后结果落入 HI/LO，再通过 mfhi rd / mflo rd 读到通用寄存器（检查 HI 就能判断乘积是否超出 32 位）；若只要低 32 位，可用 mul rd, rs, rt 直接写入 rd。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "执行 mult rs, rt（有符号）或 multu rs, rt（无符号）后结果落入 HI/LO，再通过 mfhi rd / mflo rd 读到通用寄存器（检查 HI 就能判断乘积是否超出 32 位）；若只要低 32 位，可用 mul rd, rs, rt 直接写入 rd。"
+    }
+  },
+  {
+    "page": 20,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "整数除法遵循基本恒等式：Dividend = Quotient × Divisor + Remainder（被除数 = 商 × 除数 + 余数），且二进制长除法每一位商只能是 0 或 1。",
+      "图中用竖式 1001010 ÷ 1000 = 1001 余 10 及点阵图说明过程：每一步用当前部分余数去试减对齐后的除数，够减就商 1 并留下差值，不够减就商 0 并右移除数继续下一位。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "整数除法遵循基本恒等式：Dividend = Quotient × Divisor + Remainder（被除数 = 商 × 除数 + 余数），且二进制长除法每一位商只能是 0 或 1。"
+    }
+  },
+  {
+    "page": 21,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "第一版 32 位除法器硬件几乎是第一版乘法器的镜像：包含 64 位可右移除数寄存器（Divisor，初值把 32 位除数放高 32 位）、64 位 ALU、64 位余数寄存器（Remainder，初值放被除数）和 32 位可左移商寄存器（Quotient）。",
+      "控制测试逻辑每拍先用 Remainder 减 Divisor，再看差值符号决定保留新余数还是恢复原余数，并把对应的 1 或 0 移进商寄存器。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "第一版 32 位除法器硬件几乎是第一版乘法器的镜像：包含 64 位可右移除数寄存器（Divisor，初值把 32 位除数放高 32 位）、64 位 ALU、64 位余数寄存器（Remainder，初值放被除数）和 32 位可左移商寄存器（Quotient）。"
+    }
+  },
+  {
+    "page": 22,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页给出恢复余数除法（Restoring Division）的完整流程图：第 1 步先计算 Remainder − Divisor 写回 Remainder；接着判断余数符号——若 ≥ 0（2a）说明够减，商左移 1 位并在最右补 1；若 < 0（2b）说明减过头了，把 Divisor 加回 Remainder 恢复原值，同时商左移 1 位在最右补 0。",
+      "第 3 步将除数寄存器右移 1 位；因为初始除数对齐在高 32 位，整个算法需要执行 33 轮迭代（33rd repetition）才能收官。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页给出恢复余数除法（Restoring Division）的完整流程图：第 1 步先计算 Remainder − Divisor 写回 Remainder；接着判断余数符号——若 ≥ 0（2a）说明够减，商左移 1 位并在最右补 1；若 < 0（2b）说明减过头了，把 Divisor 加回 Remainder 恢复原值，同时商左移 1 位在最右补 0。"
+    }
+  },
+  {
+    "page": 23,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页是 4 位恢复余数除法手算练习：计算 00000111 ÷ 0010（即 7 ÷ 2），用第一版硬件共执行 4+1 = 5 轮：初始余数 0000 0111（7）、除数置高半部 0010 0000（32）、商 0000。",
+      "前 3 轮试减 32、16、8 均小于 0，每次恢复余数为 7、商左移补 0、除数右移；第 4 轮 7−4 = 3 ≥ 0，余数留 0000 0011、商变 0001、除数右移成 2；第 5 轮 3−2 = 1 ≥ 0，最终得商 0011（3）和余数 0000 0001（1）。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "前 3 轮试减 32、16、8 均小于 0，每次恢复余数为 7、商左移补 0、除数右移；第 4 轮 7−4 = 3 ≥ 0，余数留 0000 0011、商变 0001、除数右移成 2；第 5 轮 3−2 = 1 ≥ 0，最终得商 0011（3）和余数 0000 0001（1）。"
+    }
+  },
+  {
+    "page": 24,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "与改进版乘法器思路完全一致，优化除法器（Optimized Divider）把除数和 ALU 缩回 32 位，让 64 位 Remainder 寄存器高 32 位存余数、低 32 位顺手存商（每拍左移空出的低位正好填商位）。",
+      "这样每次部分余数减法只需 1 个周期，且硬件结构与改进版乘法器几乎一模一样，实际处理器完全可以用同一套 32 位 ALU 加 64 位移位寄存器同时做乘法和除法。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "这样每次部分余数减法只需 1 个周期，且硬件结构与改进版乘法器几乎一模一样，实际处理器完全可以用同一套 32 位 ALU 加 64 位移位寄存器同时做乘法和除法。"
+    }
+  },
+  {
+    "page": 25,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "MIPS 除法指令同样复用 HI/LO 寄存器存放双输出：其中 HI 存 32 位余数（remainder），LO 存 32 位商（quotient），算完后用 mfhi、mflo 取回通用寄存器。",
+      "硬件指令 div rs, rt（有符号）和 divu rs, rt（无符号）本身不做溢出或除以 0 检查，如果程序需要防除零，必须由软件提前自己判断。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "硬件指令 div rs, rt（有符号）和 divu rs, rt（无符号）本身不做溢出或除以 0 检查，如果程序需要防除零，必须由软件提前自己判断。"
+    }
+  },
+  {
+    "page": 26,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页引出浮点数（Floating-Point Numbers），用来表示非整数以及极大、极小的实数（对应 C 语言的 float 与 double 类型），思想和十进制科学计数法一脉相承。",
+      "课件用三个例子区分规格化（normalized）与非规格化：−2.34 × 10⁵⁶ 小数点前只有 1 位非零数字属于规格化，而 +0.002 × 10⁻⁴ 和 +987.02 × 10⁹ 均未规格化；放到二进制里，规格化浮点数统一写成 ±1.xxxxxxx₂ × 2ʸʸʸʸ。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "课件用三个例子区分规格化（normalized）与非规格化：−2.34 × 10⁵⁶ 小数点前只有 1 位非零数字属于规格化，而 +0.002 × 10⁻⁴ 和 +987.02 × 10⁹ 均未规格化；放到二进制里，规格化浮点数统一写成 ±1.xxxxxxx₂ × 2ʸʸʸʸ。"
     }
   },
   {

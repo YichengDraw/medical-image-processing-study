@@ -1,5 +1,20 @@
 [
   {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这是《中国哲学导论》第十讲的封面页，作为“庄子”专题的最后一讲，焦点从前讲的文明批判转向庄子正面展开的哲学境界。",
+      "本讲将围绕天人关系、逍遥游的精神自由与齐物论的视角消解三大主题，收束先秦道家对自然与真实生存的探问。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "本讲将围绕天人关系、逍遥游的精神自由与齐物论的视角消解三大主题，收束先秦道家对自然与真实生存的探问。"
+    }
+  },
+  {
     "page": 2,
     "title": "从文质问题重启：真实生命如何可能",
     "paragraphs": [

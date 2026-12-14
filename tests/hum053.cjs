@@ -12,7 +12,7 @@ const sourceFiles=read('source-files.json');
 const expectedPages=[43,44,36,30,34,49,37,50,58,57];
 const email=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 const noteTexts=new Set();
-let pages=0,notes=0,cases=0;
+let pages=0,audioNotes=0,slideNotes=0,cases=0;
 
 assert.deepEqual(data.decks.map(d=>d.id),expectedPages.map((_,i)=>'lec'+(i+1)),'Use actual lecture order rather than uploaded filename prefixes');
 assert.deepEqual(data.assessment,{exam:50});
@@ -32,22 +32,28 @@ for(const [index,deck] of data.decks.entries()){
   assert.equal(digest,proof.pdfSha256,'Rendered PDF matches reviewed version');
   assert.equal(digest,original.pdfSha256,'PDF provenance agrees with review');
   assert.deepEqual(proof.visuallyReviewedPages,Array.from({length:deck.pages},(_,i)=>i+1));
-  const explained=[];
+  const explained=[],slideBased=[];
   for(const [i,page] of data.slides[deck.id].entries()){
     pages++;
     assert.equal(page.page,i+1);
     assert.equal(page.visualReviewed,true);
-    assert.equal(page.audioSupported,Boolean(page.note),'Audio support is decided for each individual page');
+    assert.ok(page.note,'Every page has an audio-backed or slide-based note');
+    assert.equal(page.audioSupported,!page.slideOnlyNote,'Audio support is decided for each individual page');
     assert.ok(page.title&&!/^\d+$/.test(page.title)&&!page.title.includes('待核对'));
     assert.ok(!email.test((page.sourceText||'')+(page.searchText||'')),'Search text omits personal contact details');
-    if(!page.note)continue;
-    notes++;explained.push(page.page);
     assert.equal(page.note.page,page.page);
-    assert.ok(page.note.sourceIds.length,'Each explanation needs locatable classroom evidence');
-    for(const sid of page.note.sourceIds){
-      const source=data.sources[sid];
-      assert.ok(source&&data.recordings[source.recording]);
-      assert.ok(source.start&&source.excerpt.trim());
+    if(page.audioSupported){
+      audioNotes++;explained.push(page.page);
+      assert.ok(page.note.sourceIds.length,'Each audio explanation needs locatable classroom evidence');
+      for(const sid of page.note.sourceIds){
+        const source=data.sources[sid];
+        assert.ok(source&&data.recordings[source.recording]);
+        assert.ok(source.start&&source.excerpt.trim());
+      }
+    }else{
+      slideNotes++;slideBased.push(page.page);
+      assert.equal(page.note.slideOnly,true,'Non-audio note must be marked slideOnly');
+      assert.deepEqual(page.note.sourceIds,[],'Slide-based note cannot cite classroom recordings');
     }
     assert.ok(page.note.paragraphs.every(p=>typeof p==='string'&&p.trim()));
     const text=page.note.paragraphs.join('\n');
@@ -56,15 +62,16 @@ for(const [index,deck] of data.decks.entries()){
     noteTexts.add(text);
   }
   assert.deepEqual(explained,proof.explainedPages);
+  assert.deepEqual(slideBased,proof.slideBasedPages);
 }
-assert.equal(pages,438);assert.equal(notes,369);
-for(const [field,value] of Object.entries({visualPages:438,explainedPages:369,slidesOnlyPages:69,recordings:10,examEntries:52})){
+assert.equal(pages,438);assert.equal(audioNotes,369);assert.equal(slideNotes,69);
+for(const [field,value] of Object.entries({visualPages:438,explainedPages:438,audioExplainedPages:369,slideBasedPages:69,slidesOnlyPages:0,recordings:10,examEntries:52})){
   assert.equal(data.coverage[field],value,'Reviewed coverage: '+field);
 }
-assert.equal(data.coverage.sameLectureAudioPages+data.coverage.crossLectureOnlyPages,notes,'Lecture-local and cross-lecture coverage account for every explanation');
-for(let p=13;p<=44;p++)assert.equal(data.slides.lec2[p-1].note,null,'The second introduction recording does not cover the rest of that deck');
+assert.equal(data.coverage.sameLectureAudioPages+data.coverage.crossLectureOnlyPages,audioNotes,'Lecture-local and cross-lecture coverage account for every audio explanation');
+for(let p=13;p<=44;p++)assert.equal(data.slides.lec2[p-1].audioSupported,false,'The second introduction recording does not cover the rest of that deck');
 for(let p=9;p<=12;p++)assert.ok(data.slides.lec2[p-1].note.sourceIds.every(s=>data.sources[s].recording==='rec20'),'Repeated introduction slides identify their earlier, content-matched recording');
-for(let p=34;p<=45;p++)assert.equal(data.slides.lec9[p-1].note,null,'Unmatched Zhuangzi pages remain PPT-only');
+for(let p=34;p<=45;p++)assert.equal(data.slides.lec9[p-1].audioSupported,false,'Unmatched Zhuangzi pages remain slide-based without fake recording citations');
 assert.ok(data.slides.lec7[13].title.includes('孟子'),'Mencius starts at Lecture 7 P14');
 assert.ok(data.slides.lec8[33].title.includes('庄子'),'Zhuangzi starts at Lecture 8 P34, regardless of the cover');
 
@@ -113,4 +120,4 @@ for(const includeClass of [false,true]){
   assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec10',57,includeClass),null,'The last course page never wraps');
   console.log(`${includeClass?'Including classroom priorities':'Confirmed exam only'}: ${points.length} unique HUM053 destinations`);
 }
-console.log(`PASS: HUM053 ${pages} reviewed pages, ${notes} unique explanations, ${pages-notes} PPT-only pages, 10 recordings, 52 entries and ${cases} navigation cases.`);
+console.log(`PASS: HUM053 ${pages} reviewed pages, ${audioNotes} audio + ${slideNotes} slide-based notes, 10 recordings, 52 entries and ${cases} navigation cases.`);

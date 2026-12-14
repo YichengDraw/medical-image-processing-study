@@ -1,5 +1,35 @@
 [
   {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这是 AI301《计算机体系结构》第 7 讲《高速缓存与存储层次》（Lecture 7 - Cache & Memory Hierarchy）的封面页。",
+      "本讲围绕“快的太贵、大的太慢”这一根本矛盾，系统讲透存储层次原理、直接映射与组相联 Cache、替换策略、Miss Penalty 以及多级 Cache 性能计算。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "本讲围绕“快的太贵、大的太慢”这一根本矛盾，系统讲透存储层次原理、直接映射与组相联 Cache、替换策略、Miss Penalty 以及多级 Cache 性能计算。"
+    }
+  },
+  {
+    "page": 2,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页用对比表直接回答“为什么必须做存储层次”：SRAM 访问只要 0.5–2.5 ns，但每 GB 卖 $500–$1000 且容量小；DRAM 耗时 50–70 ns、每 GB $10–$20、容量中等；Flash 耗时 5–50 μs、$0.75–$1.00/GB；磁盘长达 5–20 ms、仅 $0.05–$0.10/GB 但容量极大。",
+      "右侧对比了 6 管双稳态 SRAM 与 1 管 1 电容 DRAM 的单元电路，底部一句话点透核心权衡——容量越大速度必然越慢，只能靠多层搭配兼顾速度与容量。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页用对比表直接回答“为什么必须做存储层次”：SRAM 访问只要 0.5–2.5 ns，但每 GB 卖 $500–$1000 且容量小；DRAM 耗时 50–70 ns、每 GB $10–$20、容量中等；Flash 耗时 5–50 μs、$0.75–$1.00/GB；磁盘长达 5–20 ms、仅 $0.05–$0.10/GB 但容量极大。"
+    }
+  },
+  {
     "page": 3,
     "paragraphs": [
       "上一讲流水线把指令排得密不透风，这一讲解决数据怎么跟上趟：CPU 既想要超大容量，又想要极快速度，单靠一种存储器根本做不到。看右边金字塔，越靠近 CPU 越快但越小、越贵，越往下容量越大但也越慢。存储层次（Memory Hierarchy）的精髓就是鱼和熊掌兼得——靠便宜的大容量下层兜底，把马上要反复用的数据提前放在快的上层，让大多数访问就近搞定。",
@@ -418,6 +448,141 @@
     "keySentence": {
       "paragraph": 0,
       "text": "平均访存时间公式 AMAT = Hit time + Miss rate × Miss penalty 的含义很直白：每次访问必付基础命中时间，只有缺失的那部分才额外加上缺失罚时。"
+    }
+  },
+  {
+    "page": 22,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "为缓解直接映射频发的冲突缺失（conflict misses），相联 Cache 给内存块提供多个候选槽位：全相联（fully associative）允许放进任意一行，最灵活但每行都要配比较器，耗时和硬件成本都太高。",
+      "实际 CPU 普遍折中采用 n 路组相联（n-way set-associative）：每块唯一映射到某个组（set），组内 n 个位置任放，总共只需 n 个比较器；右侧画出 4 路组相联硬件——32 位地址切为 22 位 Tag、8 位 Index（256 组）与 2 位偏移，4 路并行比对 Valid 和 Tag 后经 4 选 1 MUX 输出 32 位数据。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "实际 CPU 普遍折中采用 n 路组相联（n-way set-associative）：每块唯一映射到某个组（set），组内 n 个位置任放，总共只需 n 个比较器；右侧画出 4 路组相联硬件——32 位地址切为 22 位 Tag、8 位 Index（256 组）与 2 位偏移，4 路并行比对 Valid 和 Tag 后经 4 选 1 MUX 输出 32 位数据。"
+    }
+  },
+  {
+    "page": 23,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页以 8 槽 Cache 为例并排展示块号 12 在三种映射里的安放与搜索范围：直接映射只能进 12 mod 8 = 4 号槽（查 1 处）；2 路组相联共 4 组，放进 12 mod 4 = 0 号组任意 1 路（查 2 处）；全相联可放 8 槽任意位置（查全部 8 处）。",
+      "底部给出组相联定位公式：目标组号 = (Block number) modulo (Number of sets in the cache)。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "底部给出组相联定位公式：目标组号 = (Block number) modulo (Number of sets in the cache)。"
+    }
+  },
+  {
+    "page": 24,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "当目标组（或全相联 Cache）已经塞满又出现缺失时，必须由替换策略决定踢掉哪一块（直接映射没有选择余地）：第一优先永远是先填 Valid=0 的无效空位。",
+      "若全有效，最经典的是最近最少使用策略（LRU），踢出最久没被访问的那一行，但需要维护访问顺序且相联度一高硬件就很复杂；高相联度下常改用随机替换（random replacement），硬件简单且实测性能接近 LRU。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "若全有效，最经典的是最近最少使用策略（LRU），踢出最久没被访问的那一行，但需要维护访问顺序且相联度一高硬件就很复杂；高相联度下常改用随机替换（random replacement），硬件简单且实测性能接近 LRU。"
+    }
+  },
+  {
+    "page": 25,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页到第 27 页用同一台 4 块容量 Cache 跑相同块地址序列 0, 8, 0, 6, 8，直观看相联度对命中率的改善；先看直接映射：0 和 8 模 4 都落到 0 号槽，6 模 4 落到 2 号槽。",
+      "结果 0 和 8 在 0 号槽里来回互相挤出对方，5 次访问竟然 5 次全 Miss，把直接映射的冲突缺失暴露无遗。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "结果 0 和 8 在 0 号槽里来回互相挤出对方，5 次访问竟然 5 次全 Miss，把直接映射的冲突缺失暴露无遗。"
+    }
+  },
+  {
+    "page": 26,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "同样 4 块容量改成 2 路组相联（共 2 组、采用 LRU 替换）跑序列 0, 8, 0, 6, 8：0、6、8 模 2 都等于 0，全被分进 Set 0，但 Set 0 可以同时容纳 2 个块。",
+      "逐次追踪为 Miss（装 0）、Miss（装 8）、Hit（命中 0，此时 8 变成最久未用）、Miss（6 顶替 8，Set 0 留 0 和 6）、Miss（8 顶替最久未用的 0，留 8 和 6），一共 4 次 Miss、1 次 Hit。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "逐次追踪为 Miss（装 0）、Miss（装 8）、Hit（命中 0，此时 8 变成最久未用）、Miss（6 顶替 8，Set 0 留 0 和 6）、Miss（8 顶替最久未用的 0，留 8 和 6），一共 4 次 Miss、1 次 Hit。"
+    }
+  },
+  {
+    "page": 27,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "同样 4 块容量改成全相联（4 行任意放）跑 0, 8, 0, 6, 8：序列总共只涉及 0、8、6 三个不同块，完全不会互相冲突挤出。",
+      "结果依次为 Miss（装 0）、Miss（装 8）、Hit（0）、Miss（装 6）、Hit（8），降至 3 次 Miss、2 次 Hit；底部同时点出设计权衡——提高相联度通常能降缺失率，但多路比较和选通也可能拉长命中时间（hit time）。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "结果依次为 Miss（装 0）、Miss（装 8）、Hit（0）、Miss（装 6）、Hit（8），降至 3 次 Miss、2 次 Hit；底部同时点出设计权衡——提高相联度通常能降缺失率，但多路比较和选通也可能拉长命中时间（hit time）。"
+    }
+  },
+  {
+    "page": 28,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "为了把缺失代价（miss penalty）压下来，现代 CPU 普遍采用多级 Cache：L1（Primary）紧贴核内、小而极快；L2（Second-level）通常也在片上，容量更大稍慢，专门兜底 L1 缺失；L3（Third-level）常跨多核共享（右侧以四核 Intel Nehalem 芯片图为例展示 Shared L3 Cache）。",
+      "分层设计各有侧重：一级 Cache 死磕最小化命中时间（hit time），二级 Cache 则主攻压低缺失率（miss rate）。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "分层设计各有侧重：一级 Cache 死磕最小化命中时间（hit time），二级 Cache 则主攻压低缺失率（miss rate）。"
+    }
+  },
+  {
+    "page": 29,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页用一道完整算例量化二级 Cache 的提速：处理器基础 CPI 为 1.0，主频 4 GHz（每拍 0.25 ns），主存访问 100 ns 折合 100 / 0.25 = 400 拍，L1 缺失率 2%；单级 Cache 时总 CPI = 1.0 + 2% × 400 = 9.0。",
+      "加上 5 ns（5 / 0.25 = 20 拍）的 L2 后，漏到主存的全局缺失率降到 0.5%，双级总 CPI = 1.0 + 2% × 20 + 0.5% × 400 = 1.0 + 0.4 + 2.0 = 3.4，整体快了 9.0 / 3.4 ≈ 2.65 倍。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "加上 5 ns（5 / 0.25 = 20 拍）的 L2 后，漏到主存的全局缺失率降到 0.5%，双级总 CPI = 1.0 + 2% × 20 + 0.5% × 400 = 1.0 + 0.4 + 2.0 = 3.4，整体快了 9.0 / 3.4 ≈ 2.65 倍。"
+    }
+  },
+  {
+    "page": 30,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页用五条模块清单收尾第 7 讲全部内容：01 存储层次问题、02 Cache 基础、03 Cache 设计与性能、04 相联 Cache、05 多级 Cache。",
+      "复习时可以顺着“局部性原理 → 块映射与替换策略 → 命中时间/缺失率/缺失代价权衡”这条主线把全讲串联起来。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页用五条模块清单收尾第 7 讲全部内容：01 存储层次问题、02 Cache 基础、03 Cache 设计与性能、04 相联 Cache、05 多级 Cache。"
     }
   }
 ]

@@ -6,10 +6,10 @@ const crypto=require('node:crypto');
 const Nav=require('../focus-navigation.js');
 const root=path.join(__dirname,'..');
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/content.json'),'utf8'));
-assert.equal(data.revision,'2026-12-13-segmentation-continuation');
+assert.equal(data.revision,'2026-12-14-slide-based-notes');
 assert.equal(data.schemaVersion,2);
 assert.equal(data.decks.length,11);
-assert.deepEqual(data.coverage,{visualPages:973,explainedPages:785,slidesOnlyPages:188,recordings:10,examEntries:148});
+assert.deepEqual(data.coverage,{visualPages:973,explainedPages:973,audioExplainedPages:785,slideBasedPages:188,slidesOnlyPages:0,recordings:10,examEntries:148});
 assert.equal(data.slides.lec5.length,111);
 assert.equal(data.slides.lec6.length,83);
 assert.equal(data.slides.lec8.length,142);
@@ -23,7 +23,8 @@ let explained=0;
 for(const d of ['lec5','lec6','lec8','lec9'])for(const p of data.slides[d]){
  const supported=d==='lec5'?(p.page<=76||p.page===111):d==='lec6'?true:d==='lec8'?p.page<=132:p.page<=98;
  assert.equal(p.audioSupported,supported,d+'/'+p.page);
- assert.equal(Boolean(p.note),supported,d+'/'+p.page);
+ assert.equal(Boolean(p.note),true,d+'/'+p.page);
+ assert.equal(p.slideOnlyNote,!supported,d+'/'+p.page);
  assert.equal(p.visualReviewed,true);
  if(supported){
   explained++;
@@ -43,6 +44,9 @@ for(const d of ['lec5','lec6','lec8','lec9'])for(const p of data.slides[d]){
    assert.ok(!p.coverageLabel?.includes('未讲'),'Superseded coverage label removed');
   }
  }else{
+  assert.equal(p.note.slideOnly,true,d+'/'+p.page+': uncovered page note must be marked slideOnly');
+  assert.deepEqual(p.note.sourceIds,[],d+'/'+p.page+': slide-only note cannot cite recordings');
+  assert.ok(p.note.paragraphs.every(t=>t.length>15));
   assert.ok(p.coverageLabel);
   assert.ok(p.coverageSourceIds.every(x=>data.sources[x]));
   assert.equal(p.coverageReason,d==='lec5'?'explicitly_excluded':d==='lec8'?(p.page===142?'chapter_summary':'self_study'):'not_yet_taught');
@@ -100,5 +104,5 @@ const signature=new Set();
 for(const d of data.decks)for(const p of data.slides[d.id])if(p.note){
  const s=JSON.stringify(p.note.paragraphs);assert.ok(!signature.has(s),'Repeated range summary');signature.add(s);
 }
-assert.equal(signature.size,785);
-console.log('PASS: 973 pages; 785 unique sourced notes; original PDFs; segmentation P1-98 & Quiz recap; watershed untaught; transcript privacy.');
+assert.equal(signature.size,973);
+console.log('PASS: 973 pages; 785 audio notes + 188 slide-based notes; original PDFs; segmentation P1-98 & Quiz recap; watershed marked slide-only; transcript privacy.');

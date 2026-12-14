@@ -237,6 +237,21 @@
     }
   },
   {
+    "page": 11,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页给出集成前递单元（Forwarding unit）后的完整流水线数据通路：ALU 的两个输入口前方各加了一个 3 选 1 MUX，除了正常从 ID/EX 取寄存器值，还能直接旁路接入 EX/MEM 的 ALU 结果或 MEM/WB 的写回结果。",
+      "底部的前递单元实时比对 ID/EX.RegisterRs、ID/EX.RegisterRt 与下游 EX/MEM.RegisterRd、MEM/WB.RegisterRd（并结合 WB 写使能信号），一旦发现 RAW 数据冒险就立刻切 MUX 把最新值送进 ALU，免去停顿浪费。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页给出集成前递单元（Forwarding unit）后的完整流水线数据通路：ALU 的两个输入口前方各加了一个 3 选 1 MUX，除了正常从 ID/EX 取寄存器值，还能直接旁路接入 EX/MEM 的 ALU 结果或 MEM/WB 的写回结果。"
+    }
+  },
+  {
     "page": 12,
     "paragraphs": [
       "转发并不是万能的，遇到左边这种 lw $2,20($1) 紧跟 and $4,$2,$5 的组合就直接卡壳了——这就是经典的 Load-use data hazard（加载后立即使用数据冒险）。前面 ALU 指令能无缝转发，是因为 EX 结束就已经算出新值；可 lw 算完的只是内存地址，真正的数据还得等到下一拍去数据存储器里读出来。",
@@ -470,6 +485,81 @@
     "keySentence": {
       "paragraph": 1,
       "text": "在假定分支比较所需的寄存器数据已经就绪的前提下，靠 ID 阶段新增的加法器和比较器，原本要清三条的 3 拍分支代价被硬生生压成了 1 拍，只浪费了地址 44 那条 and 的一次取指。"
+    }
+  },
+  {
+    "page": 23,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "在更深或超标量流水线里，静态猜测分支带来的冲刷代价太高，因此需要动态分支预测（Dynamic Branch Prediction）。",
+      "硬件维护一张按近期分支指令地址索引的分支预测缓冲器/分支历史表（Branch History Table），记录上次跳没跳（taken/not taken）；遇分支先查表按历史方向取指，万一猜错再冲刷流水线并翻转表内预测位。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "硬件维护一张按近期分支指令地址索引的分支预测缓冲器/分支历史表（Branch History Table），记录上次跳没跳（taken/not taken）；遇分支先查表按历史方向取指，万一猜错再冲刷流水线并翻转表内预测位。"
+    }
+  },
+  {
+    "page": 24,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页剖析 1-bit 预测器在循环里的经典短板：假设循环条件判断在循环底部，初始 predict_bit = 0（预测不跳），而 10 轮循环中前 9 次都要跳回循环开头、仅第 10 次退出时不跳。",
+      "第 1 轮会先猜错一次并把预测位翻成 1，中间 8 轮全猜对，第 10 轮退出循环时又猜错一次并把位翻回 0；结果一个 90% 概率跳转的分支，1-bit 预测器每 10 次错 2 次，准确率掉到 80%。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "第 1 轮会先猜错一次并把预测位翻成 1，中间 8 轮全猜对，第 10 轮退出循环时又猜错一次并把位翻回 0；结果一个 90% 概率跳转的分支，1-bit 预测器每 10 次错 2 次，准确率掉到 80%。"
+    }
+  },
+  {
+    "page": 25,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "为了改掉 1-bit 预测器“偶发一次例外就马上变卦”的毛病，2-bit 预测器采用四状态有限状态机（强跳转、弱跳转、弱不跳、强不跳），必须连续猜错两次才会真正翻转预测方向。",
+      "按图中箭头追踪：当循环稳定在左侧强跳转（Predict taken）时，退出循环那一次 Not taken 只会让它退到右侧弱跳转，下次再进循环依然猜跳转并一步回到强跳转，把 10 轮循环准确率稳稳拉回 90%。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "为了改掉 1-bit 预测器“偶发一次例外就马上变卦”的毛病，2-bit 预测器采用四状态有限状态机（强跳转、弱跳转、弱不跳、强不跳），必须连续猜错两次才会真正翻转预测方向。"
+    }
+  },
+  {
+    "page": 26,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "除程序自带分支外，意外事件也会强行改写控制流，不同指令集叫法略有差异，课程按来源分成两类：异常（Exception）来自 CPU 内部执行，例如未定义操作码、算术溢出；中断（Interrupt）来自外部设备，例如 I/O 请求。",
+      "流水线里同时有多条指令在不同阶段执行，如何在精准接管异常与中断的同时不拖垮整体性能，是硬件设计的老大难问题。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "除程序自带分支外，意外事件也会强行改写控制流，不同指令集叫法略有差异，课程按来源分成两类：异常（Exception）来自 CPU 内部执行，例如未定义操作码、算术溢出；中断（Interrupt）来自外部设备，例如 I/O 请求。"
+    }
+  },
+  {
+    "page": 27,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "在 MIPS 架构里，异常处理统一由系统控制协处理器 CP0（System Control Coprocessor）负责。",
+      "一旦发生异常，硬件按三步接管：先把出错指令的 PC 存进异常程序计数器（EPC），再把异常原因写入原因寄存器（Cause register），最后将控制权转交给操作系统处理。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "一旦发生异常，硬件按三步接管：先把出错指令的 PC 存进异常程序计数器（EPC），再把异常原因写入原因寄存器（Cause register），最后将控制权转交给操作系统处理。"
     }
   }
 ]

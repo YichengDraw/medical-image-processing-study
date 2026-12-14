@@ -36,6 +36,7 @@ const deck=id=>S.data&&S.data.decks.find(x=>x.id===id);
 const slide=()=>S.data&&S.deck&&S.data.slides[S.deck.id][S.page-1];
 const key=(d,p)=>d+":"+p;
 const pageHasAudio=(d,p)=>Boolean(p&&(typeof p.audioSupported==="boolean"?p.audioSupported&&p.note:d?.audio));
+const pageHasNote=(d,p)=>Boolean(pageHasAudio(d,p)||(p?.note?.slideOnly===true));
 function save(){try{localStorage.setItem(stateKey,JSON.stringify({last:[S.deck.id,S.page],bookmarks:[...S.star],panel:S.panel,noteFontSize:S.noteFontSize,panelWidth:S.panelWidth,libraryCollapsed:S.libraryCollapsed,theme:S.theme,focusIncludeClass:S.focusIncludeClass}))}catch{}}
 function route(){let h=location.hash.slice(1).match(/^([a-z0-9]+)\/(\d+)$/i);if(h&&deck(h[1]))return [h[1],Number(h[2])];return saved.last&&deck(saved.last[0])?saved.last:[S.data.decks[0].id,1]}
 function routeWrite(id,p,replace=false){const h="#"+id+"/"+p;if(location.hash===h)return;if(replace)history.replaceState(null,"",h);else history.pushState(null,"",h)}
@@ -197,15 +198,15 @@ function toggleAllTreeNodes(){
 }
 function makePageRow(p,badge,starred){
  const b=document.createElement("button");
- const hasNote=pageHasAudio(S.deck,p);
- b.className="page-index-entry"+(hasNote?"":" slides-only");
+ const hasAudio=pageHasAudio(S.deck,p);
+ b.className="page-index-entry"+(hasAudio?"":" slides-only");
  b.dataset.page=String(p.page);
  let badges="";
  if(badge||starred){
   badges='<span class="idx-badges">'+(badge?'<span class="idx-dot '+badge+'" title="'+(badge==="explicit"?"明确考点":badge==="quiz"?"Quiz 复盘":"老师强调")+'"></span>':'')+(starred?'<span class="idx-star" title="已收藏">★</span>':'')+'</span>';
  }
  b.innerHTML='<span class="idx-num">'+String(p.page).padStart(2,"0")+'</span><span class="idx-title">'+esc(p.title)+'</span>'+badges;
- b.title="P"+p.page+" · "+p.title+(hasNote?"":"（仅课件）");
+ b.title="P"+p.page+" · "+p.title+(hasAudio?"":(p.note?.slideOnly?"（无老师讲解 · 仅据课件整理）":"（仅课件）"));
  b.addEventListener("click",()=>navigate(S.deck.id,p.page));
  return b;
 }
@@ -333,8 +334,8 @@ function headUpdate(){
  $("#page-total").textContent="/ "+d.pages;$("#prev-slide").disabled=S.page<=1;$("#next-slide").disabled=S.page>=d.pages;
  $("#pdf-link")&&($("#pdf-link").href=d.path);
  const star=S.star.has(key(d.id,S.page));$("#star-btn").textContent=star?"★":"☆";$("#star-btn").classList.toggle("starred",star);
- const hasAudio=pageHasAudio(d,p);
- $("#toggle-panel").style.display=hasAudio?"":"none";$("#toggle-panel").textContent=S.panel?"隐藏讲解":"显示讲解";
+ const hasNote=pageHasNote(d,p);
+ $("#toggle-panel").style.display=hasNote?"":"none";$("#toggle-panel").textContent=S.panel?"隐藏讲解":"显示讲解";
  const loc=$("#companion-loc");
  if(loc)loc.textContent=d.group+" · 第 "+S.page+" 页";
  const ndBtn=$("#next-deck-btn");
@@ -420,15 +421,21 @@ function renderPageExamStrip(p,companionVisible){
 }
 function notes(){
  const grid=$("#study-grid"),panel=$("#companion-panel"),d=S.deck,p=slide();
- const showCompanion=pageHasAudio(d,p)&&S.panel;
+ const showCompanion=pageHasNote(d,p)&&S.panel;
  renderPageExamStrip(p,showCompanion);
  if(!showCompanion){panel.classList.add("hidden");grid.classList.add("no-companion");$("#guide-container").innerHTML="";S.annotations?.afterNotes();return}
  panel.classList.remove("hidden");grid.classList.remove("no-companion");
  const n=p.note;
+ const isSlideOnly=!pageHasAudio(d,p)&&Boolean(n?.slideOnly);
  let html='<article class="page-explanation"><h2>'+esc(p.title)+'</h2>';
- const scope=noteSourceScope(d,p);
- if(scope&&scope!=="本讲录音")html+='<div class="explanation-scope">'+esc(scope)+'</div>';
- if(n){html+=noteParagraphsMarkup(n);html+=sourceMarkup(n.sourceIds,n.externalSources||[])}
+ if(isSlideOnly){
+  const extra=p.coverageLabel&&!/^(对应录音待补|对应录音未覆盖|后续预习\s*·\s*仅课件)/.test(p.coverageLabel)?' · '+p.coverageLabel:'';
+  html+='<div class="explanation-scope slide-only-scope"><span class="scope-tag">仅据课件</span><span>无本页老师讲解，按课件内容补充'+esc(extra)+'</span></div>';
+ }else{
+  const scope=noteSourceScope(d,p);
+  if(scope&&scope!=="本讲录音")html+='<div class="explanation-scope">'+esc(scope)+'</div>';
+ }
+ if(n){html+=noteParagraphsMarkup(n);if(!isSlideOnly)html+=sourceMarkup(n.sourceIds,n.externalSources||[])}
  else html+='<p>本页暂无对应讲解，请直接查看左侧原课件。</p>';
  html+='</article>';
  $("#guide-container").innerHTML=html;$(".companion-scroll").scrollTop=0;
@@ -731,7 +738,7 @@ function focusResult(){
  $("#search-results").querySelector(".active")?.scrollIntoView({block:"nearest"});
 }
 function togglePanel(){
- if(!pageHasAudio(S.deck,slide()))return;
+ if(!pageHasNote(S.deck,slide()))return;
  S.panel=!S.panel;notes();headUpdate();save();setTimeout(draw,60);
 }
 function toggleStarCurrent(){
@@ -871,7 +878,7 @@ function bind(){
 }
 (async function init(){
  try{
-  const response=await fetch(course.data+"?v=20261213-lec9-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
+  const response=await fetch(course.data+"?v=20261214-slide-notes-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
   S.data=await response.json();if(S.data.schemaVersion!==2)throw Error("课程数据版本未更新，请刷新页面");
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
   if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();

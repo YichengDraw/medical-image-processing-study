@@ -50,7 +50,7 @@ def build():
         'examGuide': copy.deepcopy(guide),
         'coverage': copy.deepcopy(review['coverage']),
         'studyPolicy': '最新通知为闭卷、孔子—孟子—庄子、占总评50%。考试要求、老师强调与提问、一般整理、比较与自拟练习分别标注。考试要求记录已说明的准备内容与范围，强调和提问附原话，自拟练习用于复习。导论作为背景阅读。',
-        'transcriptPolicy': '逐页结合课件画面和课堂转写，优先采用本讲录音；其他讲次对相同内容的讲解标为跨讲复述。时间戳用于定位对应讲授片段，正文结合课件校正转写错词。有对应讲授的页面配中文讲解，其余页展示课件。',
+        'transcriptPolicy': '逐页结合课件画面和课堂转写，优先采用本讲录音；其他讲次对相同内容的讲解标为跨讲复述。无对应录音的页面按课件原文字画补充讲解，并明确标明「仅据课件」。',
     }
     assert [d['id'] for d in data['decks']] == list(EXPECTED_PAGES), 'Lecture order must follow the actual lecture number'
     assert data['assessment'] == {'exam': 50}, 'Use the current in-class exam notice, not the historical final-exam allocation'
@@ -66,7 +66,7 @@ def build():
         assert source.get('excerpt', '').strip(), f'Empty excerpt: {sid}'
         assert source.get('start'), f'Missing source location: {sid}'
         assert not EMAIL.search(source['excerpt']), f'Contact details in source excerpt: {sid}'
-    seen_notes, total, explained = set(), 0, 0
+    seen_notes, total, explained, audio_explained, slide_based = set(), 0, 0, 0, 0
     same_lecture_audio, cross_lecture_only = 0, 0
     for deck in data['decks']:
         did = deck['id']
@@ -82,11 +82,15 @@ def build():
         notes = {n['page']: n for n in raw_notes}
         assert len(notes) == len(raw_notes), f'Duplicate note page: {did}'
         assert all(type(p) is int and 1 <= p <= expected_pages for p in notes)
+        audio_pages = sorted(p for p, n in notes.items() if n.get('audioSupported', True) is not False)
+        slide_pages = sorted(p for p, n in notes.items() if n.get('audioSupported') is False)
         if isinstance(proof[did].get('explainedPages'), list):
-            assert sorted(notes) == proof[did]['explainedPages'], f'Coverage differs from manifest: {did}'
+            assert audio_pages == proof[did]['explainedPages'], f'Coverage differs from manifest: {did}'
+        if isinstance(proof[did].get('slideBasedPages'), list):
+            assert slide_pages == proof[did]['slideBasedPages'], f'Slide-based coverage differs from manifest: {did}'
         if 'notePages' in proof[did]:
             assert len(notes) == proof[did]['notePages']
-        deck['audio'] = bool(notes)
+        deck['audio'] = bool(audio_pages)
         deck['audioSources'] = list(dict.fromkeys(
             data['recordings'][data['sources'][sid]['recording']]['title']
             for n in notes.values() for sid in n.get('sourceIds', [])
@@ -100,27 +104,38 @@ def build():
             assert not EMAIL.search(page.get('sourceText', '') + page.get('searchText', ''))
             page['visualReviewed'] = True
             page['note'] = copy.deepcopy(notes.get(number))
+            is_slide_only = bool(page['note'] and page['note'].get('audioSupported') is False)
             if page['note'] is not None:
                 note = page['note']
-                primary = PRIMARY_RECORDING[did]
-                same = any(str(source_id).startswith(primary + '-') for source_id in note.get('sourceIds', []))
-                note['sameLectureAudio'] = same
-                note['sourceScope'] = ('本讲录音为主；其他讲次仅作补充' if same and any(
-                    not str(source_id).startswith(primary + '-') for source_id in note.get('sourceIds', [])
-                ) else ('本讲录音' if same else '跨讲复述：采用老师在其他讲次对相同内容的讲解'))
-                if same:
-                    same_lecture_audio += 1
+                if is_slide_only:
+                    assert note.get('slideOnly') is True, f'Slide-only note must set slideOnly=True: {did}/{number}'
+                    assert note.get('sourceIds', []) == [], f'Slide-only note must not cite recordings: {did}/{number}'
+                    note['sameLectureAudio'] = False
+                    note['sourceScope'] = '仅据课件整理（无本页课堂录音）'
+                    slide_based += 1
                 else:
-                    cross_lecture_only += 1
-            page['audioSupported'] = page['note'] is not None
+                    primary = PRIMARY_RECORDING[did]
+                    same = any(str(source_id).startswith(primary + '-') for source_id in note.get('sourceIds', []))
+                    note['sameLectureAudio'] = same
+                    note['sourceScope'] = ('本讲录音为主；其他讲次仅作补充' if same and any(
+                        not str(source_id).startswith(primary + '-') for source_id in note.get('sourceIds', [])
+                    ) else ('本讲录音' if same else '跨讲复述：采用老师在其他讲次对相同内容的讲解'))
+                    if same:
+                        same_lecture_audio += 1
+                    else:
+                        cross_lecture_only += 1
+                    audio_explained += 1
+            page['audioSupported'] = bool(page['note'] and not is_slide_only)
+            page['slideOnlyNote'] = is_slide_only
             page['sameLectureAudio'] = bool(page['note'] and page['note'].get('sameLectureAudio'))
             page['examIds'] = [e['id'] for e in guide['entries'] if {'deck': did, 'page': number} in e.get('anchors', [])]
             if page['note'] is not None:
                 note = page['note']
                 assert note.get('visualReviewed') is True, f'Unreviewed note: {did}/{number}'
-                assert note.get('audioSupported', True) is True
-                assert note.get('sourceIds'), f'No teaching source: {did}/{number}'
-                assert all(s in data['sources'] for s in note['sourceIds']), f'Unknown source: {did}/{number}'
+                if not is_slide_only:
+                    assert note.get('audioSupported', True) is True
+                    assert note.get('sourceIds'), f'No teaching source: {did}/{number}'
+                    assert all(s in data['sources'] for s in note['sourceIds']), f'Unknown source: {did}/{number}'
                 paragraphs = note.get('paragraphs')
                 assert paragraphs and all(isinstance(p, str) and p.strip() for p in paragraphs)
                 validate_key_sentence(note, f'{did}/{number}')
@@ -144,6 +159,7 @@ def build():
             assert anchor['deck'] in EXPECTED_PAGES
             assert type(anchor['page']) is int and 1 <= anchor['page'] <= EXPECTED_PAGES[anchor['deck']]
     expected = dict(visualPages=total, explainedPages=explained,
+                    audioExplainedPages=audio_explained, slideBasedPages=slide_based,
                     slidesOnlyPages=total-explained,
                     sameLectureAudioPages=same_lecture_audio,
                     crossLectureOnlyPages=cross_lecture_only,
@@ -152,7 +168,7 @@ def build():
         assert data['coverage'].get(field) == value, f'Coverage mismatch: {field}: {data["coverage"].get(field)} != {value}'
     assert total == 438
     (ROOT / 'data/content.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    print(f'Validated HUM053: {total} reviewed pages, {explained} independent notes, {total-explained} PPT-only pages, {len(guide["entries"])} exam/review entries.')
+    print(f'Validated HUM053: {total} reviewed pages, {audio_explained} audio notes, {slide_based} slide-based notes, {total-explained} no-note, {len(guide["entries"])} exam/review entries.')
     return data
 
 

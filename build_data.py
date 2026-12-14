@@ -37,7 +37,7 @@ def build():
         'sources': provenance['sources'], 'recordings': provenance['recordings'],
         'examGuide': guide, 'coverage': review['coverage'],
         'studyPolicy': '考核中心按考试要求、Quiz复盘、老师强调与提问、一般练习、授课范围和课程安排分类。考试要求记录老师说明的准备内容与范围，强调和提问附原话及时间戳。',
-        'transcriptPolicy': '逐页结合PDF图示和对应课堂片段编写，时间戳用于定位录音；正文结合课件校正转写错词。课件页分别标注已讲、待讲和老师明确列为选读的内容。',
+        'transcriptPolicy': '逐页结合PDF图示和对应课堂片段编写，时间戳用于定位录音；正文结合课件校正转写错词。没有老师录音的页面按课件内容补充讲解，并明确标注「仅据课件」，不虚构课堂原话。',
     }
     proofs = {d['id']: d for d in review['decks']}
     assert len(proofs) == len(review['decks'])
@@ -47,7 +47,7 @@ def build():
     for sid, source in data['sources'].items():
         assert source['recording'] in data['recordings'], 'Unknown recording: ' + sid
         assert source.get('excerpt', '').strip() and source.get('start'), 'Unattributed source: ' + sid
-    total = explained = 0
+    total = explained = audio_explained = slide_based = 0
     unique = set()
     for d in data['decks']:
         did = d['id']; proof = proofs[did]
@@ -61,9 +61,13 @@ def build():
         assert len(notes) == len(raw_notes), 'Duplicate page notes: ' + did
         assert all(1 <= p <= d['pages'] for p in notes), 'Invalid note page: ' + did
         assert len(notes) == proof['notePages'], 'Note count mismatch: ' + did
+        audio_pages = sorted(p for p, n in notes.items() if n.get('audioSupported', True) is not False)
+        slide_pages = sorted(p for p, n in notes.items() if n.get('audioSupported') is False)
         if 'explainedPages' in proof:
-            assert sorted(notes) == proof['explainedPages'], 'Recording coverage changed: ' + did
-        d['audio'] = bool(notes)
+            assert audio_pages == proof['explainedPages'], 'Recording coverage changed: ' + did
+        if 'slideBasedPages' in proof:
+            assert slide_pages == proof['slideBasedPages'], 'Slide-based note coverage changed: ' + did
+        d['audio'] = bool(audio_pages)
         d['audioSources'] = list(dict.fromkeys(
             data['recordings'][data['sources'][sid]['recording']]['title']
             for n in notes.values() for sid in n.get('sourceIds', [])
@@ -74,18 +78,26 @@ def build():
             assert page['page'] == i and page['title'].strip() and not page['title'].strip().isdigit()
             assert all(sid in data['sources'] for sid in page.get('coverageSourceIds', []))
             page['visualReviewed'] = i in visually_reviewed
-            page['audioSupported'] = i in notes
             page['note'] = copy.deepcopy(notes.get(i))
+            is_slide_only = bool(page['note'] and page['note'].get('audioSupported') is False)
+            page['audioSupported'] = bool(page['note'] and not is_slide_only)
+            page['slideOnlyNote'] = is_slide_only
             page['examIds'] = [e['id'] for e in guide['entries'] if {'deck': did, 'page': i} in e['anchors']]
             if page['note'] is not None:
                 n = page['note']
                 assert n['page'] == i and n['visualReviewed']
-                assert n.get('audioSupported', True) is True
-                assert all(sid in data['sources'] for sid in n['sourceIds'])
+                if is_slide_only:
+                    assert n.get('slideOnly') is True, 'Slide-only note must set slideOnly=True: ' + did + '/' + str(i)
+                    assert n.get('sourceIds', []) == [], 'Slide-only note must not cite recordings: ' + did + '/' + str(i)
+                    slide_based += 1
+                else:
+                    assert n.get('audioSupported', True) is True
+                    assert all(sid in data['sources'] for sid in n['sourceIds'])
+                    if did in ('lec5', 'lec6', 'lec8', 'lec9'):
+                        assert n['sourceIds'], 'New explanation lacks classroom provenance'
+                    audio_explained += 1
                 assert n.get('paragraphs') and all(isinstance(t, str) and t.strip() for t in n['paragraphs'])
                 validate_key_sentence(n, f'{did}/{i}')
-                if did in ('lec5', 'lec6', 'lec8', 'lec9'):
-                    assert n['sourceIds'], 'New explanation lacks classroom provenance'
                 text = tuple(n['paragraphs'])
                 assert text not in unique, 'Repeated generic note: ' + did + '/' + str(i)
                 unique.add(text); explained += 1
@@ -100,11 +112,13 @@ def build():
         assert e['sourceIds'] or e.get('sourceType', '').startswith('课件'), 'Unattributed hub entry: ' + e['id']
         for a in e['anchors']:
             assert a['deck'] in data['slides'] and 1 <= a['page'] <= len(data['slides'][a['deck']])
-    coverage = dict(visualPages=total, explainedPages=explained, slidesOnlyPages=total-explained,
+    coverage = dict(visualPages=total, explainedPages=explained,
+                    audioExplainedPages=audio_explained, slideBasedPages=slide_based,
+                    slidesOnlyPages=total-explained,
                     recordings=len(data['recordings']), examEntries=len(guide['entries']))
     assert coverage == review['coverage'], (coverage, review['coverage'])
     (ROOT / 'data/content.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    print('Validated BMEB316:', total, 'reviewed pages;', explained, 'unique notes;', total-explained, 'PPT-only;', len(guide['entries']), 'hub entries.')
+    print('Validated BMEB316:', total, 'reviewed pages;', audio_explained, 'audio notes;', slide_based, 'slide-based notes;', total-explained, 'no-note;', len(guide['entries']), 'hub entries.')
     return data
 
 

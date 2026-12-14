@@ -1,5 +1,20 @@
 [
   {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这是 AI301《计算机体系结构》第 5 讲《数据通路》（Lecture 5 - Datapath）的封面页。",
+      "本讲把前面打好基础的寄存器堆、ALU、存储器和多路选择器组装成完整的单周期 MIPS 处理器数据通路，并配套设计主控制器和 ALU 控制器。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "本讲把前面打好基础的寄存器堆、ALU、存储器和多路选择器组装成完整的单周期 MIPS 处理器数据通路，并配套设计主控制器和 ALU 控制器。"
+    }
+  },
+  {
     "page": 2,
     "paragraphs": [
       "这一讲开始正式搭 CPU 硬件，我们先把 MIPS 指令精简成三个核心小分队来实现：访存类的 lw 和 sw，算术逻辑类的 add、sub、and、or、slt，以及改写执行流向的 beq 和 j。看右边那个大循环图，一条指令从取指、译码到执行写回要走好几步，而本讲的单周期设计非常干脆，要求一条指令的所有步骤全都在同一个时钟周期内一气呵成。",

@@ -2183,5 +2183,155 @@
       "paragraph": 0,
       "text": "这页讲灰度重建开运算（Opening by reconstruction），老师在课上反复强调，这是整个形态学重建非常核心的思想：把原图 f 自己当掩模（mask），先对 f 做 n 次腐蚀生成标记（marker），再以原图为掩模做膨胀重建。"
     }
+  },
+  {
+    "page": 133,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "开启灰度形态学重建的综合实战案例：原图是一张 1134×1360 的计算器按键灰度图，按键上印着清晰的白字，但按键顶部和左右侧边带有大片高亮反光。",
+      "任务目标很明确——用灰度形态学重建把按键本体及表面反光统统剥除，最终只留下一堆清晰的字符铺在灰度恒定、平坦干净的背景上。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "任务目标很明确——用灰度形态学重建把按键本体及表面反光统统剥除，最终只留下一堆清晰的字符铺在灰度恒定、平坦干净的背景上。"
+    }
+  },
+  {
+    "page": 134,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "第一步先攻克按键顶部的水平反光：观察尺寸规律，横向反光条的宽度远大于任何一个单独字符的笔画宽度。",
+      "因此用一条 1×71 的长水平线形结构元做腐蚀，再以此为标记对原图执行开运算重建（opening by reconstruction）——细窄字符经长结构元腐蚀后全被抹平，而更宽的按键本体和顶部水平反光则被重建保形保留，构成下方那张纯背景估计图。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "因此用一条 1×71 的长水平线形结构元做腐蚀，再以此为标记对原图执行开运算重建（opening by reconstruction）——细窄字符经长结构元腐蚀后全被抹平，而更宽的按键本体和顶部水平反光则被重建保形保留，构成下方那张纯背景估计图。"
+    }
+  },
+  {
+    "page": 135,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "左右并排对比为什么非得用“开运算重建”（左）而不用“标准开运算”（右）来估背景：仔细盯住两排按键之间的水平缝隙。",
+      "标准开运算用 1×71 线形结构元膨胀回去时会把相邻按键的灰度生硬横拉，在按键间隙留下明显的灰白横条失真；而开运算重建受原图掩膜约束，按键轮廓和缝隙明暗都贴合得均匀得多。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "标准开运算用 1×71 线形结构元膨胀回去时会把相邻按键的灰度生硬横拉，在按键间隙留下明显的灰白横条失真；而开运算重建受原图掩膜约束，按键轮廓和缝隙明暗都贴合得均匀得多。"
+    }
+  },
+  {
+    "page": 136,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "第二步执行重建顶帽变换（top-hat by reconstruction）：直接用原始图像减去上一步得到的开运算重建背景图。",
+      "从三图等式（Original Image − Opening by reconstruction = Top-hat by reconstruction）可以看到，按键顶部的刺眼横向反光被一笔勾销，所有字符干净地浮现在暗灰平坦背景上，仅剩按键左右侧边还残留些细竖反光。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "第二步执行重建顶帽变换（top-hat by reconstruction）：直接用原始图像减去上一步得到的开运算重建背景图。"
+    }
+  },
+  {
+    "page": 137,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "进一步把“重建顶帽”（左）和“标准顶帽”（右）摆在一起验货：左图整片底色干净一致，文字对比度极佳。",
+      "右图标准顶帽因为扣减的是带缝隙拖影的标准开运算结果，按键之间的水平缝隙里冒出一排排杂乱灰白横条，充分印证在复杂反光背景下，基于重建的顶帽在均匀化背景上优势压倒性。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "右图标准顶帽因为扣减的是带缝隙拖影的标准开运算结果，按键之间的水平缝隙里冒出一排排杂乱灰白横条，充分印证在复杂反光背景下，基于重建的顶帽在均匀化背景上优势压倒性。"
+    }
+  },
+  {
+    "page": 138,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "第三步瞄准按键左右两侧残留的细竖反光：在上一步重建顶帽图的基础上，课件选用 1×11 线形结构元做开运算重建并去除窄竖条（注：页面文字写为 vertical line SE 1×11，实际按 1×11 水平宽度滤掉宽度不足 11 像素的竖直亮条）。",
+      "对比上下两图可见，侧边竖反光确实清得干干净净，但连带副作用立刻暴露——同样细长竖直的字符也遭了秧，比如“SIN”键里的字母“I”以及“ASIN、DISP、MATRIX”里的“I”全被误删了。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "对比上下两图可见，侧边竖反光确实清得干干净净，但连带副作用立刻暴露——同样细长竖直的字符也遭了秧，比如“SIN”键里的字母“I”以及“ASIN、DISP、MATRIX”里的“I”全被误删了。"
+    }
+  },
+  {
+    "page": 139,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "第四步想办法把被误删的“I”救回来，先测试最直觉的一招——直接用 1×21 水平线形结构元对去反光图做普通膨胀。",
+      "从右侧膨胀结果一眼看出行不通：虽然左右邻居字符（如“S”和“N”）向外扩宽后确实盖住了原本“I”所在的空档，但全图字符都胀成了模糊粗块且彼此粘连，文字结构彻底毁掉。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "从右侧膨胀结果一眼看出行不通：虽然左右邻居字符（如“S”和“N”）向外扩宽后确实盖住了原本“I”所在的空档，但全图字符都胀成了模糊粗块且彼此粘连，文字结构彻底毁掉。"
+    }
+  },
+  {
+    "page": 140,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "第五步巧用逐点取最小值（∧，point-wise minimum）：把第 136 页保留了完整字符（含“I”）的重建顶帽图，与第 139 页的膨胀图逐像素取较小值。",
+      "膨胀图在这里充当“文字区护栏”，把远离文字的按键侧边竖反光通通截断，同时重建顶帽图保住了清晰锐利的字形；不过右侧图注提醒，此刻结果虽已非常接近目标，字母“I”在交集里仍未完整恢复。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "膨胀图在这里充当“文字区护栏”，把远离文字的按键侧边竖反光通通截断，同时重建顶帽图保住了清晰锐利的字形；不过右侧图注提醒，此刻结果虽已非常接近目标，字母“I”在交集里仍未完整恢复。"
+    }
+  },
+  {
+    "page": 141,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "第六步收官：页面给出以第 140 页结果作为标记（Marker）、以膨胀图作为掩膜（Mask）执行灰度膨胀重建，最终输出下方 Result 图（注：标准 Gonzalez 流程中此步掩膜通常取保留有完整“I”的重建顶帽图，核心思路都是让标记在掩膜约束下只沿真实文字连通区域生长）。",
+      "看最终成品 Result：按键顶部横向反光与侧边竖向反光全部归零，背景平整如一，先前丢失的“SIN”“ASIN”“DISP”“MATRIX”中的字母“I”也完好无损地回到了原位。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "看最终成品 Result：按键顶部横向反光与侧边竖向反光全部归零，背景平整如一，先前丢失的“SIN”“ASIN”“DISP”“MATRIX”中的字母“I”也完好无损地回到了原位。"
+    }
+  },
+  {
+    "page": 142,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "形态学图像处理全章知识清单，六个板块串联起从基础算子到复杂灰度应用的主线：腐蚀和膨胀、开运算与闭运算、击中-击不中变换、基本形态学算法、形态学重建，以及灰度级形态学。",
+      "复习时可顺着两条轴线回看：纵向从二值形态学一路推广到灰度形态学，横向看如何由最底层的腐蚀/膨胀搭出开闭、顶帽乃至保形能力更强的形态学重建流水线。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "形态学图像处理全章知识清单，六个板块串联起从基础算子到复杂灰度应用的主线：腐蚀和膨胀、开运算与闭运算、击中-击不中变换、基本形态学算法、形态学重建，以及灰度级形态学。"
+    }
   }
 ]

@@ -1,5 +1,20 @@
 [
   {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这是 AI301《计算机体系结构》第 6 讲《流水线》（Lecture 6 - Pipelining）的封面页。",
+      "本讲把单周期 MIPS 拆成 IF、ID、EX、MEM、WB 五级流水线，系统攻克吞吐率翻倍背后带来的结构冒险、数据冒险（前递与停顿）以及控制冒险（分支预测与异常）。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "本讲把单周期 MIPS 拆成 IF、ID、EX、MEM、WB 五级流水线，系统攻克吞吐率翻倍背后带来的结构冒险、数据冒险（前递与停顿）以及控制冒险（分支预测与异常）。"
+    }
+  },
+  {
     "page": 2,
     "paragraphs": [
       "这页快速回顾单周期 CPU 的优缺点，好处是每条指令一拍干完、控制逻辑直白好懂。它的最大硬伤在于时钟周期必须按最慢指令的关键路径来定，也就是迁就 lw 的总延迟。看左边的图，lw 占满整拍，sw 提早干完却得在红色 waste 区域干等周期结束，如果再加更耗时的浮点乘法，所有简单指令都得跟着陪跑。",

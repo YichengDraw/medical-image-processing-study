@@ -1263,6 +1263,516 @@
     }
   },
   {
+    "page": 77,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "从最简模型切入投影重建：把人体某层三维横截面简化成均匀暗背景（代表软组织）里嵌着一个均匀亮圆（代表高吸收率组织或病灶）。",
+      "右下示意图画出了成像几何——平行 X 射线束自左向右穿透截面，右侧探测器条（Detector strip）在圆的对应高度记录到明显凸起的一维吸收剖面（Absorption profile）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "从最简模型切入投影重建：把人体某层三维横截面简化成均匀暗背景（代表软组织）里嵌着一个均匀亮圆（代表高吸收率组织或病灶）。"
+    }
+  },
+  {
+    "page": 78,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "细看单次 X 射线投影的数据采集过程：发射一束平行 X 射线穿过目标，目标吸收掉其中一部分能量，穿过后的剩余能量由对侧的一排探测器逐点接收。",
+      "把各探测器测得的吸收量按空间位置排成一条曲线，就是这一视角下收集到的一维吸收信号（absorption signal），它记录的是射线沿整条路径累积的总吸收。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "把各探测器测得的吸收量按空间位置排成一条曲线，就是这一视角下收集到的一维吸收信号（absorption signal），它记录的是射线沿整条路径累积的总吸收。"
+    }
+  },
+  {
+    "page": 79,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "反过来从 1D 吸收信号猜原图，最朴素的办法叫反投影（back-projection）：把右侧测到的那条 1D 吸收曲线沿着射线射来的方向，原封不动地“平铺复制”回整个二维平面。",
+      "从下方对照图一眼就能看出局限：原本居中的一个小白圆被拉成了一条贯穿全图的横亮带，只知道目标落在这条带上，却完全判断不出它在射线路径上的前后深度。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "反过来从 1D 吸收信号猜原图，最朴素的办法叫反投影（back-projection）：把右侧测到的那条 1D 吸收曲线沿着射线射来的方向，原封不动地“平铺复制”回整个二维平面。"
+    }
+  },
+  {
+    "page": 80,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "单靠一个方向的投影，甚至分不清射线路径上到底是一个大目标还是排成一列的几个小目标。解决办法是把放射源与探测器一起旋转（图中转过 90° 改为自上而下照射），再采一条 1D 吸收信号并做同样反投影。",
+      "把两次反投影结果逐像素相加后，横竖两条亮带在正中交汇出一个最亮的方形区域，从而首次把目标大致锁在画面中央。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "把两次反投影结果逐像素相加后，横竖两条亮带在正中交汇出一个最亮的方形区域，从而首次把目标大致锁在画面中央。"
+    }
+  },
+  {
+    "page": 81,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "配图（Fig. 5.33）展示了增加投影角度后的变化：(a) 是原始小白圆，(b)–(e) 按 45° 间隔依次叠加 1、2、3、4 次反投影，(f) 则按 5.625° 间隔叠加了 32 次。",
+      "随着角度越加密集，每条亮带都会在真实目标位置反复累加而变得极亮、逐渐勾出圆形轮廓；而只擦过背景的条纹彼此错开、相对变淡，慢慢退化成灰暗底色。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "随着角度越加密集，每条亮带都会在真实目标位置反复累加而变得极亮、逐渐勾出圆形轮廓；而只擦过背景的条纹彼此错开、相对变淡，慢慢退化成灰暗底色。"
+    }
+  },
+  {
+    "page": 82,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "再仔细看同一组 Fig. 5.33 的 (f) 图，两个关键事实浮出水面：第一，即便叠加到 32 个角度，白圆周围依然拖着一层明显的星芒状光晕模糊（blurring），这是直接反投影绕不开的核心缺陷。",
+      "第二，平行束采集只需覆盖 0° 到 180° 就够了，因为相差 180° 的两条平行射线投影只是互为镜像，不会提供任何新信息。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "再仔细看同一组 Fig. 5.33 的 (f) 图，两个关键事实浮出水面：第一，即便叠加到 32 个角度，白圆周围依然拖着一层明显的星芒状光晕模糊（blurring），这是直接反投影绕不开的核心缺陷。"
+    }
+  },
+  {
+    "page": 83,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Fig. 5.34 换成了更贴近真实的双目标测试：(a) 中包含一个吸收率更高的大椭圆和一个较暗的小圆，(b)–(d) 是 45° 间隔下的 1、2、4 次反投影，(e) 和 (f) 分别密到 32 次（间隔 5.625°）与 64 次（间隔 2.8125°）。",
+      "即便把投影数拉到 64 个，两目标的形状、位置和相对明暗虽已清晰可辨，外围那圈发白的模糊雾气仍旧消不掉，证明单靠加密角度治不了反投影模糊。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "即便把投影数拉到 64 个，两目标的形状、位置和相对明暗虽已清晰可辨，外围那圈发白的模糊雾气仍旧消不掉，证明单靠加密角度治不了反投影模糊。"
+    }
+  },
+  {
+    "page": 84,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "切入计算机断层成像（CT）的核心目标：通过从多个不同方向向物体发射 X 射线，还原出物体内部的三维结构。",
+      "可以拿传统胸片来类比——单张胸片相当于把三维胸腔压扁得到的二维面投影；如果绕着身体从各个方向拍下多张二维 X 光片再做反投影，原则上就能拼出整个胸腔的三维体数据。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "切入计算机断层成像（CT）的核心目标：通过从多个不同方向向物体发射 X 射线，还原出物体内部的三维结构。"
+    }
+  },
+  {
+    "page": 85,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "实际 CT 并不直接拿大面积 2D 探测器去拍，而是先逐层重建人体横截面切片（slices），再把一层层切片堆叠成三维体积；这样做所需探测器数量大减、成本更低，计算量与患者辐射剂量也同步下降。",
+      "历史脉络记三个年份：1917 年数学家 J. Radon 奠定投影重建的数学理论；1964 年 A. M. Cormack 与 G. N. Hounsfield 独立完成 CT 工程应用，两人共同获得 1979 年诺贝尔生理学或医学奖。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "实际 CT 并不直接拿大面积 2D 探测器去拍，而是先逐层重建人体横截面切片（slices），再把一层层切片堆叠成三维体积；这样做所需探测器数量大减、成本更低，计算量与患者辐射剂量也同步下降。"
+    }
+  },
+  {
+    "page": 86,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Fig. 5.35 对比了四代 CT 扫描仪的机械演进：(a) 第一代单源配单探测器，必须先平移扫完一层再旋转一个小角度，耗时极长；(b) 第二代改为窄扇形束配少量探测器阵列，仍需“平移＋增量旋转”。",
+      "(c) 第三代用覆盖整个截面的宽扇形束配弧形探测器阵列，源与探测器同步旋转，彻底省去平移；(d) 第四代把探测器排成 360° 静止圆环，只让 X 射线源绕被测者旋转。人物头上的叉号代表检查床垂直纸面方向的步进运动。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "(c) 第三代用覆盖整个截面的宽扇形束配弧形探测器阵列，源与探测器同步旋转，彻底省去平移；(d) 第四代把探测器排成 360° 静止圆环，只让 X 射线源绕被测者旋转。"
+    }
+  },
+  {
+    "page": 87,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "进入 Radon 变换前先挑好直线的数学表示：笛卡尔坐标里常见的斜截式 y = ax + b 碰到竖直线时斜率 a 会冲向无穷大，不适合绕圈旋转的 X 射线。",
+      "改用法线式 x cos θ + y sin θ = ρ（Fig. 5.36）就能优雅避坑：ρ 表示原点到直线的垂直距离，θ 是这条垂线与 x 轴的夹角，360° 任意角度都没有奇点。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "改用法线式 x cos θ + y sin θ = ρ（Fig. 5.36）就能优雅避坑：ρ 表示原点到直线的垂直距离，θ 是这条垂线与 x 轴的夹角，360° 任意角度都没有奇点。"
+    }
+  },
+  {
+    "page": 88,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "一束平行 X 射线在固定旋转角 θₖ 下，恰好可以建模为一族截距不同（ρⱼ）的法线式直线 x cos θₖ + y sin θₖ = ρⱼ。",
+      "下方脑部切片几何图展示了旋转坐标系 (x′, y′)：沿着任意一条直线对截面灰度做射线和（ray-sum），就得到该角度 1D 投影曲线 g(ρ, θₖ) 在点 (ρⱼ, θₖ) 处的取值。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "下方脑部切片几何图展示了旋转坐标系 (x′, y′)：沿着任意一条直线对截面灰度做射线和（ray-sum），就得到该角度 1D 投影曲线 g(ρ, θₖ) 在点 (ρⱼ, θₖ) 处的取值。"
+    }
+  },
+  {
+    "page": 89,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "把单条射线的线积分写成精确公式：g(ρⱼ, θₖ) = ∬ f(x, y) δ(x cos θₖ + y sin θₖ − ρⱼ) dx dy（积分限均为 −∞ 到 +∞）。",
+      "这里借用二维积分搭配狄拉克 δ 函数，δ 像一把极细的筛子，只在满足直线方程 x cos θₖ + y sin θₖ = ρⱼ 的点上放行，把整个平面的积分精准限制到这一条射线上。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "把单条射线的线积分写成精确公式：g(ρⱼ, θₖ) = ∬ f(x, y) δ(x cos θₖ + y sin θₖ − ρⱼ) dx dy（积分限均为 −∞ 到 +∞）。"
+    }
+  },
+  {
+    "page": 90,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "将上一页固定的离散参数 (ρⱼ, θₖ) 推广到所有连续取值的 ρ 和 θ，就得到了标准的 Radon 变换公式：g(ρ, θ) = ∬ f(x, y) δ(x cos θ + y sin θ − ρ) dx dy。",
+      "从输入输出看，Radon 变换把二维空域图像 f(x, y) 整体映射成以径向位置 ρ 和投影角度 θ 为坐标的二维投影数据 g(ρ, θ)。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "将上一页固定的离散参数 (ρⱼ, θₖ) 推广到所有连续取值的 ρ 和 θ，就得到了标准的 Radon 变换公式：g(ρ, θ) = ∬ f(x, y) δ(x cos θ + y sin θ − ρ) dx dy。"
+    }
+  },
+  {
+    "page": 91,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "把 Radon 变换 g(ρ, θ) 直接画成二维灰度图（横轴为 ρ、纵轴为 0° 到 180° 的 θ），每一行就是对应角度下的一条 1D 投影，这种图像称为正弦图（sinogram）。",
+      "Fig. 5.39 给出了两组对照：上方白竖条对应正弦图里一条倾斜起伏的亮带；下方经典的 Shepp-Logan 脑部体模（原对比度很低，图中已增强以便观察）则变成层层交叠的正弦波纹，肉眼几乎无法直接解读出原图结构。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "把 Radon 变换 g(ρ, θ) 直接画成二维灰度图（横轴为 ρ、纵轴为 0° 到 180° 的 θ），每一行就是对应角度下的一条 1D 投影，这种图像称为正弦图（sinogram）。"
+    }
+  },
+  {
+    "page": 92,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "梳理 CT 从投影回到三维体的整体路线：先把每个角度采集的 1D 投影反投影回图像平面并全部叠加，拼出一张二维横截面切片，再把多层切片沿轴向堆叠成 3D 体积。",
+      "此前已经用图形演示了反投影的直觉，紧接着将把反投影过程严格写成数学公式，为后续消除模糊铺路。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "梳理 CT 从投影回到三维体的整体路线：先把每个角度采集的 1D 投影反投影回图像平面并全部叠加，拼出一张二维横截面切片，再把多层切片沿轴向堆叠成 3D 体积。"
+    }
+  },
+  {
+    "page": 93,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "先把“单条射线的反投影”翻译成数学操作：固定角度 θₖ 和截距 ρⱼ 时，反投影标量值 g(ρⱼ, θₖ) 等价于把这个数值一字不差地复制给直线 x cos θₖ + y sin θₖ = ρⱼ 经过的所有图像像素。",
+      "对照下方平行束穿过脑切片的示意图看，就是把射线出口处记录到的那一个投影高度，反向沿原路涂满整条直线。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "先把“单条射线的反投影”翻译成数学操作：固定角度 θₖ 和截距 ρⱼ 时，反投影标量值 g(ρⱼ, θₖ) 等价于把这个数值一字不差地复制给直线 x cos θₖ + y sin θₖ = ρⱼ 经过的所有图像像素。"
+    }
+  },
+  {
+    "page": 94,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "把上述赋值对固定角度 θₖ 下的所有射线 ρⱼ 一起做完，平面上任意坐标 (x, y) 必然落在 ρ = x cos θₖ + y sin θₖ 这条射线上，因此该角度的反投影图直接写成 fθₖ(x, y) = g(ρ, θₖ) = g(x cos θₖ + y sin θₖ, θₖ)。",
+      "这一关系对任意连续角度 θ 都成立，去掉下标就得到通用的单角度反投影公式：fθ(x, y) = g(x cos θ + y sin θ, θ)。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "这一关系对任意连续角度 θ 都成立，去掉下标就得到通用的单角度反投影公式：fθ(x, y) = g(x cos θ + y sin θ, θ)。"
+    }
+  },
+  {
+    "page": 95,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "把 0 到 π 所有角度的反投影图积分累加起来，即得总反投影公式：f(x, y) = ∫₀^π fθ(x, y) dθ。",
+      "公式下方直接摆出了白矩形和 Shepp-Logan 体模经直接反投影后的实拍结果——两幅图都像蒙了一层厚厚白雾、轮廓发散、内部细节糊成一片，引出下一步用频域理论改造重建流程以彻底去模糊。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "公式下方直接摆出了白矩形和 Shepp-Logan 体模经直接反投影后的实拍结果——两幅图都像蒙了一层厚厚白雾、轮廓发散、内部细节糊成一片，引出下一步用频域理论改造重建流程以彻底去模糊。"
+    }
+  },
+  {
+    "page": 96,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "引入 CT 重建最核心的理论基石——傅里叶切片定理（Fourier-slice theorem），也叫中心切片定理（central slice theorem）。",
+      "它把“单角度 1D 投影的 1D 傅里叶变换”和“原始二维图像的 2D 傅里叶变换”直接关联起来，几乎所有经典解析重建算法都建立在这条定理之上。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "它把“单角度 1D 投影的 1D 傅里叶变换”和“原始二维图像的 2D 傅里叶变换”直接关联起来，几乎所有经典解析重建算法都建立在这条定理之上。"
+    }
+  },
+  {
+    "page": 97,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "定理推导前半步：先对固定角度 θ 的投影 g(ρ, θ) 关于 ρ 做一维傅里叶变换，记为 G(ω, θ) = ∫ g(ρ, θ) e^(−j2πωρ) dρ（ρ 从 −∞ 积到 +∞）。",
+      "接着把 Radon 变换的二重积分代入 g(ρ, θ) 并交换积分次序，内层积分 ∫ δ(x cos θ + y sin θ − ρ) e^(−j2πωρ) dρ 利用 δ 函数的筛选性质直接把 ρ 替换成 x cos θ + y sin θ，化简为 ∫∫ f(x, y) e^(−j2πω(x cos θ + y sin θ)) dx dy。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "接着把 Radon 变换的二重积分代入 g(ρ, θ) 并交换积分次序，内层积分 ∫ δ(x cos θ + y sin θ − ρ) e^(−j2πωρ) dρ 利用 δ 函数的筛选性质直接把 ρ 替换成 x cos θ + y sin θ，化简为 ∫∫ f(x, y) e^(−j2πω(x cos θ + y sin θ)) dx dy。"
+    }
+  },
+  {
+    "page": 98,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "定理推导收尾非常干脆：把上页化简出的指数项拆开，令频域坐标 u = ω cos θ、v = ω sin θ，整个二重积分立刻变成在 (u, v) = (ω cos θ, ω sin θ) 处求值的 ∬ f(x, y) e^(−j2π(ux + vy)) dx dy。",
+      "方括号里的积分正是原图 f(x, y) 的二维傅里叶变换 F(u, v)，由此一步得出核心等式：G(ω, θ) = F(ω cos θ, ω sin θ)。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "方括号里的积分正是原图 f(x, y) 的二维傅里叶变换 F(u, v)，由此一步得出核心等式：G(ω, θ) = F(ω cos θ, ω sin θ)。"
+    }
+  },
+  {
+    "page": 99,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "用几何眼光看懂傅里叶切片定理 G(ω, θ) = F(ω cos θ, ω sin θ)：把角度 θ 下采到的 1D 投影做一次 1D 傅里叶变换，结果恰好等于原图 2D 频谱 F(u, v) 中穿过原点、倾角为 θ 的那一条径向切片。",
+      "底部配图直观连线了两个空间——左图空域沿角度 θ 方向投影，右图频域就对应切下同角度过原点的一条直线，扫描一圈 0° 到 180° 就扫遍了整个二维频谱平面。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "用几何眼光看懂傅里叶切片定理 G(ω, θ) = F(ω cos θ, ω sin θ)：把角度 θ 下采到的 1D 投影做一次 1D 傅里叶变换，结果恰好等于原图 2D 频谱 F(u, v) 中穿过原点、倾角为 θ 的那一条径向切片。"
+    }
+  },
+  {
+    "page": 100,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "顺着定理最容易想到一个直接方案：把每个角度投影的 1D 傅里叶变换拼回 2D 频谱 F(u, v)，再做一次 2D 逆傅里叶变换不就解出 f(x, y) 了吗？",
+      "右下角极坐标采样网格点破了它的软肋：射线切片拼出来的频域采样点呈放射状分布（中心低频密密麻麻、外围高频越来越稀），要塞进 2D 逆 FFT 所需的均匀直角网格就必须做不规则插值，高频区稀疏插值带来的误差会明显拉低重建质量。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "右下角极坐标采样网格点破了它的软肋：射线切片拼出来的频域采样点呈放射状分布（中心低频密密麻麻、外围高频越来越稀），要塞进 2D 逆 FFT 所需的均匀直角网格就必须做不规则插值，高频区稀疏插值带来的误差会明显拉低重建质量。"
+    }
+  },
+  {
+    "page": 101,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "为了避开不规则频域插值，直接从标准二维逆傅里叶变换 f(x, y) = ∫∫ F(u, v) e^(j2π(ux + vy)) du dv 出发，在积分公式里做极坐标代换 u = ω cos θ、v = ω sin θ。",
+      "换元时面积微元必须补上雅可比行列式因子 du dv = ω dω dθ，于是重建公式改写为 f(x, y) = ∫(0→2π) ∫(0→+∞) F(ω cos θ, ω sin θ) e^(j2πω(x cos θ + y sin θ)) ω dω dθ——这个凭空多出来的因子 ω，恰恰就是后面去模糊的关键。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "换元时面积微元必须补上雅可比行列式因子 du dv = ω dω dθ，于是重建公式改写为 f(x, y) = ∫(0→2π) ∫(0→+∞) F(ω cos θ, ω sin θ) e^(j2πω(x cos θ + y sin θ)) ω dω dθ——这个凭空多出来的因子 ω，恰恰就是后面去模糊的关键。"
+    }
+  },
+  {
+    "page": 102,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "把傅里叶切片定理 F(ω cos θ, ω sin θ) = G(ω, θ) 代入上式，再利用 θ 与 θ + π 的对称性把积分范围从 θ ∈ [0, 2π], ω ∈ [0, +∞) 折半改写为 θ ∈ [0, π], ω ∈ (−∞, +∞)，雅可比权重 ω 随之写成绝对值 |ω|。",
+      "最后注意到 ρ = x cos θ + y sin θ 与 ω 无关，把对 ω 的积分包进内层，即得滤波反投影的核心解析式：f(x, y) = ∫₀^π [∫ |ω| G(ω, θ) e^(j2πωρ) dω] dθ（内层按 ω 从 −∞ 积到 +∞，再代入 ρ = x cos θ + y sin θ）。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "最后注意到 ρ = x cos θ + y sin θ 与 ω 无关，把对 ω 的积分包进内层，即得滤波反投影的核心解析式：f(x, y) = ∫₀^π [∫ |ω| G(ω, θ) e^(j2πωρ) dω] dθ（内层按 ω 从 −∞ 积到 +∞，再代入 ρ = x cos θ + y sin θ）。"
+    }
+  },
+  {
+    "page": 103,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "拆解上页公式的物理含义：对固定角度 θ 而言，中括号里做的就是把该投影的 1D 傅里叶变换 G(ω, θ) 先乘以一个 V 字形斜坡滤波器（ramp filter）|ω|，再做 1D 逆傅里叶变换。",
+      "外层积分仍是熟悉的 0 到 π 反投影累加。换句话说，直接反投影发糊的根源是低频在中心过度叠加，反投影之前先用频率响应为 |ω| 的高通斜坡滤波器压低低频、补偿高频，就能把模糊彻底消掉。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "换句话说，直接反投影发糊的根源是低频在中心过度叠加，反投影之前先用频率响应为 |ω| 的高通斜坡滤波器压低低频、补偿高频，就能把模糊彻底消掉。"
+    }
+  },
+  {
+    "page": 104,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "理想斜坡滤波器 H(ω) = |ω| 落地时会撞上一个硬障碍：它在正负频率方向无限抬升，逆傅里叶变换根本不可积，实际计算必须在频域做截断。",
+      "最省事的截断方式是给 |ω| 乘一个矩形箱式窗（box filter），但频域刀切般的硬截断会在重建图里引发刺眼的振铃伪影（ringing），因此工程上需要改用边缘过渡更平缓的窗函数。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "最省事的截断方式是给 |ω| 乘一个矩形箱式窗（box filter），但频域刀切般的硬截断会在重建图里引发刺眼的振铃伪影（ringing），因此工程上需要改用边缘过渡更平缓的窗函数。"
+    }
+  },
+  {
+    "page": 105,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "给出频域截断最常用的 M 点离散平滑窗公式：h(ω) = c + (c − 1) cos[2πω / (M − 1)]（0 ≤ ω ≤ M − 1，区间外为 0）。",
+      "按系数取值分两种经典窗：c = 0.54 时叫 Hamming 窗，c = 0.5 时叫 Hann 窗；把斜坡滤波器乘上平滑窗让高频末端柔顺衰减，就能有效压低振铃效应。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "按系数取值分两种经典窗：c = 0.54 时叫 Hamming 窗，c = 0.5 时叫 Hann 窗；把斜坡滤波器乘上平滑窗让高频末端柔顺衰减，就能有效压低振铃效应。"
+    }
+  },
+  {
+    "page": 106,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "上下两排波形把“为什么换窗能减振铃”画得一清二楚：上排把 V 形斜坡乘上矩形箱式窗，频域在截断处陡崖式掉零，换到最右边的空域滤波核时，主尖峰两侧伴随剧烈的正负旁瓣振荡。",
+      "下排把斜坡乘上钟形 Hamming 窗，频域两端圆滑回落至零，对应的空域冲激响应旁瓣振荡立刻大幅收敛，既显著抑制振铃伪影，也能减轻高频噪声放大。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "下排把斜坡乘上钟形 Hamming 窗，频域两端圆滑回落至零，对应的空域冲激响应旁瓣振荡立刻大幅收敛，既显著抑制振铃伪影，也能减轻高频噪声放大。"
+    }
+  },
+  {
+    "page": 107,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "把前面推导浓缩成一套可直接编程落地的四步完整流程：第一步，对每个角度的 1D 投影做 1D 傅里叶变换；第二步，将每个频谱乘上加窗后的斜坡滤波器（如 |ω| 乘 Hamming 窗）。",
+      "第三步，对滤波后的频谱逐一做 1D 逆傅里叶变换回到空域；第四步，把所有角度滤波后的 1D 信号按常规方式反投影并积分累加，直接得到清晰切片。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "把前面推导浓缩成一套可直接编程落地的四步完整流程：第一步，对每个角度的 1D 投影做 1D 傅里叶变换；第二步，将每个频谱乘上加窗后的斜坡滤波器（如 |ω| 乘 Hamming 窗）。"
+    }
+  },
+  {
+    "page": 108,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "正因为反投影之前引入了斜坡滤波这一步，这套主流 CT 重建方法得名滤波反投影（Filtered Back-Projection, FBP）。",
+      "离散实现时必须盯紧两个防混叠（aliasing）的采样指标：一是每个角度发射的射线数量，决定单条投影的径向采样点数；二是扫描的旋转角度总数，决定参与累加重建的投影幅数，任一维度欠采样都会引出混叠或条纹伪影。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "离散实现时必须盯紧两个防混叠（aliasing）的采样指标：一是每个角度发射的射线数量，决定单条投影的径向采样点数；二是扫描的旋转角度总数，决定参与累加重建的投影幅数，任一维度欠采样都会引出混叠或条纹伪影。"
+    }
+  },
+  {
+    "page": 109,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "对比白竖矩形经 Box 窗 FBP（左）与 Hamming 窗 FBP（右）重建后的效果，底部蓝圈专门把黑白拐角处放大呈现。",
+      "左图 Box 窗的边界虽然切得最利落，但紧贴边沿和灰背景中能看出细微的明暗波纹与条痕（振铃）；右图 Hamming 窗的边缘过渡和背景显著更干净平滑，代价仅是直角锐度略微柔和一点。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "左图 Box 窗的边界虽然切得最利落，但紧贴边沿和灰背景中能看出细微的明暗波纹与条痕（振铃）；右图 Hamming 窗的边缘过渡和背景显著更干净平滑，代价仅是直角锐度略微柔和一点。"
+    }
+  },
+  {
+    "page": 110,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "Shepp-Logan 脑部体模的终极三图并排对比：最左侧的简单反投影（Back-projection）白雾漫天，内部灰暗病灶几乎糊没；中间的 Ramp FBP 和右侧的 Hamming FBP 都彻底剥离了模糊光晕，颅骨外圈和内部细小低对比度结构粒粒分明。",
+      "进一步细看右侧两张 FBP，Hamming FBP 在保持内部小椭圆清晰可辨的同时，背景质地更均匀、噪声和振铃控制得更稳健，直观收束了从直接反投影到滤波反投影的整套演进。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "Shepp-Logan 脑部体模的终极三图并排对比：最左侧的简单反投影（Back-projection）白雾漫天，内部灰暗病灶几乎糊没；中间的 Ramp FBP 和右侧的 Hamming FBP 都彻底剥离了模糊光晕，颅骨外圈和内部细小低对比度结构粒粒分明。"
+    }
+  },
+  {
     "page": 111,
     "paragraphs": [
       "这页中文总结把第五讲真正教过的图像复原主线浓缩成了一份复习清单：先搭起图像退化与复原模型、认清各类噪声模型；随后分场景解题，纯噪声用空间滤波，周期干扰用频域选择性滤波；若是线性位置不变退化，则先估计退化函数，再横向对比逆滤波、维纳滤波（Wiener）、约束最小二乘滤波（CLS）和频域几何均值滤波。",

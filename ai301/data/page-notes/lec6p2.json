@@ -153,6 +153,51 @@
     }
   },
   {
+    "page": 7,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页高亮展示 lw 指令在五级流水线第 2 拍（ID：Instruction Decode）的活动路径：指令从 IF/ID 流水线寄存器右半边读出，寄存器堆按 rs 字段读出基址数据（Read data 1 等），同时 16 位立即数偏移经符号扩展（Sign-extend）扩成 32 位。",
+      "这一拍读出的寄存器值、符号扩展后的偏移量连同顺路传来的 PC+4，在拍末全部写入 ID/EX 流水线寄存器左半边，交接给下一拍执行阶段。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页高亮展示 lw 指令在五级流水线第 2 拍（ID：Instruction Decode）的活动路径：指令从 IF/ID 流水线寄存器右半边读出，寄存器堆按 rs 字段读出基址数据（Read data 1 等），同时 16 位立即数偏移经符号扩展（Sign-extend）扩成 32 位。"
+    }
+  },
+  {
+    "page": 8,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页高亮 lw 指令进入第 3 拍（EX：Execution）：从 ID/EX 寄存器右半边取出基址寄存器值与 32 位符号扩展偏移量，经 ALU 前方的 2 选 1 MUX 选中偏移量送进 ALU 相加，算出目标访存有效地址。",
+      "ALU 算出的有效地址在拍末写入 EX/MEM 流水线寄存器左半边（上方计算分支地址的加法器不参与 lw，所以保持空白未高亮）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页高亮 lw 指令进入第 3 拍（EX：Execution）：从 ID/EX 寄存器右半边取出基址寄存器值与 32 位符号扩展偏移量，经 ALU 前方的 2 选 1 MUX 选中偏移量送进 ALU 相加，算出目标访存有效地址。"
+    }
+  },
+  {
+    "page": 9,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页高亮 lw 指令进入第 4 拍（MEM：Memory Access）：上拍算好的有效地址从 EX/MEM 寄存器右半边读出，直接送入数据存储器（Data memory）的 Address 口发起读内存操作。",
+      "数据存储器读出的 32 位字在拍末写入 MEM/WB 流水线寄存器左半边，准备在第 5 拍（WB）经写回 MUX 写进目标寄存器。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页高亮 lw 指令进入第 4 拍（MEM：Memory Access）：上拍算好的有效地址从 EX/MEM 寄存器右半边读出，直接送入数据存储器（Data memory）的 Address 口发起读内存操作。"
+    }
+  },
+  {
     "page": 10,
     "paragraphs": [
       "这页红圈抓出了一个最经典的流水线连线 Bug：lw 走到 WB 阶段时，要写回的数据确实正确地从 MEM/WB 送回了寄存器堆，但决定“写给谁”的 Write register 端口却还傻傻地接在 IF/ID 的输出上。因为流水线各阶段同时处理不同指令，此时 IF/ID 里早就换成了后面新进来的指令，拿到的根本不是这条 lw 的目的寄存器号。",

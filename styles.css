@@ -234,6 +234,8 @@ a{color:inherit;text-decoration:none}
 .page-explanation{color:var(--ink)}
 .page-explanation h2{font-size:17.5px;line-height:1.45;font-weight:800;margin:0 0 14px;letter-spacing:-.2px;color:var(--ink)}
 .explanation-scope{font-size:11px;color:var(--muted);margin:-8px 0 12px}
+.explanation-scope.slide-only-scope{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-4px 0 14px;padding:6px 9px;border-radius:8px;background:var(--subtle);border:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.45}
+.explanation-scope.slide-only-scope .scope-tag{flex:none;padding:1px 6px;border-radius:5px;background:var(--hover);border:1px solid var(--line);color:var(--ink);font-size:10.5px;font-weight:700}
 .page-explanation>p{font-size:var(--note-font-size,15px);line-height:1.86;font-weight:400;margin:0 0 14px;overflow-wrap:anywhere;color:var(--ink-body)}
 .page-explanation>p:last-of-type{margin-bottom:0}
 .page-explanation .key-sentence{background:#fff0a6;color:#2b2108;font-weight:700;padding:.08em .18em;border-radius:.22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}

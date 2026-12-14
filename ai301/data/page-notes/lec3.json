@@ -457,6 +457,21 @@
     }
   },
   {
+    "page": 24,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页总览 MIPS 指令集架构（ISA）：指令按功能分为六大类（Load/Store 访存、运算、跳转与分支、浮点、内存管理、特殊指令），可见寄存器包括 32 个通用寄存器 R0–R31 以及 PC、HI、LO。",
+      "MIPS 所有指令统一 32 位定长并规整为三种格式：R 型（OP | rs | rt | rd | shamt | funct）、I 型（OP | rs | rt | immediate）和 J 型（OP | jump target），整齐的字段布局大幅简化了硬件译码。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "MIPS 所有指令统一 32 位定长并规整为三种格式：R 型（OP | rs | rt | rd | shamt | funct）、I 型（OP | rs | rt | immediate）和 J 型（OP | jump target），整齐的字段布局大幅简化了硬件译码。"
+    }
+  },
+  {
     "page": 25,
     "paragraphs": [
       "R 格式把 32 位机器码从高到低整齐切成六个字段：op（6 位操作码）、rs（5 位第一源寄存器）、rt（5 位第二源寄存器）、rd（5 位目的寄存器）、shamt（5 位移位量）和 funct（6 位功能码），正好凑满 32 位。因为很多 R 格式指令共用 op，所以要靠最后的 funct 细分具体运算；像加减法用不到移位，shamt 字段也得老老实实填 0 占位，维持 32 位定长格式。",
@@ -575,6 +590,21 @@
     "keySentence": {
       "paragraph": 1,
       "text": "老师重点点名两个高频扣分坑：一是忘了把 300 个 word 乘 4 换算成 1200 字节，二是照抄汇编顺序把 rs、rt、rd 填反；至于 opcode 和 funct 编码表会给，不需要死背。"
+    }
+  },
+  {
+    "page": 31,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页把 C、Java 与 MIPS 的五种按位逻辑与移位运算排成对照表：左移 << 对应 sll，逻辑右移（Java 的 >>>）对应 srl，按位与 & 对应 and/andi，按位或 | 对应 or/ori。",
+      "注意 MIPS 没有单独的 not 指令，而是用三操作数的 nor（按位或非，把其中一个源寄存器设为 $zero 就能取反）实现按位非 ~，这些位运算常用于在 32 位字里提取或插入指定位段。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "注意 MIPS 没有单独的 not 指令，而是用三操作数的 nor（按位或非，把其中一个源寄存器设为 $zero 就能取反）实现按位非 ~，这些位运算常用于在 32 位字里提取或插入指定位段。"
     }
   },
   {
@@ -1256,6 +1286,36 @@
     "keySentence": {
       "paragraph": 1,
       "text": "老师明确要求看清图里最后两种的符号区别：第 4 种分支寻址画的是加号（做加法），第 5 种 j 跳转画的是位拼接（不做加法）。"
+    }
+  },
+  {
+    "page": 66,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页画出 C 程序从源码到装入内存运行的完整翻译链条：C 程序先由编译器（Compiler）译成汇编程序，再由汇编器（Assembler）转成目标机器码模块（Object）。",
+      "接着链接器（Linker）把用户目标模块与标准库目标模块拼成单一可执行文件（Executable），最后由加载器（Loader）把可执行文件搬进内存准备运行。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "接着链接器（Linker）把用户目标模块与标准库目标模块拼成单一可执行文件（Executable），最后由加载器（Loader）把可执行文件搬进内存准备运行。"
+    }
+  },
+  {
+    "page": 67,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页把第 3 讲为止的 MIPS 整机组织画成左右对照框图：左侧处理器含 32×32 位寄存器堆（2 个 5 位读地址口 src1/src2、1 个 5 位写地址口 dst 和 32 位写数据口）、PC 与两个加法器（算 PC+4 与分支目标）、ALU 以及取指-译码-执行控制环。",
+      "右侧主存共有 2³⁰ 个 32 位字（按字节编址、字地址间隔 4，图中采用大端序 big Endian），通过 32 位读写地址线与 32 位读/写数据线和处理器相连。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "这页把第 3 讲为止的 MIPS 整机组织画成左右对照框图：左侧处理器含 32×32 位寄存器堆（2 个 5 位读地址口 src1/src2、1 个 5 位写地址口 dst 和 32 位写数据口）、PC 与两个加法器（算 PC+4 与分支目标）、ALU 以及取指-译码-执行控制环。"
     }
   }
 ]

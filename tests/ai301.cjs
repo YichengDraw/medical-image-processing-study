@@ -5,7 +5,7 @@ const path=require('node:path');
 const Nav=require('../focus-navigation.js');
 const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../ai301/data/content.json'),'utf8'));
 const order=new Map(data.decks.map((d,i)=>[d.id,i]));
-let pages=0,notes=0,cases=0;
+let pages=0,audioNotes=0,slideNotes=0,cases=0;
 const noteText=new Set();
 for(const d of data.decks){
   assert.equal(data.slides[d.id].length,d.pages);
@@ -14,45 +14,51 @@ for(const d of data.decks){
     pages++;
     assert.equal(p.page,i+1);
     assert.equal(p.visualReviewed,true);
-    assert.equal(p.audioSupported,Boolean(p.note),'PPT-only is a per-page decision');
+    assert.ok(p.note,'Every page has either an audio-backed or slide-based note');
+    assert.equal(p.audioSupported,!p.slideOnlyNote,'Audio vs slide-based is a per-page decision');
     assert.ok(p.title&&!/^\d+$/.test(p.title));
-    if(p.note){
-      notes++;
-      assert.equal(p.note.page,p.page);
-      assert.ok(p.note.sourceIds.length,'Every explanation has classroom provenance');
+    assert.equal(p.note.page,p.page);
+    if(p.audioSupported){
+      audioNotes++;
+      assert.ok(p.note.sourceIds.length,'Every audio explanation has classroom provenance');
       p.note.sourceIds.forEach(s=>assert.ok(data.sources[s]&&data.recordings[data.sources[s].recording]));
-      const text=p.note.paragraphs.join('\n');assert.ok(!noteText.has(text),'No repeated range template');noteText.add(text);
+    }else{
+      slideNotes++;
+      assert.equal(p.note.slideOnly,true,'Non-audio note must be marked slideOnly');
+      assert.deepEqual(p.note.sourceIds,[],'Slide-based note must not invent classroom provenance');
     }
+    const text=p.note.paragraphs.join('\n');assert.ok(!noteText.has(text),'No repeated range template');noteText.add(text);
   });
 }
-assert.equal(data.decks.length,11);assert.equal(pages,330);assert.equal(notes,227);
+assert.equal(data.decks.length,11);assert.equal(pages,330);assert.equal(audioNotes,227);assert.equal(slideNotes,103);
 assert.equal(Object.keys(data.recordings).length,11);
-assert.equal(data.coverage.slidesOnlyPages,pages-notes);
-assert.equal(data.coverage.slidesOnlyPages,103);
+assert.equal(data.coverage.audioExplainedPages,227);
+assert.equal(data.coverage.slideBasedPages,103);
+assert.equal(data.coverage.slidesOnlyPages,0);
 assert.deepEqual(data.assessment,{},'Do not inherit medical assessment percentages');
-assert.equal(data.slides.lec2[1].note,null);assert.ok(data.slides.lec2[2].note);
-assert.equal(data.slides.lec4[7].note,null);assert.ok(data.slides.lec4[26].note);
-assert.ok(data.slides.lec5[17].note);assert.ok(data.slides.lec5[18].note);
-assert.ok(data.slides.lec5[22].note,'Repeated P23 diagram explicitly reuses content-matched classroom sources');
-assert.ok(data.slides.lec5[32].note,'November 9 recording completes the end of Lecture 5');
-assert.equal(data.slides.lec6[0].note,null,'Cover has no standalone classroom explanation');
-for(let p=2;p<=20;p++)assert.ok(data.slides.lec6[p-1].note,'The two recordings now cover Lec6 P2–20');
+assert.equal(data.slides.lec2[1].audioSupported,false);assert.equal(data.slides.lec2[2].audioSupported,true);
+assert.equal(data.slides.lec4[7].audioSupported,false);assert.equal(data.slides.lec4[26].audioSupported,true);
+assert.ok(data.slides.lec5[17].audioSupported);assert.ok(data.slides.lec5[18].audioSupported);
+assert.ok(data.slides.lec5[22].audioSupported,'Repeated P23 diagram explicitly reuses content-matched classroom sources');
+assert.ok(data.slides.lec5[32].audioSupported,'November 9 recording completes the end of Lecture 5');
+assert.equal(data.slides.lec6[0].audioSupported,false,'Cover has no standalone classroom explanation');
+for(let p=2;p<=20;p++)assert.ok(data.slides.lec6[p-1].audioSupported,'The two recordings now cover Lec6 P2–20');
 assert.deepEqual(data.decks.slice(-3).map(d=>d.id),['lec6p2','lec6p3','lec7'],'Cache follows the two pipelined datapath parts');
 assert.equal(data.slides.lec6p2.length,21);
-for(let p=1;p<=6;p++)assert.ok(data.slides.lec6p2[p-1].note,'The November 16 recording covers datapath P1–6');
-for(let p=7;p<=9;p++)assert.equal(data.slides.lec6p2[p-1].note,null,'P7–9 retain their existing PDF-only coverage');
+for(let p=1;p<=6;p++)assert.ok(data.slides.lec6p2[p-1].audioSupported,'The November 16 recording covers datapath P1–6');
+for(let p=7;p<=9;p++)assert.equal(data.slides.lec6p2[p-1].audioSupported,false,'P7–9 remain slide-based without fake recording coverage');
 for(let p=10;p<=21;p++)assert.ok(data.slides.lec6p2[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r09-')),'November 23 adds the matching explanation for P10–21');
 assert.equal(data.slides.lec6p2[5].audioSupported,true,'P6 retains its verified explanation');
-assert.equal(data.slides.lec6p2[6].audioSupported,false,'The P6→P7 boundary switches off the companion');
+assert.equal(data.slides.lec6p2[6].audioSupported,false,'The P6→P7 boundary switches to slide-only marking');
 assert.equal(data.recordings['ai301-r07'].date,'2026-11-09');
 assert.equal(data.recordings['ai301-r09'].date,'2026-11-23');
 assert.equal(data.slides.lec6p3.length,27);
 for(let p=1;p<=10;p++)assert.ok(data.slides.lec6p3[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r09-')),'Forwarding P1–10 has November 23 classroom evidence');
-assert.equal(data.slides.lec6p3[10].note,null,'P11 overview has no directly matched recorded explanation');
+assert.equal(data.slides.lec6p3[10].audioSupported,false,'P11 overview has no directly matched recorded explanation');
 for(let p=12;p<=22;p++)assert.ok(data.slides.lec6p3[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r10-')),'The newer recording covers load-use through early branch resolution');
-for(let p=23;p<=27;p++)assert.equal(data.slides.lec6p3[p-1].note,null,'Dynamic branch prediction and exception handling remain slide-only');
+for(let p=23;p<=27;p++)assert.equal(data.slides.lec6p3[p-1].audioSupported,false,'Dynamic branch prediction and exception handling remain slide-based');
 assert.equal(data.slides.lec7.length,30);
-for(const p of [1,2,...Array.from({length:9},(_,i)=>i+22)])assert.equal(data.slides.lec7[p-1].note,null,'Cache preview pages do not acquire invented classroom coverage');
+for(const p of [1,2,...Array.from({length:9},(_,i)=>i+22)])assert.equal(data.slides.lec7[p-1].audioSupported,false,'Cache preview pages do not acquire invented classroom coverage');
 for(let p=3;p<=21;p++)assert.ok(data.slides.lec7[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r11-')),'Cache explanation is linked to its own recording');
 for(const rid of ['ai301-r10','ai301-r11'])assert.equal(data.recordings[rid].date,null,'An export date must not become an unverified lecture date');
 const crypto=require('node:crypto');
@@ -91,4 +97,4 @@ assert.equal(data.examGuide.entries.find(e=>e.id==='fp-hidden-one-exam').categor
 const floating=Nav.build(data.decks,data.examGuide.entries,true).find(p=>p.entryIds.includes('fp-hidden-one-exam'));
 assert.equal(floating.deck,'lec4');assert.equal(floating.page,28);
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec4',28,false).deck,'lec6p2','Exam-only navigation continues to the Quiz 3 coverage');
-console.log(`PASS: AI301 ${pages} pages, ${notes} unique notes, ${cases} navigation cases, source and coverage boundaries.`);
+console.log(`PASS: AI301 ${pages} pages, ${audioNotes} audio + ${slideNotes} slide-based notes, ${cases} navigation cases, source and coverage boundaries.`);

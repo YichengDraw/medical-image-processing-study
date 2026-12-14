@@ -1,5 +1,35 @@
 [
   {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这是 AI301《计算机体系结构》第 2 讲《数字逻辑复习》（Lecture 2 - Digital Logic Review）的封面页。",
+      "这一讲向下扎入硬件电路层，集中复习搭建 CPU 必备的数字逻辑基础，包括补码数制、布尔代数、组合逻辑门与时序锁存器、触发器。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "这一讲向下扎入硬件电路层，集中复习搭建 CPU 必备的数字逻辑基础，包括补码数制、布尔代数、组合逻辑门与时序锁存器、触发器。"
+    }
+  },
+  {
+    "page": 2,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "这页承前启后回顾第 1 讲的系统软件层：编译器（Compiler）把高级语言（例如 C 的 swap 函数）翻译成汇编语言，操作系统（OS）负责管理硬件资源、内存、I/O 操作与任务调度。",
+      "右侧把 C 程序 → 编译器 → MIPS 汇编 → 汇编器 → 32 位二进制机器码整条链路放在一起，借此引出底层数字逻辑电路如何表示与运算这些 0 和 1。"
+    ],
+    "keySentence": {
+      "paragraph": 1,
+      "text": "右侧把 C 程序 → 编译器 → MIPS 汇编 → 汇编器 → 32 位二进制机器码整条链路放在一起，借此引出底层数字逻辑电路如何表示与运算这些 0 和 1。"
+    }
+  },
+  {
     "page": 3,
     "paragraphs": [
       "这页带我们快速回顾计算机的经典五大件：输入（Input）、输出（Output）、存储器（Memory）、数据通路（Datapath）和控制（Control）。看左图就能明白 CPU 内部的黄金搭档：数据通路是干苦力的，专门负责算术运算和数据搬运；控制单元则是包工头，不断发信号指挥数据通路、存储器和外设“现在读哪里、算什么、写去哪”。",
