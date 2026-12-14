@@ -1,1499 +1,1506 @@
 [
   {
     "page": 1,
-    "paragraphs": [
-      "图像分割（image segmentation）的核心是为每个像素分配所属区域或对象，使图像成为可测量、可计数的结构（如细胞二值掩膜标 0/1，区分个体则赋不同标签）。本讲前半涵盖至 P25 的 LoG，后续推进 Canny、霍夫变换、阈值与区域方法。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:08:10",
       "recMorphSeg@01:08:37"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这一章正式进入图像分割（image segmentation），核心就是给每个像素分配所属区域或对象，让图像成为可测量、可计数的结构。比如细胞图里把细胞标 1、背景标 0 是二值掩膜，要区分第 1 个和第 2 个细胞就得赋不同标签。",
+      "老师说明本次课讲到 P25 的 LoG 与墨西哥帽，后面的 LoG 细节、Canny、Hough、阈值、区域方法与分水岭留待后续推进。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "图像分割（image segmentation）的核心是为每个像素分配所属区域或对象，使图像成为可测量、可计数的结构（如细胞二值掩膜标 0/1，区分个体则赋不同标签）。"
+      "text": "这一章正式进入图像分割（image segmentation），核心就是给每个像素分配所属区域或对象，让图像成为可测量、可计数的结构。"
     }
   },
   {
     "page": 2,
-    "paragraphs": [
-      "图像分割有三种典型输出：二值掩膜（binary mask，分前景/背景）、标签图（label map，给每个对象独立编号）和区域边界（region boundary，仅勾轮廓）。",
-      "分割依据三条线索：灰度差、边界突变与区域连通性。基础方法为点/线/边缘检测、阈值分割、区域生长与分水岭；进阶包括聚类、模型拟合与概率方法。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:08:37",
       "recMorphSeg@01:09:44",
       "recMorphSeg@01:10:26"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "右边海星、马和人像刚好对应图像分割的三种典型输出：二值掩膜（binary mask，只分前景背景）、标签图（label map，给每个对象单独编号）和区域边界（region boundary，只勾轮廓）。",
+      "把目标切出来主要靠灰度差、边界突变和区域连通性三条线索：打底的方法有边缘检测、阈值分割、区域生长和分水岭，进阶还有聚类、模型拟合与概率方法。"
+    ],
     "keySentence": {
-      "paragraph": 1,
-      "text": "分割依据三条线索：灰度差、边界突变与区域连通性。"
+      "paragraph": 0,
+      "text": "右边海星、马和人像刚好对应图像分割的三种典型输出：二值掩膜（binary mask，只分前景背景）、标签图（label map，给每个对象单独编号）和区域边界（region boundary，只勾轮廓）。"
     }
   },
   {
     "page": 3,
-    "paragraphs": [
-      "核心区分：边缘图（edge map）不等于分割结果，前者仅标亮度突变（遇纹理会产生内部杂线且轮廓有断口 gaps），后者才给出像素归属的标签图。",
-      "老师强调：零散边缘须经连接与填充才能形成完整对象；前景与背景平均灰度相近时，纹理差异也可作分割线索。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:10:26",
       "recMorphSeg@01:11:30"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "先破除一个常见误区：边缘图（edge map）不等于分割结果，前者只标出亮度突变位置，遇到带纹理的物体还会冒出内部杂线和轮廓断口（gaps），标签图才真正给出每个像素的归属。",
+      "老师强调，零散边缘还得经过连接与填充才能形成完整对象；而且当前景和背景平均灰度相近时，纹理差异也能当成有效的分割线索。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "核心区分：边缘图（edge map）不等于分割结果，前者仅标亮度突变（遇纹理会产生内部杂线且轮廓有断口 gaps），后者才给出像素归属的标签图。"
+      "text": "先破除一个常见误区：边缘图（edge map）不等于分割结果，前者只标出亮度突变位置，遇到带纹理的物体还会冒出内部杂线和轮廓断口（gaps），标签图才真正给出每个像素的归属。"
     }
   },
   {
     "page": 4,
-    "paragraphs": [
-      "点、线、边缘检测以导数为核心：一阶导数衡量变化快慢，在斜坡整段非零因而产生粗边缘（thick edges）；二阶导数在斜坡平直段为零，仅在起止拐点出正负尖峰，且对孤立点与细线极敏感。",
-      "例如灰度 0、0、2、4、6、6 的一阶差分为 0、2、2、2、0，二阶差分为 2、0、0、−2（正负号随差分方向翻转，但规律不变）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:12:32",
       "recMorphSeg@01:13:24"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "点、线、边缘检测都围绕导数展开：一阶导数看灰度变化快慢，在斜坡边缘整段都非零，画出来偏粗（thick edges）；二阶导数在斜坡平直段归零，只在起止拐点飙出正负尖峰，而且对孤立点和细线极敏感。",
+      "拿灰度 0、0、2、4、6、6 算一遍就很清楚：一阶差分是 0、2、2、2、0，二阶差分是 2、0、0、−2（正负号会随差分方向翻转，但规律不变）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "点、线、边缘检测以导数为核心：一阶导数衡量变化快慢，在斜坡整段非零因而产生粗边缘（thick edges）；二阶导数在斜坡平直段为零，仅在起止拐点出正负尖峰，且对孤立点与细线极敏感。"
+      "text": "点、线、边缘检测都围绕导数展开：一阶导数看灰度变化快慢，在斜坡边缘整段都非零，画出来偏粗（thick edges）；二阶导数在斜坡平直段归零，只在起止拐点飙出正负尖峰，而且对孤立点和细线极敏感。"
     }
   },
   {
     "page": 5,
-    "paragraphs": [
-      "孤立点检测利用拉普拉斯（Laplacian）3×3 模板（中心 −8、周围 +1，权重和为 0）：均匀区响应为 0，孤立点响应剧烈，判定式为 |∇²f(x, y)| > T 则 g(x, y) = 1，否则为 0。",
-      "如周围为 10、中心为 100 时响应为 −720，故必须取绝对值，阈值 T 依对比度、噪声与核尺度设定。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:13:24",
       "recMorphSeg@01:14:26"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "找孤立亮点或暗点直接用拉普拉斯（Laplacian）3×3 模板（中心 −8、周围 +1，权重和为 0）：均匀背景正负抵消输出 0，孤立点响应猛涨，只要满足 |∇²f(x, y)| > T 就判为 1，否则为 0。",
+      "比如周围 8 格为 10、中心为 100 时响应是 −720，所以判定式一定要加绝对值，而阈值 T 要按图像对比度、噪声和核尺度来定。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "孤立点检测利用拉普拉斯（Laplacian）3×3 模板（中心 −8、周围 +1，权重和为 0）：均匀区响应为 0，孤立点响应剧烈，判定式为 |∇²f(x, y)| > T 则 g(x, y) = 1，否则为 0。"
+      "paragraph": 1,
+      "text": "比如周围 8 格为 10、中心为 100 时响应是 −720，所以判定式一定要加绝对值，而阈值 T 要按图像对比度、噪声和核尺度来定。"
     }
   },
   {
     "page": 6,
-    "paragraphs": [
-      "拉普拉斯检测细线会在两侧产生一正一负的双响应（double response）。芯片例图显示：取绝对值会将负旁瓣翻正使线条变粗（如 −4、8、−4 变 4、8、4），只留正值则得单细线（0、8、0）；若核整体反号，保留极性须同步反转，且线宽应细于模板。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:14:26",
       "recMorphSeg@01:15:22"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "用拉普拉斯检细线时，它会在线条两侧产生一正一负的双响应（double response）。芯片例图直观对比了三种后处理：取绝对值会把两侧负响应翻正让线变粗（如 −4、8、−4 变成 4、8、4），只留正值则削掉旁瓣得到单细线（0、8、0）。",
+      "注意线宽本身要比模板细才包得住；如果把拉普拉斯核整体反号，保留的极性也要跟着反过来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "拉普拉斯检测细线会在两侧产生一正一负的双响应（double response）。"
+      "text": "芯片例图直观对比了三种后处理：取绝对值会把两侧负响应翻正让线变粗（如 −4、8、−4 变成 4、8、4），只留正值则削掉旁瓣得到单细线（0、8、0）。"
     }
   },
   {
     "page": 7,
-    "paragraphs": [
-      "拉普拉斯各向同性（isotropic）；若只检特定方向的 1 像素细线，需用水平、+45°、竖直、−45° 四个 3×3 方向线模板：沿目标线填 +2、其余填 −1，权重和为 0（均匀区归零）。注意与一侧正一侧负的边缘梯度模板区分。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:15:22",
       "recMorphSeg@01:16:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "拉普拉斯是各向同性（isotropic）的，横竖斜线都会响应。如果只想挑出特定角度的 1 像素细线，就要换上水平、+45°、竖直、−45° 这四个 3×3 方向线模板：沿着目标线填 +2，其余格子填 −1，权重和仍为 0（均匀区输出 0）。",
+      "记住这种中间一条 +2 的模板专抓细线，别和后面“一边正、一边负”的边缘梯度模板弄混。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "拉普拉斯各向同性（isotropic）；若只检特定方向的 1 像素细线，需用水平、+45°、竖直、−45° 四个 3×3 方向线模板：沿目标线填 +2、其余填 −1，权重和为 0（均匀区归零）。"
+      "text": "如果只想挑出特定角度的 1 像素细线，就要换上水平、+45°、竖直、−45° 这四个 3×3 方向线模板：沿着目标线填 +2，其余格子填 −1，权重和仍为 0（均匀区输出 0）。"
     }
   },
   {
     "page": 8,
-    "paragraphs": [
-      "+45° 方向模板作用于芯片图后，+45° 斜导线响应最强、其余方向受抑，但局部放大仍存杂散残余。单方向模板会漏检其他角度线条，多方向走线需多模板分别计算再合并。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:16:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把 +45° 方向模板跑在芯片图上，+45° 斜导线响应最强，其他方向明显被压住，但局部放大里仍留有杂散残余。单方向模板会漏掉其他角度的线条，要检多方向走线就得把各方向模板分别计算后再合并。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "+45° 方向模板作用于芯片图后，+45° 斜导线响应最强、其余方向受抑，但局部放大仍存杂散残余。"
+      "text": "单方向模板会漏掉其他角度的线条，要检多方向走线就得把各方向模板分别计算后再合并。"
     }
   },
   {
     "page": 9,
-    "paragraphs": [
-      "按灰度剖面划分三种边缘模型：阶跃边缘（step edge，瞬间跳变）、斜坡边缘（ramp edge，失焦模糊形成多像素爬坡）与屋脊边缘（roof edge，先升后降，如暗底细亮血管）。真实斜坡过渡带较宽，不可将整段过渡带都标为边缘。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:17:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "正式进入边缘检测前，先按灰度剖面认清三种边缘模型：阶跃边缘（step edge，瞬间跳变）、斜坡边缘（ramp edge，失焦模糊后跨多个像素慢慢爬坡）和屋脊边缘（roof edge，先升后降，例如暗底下的细亮血管）。真实斜坡过渡带通常有几个像素宽，不能把整段过渡带都标成边缘。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "按灰度剖面划分三种边缘模型：阶跃边缘（step edge，瞬间跳变）、斜坡边缘（ramp edge，失焦模糊形成多像素爬坡）与屋脊边缘（roof edge，先升后降，如暗底细亮血管）。"
+      "text": "真实斜坡过渡带通常有几个像素宽，不能把整段过渡带都标成边缘。"
     }
   },
   {
     "page": 10,
-    "paragraphs": [
-      "斜坡边缘的一阶导数在整个爬坡区形成宽平台，二阶导数仅在起止处出正负脉冲，故定位需找一阶导数峰值或平滑边缘二阶导数的过零点。图中连接正负尖峰的虚线仅示意斜坡中点，理想直线斜坡中段二阶导数恒为 0。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:17:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "斜坡边缘的一阶导数在整个爬坡区拉出一条宽平台，二阶导数只在起止处各跳出一个正负脉冲，因此定位要找一阶导数的峰值，或者平滑边缘二阶导数的正负变号点。",
+      "另外图里连接正负尖峰的那条虚线只是用来示意斜坡中点，理想直线斜坡中段的二阶导数整段都等于 0，不能只凭“等于 0”定中心。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "斜坡边缘的一阶导数在整个爬坡区形成宽平台，二阶导数仅在起止处出正负脉冲，故定位需找一阶导数峰值或平滑边缘二阶导数的过零点。"
+      "text": "斜坡边缘的一阶导数在整个爬坡区拉出一条宽平台，二阶导数只在起止处各跳出一个正负脉冲，因此定位要找一阶导数的峰值，或者平滑边缘二阶导数的正负变号点。"
     }
   },
   {
     "page": 11,
-    "paragraphs": [
-      "边缘点检测两大路线：一阶看导数幅值（magnitude），二阶看符号变号的零交叉（zero-crossing，避免正负双响应重边）。",
-      "关键区分：零交叉指从正跨到负的变号点，绝非所有二阶导数为 0 的像素（均匀背景全为 0 却无边缘），实际还需卡响应幅值防噪声。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:17:07",
       "recMorphSeg@01:19:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "由此分出边缘点检测的两条路线：一阶路线看导数幅值（magnitude），二阶路线看符号变号的零交叉（zero-crossing，避免正负双响应重边）。",
+      "找零交叉盯的是从正跨到负的变号点，可不是把所有二阶导数为 0 的像素都当边缘——均匀背景二阶导数全是 0 却没有边界，实际还得卡响应幅值防噪声。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "关键区分：零交叉指从正跨到负的变号点，绝非所有二阶导数为 0 的像素（均匀背景全为 0 却无边缘），实际还需卡响应幅值防噪声。"
+      "text": "找零交叉盯的是从正跨到负的变号点，可不是把所有二阶导数为 0 的像素都当边缘——均匀背景二阶导数全是 0 却没有边界，实际还得卡响应幅值防噪声。"
     }
   },
   {
     "page": 12,
-    "paragraphs": [
-      "微小噪声即可摧毁直接求导：相邻像素相减会剧烈放大高频抖动（如平坦区 100、101、100 的二阶中心差分即达 −2），二阶导数满屏杂刺。老师强调：导数对噪声极度敏感（尤其二阶导），边缘检测前必须先平滑降噪。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:19:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "直接对原图求导在噪声面前非常脆弱：相邻像素相减会剧烈放大高频抖动，哪怕平坦区 100 只抖动 1 变成 100、101、100，二阶中心差分就已经飙到 −2，使二阶导数满屏杂刺。老师强调，导数对噪声极度敏感（尤其二阶导），做边缘检测前一定要先平滑降噪。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调：导数对噪声极度敏感（尤其二阶导），边缘检测前必须先平滑降噪。"
+      "text": "老师强调，导数对噪声极度敏感（尤其二阶导），做边缘检测前一定要先平滑降噪。"
     }
   },
   {
     "page": 13,
-    "paragraphs": [
-      "噪声进一步增大时，即使人眼仍可辨认明暗边界，一阶与二阶导数曲线已被噪声完全淹没，单靠调阈值无法挽救。老师强调：须先平滑抑噪再求导，但窗口大小须匹配目标尺度以免抹掉细小结构。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:20:02"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "噪声再大一点时，哪怕人眼依然能看出明暗交界，一阶和二阶导数曲线也已经被噪声彻底淹没，单靠调阈值根本救不回来。老师强调一定要先平滑抑噪再求导，但滤波窗口大小要跟着目标尺度走，太大反而会把细小结构一起抹平。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调：须先平滑抑噪再求导，但窗口大小须匹配目标尺度以免抹掉细小结构。"
+      "text": "老师强调一定要先平滑抑噪再求导，但滤波窗口大小要跟着目标尺度走，太大反而会把细小结构一起抹平。"
     }
   },
   {
     "page": 14,
-    "paragraphs": [
-      "边缘检测标准三步流程：1. 图像平滑降噪（image smoothing）；2. 求导筛出候选边缘点（candidate edge points）；3. 边缘定位（edge localization）。老师再次强调第一步平滑不可省略，但基础流程尚不保证轮廓自动闭合。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:21:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "吸取噪声干扰的教训，边缘检测整理出标准三步流程：先做图像平滑降噪（image smoothing），再求导筛出候选边缘点（candidate edge points），最后做边缘定位（edge localization）。老师再次强调第一步平滑不能省，不过这套基础流程还不保证轮廓能自动闭合。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "边缘检测标准三步流程：1. 图像平滑降噪（image smoothing）；2. 求导筛出候选边缘点（candidate edge points）；3. 边缘定位（edge localization）。"
+      "text": "吸取噪声干扰的教训，边缘检测整理出标准三步流程：先做图像平滑降噪（image smoothing），再求导筛出候选边缘点（candidate edge points），最后做边缘定位（edge localization）。"
     }
   },
   {
     "page": 15,
-    "paragraphs": [
-      "二维图像梯度 ∇f = (gx, gy)，幅值 √(gx² + gy²)，方向用 atan2(gy, gx) 计算，总由暗指向亮且垂直于边缘走向。",
-      "注意竖直边界在水平方向发生突变，触发水平差分分量；读模板前须核对教材/代码的行列坐标定义。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:21:00",
       "recMorphSeg@01:22:08"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "二维边缘检测的主角是图像梯度 ∇f = (gx, gy)，幅值是 √(gx² + gy²)，方向角在代码里用 atan2(gy, gx) 求以保留四个象限，梯度箭头永远从暗指向亮并垂直于边缘走向。",
+      "注意竖直的边界其实是在水平方向发生明暗突变，会触发水平差分分量；读模板前也要先核对教材或代码对行列坐标 x、y 的定义。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "二维图像梯度 ∇f = (gx, gy)，幅值 √(gx² + gy²)，方向用 atan2(gy, gx) 计算，总由暗指向亮且垂直于边缘走向。"
+      "text": "二维边缘检测的主角是图像梯度 ∇f = (gx, gy)，幅值是 √(gx² + gy²)，方向角在代码里用 atan2(gy, gx) 求以保留四个象限，梯度箭头永远从暗指向亮并垂直于边缘走向。"
     }
   },
   {
     "page": 16,
-    "paragraphs": [
-      "离散偏导用相邻差分近似；Roberts 算子用一对 2×2 对角差分模板捕捉跳变。但 2×2 模板几乎无抗噪能力，且偶数核中心落在像素缝隙间，定位不如 3×3 奇数模板方便。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:21:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "离散像素网格上用相邻差分近似偏导，下方的 Roberts 算子用一对 2×2 对角差分模板专门捕捉对角跳变。不过 2×2 模板太小几乎没有抗噪能力，而且偶数核中心落在像素缝隙之间，定位不如 3×3 奇数模板顺手。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "离散偏导用相邻差分近似；Roberts 算子用一对 2×2 对角差分模板捕捉跳变。"
+      "text": "不过 2×2 模板太小几乎没有抗噪能力，而且偶数核中心落在像素缝隙之间，定位不如 3×3 奇数模板顺手。"
     }
   },
   {
     "page": 17,
-    "paragraphs": [
-      "3×3 奇数梯度算子包括 Prewitt（1、1、1 等权）与 Sobel。老师指出：Sobel 将中心权重加大至 2，相当于沿边缘方向做 1、2、1 加权平滑再垂直差分，比 Prewitt 更稳；但抗噪仍有限，高噪图仍须先单独平滑。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:21:00",
       "recMorphSeg@01:22:08"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "扩成 3×3 奇数大小就是常用的 Prewitt（1、1、1 等权）和 Sobel 算子。老师指出，Sobel 把中心权重加大到 2，相当于沿边缘方向顺手做了一次 1、2、1 加权平滑再垂直求差分，比 Prewitt 更稳，但抗噪能力依然有限，高噪图还是得先单独平滑。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师指出：Sobel 将中心权重加大至 2，相当于沿边缘方向做 1、2、1 加权平滑再垂直差分，比 Prewitt 更稳；但抗噪仍有限，高噪图仍须先单独平滑。"
+      "text": "老师指出，Sobel 把中心权重加大到 2，相当于沿边缘方向顺手做了一次 1、2、1 加权平滑再垂直求差分，比 Prewitt 更稳，但抗噪能力依然有限，高噪图还是得先单独平滑。"
     }
   },
   {
     "page": 18,
-    "paragraphs": [
-      "对角 Prewitt 与对角 Sobel 专检 45° 斜边（边缘垂直于正负权重连线）。须与 P7 的斜线模板区分：本页“一边正、一边负”找区域交界边缘，P7“中间 +2、两侧 −1”找细线。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:22:08",
       "recMorphSeg@01:23:41"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "对角 Prewitt 和对角 Sobel 模板专门抓 45° 斜边，只要看清正权重区和负权重区，它们点亮的就是垂直于正负连线的那条斜边。记得和 P7 的斜线模板分开：这里“一边正、一边负”找的是区域交界边缘，P7“中间 +2、两侧 −1”找的才是细线。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "须与 P7 的斜线模板区分：本页“一边正、一边负”找区域交界边缘，P7“中间 +2、两侧 −1”找细线。"
+      "text": "记得和 P7 的斜线模板分开：这里“一边正、一边负”找的是区域交界边缘，P7“中间 +2、两侧 −1”找的才是细线。"
     }
   },
   {
     "page": 19,
-    "paragraphs": [
-      "建筑图 |gx| 与 |gy| 对比显示单向梯度存在方向盲区，须合并两正交分量才能拼出完整轮廓。工程常用近似 |gx| + |gy| 替代欧氏幅值 √(gx² + gy²)，两者数值有别（如 3+3=6 vs 4.24），阈值须与之配套。",
-      "课件勘误：本页与 P20 右下角图注误将 |gx| + |gy| 印成了重复的 |gx|。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:22:08"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "建筑图的 |gx| 与 |gy| 对比说明单向梯度有方向盲区，只有合并两正交分量才能拼出完整轮廓。工程里常用绝对值相加 |gx| + |gy| 近似欧氏幅值 √(gx² + gy²)，但两者数值有差距（比如 3 + 3 = 6 而欧氏幅值约 4.24），后面定阈值要配套。",
+      "另外留意课件小勘误：本页和 P20 右下角图注把 |gx| + |gy| 错印成了重复的 |gx|。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "建筑图 |gx| 与 |gy| 对比显示单向梯度存在方向盲区，须合并两正交分量才能拼出完整轮廓。"
+      "text": "工程里常用绝对值相加 |gx| + |gy| 近似欧氏幅值 √(gx² + gy²)，但两者数值有差距（比如 3 + 3 = 6 而欧氏幅值约 4.24），后面定阈值要配套。"
     }
   },
   {
     "page": 20,
-    "paragraphs": [
-      "先平滑再算 Sobel 梯度，墙面细碎砖纹被抹平，仅留门窗与楼体主干轮廓。注意平滑并无语义理解，会按尺度一视同仁地抹掉所有高频细节，窗口尺寸须依任务目标设定。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:22:08"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "和上一页对比，先平滑再算 Sobel 梯度后，墙面上细碎的砖纹几乎被抹平，只留下门窗和楼体主干轮廓。不过平滑并没有语义判断，它会按尺度一视同仁地磨掉所有高频细节，所以平滑窗口尺寸要跟着任务想保留的结构尺度来定。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "注意平滑并无语义理解，会按尺度一视同仁地抹掉所有高频细节，窗口尺寸须依任务目标设定。"
+      "text": "不过平滑并没有语义判断，它会按尺度一视同仁地磨掉所有高频细节，所以平滑窗口尺寸要跟着任务想保留的结构尺度来定。"
     }
   },
   {
     "page": 21,
-    "paragraphs": [
-      "两个对角 Sobel 算子分别只对与自身法向对齐的一侧斜坡屋顶强响应，另一侧明显变暗。完整恢复多斜边轮廓需合并多方向梯度再阈值化。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:23:41"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把 P18 的两个对角 Sobel 算子跑在同一栋建筑上，屋顶左右两条斜坡分别只在和自己法向对齐的那一侧模板下亮起来，另一侧则变暗。想完整恢复多条斜边，还是要把多个方向的梯度结果合并后再做阈值筛选。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "两个对角 Sobel 算子分别只对与自身法向对齐的一侧斜坡屋顶强响应，另一侧明显变暗。"
+      "text": "把 P18 的两个对角 Sobel 算子跑在同一栋建筑上，屋顶左右两条斜坡分别只在和自己法向对齐的那一侧模板下亮起来，另一侧则变暗。"
     }
   },
   {
     "page": 22,
-    "paragraphs": [
-      "梯度阈值化示例取 T = 0.33 × max(M)：先平滑再阈值化的主体轮廓远比未平滑清爽。两点注意：阈值卡的是梯度幅值而非原图灰度，且 33% 仅为本页演示经验值，非固定公式。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:24:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "拿到梯度图后，演示取阈值 T = 0.33 × max(M) 筛选边缘，先平滑再阈值化的主体轮廓明显比未平滑更清爽。两点要记牢：这里卡的是梯度幅值而不是原图灰度值，而且 33% 只是这页演示用的经验比例，换图就要重调。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "两点注意：阈值卡的是梯度幅值而非原图灰度，且 33% 仅为本页演示经验值，非固定公式。"
+      "text": "两点要记牢：这里卡的是梯度幅值而不是原图灰度值，而且 33% 只是这页演示用的经验比例，换图就要重调。"
     }
   },
   {
     "page": 23,
-    "paragraphs": [
-      "高斯拉普拉斯（LoG）将高斯平滑与二维拉普拉斯 ∇²f = ∂²f/∂x² + ∂²f/∂y² 结合，连续域下具备旋转不变性。标准差 σ 控制分析尺度：σ 越大，滤除的噪声与小结构越多，但相邻细节也会模糊。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:25:33"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "既然二阶导数特别怕噪声，高斯拉普拉斯（LoG）就把“先高斯平滑”和“再做二维拉普拉斯 ∇²f = ∂²f/∂x² + ∂²f/∂y²”合到一起，连续域下天然具备旋转不变性。高斯标准差 σ 直接控制分析尺度：σ 越大滤掉的噪声和小结构越多，但相邻细节也会跟着变糊。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "高斯拉普拉斯（LoG）将高斯平滑与二维拉普拉斯 ∇²f = ∂²f/∂x² + ∂²f/∂y² 结合，连续域下具备旋转不变性。"
+      "text": "高斯标准差 σ 直接控制分析尺度：σ 越大滤掉的噪声和小结构越多，但相邻细节也会跟着变糊。"
     }
   },
   {
     "page": 24,
-    "paragraphs": [
-      "LoG 核心等价式 ∇²(G ∗ f) = (∇²G) ∗ f：因卷积与求导可交换，可预先算出 LoG 核 ∇²G = (r² − 2σ²)exp(−r²/(2σ²))/σ⁴（r² = x² + y²），一次卷积即完成平滑加求导。注意 ∇²G 是二阶偏导之和，非逐元素平方。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:25:33",
       "recMorphSeg@01:26:23"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "LoG 最核心的省事公式是 ∇²(G ∗ f) = (∇²G) ∗ f：利用卷积与求导可交换，把两步合成一步，提前算出 LoG 核 ∇²G = (r² − 2σ²)exp(−r²/(2σ²))/σ⁴（其中 r² = x² + y²），一次卷积就同时完成平滑与求导。注意 ∇²G 是两个方向的二阶偏导之和，不是逐元素平方。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "LoG 核心等价式 ∇²(G ∗ f) = (∇²G) ∗ f：因卷积与求导可交换，可预先算出 LoG 核 ∇²G = (r² − 2σ²)exp(−r²/(2σ²))/σ⁴（r² = x² + y²），一次卷积即完成平滑加求导。"
+      "text": "LoG 最核心的省事公式是 ∇²(G ∗ f) = (∇²G) ∗ f：利用卷积与求导可交换，把两步合成一步，提前算出 LoG 核 ∇²G = (r² − 2σ²)exp(−r²/(2σ²))/σ⁴（其中 r² = x² + y²），一次卷积就同时完成平滑与求导。"
     }
   },
   {
     "page": 25,
-    "paragraphs": [
-      "LoG 核三维形状似“墨西哥帽”（Mexican hat），离散 5×5 模板系数和为 0（平坦区输出 0）。公式中心为负、配图与中心 +16 模板取相反号，整体反号不改变零交叉位置。",
-      "注意核自身的零点圆 r = √2σ 仅描述卷积核形状，实际边缘须在卷积输出中找正负变号点。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recMorphSeg@01:26:23",
       "recMorphSeg@01:27:22"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "LoG 核画成三维曲面像一顶中间鼓、四周凹的“墨西哥帽”（Mexican hat），离散 5×5 模板系数和为 0，在平坦区输出 0。公式算出的中心为负，而配图与中心 +16 模板取了相反号，整体反号不会改变零交叉位置。",
+      "还要注意令核公式等于 0 得到的圆 r = √2σ 描述的是卷积核自身的形状，实际找边缘要在卷积输出图里找正负变号点。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "LoG 核三维形状似“墨西哥帽”（Mexican hat），离散 5×5 模板系数和为 0（平坦区输出 0）。"
+      "text": "公式算出的中心为负，而配图与中心 +16 模板取了相反号，整体反号不会改变零交叉位置。"
     }
   },
   {
     "page": 26,
-    "paragraphs": [
-      "LoG 过零点（zero-crossing）检测规则：高斯先压制小于 σ 的细碎结构，拉普拉斯各向同性求二阶导；在 3×3 窗口中，若相对一对邻点一正一负且差值大于阈值，即判定为边缘。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@06:56",
       "recSegProject@09:37"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "LoG 找过零点（zero-crossing）的实战规则很明确：高斯先把远小于 σ 的细碎结构压下去，拉普拉斯再各向同性求二阶导。在 3×3 窗口里，只要相对的一对邻点一正一负且差值超过设定阈值，就判定中心像素是边缘。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "LoG 过零点（zero-crossing）检测规则：高斯先压制小于 σ 的细碎结构，拉普拉斯各向同性求二阶导；在 3×3 窗口中，若相对一对邻点一正一负且差值大于阈值，即判定为边缘。"
+      "text": "在 3×3 窗口里，只要相对的一对邻点一正一负且差值超过设定阈值，就判定中心像素是边缘。"
     }
   },
   {
     "page": 27,
-    "paragraphs": [
-      "建筑图 LoG 对比：不设阈值保留全部过零点（左下）会满屏噪声边；将阈值设为最大响应的 4%（右下）后，墙体、屋顶与窗户边界清晰浮现。老师提醒：光找过零点不够，必须配幅值阈值滤噪。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@09:37"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "建筑图 LoG 对比一眼看出幅值门槛的作用：不设阈值把所有过零点全画出来（左下）会满屏噪声边；把阈值设为最大响应的 4%（右下）后，墙体、屋顶和窗户的真正边界立刻干干净净地浮现出来。老师提醒，光找过零点不够，一定要配合幅值阈值滤噪。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师提醒：光找过零点不够，必须配幅值阈值滤噪。"
+      "text": "老师提醒，光找过零点不够，一定要配合幅值阈值滤噪。"
     }
   },
   {
     "page": 28,
-    "paragraphs": [
-      "高斯差分（DoG，Difference of Gaussians）用两个不同尺度 σ₁ > σ₂ 的高斯平滑结果相减来逼近 LoG，双尺度可自由调节。人眼视觉经验值：σ₁/σ₂ ≈ 1.75 时最贴近人类视觉通道特性。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@11:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "高斯差分（DoG，Difference of Gaussians）是 LoG 的常用平替：拿两个不同尺度 σ₁ > σ₂ 的高斯核各自平滑图像再相减，就能很好地逼近 LoG，而且两个尺度都能自由调节。人眼视觉经验表明，当 σ₁/σ₂ ≈ 1.75 时最贴近人类视觉通道的特性。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "高斯差分（DoG，Difference of Gaussians）用两个不同尺度 σ₁ > σ₂ 的高斯平滑结果相减来逼近 LoG，双尺度可自由调节。"
+      "text": "高斯差分（DoG，Difference of Gaussians）是 LoG 的常用平替：拿两个不同尺度 σ₁ > σ₂ 的高斯核各自平滑图像再相减，就能很好地逼近 LoG，而且两个尺度都能自由调节。"
     }
   },
   {
     "page": 29,
-    "paragraphs": [
-      "公平对比 LoG 与 DoG 需对齐两者过零点位置：由公式 σ² = [σ₁²σ₂² / (σ₁² − σ₂²)] · ln(σ₁²/σ₂²) 算出等价 σ，并对两者原点 (0, 0) 峰值做归一化缩放。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@11:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "要把 LoG 和 DoG 放在一起公平对比，就要对齐两者的过零点位置：用公式 σ² = [σ₁²σ₂² / (σ₁² − σ₂²)] · ln(σ₁²/σ₂²) 根据 σ₁、σ₂ 算出等价 LoG 参数 σ，再把两者在原点 (0, 0) 的峰值做一次归一化缩放。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "公平对比 LoG 与 DoG 需对齐两者过零点位置：由公式 σ² = [σ₁²σ₂² / (σ₁² − σ₂²)] · ln(σ₁²/σ₂²) 算出等价 σ，并对两者原点 (0, 0) 峰值做归一化缩放。"
+      "text": "要把 LoG 和 DoG 放在一起公平对比，就要对齐两者的过零点位置：用公式 σ² = [σ₁²σ₂² / (σ₁² − σ₂²)] · ln(σ₁²/σ₂²) 根据 σ₁、σ₂ 算出等价 LoG 参数 σ，再把两者在原点 (0, 0) 的峰值做一次归一化缩放。"
     }
   },
   {
     "page": 30,
-    "paragraphs": [
-      "LoG/DoG 的核心短板在于各向同性平均、缺乏方向选择性：一是在拐角（corner）和 T 型交点（T-junction）处响应变弱、拓扑易乱；二是沿边缘方向的噪声会混入响应，使过零点偏离真实边缘。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@14:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "LoG 和 DoG 在工程里逐渐失宠，硬伤就在“各向同性平均”缺乏方向选择性：一来在拐角（corner）和 T 型交点（T-junction）处响应变弱、拓扑容易乱；二来沿边缘方向的噪声也会混进响应，把过零点拉偏离真实边缘。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "LoG/DoG 的核心短板在于各向同性平均、缺乏方向选择性：一是在拐角（corner）和 T 型交点（T-junction）处响应变弱、拓扑易乱；二是沿边缘方向的噪声会混入响应，使过零点偏离真实边缘。"
+      "text": "LoG 和 DoG 在工程里逐渐失宠，硬伤就在“各向同性平均”缺乏方向选择性：一来在拐角（corner）和 T 型交点（T-junction）处响应变弱、拓扑容易乱；二来沿边缘方向的噪声也会混进响应，把过零点拉偏离真实边缘。"
     }
   },
   {
     "page": 31,
-    "paragraphs": [
-      "方块测试图验证了 LoG 的定位失真：直角拐角被磨成圆弧，T 型交点处的边发生偏移或断连，由此引出更强的 Canny 检测器。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@14:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这张黑白灰方块测试图直接验证了 LoG 的定位失真：直角拐角被磨成了圆弧，几块交汇的 T 型交点处边缘也出现偏移和断连，由此顺理成章引出性能更强的 Canny 边缘检测器。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "方块测试图验证了 LoG 的定位失真：直角拐角被磨成圆弧，T 型交点处的边发生偏移或断连，由此引出更强的 Canny 检测器。"
+      "text": "这张黑白灰方块测试图直接验证了 LoG 的定位失真：直角拐角被磨成了圆弧，几块交汇的 T 型交点处边缘也出现偏移和断连，由此顺理成章引出性能更强的 Canny 边缘检测器。"
     }
   },
   {
     "page": 32,
-    "paragraphs": [
-      "Canny（1986）提出最优边缘检测器三条准则：1. Good detection（好检测，低假阳性与假阴性）；2. Good localization（准定位，检出边贴近真边）；3. Single response（单响应，一条真边只报一点、无重影）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@17:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "Canny 在 1986 年先为“最优边缘检测器”定下三条准则：1. Good detection（好检测，尽量压低误检和漏检）；2. Good localization（准定位，检出的边贴近真边）；3. Single response（单响应，一条真边只报一个点，不出重影）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Canny（1986）提出最优边缘检测器三条准则：1. Good detection（好检测，低假阳性与假阴性）；2. Good localization（准定位，检出边贴近真边）；3. Single response（单响应，一条真边只报一点、无重影）。"
+      "text": "Canny 在 1986 年先为“最优边缘检测器”定下三条准则：1. Good detection（好检测，尽量压低误检和漏检）；2. Good localization（准定位，检出的边贴近真边）；3. Single response（单响应，一条真边只报一个点，不出重影）。"
     }
   },
   {
     "page": 33,
-    "paragraphs": [
-      "Canny 假设理想阶跃边缘叠加加性高斯白噪声，并证明高斯一阶导数 d/dx[e^(−x²/2σ²)] 已逼近理论最优解（差距仅约 20%）且更易计算。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@19:59"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "在理想阶跃边缘叠加加性高斯白噪声的模型下，Canny 证明了一个很实用的结论：直接用高斯函数的一阶导数 d/dx[e^(−x²/2σ²)]，性能就已经逼近理论最优解（差距只有约 20%），而且算起来简单得多。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Canny 假设理想阶跃边缘叠加加性高斯白噪声，并证明高斯一阶导数 d/dx[e^(−x²/2σ²)] 已逼近理论最优解（差距仅约 20%）且更易计算。"
+      "text": "在理想阶跃边缘叠加加性高斯白噪声的模型下，Canny 证明了一个很实用的结论：直接用高斯函数的一阶导数 d/dx[e^(−x²/2σ²)]，性能就已经逼近理论最优解（差距只有约 20%），而且算起来简单得多。"
     }
   },
   {
     "page": 34,
-    "paragraphs": [
-      "二维推广中无需穷举所有角度做一维法向求导：Canny 采用圆对称二维高斯平滑后再求梯度幅值与方向，梯度方向天然即为边缘法向。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@19:59"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "从一维推广到二维时，没必要预先知道边缘朝哪边再去穷举所有角度做一维求导。Canny 用了一个巧妙近似：先用圆对称二维高斯平滑图像，再求梯度幅值和方向——梯度方向天然就是垂直于边缘的法向。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "二维推广中无需穷举所有角度做一维法向求导：Canny 采用圆对称二维高斯平滑后再求梯度幅值与方向，梯度方向天然即为边缘法向。"
+      "text": "Canny 用了一个巧妙近似：先用圆对称二维高斯平滑图像，再求梯度幅值和方向——梯度方向天然就是垂直于边缘的法向。"
     }
   },
   {
     "page": 35,
-    "paragraphs": [
-      "Canny 四步流水线：1. 高斯导数滤波；2. 计算梯度幅值与方向；3. 非极大值抑制（NMS）将粗山脊削为单像素细边；4. 滞后双阈值连接（Hysteresis Thresholding），高阈值定强边、低阈值续接弱边。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@23:14"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "Canny 四步流水线一定要记熟：先用高斯导数滤波，再算每个像素的梯度幅值和方向，接着用非极大值抑制（NMS）把粗山脊削成单像素细边，最后用滞后双阈值连接（Hysteresis Thresholding），高阈值定强边起点、低阈值把连在上面的弱边接起来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Canny 四步流水线：1. 高斯导数滤波；2. 计算梯度幅值与方向；3. 非极大值抑制（NMS）将粗山脊削为单像素细边；4. 滞后双阈值连接（Hysteresis Thresholding），高阈值定强边、低阈值续接弱边。"
+      "text": "Canny 四步流水线一定要记熟：先用高斯导数滤波，再算每个像素的梯度幅值和方向，接着用非极大值抑制（NMS）把粗山脊削成单像素细边，最后用滞后双阈值连接（Hysteresis Thresholding），高阈值定强边起点、低阈值把连在上面的弱边接起来。"
     }
   },
   {
     "page": 36,
-    "paragraphs": [
-      "人像中间结果对比：高斯梯度幅值 |∇S| 边缘粗壮，直接单阈值 |∇S| ≥ 25 会导致头发与铁丝网糊成粗线和杂点，必须经非极大值抑制细化。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@23:14",
       "recSegProject@25:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "人像中间结果把前两步的问题暴露得很清楚。高斯梯度幅值 |∇S| 边缘太粗，如果直接用单阈值 |∇S| ≥ 25 硬切，头发、铁丝网和脸部轮廓会糊成一团粗线和杂点，所以才需要下一步的非极大值抑制。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "人像中间结果对比：高斯梯度幅值 |∇S| 边缘粗壮，直接单阈值 |∇S| ≥ 25 会导致头发与铁丝网糊成粗线和杂点，必须经非极大值抑制细化。"
+      "text": "高斯梯度幅值 |∇S| 边缘太粗，如果直接用单阈值 |∇S| ≥ 25 硬切，头发、铁丝网和脸部轮廓会糊成一团粗线和杂点，所以才需要下一步的非极大值抑制。"
     }
   },
   {
     "page": 37,
-    "paragraphs": [
-      "在 3×3 网格中，Canny 将连续梯度角量化为 4 个离散方向（水平、竖直、+45°、−45°），如法向落在 [−22.5°, +22.5°] 或 [157.5°, −157.5°] 归为水平法向（竖直边缘），便于直接与法向两邻点比较。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@25:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "为了在 3×3 像素网格里作比较，Canny 把连续的梯度角度量化为 4 个离散方向（水平、竖直、+45°、−45°）。比如法向落在 [−22.5°, +22.5°] 或 [157.5°, −157.5°] 都归为水平法向（即竖直边缘），这样下一步只要跟左右两个邻居比大小就行。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "在 3×3 网格中，Canny 将连续梯度角量化为 4 个离散方向（水平、竖直、+45°、−45°），如法向落在 [−22.5°, +22.5°] 或 [157.5°, −157.5°] 归为水平法向（竖直边缘），便于直接与法向两邻点比较。"
+      "text": "为了在 3×3 像素网格里作比较，Canny 把连续的梯度角度量化为 4 个离散方向（水平、竖直、+45°、−45°）。"
     }
   },
   {
     "page": 38,
-    "paragraphs": [
-      "非极大值抑制（NMS）沿垂直边缘的法向取前后两邻点 (x', y') 与 (x'', y'')：仅当中心点梯度幅值同时大于两邻点时保留，否则置 0，将粗边削成 1 像素细线。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@25:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "非极大值抑制（NMS）沿着垂直于边缘的法向取前后两个邻点 (x', y') 和 (x'', y'')：只有当前中心点的梯度幅值同时大于这两个法向邻居时才予以保留，否则一律置 0，一下子就把粗山脊削成 1 像素宽的细线。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "非极大值抑制（NMS）沿垂直边缘的法向取前后两邻点 (x', y') 与 (x'', y'')：仅当中心点梯度幅值同时大于两邻点时保留，否则置 0，将粗边削成 1 像素细线。"
+      "text": "非极大值抑制（NMS）沿着垂直于边缘的法向取前后两个邻点 (x', y') 和 (x'', y'')：只有当前中心点的梯度幅值同时大于这两个法向邻居时才予以保留，否则一律置 0，一下子就把粗山脊削成 1 像素宽的细线。"
     }
   },
   {
     "page": 39,
-    "paragraphs": [
-      "经 NMS 后再取单阈值 M ≥ 25，画面比 P36 锐利许多，但铁丝网仍断裂且含杂点。老师指出单阈值进退两难：设低噪点多、设高真边断，故须用滞后双阈值。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@27:19"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "做完 NMS 再拿单阈值 M ≥ 25 去切，画面比 P36 锐利干净得多，但铁丝网还是碎成一截一截，背景也还带着杂点。老师点出单阈值的进退两难：设低了噪声满屏，设高了真边断裂，因此才需要滞后双阈值。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师指出单阈值进退两难：设低噪点多、设高真边断，故须用滞后双阈值。"
+      "text": "老师点出单阈值的进退两难：设低了噪声满屏，设高了真边断裂，因此才需要滞后双阈值。"
     }
   },
   {
     "page": 40,
-    "paragraphs": [
-      "滞后阈值（Hysteresis Thresholding）设 High 与 Low 两门槛：高于 High 的点确认为强边种子；介于 High 与 Low 之间的点只要不断链连着强边即保留；孤立未触及 High 的矮峰作噪声丢弃。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@27:19"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "滞后阈值（Hysteresis Thresholding）设了 High 和 Low 两道门槛：高于 High 的点确认为强边种子；掉到 High 和 Low 之间的点只要不断链连着强边就继续保留；孤零零没摸到 High 的矮峰直接当噪声丢掉。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "滞后阈值（Hysteresis Thresholding）设 High 与 Low 两门槛：高于 High 的点确认为强边种子；介于 High 与 Low 之间的点只要不断链连着强边即保留；孤立未触及 High 的矮峰作噪声丢弃。"
+      "text": "滞后阈值（Hysteresis Thresholding）设了 High 和 Low 两道门槛：高于 High 的点确认为强边种子；掉到 High 和 Low 之间的点只要不断链连着强边就继续保留；孤零零没摸到 High 的矮峰直接当噪声丢掉。"
     }
   },
   {
     "page": 41,
-    "paragraphs": [
-      "双阈值公式：用 T_L 筛出 g_L、T_H 筛出强边 g_H，再令 g_L ← g_L − g_H 得纯弱边缘。Canny 经验推荐高低阈值比 T_H : T_L 取 2:1 到 3:1。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@27:19"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "写成具体公式就是用低阈值 T_L 筛出 g_L、高阈值 T_H 筛出强边 g_H，再令 g_L ← g_L − g_H 去掉重叠，让 g_L 只保留介于两者之间的纯弱边缘。经验上高低阈值之比 T_H : T_L 通常取 2:1 到 3:1。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Canny 经验推荐高低阈值比 T_H : T_L 取 2:1 到 3:1。"
+      "text": "经验上高低阈值之比 T_H : T_L 通常取 2:1 到 3:1。"
     }
   },
   {
     "page": 42,
-    "paragraphs": [
-      "滞后连接规则：g_H 中所有强像素直接确认为有效边缘；g_L 中弱像素仅当与有效强边缘存在 8 连通关系时升级为有效边缘，其余全丢弃，从而补全轮廓断口。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@31:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "强弱像素分开后，滞后连接规则只有两条。g_H 里的强像素直接确认为有效边缘；g_L 里的弱像素只有和有效强边缘存在 8 连通关系时才升级保留，其余全部丢弃，正好把强边之间的断口补全。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "滞后连接规则：g_H 中所有强像素直接确认为有效边缘；g_L 中弱像素仅当与有效强边缘存在 8 连通关系时升级为有效边缘，其余全丢弃，从而补全轮廓断口。"
+      "text": "g_H 里的强像素直接确认为有效边缘；g_L 里的弱像素只有和有效强边缘存在 8 连通关系时才升级保留，其余全部丢弃，正好把强边之间的断口补全。"
     }
   },
   {
     "page": 43,
-    "paragraphs": [
-      "人像实战对比：相较单阈值 M ≥ 25，双阈值（High = 35, Low = 15）大幅压掉背景细碎噪声，同时人物轮廓与铁丝网线条更连贯清晰。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@31:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "回到同一个人像看实战对比。比起右上单阈值 M ≥ 25，右下双阈值（High = 35, Low = 15）把背景里的细碎噪声压掉了一大片，同时人物轮廓和铁丝网线条反而更连贯清晰。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "人像实战对比：相较单阈值 M ≥ 25，双阈值（High = 35, Low = 15）大幅压掉背景细碎噪声，同时人物轮廓与铁丝网线条更连贯清晰。"
+      "text": "比起右上单阈值 M ≥ 25，右下双阈值（High = 35, Low = 15）把背景里的细碎噪声压掉了一大片，同时人物轮廓和铁丝网线条反而更连贯清晰。"
     }
   },
   {
     "page": 44,
-    "paragraphs": [
-      "建筑三联图直观展示双阈值优势：仅高阈值干净但门窗断续，仅低阈值线条全却墙面噪点多，滞后双阈值兼顾降噪与不断边。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@31:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "左中右三张建筑正立面图把双阈值的优势摆得很直白。只用高阈值很干净但门窗线条断断续续，只用低阈值线条全了却墙面噪点满屏，右边的滞后双阈值则把“降噪”和“不断边”两头兼顾了起来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "建筑三联图直观展示双阈值优势：仅高阈值干净但门窗断续，仅低阈值线条全却墙面噪点多，滞后双阈值兼顾降噪与不断边。"
+      "text": "只用高阈值很干净但门窗线条断断续续，只用低阈值线条全了却墙面噪点满屏，右边的滞后双阈值则把“降噪”和“不断边”两头兼顾了起来。"
     }
   },
   {
     "page": 45,
-    "paragraphs": [
-      "砖墙建筑对比直接梯度阈值、LoG 与 Canny：红圈内混凝土装饰带的上下两条边界在 LoG 中模糊断连，而 Canny 清晰完整保留了双边。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@31:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "四格图把直接梯度阈值、LoG 和 Canny 放在同一栋砖墙建筑上打擂台。盯紧红圈里混凝土装饰带的上下两条边界，LoG 把它们糊作一团甚至断掉，而 Canny 非常清晰完整地保留了双边。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "砖墙建筑对比直接梯度阈值、LoG 与 Canny：红圈内混凝土装饰带的上下两条边界在 LoG 中模糊断连，而 Canny 清晰完整保留了双边。"
+      "text": "盯紧红圈里混凝土装饰带的上下两条边界，LoG 把它们糊作一团甚至断掉，而 Canny 非常清晰完整地保留了双边。"
     }
   },
   {
     "page": 46,
-    "paragraphs": [
-      "脑部 MRI 对比中，LoG 噪声边偏多，Canny 清楚保住了大脑后部精细轮廓。老师建议：实际项目拿不准边缘算子时，可先直接调用 MATLAB 现成 Canny 作鲁棒 baseline。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@31:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "脑部 MRI 切片对比里，左下 LoG 的噪声边偏多，而右下 Canny 在红圈位置把大脑后部的精细轮廓清楚保了下来。老师给了一个很实在的工程建议：实际项目拿不准边缘算子时，可以先直接调用 MATLAB 现成的 Canny 跑一遍当作鲁棒基准线（baseline）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师建议：实际项目拿不准边缘算子时，可先直接调用 MATLAB 现成 Canny 作鲁棒 baseline。"
+      "text": "老师给了一个很实在的工程建议：实际项目拿不准边缘算子时，可以先直接调用 MATLAB 现成的 Canny 跑一遍当作鲁棒基准线（baseline）。"
     }
   },
   {
     "page": 47,
-    "paragraphs": [
-      "受遮挡、光照不均与噪声影响，Canny 输出边缘仍可能断裂。边缘连接（Edge Linking）按视野分为三条路线：局部处理（Local）、区域处理（Regional，多边形拟合）与全局处理（Global，霍夫变换）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@36:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "受遮挡、光照不均和噪声影响，就算用 Canny 提取出来的边缘也还是可能断裂。边缘连接（Edge Linking）按视野从小到大分成三条路线：局部处理（Local，看小邻域）、区域处理（Regional，已知大概区域做多边形拟合）与全局处理（Global，整图用霍夫变换找整体几何）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "边缘连接（Edge Linking）按视野分为三条路线：局部处理（Local）、区域处理（Regional，多边形拟合）与全局处理（Global，霍夫变换）。"
+      "text": "边缘连接（Edge Linking）按视野从小到大分成三条路线：局部处理（Local，看小邻域）、区域处理（Regional，已知大概区域做多边形拟合）与全局处理（Global，整图用霍夫变换找整体几何）。"
     }
   },
   {
     "page": 48,
-    "paragraphs": [
-      "朴素局部连接：在邻域 S_xy 内，若邻点 (s, t) 满足幅值差 |M(x, y) − M(s, t)| ≤ E 且角度差 |α(x, y) − α(s, t)| ≤ A，则连为同边。缺点是逐像素遍历邻域并维护记录的计算开销大。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@36:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "最朴素的局部连接思路是在邻域 S_xy 里检查每一个邻点 (s, t)。只要幅值差 |M(x, y) − M(s, t)| ≤ E 且角度差 |α(x, y) − α(s, t)| ≤ A，就判定属于同一条边并连起来。缺点是每个像素都要遍历周围邻域并维护连接记录，计算开销太大。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "朴素局部连接：在邻域 S_xy 内，若邻点 (s, t) 满足幅值差 |M(x, y) − M(s, t)| ≤ E 且角度差 |α(x, y) − α(s, t)| ≤ A，则连为同边。"
+      "text": "只要幅值差 |M(x, y) − M(s, t)| ≤ E 且角度差 |α(x, y) − α(s, t)| ≤ A，就判定属于同一条边并连起来。"
     }
   },
   {
     "page": 49,
-    "paragraphs": [
-      "提速方案改为按固定方向整行扫描：筛出 M ≥ T_M 且角度在 A ± T_A 内的点置 1 得二值图；以水平（A = 0）为例，逐行将两个 1 之间长度不超过 K 的 0 断口填 1 连接，其他角度 θ 旋转图像后同理扫描。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@39:33"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "提速方案把逐像素查邻域改成按固定方向整行扫描，把满足 M ≥ T_M 且角度落在 A ± T_A 内的点置 1 生成二值图。以水平方向（A = 0）为例，逐行扫描只要两个 1 之间的 0 断口长度不超过 K 就填成 1 接起来，其他角度 θ 把图像旋转后同理扫描就行。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "提速方案改为按固定方向整行扫描：筛出 M ≥ T_M 且角度在 A ± T_A 内的点置 1 得二值图；以水平（A = 0）为例，逐行将两个 1 之间长度不超过 K 的 0 断口填 1 连接，其他角度 θ 旋转图像后同理扫描。"
+      "text": "以水平方向（A = 0）为例，逐行扫描只要两个 1 之间的 0 断口长度不超过 K 就填成 1 接起来，其他角度 θ 把图像旋转后同理扫描就行。"
     }
   },
   {
     "page": 50,
-    "paragraphs": [
-      "面包车尾门实例：分别做水平与垂直填缝连接提取横梁与竖框，再逻辑或（Logical OR）合并，最后经形态学细化（Morphological thinning）压为单像素细轮廓，杂乱噪声大幅减少。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@39:33"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "面包车尾门实例走完了整套流程。先分别做水平和垂直填缝连接提取横梁与竖框，再把两张图做逻辑或（Logical OR）合并，最后用形态学细化（Morphological thinning）压成单像素细轮廓，杂乱噪声比梯度图少了一大截。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "面包车尾门实例：分别做水平与垂直填缝连接提取横梁与竖框，再逻辑或（Logical OR）合并，最后经形态学细化（Morphological thinning）压为单像素细轮廓，杂乱噪声大幅减少。"
+      "text": "先分别做水平和垂直填缝连接提取横梁与竖框，再把两张图做逻辑或（Logical OR）合并，最后用形态学细化（Morphological thinning）压成单像素细轮廓，杂乱噪声比梯度图少了一大截。"
     }
   },
   {
     "page": 51,
-    "paragraphs": [
-      "区域处理（Regional Processing）在已知有序边界点时用多边形拟合轮廓：既能抓住核心几何形状，又仅需少数顶点极简表示，起步需先选定两个起始端点（如最左与最右点）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@43:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "第二条路线区域处理（Regional Processing）在已知有序边界点时用多边形拟合轮廓，既能抓住核心几何形状，又只用少数顶点就能极简描述边界，起步先定两个起始端点（比如最左点和最右点）即可。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "区域处理（Regional Processing）在已知有序边界点时用多边形拟合轮廓：既能抓住核心几何形状，又仅需少数顶点极简表示，起步需先选定两个起始端点（如最左与最右点）。"
+      "text": "第二条路线区域处理（Regional Processing）在已知有序边界点时用多边形拟合轮廓，既能抓住核心几何形状，又只用少数顶点就能极简描述边界，起步先定两个起始端点（比如最左点和最右点）即可。"
     }
   },
   {
     "page": 52,
-    "paragraphs": [
-      "自动区分开放曲线与闭合轮廓可看相邻点距：间距均匀多为闭曲线；若某对连续点间距远大于其余点距，则大概率是开曲线的两断端。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@43:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "多边形逼近算法对开放曲线和闭合轮廓都适用。如果事先没给曲线开闭信息，看相邻边界点的间距分布就能自动判断。间距一直很均匀多半是闭曲线，若某对连续点的距离比其余间距突然大出一截，那大概率是开曲线的两个断端。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "自动区分开放曲线与闭合轮廓可看相邻点距：间距均匀多为闭曲线；若某对连续点间距远大于其余点距，则大概率是开曲线的两断端。"
+      "text": "间距一直很均匀多半是闭曲线，若某对连续点的距离比其余间距突然大出一截，那大概率是开曲线的两个断端。"
     }
   },
   {
     "page": 53,
-    "paragraphs": [
-      "多边形分裂拟合（splitting）：连结起止点 A、B，求所有边界点到 AB 的垂直距离；若最远点 C 距离大于阈值 T，则将 C 升为新顶点并递归分裂 AC 与 CB，直至各段最大距离均小于 T。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@43:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "多边形分裂拟合（splitting）逻辑非常干脆，先连接起始点 A、B，算出所有边界点到直线 AB 的垂直距离。如果最远点 C 的距离大于阈值 T，就把 C 升为新顶点，把 AB 拆成 AC 和 CB 两段继续递归分裂，直到各段最大距离都小于 T 为止。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "多边形分裂拟合（splitting）：连结起止点 A、B，求所有边界点到 AB 的垂直距离；若最远点 C 距离大于阈值 T，则将 C 升为新顶点并递归分裂 AC 与 CB，直至各段最大距离均小于 T。"
+      "text": "如果最远点 C 的距离大于阈值 T，就把 C 升为新顶点，把 AB 拆成 AC 和 CB 两段继续递归分裂，直到各段最大距离都小于 T 为止。"
     }
   },
   {
     "page": 54,
-    "paragraphs": [
-      "高频考点（老师明确强调常考，可能考计算或看图找参数空间极值）：霍夫变换（Hough Transform）是跑在边缘检测之后的全局连接方法，将边缘点映射到参数空间投票，极抗噪声与大段断口，交点越密对应真实直线。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@59:22"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "高频考点预警，老师一开讲就明确强调：霍夫变换（Hough Transform）是考试非常常考的核心内容，可能考计算也可能考看图判断参数空间极值！它是跑在边缘检测之后的全局连接方法，把边缘点映射到参数空间投票，特别抗噪声和大段断口，交点越密对应原图里真实的直线。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "高频考点（老师明确强调常考，可能考计算或看图找参数空间极值）：霍夫变换（Hough Transform）是跑在边缘检测之后的全局连接方法，将边缘点映射到参数空间投票，极抗噪声与大段断口，交点越密对应真实直线。"
+      "text": "高频考点预警，老师一开讲就明确强调：霍夫变换（Hough Transform）是考试非常常考的核心内容，可能考计算也可能考看图判断参数空间极值！"
     }
   },
   {
     "page": 55,
-    "paragraphs": [
-      "霍夫变换对偶思想：固定图像边缘点 (x_i, y_i)，将斜率截距 (a, b) 视为变量，y = ax + b 变为参数空间直线 b = −x_i·a + y_i。原图共线落在 y = a'x + b' 上的所有点，在参数空间必交于同一点 (a', b')，统计票数即可检出直线。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@59:22"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "盯着底部两张坐标系图就能瞬间打通霍夫变换的“对偶”思想：平时在图像空间 y = ax + b 里是固定 (a, b) 看点 (x, y)；现在反过来固定图像边缘点 (x_i, y_i)，把斜率截距 (a, b) 当变量，它就成了参数空间的一条直线 b = −x_i·a + y_i。",
+      "原图里凡是共线落在 y = a'x + b' 上的所有点，在参数空间全都会穿过同一个交点 (a', b')，统计交点票数就能检出整条直线。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "原图共线落在 y = a'x + b' 上的所有点，在参数空间必交于同一点 (a', b')，统计票数即可检出直线。"
+      "paragraph": 1,
+      "text": "原图里凡是共线落在 y = a'x + b' 上的所有点，在参数空间全都会穿过同一个交点 (a', b')，统计交点票数就能检出整条直线。"
     }
   },
   {
     "page": 56,
-    "paragraphs": [
-      "斜率截距空间遇竖直线时 a → ∞ 导致无界，故改用极坐标法线方程 x cosθ + y sinθ = ρ（ρ 为原点到直线垂距，θ 为法线角）。参数被严格限定在 θ ∈ [−90°, 90°]、ρ ∈ [−D, D]（D 为图像对角线长），可离散化为累加器数组（Accumulator array）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:03:39"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "斜率截距 (a, b) 空间有个致命毛病：遇到竖直线时斜率 a 会趋近无穷大，参数空间无界没法存。所以改用极坐标法线方程 x cosθ + y sinθ = ρ（ρ 是原点到直线的垂距，θ 是法线方向角），把参数严格框在 θ ∈ [−90°, 90°]、ρ ∈ [−D, D]（D 为图像对角线长）内，就能离散化建成累加器数组（Accumulator array）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "参数被严格限定在 θ ∈ [−90°, 90°]、ρ ∈ [−D, D]（D 为图像对角线长），可离散化为累加器数组（Accumulator array）。"
+      "text": "所以改用极坐标法线方程 x cosθ + y sinθ = ρ（ρ 是原点到直线的垂距，θ 是法线方向角），把参数严格框在 θ ∈ [−90°, 90°]、ρ ∈ [−D, D]（D 为图像对角线长）内，就能离散化建成累加器数组（Accumulator array）。"
     }
   },
   {
     "page": 57,
-    "paragraphs": [
-      "极坐标下，图像空间一点 (x_i, y_i) 映射到 (ρ, θ) 空间成为一条正弦曲线。N 个共线点对应的 N 条正弦曲线会齐交于同一累加器格 (ρ', θ')，形成高票亮峰。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:03:39"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "换成极坐标 x cosθ + y sinθ = ρ 之后，图像空间里一个点 (x_i, y_i) 映射到 (ρ, θ) 参数空间不再是直线，而是一条正弦曲线。若有 N 个点共线，它们对应的 N 条正弦曲线就会齐刷刷交在同一个累加器格子 (ρ', θ') 里，攒出高票亮峰。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "极坐标下，图像空间一点 (x_i, y_i) 映射到 (ρ, θ) 空间成为一条正弦曲线。"
+      "text": "若有 N 个点共线，它们对应的 N 条正弦曲线就会齐刷刷交在同一个累加器格子 (ρ', θ') 里，攒出高票亮峰。"
     }
   },
   {
     "page": 58,
-    "paragraphs": [
-      "经典五点考题示例（100×100 图含四角 1/2/4/5 与中心 3）：主对角线 1、3、5 共线，三曲线交于 A（θ = −45°, ρ = 0，3 票）；副对角线 2、3、4 共线，交于 B（θ = +45°，3 票）。边界 θ = ±90° 处的 Q、R、S 仅为角度镜像拼接，非新三点共线。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:07:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这是最经典的五点考题示例（100×100 黑底上有四角 1、2、4、5 和中心 3）。主对角线 1、3、5 共线，三条曲线交于 A（θ = −45°, ρ = 0，共 3 票）；副对角线 2、3、4 共线，交于 B（θ = +45°，同样 3 票）。",
+      "左右边界 θ = ±90° 处的 Q、R、S 只是角度跨过边界后的镜像对称拼接，并不代表新的三点共线。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "经典五点考题示例（100×100 图含四角 1/2/4/5 与中心 3）：主对角线 1、3、5 共线，三曲线交于 A（θ = −45°, ρ = 0，3 票）；副对角线 2、3、4 共线，交于 B（θ = +45°，3 票）。"
+      "text": "主对角线 1、3、5 共线，三条曲线交于 A（θ = −45°, ρ = 0，共 3 票）；副对角线 2、3、4 共线，交于 B（θ = +45°，同样 3 票）。"
     }
   },
   {
     "page": 59,
-    "paragraphs": [
-      "MATLAB 霍夫直线检测建筑原图（Fig1006(a)），含屋檐斜线、墙体竖线与门窗横线，供后两页演示 Canny → hough → houghpeaks → houghlines 流程。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:07:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这是后面两页 MATLAB 霍夫直线检测用的建筑输入原图（Fig1006(a)），画面里满是屋檐斜线、墙体竖线和门窗横线，接下来会按 Canny → hough → houghpeaks → houghlines 的步骤演示。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "MATLAB 霍夫直线检测建筑原图（Fig1006(a)），含屋檐斜线、墙体竖线与门窗横线，供后两页演示 Canny → hough → houghpeaks → houghlines 流程。"
+      "text": "这是后面两页 MATLAB 霍夫直线检测用的建筑输入原图（Fig1006(a)），画面里满是屋檐斜线、墙体竖线和门窗横线，接下来会按 Canny → hough → houghpeaks → houghlines 的步骤演示。"
     }
   },
   {
     "page": 60,
-    "paragraphs": [
-      "MATLAB 霍夫三步：edge(f, 'canny', [0.04 0.10], 1.5) 提二值边缘 → hough(f, 'ThetaResolution', 0.2) 建累加器 H → houghpeaks(H, 5) 找出票数最高的 5 个峰值对应 5 条主直线。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:07:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "MATLAB 霍夫检测按三步走。先用 edge(f, 'canny', [0.04 0.10], 1.5) 提取干净的二值边缘，再调 hough(f, 'ThetaResolution', 0.2) 建立累加器矩阵 H，最后用 houghpeaks(H, 5) 找出票数最高的 5 个峰值点，分别对应建筑图里共线像素最多的 5 条主直线。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "MATLAB 霍夫三步：edge(f, 'canny', [0.04 0.10], 1.5) 提二值边缘 → hough(f, 'ThetaResolution', 0.2) 建累加器 H → houghpeaks(H, 5) 找出票数最高的 5 个峰值对应 5 条主直线。"
+      "text": "先用 edge(f, 'canny', [0.04 0.10], 1.5) 提取干净的二值边缘，再调 hough(f, 'ThetaResolution', 0.2) 建立累加器矩阵 H，最后用 houghpeaks(H, 5) 找出票数最高的 5 个峰值点，分别对应建筑图里共线像素最多的 5 条主直线。"
     }
   },
   {
     "page": 61,
-    "paragraphs": [
-      "承接上页 5 个峰值，houghlines(f, theta, rho, peaks) 反算出原图线段起止端点并以红线叠绘，精准标出屋檐、横梁与墙柱，完成“提边缘 → 参数寻峰 → 回绘直线”闭环。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:07:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "承接上一页挑出的 5 个峰值。houghlines(f, theta, rho, peaks) 把参数空间峰值反算回原图里的线段起止端点，用粗红线叠绘上去，屋檐斜线、长横梁和竖墙柱立刻精准标出，完整闭环“提边缘 → 参数寻峰 → 回绘直线”。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "承接上页 5 个峰值，houghlines(f, theta, rho, peaks) 反算出原图线段起止端点并以红线叠绘，精准标出屋檐、横梁与墙柱，完成“提边缘 → 参数寻峰 → 回绘直线”闭环。"
+      "text": "houghlines(f, theta, rho, peaks) 把参数空间峰值反算回原图里的线段起止端点，用粗红线叠绘上去，屋檐斜线、长横梁和竖墙柱立刻精准标出，完整闭环“提边缘 → 参数寻峰 → 回绘直线”。"
     }
   },
   {
     "page": 62,
-    "paragraphs": [
-      "航拍机场跑道检测：经 Canny 与霍夫变换后，利用已知跑道朝向 ±90° 的先验，仅提取累加器 ±90° 附近最强峰并连接小于图高 20% 的断口，从杂乱背景中精准抠出跑道。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:07:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "航拍机场跑道检测展示了先验信息的威力。先跑 Canny 和霍夫变换，再利用 GPS/航图已知跑道大致朝向 ±90° 的先验，只盯住累加器里 ±90° 附近的最强峰值，并把小于图高 20% 的断口连起来，就能从杂乱地物里把笔直跑道精准抠出来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "航拍机场跑道检测：经 Canny 与霍夫变换后，利用已知跑道朝向 ±90° 的先验，仅提取累加器 ±90° 附近最强峰并连接小于图高 20% 的断口，从杂乱背景中精准抠出跑道。"
+      "text": "先跑 Canny 和霍夫变换，再利用 GPS/航图已知跑道大致朝向 ±90° 的先验，只盯住累加器里 ±90° 附近的最强峰值，并把小于图高 20% 的断口连起来，就能从杂乱地物里把笔直跑道精准抠出来。"
     }
   },
   {
     "page": 63,
-    "paragraphs": [
-      "霍夫变换两点注意：先用梯度阈值滤除弱边缘减少乱投票；累加器网格步长须适中——太粗（Too coarse）使不同直线挤进同桶、定位偏离，太细（Too fine）使带噪共线点散落邻桶而漏检。",
-      "老师再次强调考点：务必会看图判断参数空间中票数最大的 (θ, ρ) 位置。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:14:35"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "霍夫变换实战有两点要注意：先用梯度阈值过滤无关弱边缘减少乱投票；累加器网格步长也要拿捏适中——太粗（Too coarse）会让不同直线挤进同一桶、定位偏离，太细（Too fine）又会让带噪共线点散落到相邻桶里而漏检。",
+      "老师再次强调考点：务必会看图判断参数空间里票数最大的 (θ, ρ) 位置。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师再次强调考点：务必会看图判断参数空间中票数最大的 (θ, ρ) 位置。"
+      "text": "老师再次强调考点：务必会看图判断参数空间里票数最大的 (θ, ρ) 位置。"
     }
   },
   {
     "page": 64,
-    "paragraphs": [
-      "转入阈值分割（Thresholding）：直接按灰度单阈值 T 切分前景与背景，或多阈值 T₁、T₂ 切分多区域。理想直方图双峰分明、谷底清晰，难点在于自动定位最优 T。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:17:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "前面都在找边界，从这里转入第二大类分割方法——阈值分割（Thresholding）：直接按灰度单阈值 T 切分前景与背景，或者用多阈值 T₁、T₂ 切分多个区域。理想直方图双峰分明、谷底清晰，真正的难点在于如何自动找到最合适的 T。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "转入阈值分割（Thresholding）：直接按灰度单阈值 T 切分前景与背景，或多阈值 T₁、T₂ 切分多区域。"
+      "text": "理想直方图双峰分明、谷底清晰，真正的难点在于如何自动找到最合适的 T。"
     }
   },
   {
     "page": 65,
-    "paragraphs": [
-      "噪声对直方图的影响：无噪双峰尖锐；加高斯噪声（σ = 10）峰变胖但谷底尚存；噪声再大则双峰合并成单峰、谷底消失。课件勘误：最右图标注误印为与中图相同的 σ = 10，实则噪声方差远更大。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:17:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页演示噪声怎么毁掉直方图谷底：无噪声时双峰尖锐很好切，加上高斯噪声（σ = 10）后两峰变胖但谷底还在，噪声再加大则双峰直接混成单峰、谷底消失。课件小勘误：最右图下方标注误印成了和中间一样的 σ = 10，实际上它的噪声方差要大得多。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "噪声对直方图的影响：无噪双峰尖锐；加高斯噪声（σ = 10）峰变胖但谷底尚存；噪声再大则双峰合并成单峰、谷底消失。"
+      "text": "课件小勘误：最右图下方标注误印成了和中间一样的 σ = 10，实际上它的噪声方差要大得多。"
     }
   },
   {
     "page": 66,
-    "paragraphs": [
-      "非均匀光照（与渐变光照斜坡相乘）会彻底破坏原双峰谷底甚至产生畸形多峰，单一全局阈值 T 失效，须靠顶帽校正或可变阈值解决。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:17:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "非均匀光照是另一大杀手。把本来双峰清晰的原图和从左到右渐变亮的光照斜坡相乘，右图直方图原来的双峰谷底立刻被破坏甚至挤出畸形多峰。这时整张图用单一全局阈值 T 已经失效，后面要靠顶帽校正或可变阈值解决。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "非均匀光照（与渐变光照斜坡相乘）会彻底破坏原双峰谷底甚至产生畸形多峰，单一全局阈值 T 失效，须靠顶帽校正或可变阈值解决。"
+      "text": "把本来双峰清晰的原图和从左到右渐变亮的光照斜坡相乘，右图直方图原来的双峰谷底立刻被破坏甚至挤出畸形多峰。"
     }
   },
   {
     "page": 67,
-    "paragraphs": [
-      "基本全局阈值（Basic Global Thresholding）五步迭代：选初值 T（常用整图均值）→ 按 T 分成 G₁、G₂ → 算两组均值 m₁、m₂ → 更新 T = (m₁ + m₂)/2 → 重复直至 ΔT 足够小。双峰分明时收敛极快。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:17:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "自动找全局阈值最简单的办法是基本全局阈值（Basic Global Thresholding）五步迭代：先选初值 T（常用整图均值），按 T 把像素劈成 G₁、G₂ 两组，分别算均值 m₁、m₂ 后更新 T = (m₁ + m₂)/2，循环直到相邻两轮 ΔT 足够小。只要双峰分明，收敛飞快。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "基本全局阈值（Basic Global Thresholding）五步迭代：选初值 T（常用整图均值）→ 按 T 分成 G₁、G₂ → 算两组均值 m₁、m₂ → 更新 T = (m₁ + m₂)/2 → 重复直至 ΔT 足够小。"
+      "text": "自动找全局阈值最简单的办法是基本全局阈值（Basic Global Thresholding）五步迭代：先选初值 T（常用整图均值），按 T 把像素劈成 G₁、G₂ 两组，分别算均值 m₁、m₂ 后更新 T = (m₁ + m₂)/2，循环直到相邻两轮 ΔT 足够小。"
     }
   },
   {
     "page": 68,
-    "paragraphs": [
-      "基本全局阈值 MATLAB 指纹分割实现：T = mean2(f) 起步，循环按 g = f > T 划分两类并更新 Tnext = 0.5*(mean(f(g)) + mean(f(~g)))，直至 |T − Tnext| < 0.5。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:17:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把上一页的五步迭代写成 MATLAB 代码来分指纹图非常紧凑。从 T = mean2(f) 起步，循环按 g = f > T 划分两类并更新 Tnext = 0.5*(mean(f(g)) + mean(f(~g)))，直到 |T − Tnext| < 0.5 就停下来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "基本全局阈值 MATLAB 指纹分割实现：T = mean2(f) 起步，循环按 g = f > T 划分两类并更新 Tnext = 0.5*(mean(f(g)) + mean(f(~g)))，直至 |T − Tnext| < 0.5。"
+      "text": "从 T = mean2(f) 起步，循环按 g = f > T 划分两类并更新 Tnext = 0.5*(mean(f(g)) + mean(f(~g)))，直到 |T − Tnext| < 0.5 就停下来。"
     }
   },
   {
     "page": 69,
-    "paragraphs": [
-      "指纹图双峰对称分明，基本迭代自动收敛至谷底 T = 125 干净分离脊线。前提是双峰清晰对称，直方图歪斜或无明显谷底时效果变差。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:17:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "指纹图的直方图双峰对称且分明，基本全局阈值迭代自动收敛到谷底 T = 125，把指纹脊线和白底干脆地劈成了二值图。记住它的适用前提：它只算两类均值中点，遇到直方图歪斜或没有明显谷底的图效果就会变差。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "前提是双峰清晰对称，直方图歪斜或无明显谷底时效果变差。"
+      "text": "记住它的适用前提：它只算两类均值中点，遇到直方图歪斜或没有明显谷底的图效果就会变差。"
     }
   },
   {
     "page": 70,
-    "paragraphs": [
-      "大津法（Otsu's Method，最优全局阈值）：贝叶斯最小误分需已知两类 PDF，而 Otsu（1979）绕开 PDF 估计，仅凭图像直方图最大化类间方差（between-class variance），把前景与背景两类差距拉到最大。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:21:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "既然基本迭代不是理论最优解，大津法（Otsu's Method，最优全局阈值）接棒登场。按统计决策，想让误分率最小得先知道两类的概率密度函数 PDF，但分割前根本不知道真实 PDF。Otsu（1979）绕开 PDF 估计，直接只靠一维直方图最大化类间方差（between-class variance），也就是挑一个阈值把前景和背景两类差距拉到最大。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "大津法（Otsu's Method，最优全局阈值）：贝叶斯最小误分需已知两类 PDF，而 Otsu（1979）绕开 PDF 估计，仅凭图像直方图最大化类间方差（between-class variance），把前景与背景两类差距拉到最大。"
+      "text": "Otsu（1979）绕开 PDF 估计，直接只靠一维直方图最大化类间方差（between-class variance），也就是挑一个阈值把前景和背景两类差距拉到最大。"
     }
   },
   {
     "page": 71,
-    "paragraphs": [
-      "Otsu 符号设定：M×N 图像有 L 个灰度级，归一化直方图 p_i = n_i / (MN) 且 Σp_i = 1；候选阈值 k 将像素分为暗类 C₁（0..k）与亮类 C₂（k+1..L−1）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:21:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "先设好 Otsu 的符号：M×N 图像共有 L 个灰度级 0 到 L−1，灰度 i 出现 n_i 次，归一化直方图 p_i = n_i / (MN) 就是灰度 i 出现的概率且总和为 1。选定候选阈值 k 后，像素就被切成暗类 C₁（0 到 k）与亮类 C₂（k+1 到 L−1）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Otsu 符号设定：M×N 图像有 L 个灰度级，归一化直方图 p_i = n_i / (MN) 且 Σp_i = 1；候选阈值 k 将像素分为暗类 C₁（0..k）与亮类 C₂（k+1..L−1）。"
+      "text": "选定候选阈值 k 后，像素就被切成暗类 C₁（0 到 k）与亮类 C₂（k+1 到 L−1）。"
     }
   },
   {
     "page": 72,
-    "paragraphs": [
-      "两类概率为 P₁(k) = Σ_{i=0..k} p_i、P₂(k) = 1 − P₁(k)；C₁ 类内平均灰度 m₁(k) = (1/P₁(k)) Σ_{i=0..k} i·p_i，即第一类像素的条件期望亮度。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:25:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "有了两类划分就能算出各自的出现概率：P₁(k) 是 0 到 k 的概率累加和，P₂(k) = 1 − P₁(k)。下面的 m₁(k) = (1/P₁(k)) Σ_{i=0..k} i·p_i 就是 C₁ 的类内平均灰度，理解成第一类像素的条件期望亮度就行。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "两类概率为 P₁(k) = Σ_{i=0..k} p_i、P₂(k) = 1 − P₁(k)；C₁ 类内平均灰度 m₁(k) = (1/P₁(k)) Σ_{i=0..k} i·p_i，即第一类像素的条件期望亮度。"
+      "text": "下面的 m₁(k) = (1/P₁(k)) Σ_{i=0..k} i·p_i 就是 C₁ 的类内平均灰度，理解成第一类像素的条件期望亮度就行。"
     }
   },
   {
     "page": 73,
-    "paragraphs": [
-      "同理得 C₂ 均值 m₂(k) 与全局均值 m_G = P₁(k)m₁(k) + P₂(k)m₂(k)。定义累积均值 m(k) = Σ_{i=0..k} i·p_i（未除 P₁(k)），用于后续化简类间方差快算式。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:25:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "同理写出第二类平均灰度 m₂(k) 和全局平均灰度 m_G = P₁(k)m₁(k) + P₂(k)m₂(k)。最后特意定义一个中间量——累积均值 m(k) = Σ_{i=0..k} i·p_i（注意没有除以 P₁(k)），后面把类间方差化简成快算公式全靠它。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "定义累积均值 m(k) = Σ_{i=0..k} i·p_i（未除 P₁(k)），用于后续化简类间方差快算式。"
+      "text": "最后特意定义一个中间量——累积均值 m(k) = Σ_{i=0..k} i·p_i（注意没有除以 P₁(k)），后面把类间方差化简成快算公式全靠它。"
     }
   },
   {
     "page": 74,
-    "paragraphs": [
-      "Otsu 核心公式：类间方差 σ_B²(k) = P₁(k)[m₁(k) − m_G]² + P₂(k)[m₂(k) − m_G]²，消去 m₁、m₂ 化简为 [m_G·P₁(k) − m(k)]² / [P₁(k)(1 − P₁(k))]。",
-      "遍历 k 取使 σ_B²(k) 最大的 k* 即最优阈值（勘误提醒：页底所写 max 严格语义为 argmax，取阈值 k* 而非方差值）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:25:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "Otsu 核心公式登场：类间方差定义为 σ_B²(k) = P₁(k)[m₁(k) − m_G]² + P₂(k)[m₂(k) − m_G]²，消去 m₁、m₂ 化简成 [m_G·P₁(k) − m(k)]² / [P₁(k)(1 − P₁(k))]。",
+      "遍历 0 到 L−1 找出让 σ_B²(k) 最大的 k* 就是最优阈值（勘误提醒：页底写的 max 严格来说是 argmax，要取的是阈值 k* 而不是方差数值本身）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Otsu 核心公式：类间方差 σ_B²(k) = P₁(k)[m₁(k) − m_G]² + P₂(k)[m₂(k) − m_G]²，消去 m₁、m₂ 化简为 [m_G·P₁(k) − m(k)]² / [P₁(k)(1 − P₁(k))]。"
+      "text": "Otsu 核心公式登场：类间方差定义为 σ_B²(k) = P₁(k)[m₁(k) − m_G]² + P₂(k)[m₂(k) − m_G]²，消去 m₁、m₂ 化简成 [m_G·P₁(k) − m(k)]² / [P₁(k)(1 − P₁(k))]。"
     }
   },
   {
     "page": 75,
-    "paragraphs": [
-      "Otsu 六步清单：1. 算归一化直方图 p_i；2. 算累积概率 P₁(k)；3. 算累积均值 m(k)；4. 算全局均值 m_G；5. 算各 k 类间方差 σ_B²(k)；6. 取使方差最大的 k*。全程仅查一维直方图，开销极小。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:25:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把 Otsu 算法理成六步清单最顺手：算归一化直方图 p_i → 算累积概率 P₁(k) → 算累积均值 m(k) → 算全局均值 m_G → 代公式算每个 k 的类间方差 σ_B²(k) → 取使方差最大的 k*。整套全程只查一维直方图，计算开销极小。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Otsu 六步清单：1. 算归一化直方图 p_i；2. 算累积概率 P₁(k)；3. 算累积均值 m(k)；4. 算全局均值 m_G；5. 算各 k 类间方差 σ_B²(k)；6. 取使方差最大的 k*。"
+      "text": "整套全程只查一维直方图，计算开销极小。"
     }
   },
   {
     "page": 76,
-    "paragraphs": [
-      "无明显谷底的显微细胞/气泡图对比：基本全局阈值将大片背景误判为前景，而 Otsu 准确抠出环形目标，展现其在非对称/无谷底直方图上的优势。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:25:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "拿没有明显谷底的显微细胞/气泡图作对比。基本全局阈值（左下）把一大片背景误判成前景白块，而 Otsu（右下）稳稳抠出了几个环形目标，直观体现了直方图不对称或没有清晰谷底时 Otsu 的优势。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "无明显谷底的显微细胞/气泡图对比：基本全局阈值将大片背景误判为前景，而 Otsu 准确抠出环形目标，展现其在非对称/无谷底直方图上的优势。"
+      "text": "基本全局阈值（左下）把一大片背景误判成前景白块，而 Otsu（右下）稳稳抠出了几个环形目标，直观体现了直方图不对称或没有清晰谷底时 Otsu 的优势。"
     }
   },
   {
     "page": 77,
-    "paragraphs": [
-      "高噪八边形直接跑 Otsu 满是雪花噪点；先空间平滑压噪后，直方图恢复清晰双峰宽谷，再跑 Otsu 即可切出利落八边形。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:31:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "高噪声八边形直接跑 Otsu 会因为直方图糊成一团而分出满屏雪花噪点。先对图像做一次空间平滑把噪声压下去后，直方图立刻恢复清晰的尖峰和宽谷底，再跑 Otsu 就能切出利落的纯白八边形。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "高噪八边形直接跑 Otsu 满是雪花噪点；先空间平滑压噪后，直方图恢复清晰双峰宽谷，再跑 Otsu 即可切出利落八边形。"
+      "text": "先对图像做一次空间平滑把噪声压下去后，直方图立刻恢复清晰的尖峰和宽谷底，再跑 Otsu 就能切出利落的纯白八边形。"
     }
   },
   {
     "page": 78,
-    "paragraphs": [
-      "平滑非万能：大片噪声背景中仅有一极小亮点时，背景占 99.9% 导致直方图严重失衡，无论是否平滑 Otsu 均失败——它会直接把背景劈成两半。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:31:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "不过平滑也不是万能的：当大片噪声背景正中央只有一个极小亮点时，背景占了 99.9% 的像素，小亮点的峰在直方图里完全看不见。无论平滑前还是平滑后，Otsu 都会直接把背景自己劈成两半，完全找不到那个小亮点。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "平滑非万能：大片噪声背景中仅有一极小亮点时，背景占 99.9% 导致直方图严重失衡，无论是否平滑 Otsu 均失败——它会直接把背景劈成两半。"
+      "text": "无论平滑前还是平滑后，Otsu 都会直接把背景自己劈成两半，完全找不到那个小亮点。"
     }
   },
   {
     "page": 79,
-    "paragraphs": [
-      "拯救极小目标的边缘掩膜法：用高阈值梯度幅值或拉普拉斯过零点抠出物体边缘环当掩膜，仅对边缘邻近像素统计直方图并跑 Otsu。边缘附近前景与背景比例趋近各半，直方图重现清晰双峰。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:31:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "拯救极小目标的办法很巧妙：既然整张图被背景淹没了，那就别统计整张图，只统计物体边缘附近的像素！先用高阈值梯度幅值或拉普拉斯过零点抠出边缘环当掩膜，盖回原图后，边缘附近前景和背景比例趋近各半，直方图立刻重现清晰双峰，再跑 Otsu 就准了。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "拯救极小目标的边缘掩膜法：用高阈值梯度幅值或拉普拉斯过零点抠出物体边缘环当掩膜，仅对边缘邻近像素统计直方图并跑 Otsu。"
+      "text": "先用高阈值梯度幅值或拉普拉斯过零点抠出边缘环当掩膜，盖回原图后，边缘附近前景和背景比例趋近各半，直方图立刻重现清晰双峰，再跑 Otsu 就准了。"
     }
   },
   {
     "page": 80,
-    "paragraphs": [
-      "边缘掩膜实战拯救孤立小亮点：取梯度幅值前 99.7% 阈值成环状掩膜，乘回原图后直方图冒出清晰双峰，由此算出的 Otsu 阈值成功提取中央小白点。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:31:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页就是边缘掩膜救活孤立小亮点的实战。把梯度幅值取前 99.7% 最高阈值做出刚好套住亮点的小环掩膜（右上），乘回原图后直方图（中下）果然冒出清晰双峰，用这个新直方图算出的 Otsu 阈值成功把中央小白点精准抠了出来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "边缘掩膜实战拯救孤立小亮点：取梯度幅值前 99.7% 阈值成环状掩膜，乘回原图后直方图冒出清晰双峰，由此算出的 Otsu 阈值成功提取中央小白点。"
+      "text": "把梯度幅值取前 99.7% 最高阈值做出刚好套住亮点的小环掩膜（右上），乘回原图后直方图（中下）果然冒出清晰双峰，用这个新直方图算出的 Otsu 阈值成功把中央小白点精准抠了出来。"
     }
   },
   {
     "page": 81,
-    "paragraphs": [
-      "酵母细胞核提取：直接 Otsu 仅能分离整颗细胞与黑底；改用阈值化拉普拉斯绝对值作边缘掩膜，专对细胞核边缘邻近像素算直方图再跑 Otsu，精准抠出明亮细胞核。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:31:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "再看生物医学里的酵母细胞核提取，直接对原图跑 Otsu（右上）只能把整颗灰白细胞从黑底分出来，分不开里面的亮细胞核。改用阈值化后的拉普拉斯绝对值当边缘掩膜（左下），专门统计细胞核边缘邻近像素的直方图再跑 Otsu，一颗颗明亮细胞核立刻干净分离。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "酵母细胞核提取：直接 Otsu 仅能分离整颗细胞与黑底；改用阈值化拉普拉斯绝对值作边缘掩膜，专对细胞核边缘邻近像素算直方图再跑 Otsu，精准抠出明亮细胞核。"
+      "text": "改用阈值化后的拉普拉斯绝对值当边缘掩膜（左下），专门统计细胞核边缘邻近像素的直方图再跑 Otsu，一颗颗明亮细胞核立刻干净分离。"
     }
   },
   {
     "page": 82,
-    "paragraphs": [
-      "多阈值 Otsu（双阈值 k₁ < k₂ 分三类）：最大化三项类间方差之和 σ_B²(k₁, k₂) = P₁(m₁ − m_G)² + P₂(m₂ − m_G)² + P₃(m₃ − m_G)²（页底 max 同指 argmax）。工程一般最多用双阈值，类数再多穷举开销暴涨且抗噪差，宜改用聚类。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:31:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "Otsu 还能推广到多阈值（比如双阈值 k₁ < k₂ 分三类），只要把类间方差写成三项之和 σ_B²(k₁, k₂) = P₁(m₁ − m_G)² + P₂(m₂ − m_G)² + P₃(m₃ − m_G)² 并穷举寻找最大值的参数对就行（页底 max 同样指 argmax）。",
+      "工程上一般最多用到双阈值，类数再多穷举计算量暴涨且容易受噪声干扰，通常会改用聚类等方法。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "多阈值 Otsu（双阈值 k₁ < k₂ 分三类）：最大化三项类间方差之和 σ_B²(k₁, k₂) = P₁(m₁ − m_G)² + P₂(m₂ − m_G)² + P₃(m₃ − m_G)²（页底 max 同指 argmax）。"
+      "paragraph": 1,
+      "text": "工程上一般最多用到双阈值，类数再多穷举计算量暴涨且容易受噪声干扰，通常会改用聚类等方法。"
     }
   },
   {
     "page": 83,
-    "paragraphs": [
-      "冰山双阈值 Otsu 实例：自动寻得 k₁ = 80、k₂ = 177，将画面清晰分为深色天空/海面、阴影面冰体与向阳亮面冰体三类。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:31:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "冰山双阈值 Otsu 实例在三群灰度直方图里自动搜出了最优阈值 k₁ = 80 和 k₂ = 177，把画面干净分成深色天空/海面、阴影面冰体和向阳亮面冰体三类。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "冰山双阈值 Otsu 实例：自动寻得 k₁ = 80、k₂ = 177，将画面清晰分为深色天空/海面、阴影面冰体与向阳亮面冰体三类。"
+      "text": "冰山双阈值 Otsu 实例在三群灰度直方图里自动搜出了最优阈值 k₁ = 80 和 k₂ = 177，把画面干净分成深色天空/海面、阴影面冰体和向阳亮面冰体三类。"
     }
   },
   {
     "page": 84,
-    "paragraphs": [
-      "非均匀光照使全局阈值全部失效。第一种可变阈值（Variable Thresholding）采用图像分块（Subdivision，如 2×3 块）：每块内光照近似均匀，各自独立跑 Otsu 再拼接即可完整复原八边形。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:35:45"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "遇到非均匀光照（上左带阴影渐变的八边形），全局阈值怎么调都会顾此失彼。第一种可变阈值（Variable Thresholding）非常直白：把图像均匀分块（Subdivision，例如 2×3 块），每小块内部光照基本均匀，各自独立跑 Otsu 再拼接回去，八边形立刻完整复原。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "第一种可变阈值（Variable Thresholding）采用图像分块（Subdivision，如 2×3 块）：每块内光照近似均匀，各自独立跑 Otsu 再拼接即可完整复原八边形。"
+      "text": "第一种可变阈值（Variable Thresholding）非常直白：把图像均匀分块（Subdivision，例如 2×3 块），每小块内部光照基本均匀，各自独立跑 Otsu 再拼接回去，八边形立刻完整复原。"
     }
   },
   {
     "page": 85,
-    "paragraphs": [
-      "第二种可变阈值基于局部统计属性：按每像素邻域的局部均值 m_xy 与局部标准差 σ_xy 单独设槛，判据 Q 要求 f(x, y) 同时大于 a·σ_xy 与 b·m_xy 才判前景，兼顾局部亮度与对比度起伏。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:35:45"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "第二种可变阈值不再硬切方块，而是按每个像素小邻域的局部统计属性（局部均值 m_xy 与局部标准差 σ_xy）单独定门槛。判据公式 Q 要求像素灰度 f(x, y) 同时大于 a·σ_xy 和 b·m_xy 才判作前景，把局部亮度和局部对比度起伏同时管起来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "第二种可变阈值基于局部统计属性：按每像素邻域的局部均值 m_xy 与局部标准差 σ_xy 单独设槛，判据 Q 要求 f(x, y) 同时大于 a·σ_xy 与 b·m_xy 才判前景，兼顾局部亮度与对比度起伏。"
+      "text": "判据公式 Q 要求像素灰度 f(x, y) 同时大于 a·σ_xy 和 b·m_xy 才判作前景，把局部亮度和局部对比度起伏同时管起来。"
     }
   },
   {
     "page": 86,
-    "paragraphs": [
-      "酵母细胞对比：全局双阈值 Otsu 使相邻细胞核粘连成团，而结合局部标准差与局部均值的局部属性阈值将其清晰切分，精度远胜全局多阈值。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:35:45"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "对比酵母细胞提取效果就能看出差距。全局双阈值 Otsu（右上）把许多相邻细胞核糊成一团，而结合局部标准差图（左下）与局部均值的局部属性阈值（右下）把每颗细胞核都清楚切分开了，精度远胜全局多阈值。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "酵母细胞对比：全局双阈值 Otsu 使相邻细胞核粘连成团，而结合局部标准差与局部均值的局部属性阈值将其清晰切分，精度远胜全局多阈值。"
+      "text": "全局双阈值 Otsu（右上）把许多相邻细胞核糊成一团，而结合局部标准差图（左下）与局部均值的局部属性阈值（右下）把每颗细胞核都清楚切分开了，精度远胜全局多阈值。"
     }
   },
   {
     "page": 87,
-    "paragraphs": [
-      "第三种可变阈值为移动平均（Moving Averages）：沿行、列或之字形（zigzag）扫描，用最近 n 像素滑窗均值作局部背景，递推式 m(k+1) = m(k) + (z_{k+1} − z_{k−n})/n 极省算力，按比例设阈值分割。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:35:45"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "第三种可变阈值是移动平均（Moving Averages）：沿着行、列或之字形（zigzag）扫描图像，拿最近 n 个像素的滑窗均值当局部背景参考，再按某个比例设阈值分割。递推式 m(k+1) = m(k) + (z_{k+1} − z_{k−n})/n 每次只加进新点、减去旧点，极省算力。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "第三种可变阈值为移动平均（Moving Averages）：沿行、列或之字形（zigzag）扫描，用最近 n 像素滑窗均值作局部背景，递推式 m(k+1) = m(k) + (z_{k+1} − z_{k−n})/n 极省算力，按比例设阈值分割。"
+      "text": "递推式 m(k+1) = m(k) + (z_{k+1} − z_{k−n})/n 每次只加进新点、减去旧点，极省算力。"
     }
   },
   {
     "page": 88,
-    "paragraphs": [
-      "闪光灯不均匀照明手写文稿：全局 Otsu 吞没四周阴影文字，移动平均紧贴局部亮度调门槛，整页文字清晰剥离。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:35:45"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "闪光灯拍出的手写文稿中间亮、四周暗，全局 Otsu（中图）直接把四周阴影里的字全部吞成黑块。换成移动平均阈值（右图），滑窗紧贴每个字周围的局部亮度动态调门槛，整页文字都清晰剥离了出来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "闪光灯不均匀照明手写文稿：全局 Otsu 吞没四周阴影文字，移动平均紧贴局部亮度调门槛，整页文字清晰剥离。"
+      "text": "换成移动平均阈值（右图），滑窗紧贴每个字周围的局部亮度动态调门槛，整页文字都清晰剥离了出来。"
     }
   },
   {
     "page": 89,
-    "paragraphs": [
-      "正弦条纹干扰文档中，全局 Otsu 将暗条纹涂黑断字，移动平均仍干净提字。适用条件：目标尺寸相对整图很小（如笔画、文字）且光照不均的场景。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:35:45"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "面对正弦明暗条纹干扰的文档，全局 Otsu 把暗条纹整条涂黑导致断字，移动平均依然干净提取出全部文字。记住它的适用条件：特别适合目标本身相对整张图很小（如文字、笔画）且光照不均的场景。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "适用条件：目标尺寸相对整图很小（如笔画、文字）且光照不均的场景。"
+      "text": "记住它的适用条件：特别适合目标本身相对整张图很小（如文字、笔画）且光照不均的场景。"
     }
   },
   {
     "page": 90,
-    "paragraphs": [
-      "区域生长（Region Growing）从种子点出发按相似性判据 Q 吸纳邻近像素。四步标准实现：1. 各种子连通块腐蚀成单像素点；2. 筛出满足 Q 的候选图 f_Q；3. 仅留 f_Q 中与种子 8 连通的像素得 g；4. 连通区域贴标。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:39:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "接下来进入第三大类——基于区域的分割，首先是区域生长（Region Growing）：从种子点出发，把周围满足相似性判据 Q 的像素逐步吸纳进来。标准实现分四步：1. 把各种子连通块腐蚀成单像素代表点；2. 筛出全图满足 Q 的候选图 f_Q；3. 只保留 f_Q 中与种子点 8 连通的像素构成 g；4. 给 g 里各连通区域贴标签。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "四步标准实现：1. 各种子连通块腐蚀成单像素点；2. 筛出满足 Q 的候选图 f_Q；3. 仅留 f_Q 中与种子 8 连通的像素得 g；4. 连通区域贴标。"
+      "text": "标准实现分四步：1. 把各种子连通块腐蚀成单像素代表点；2. 筛出全图满足 Q 的候选图 f_Q；3. 只保留 f_Q 中与种子点 8 连通的像素构成 g；4. 给 g 里各连通区域贴标签。"
     }
   },
   {
     "page": 91,
-    "paragraphs": [
-      "X 光焊缝裂纹检测：裂纹像素最亮，故取灰度高于最大值 99.9% 的像素为初始种子，生长判据设为像素与种子灰度绝对差小于阈值。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:39:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "看 X 光焊缝裂纹检测实战。因为裂纹像素最亮，右上直接把灰度高于最大值 99.9% 的像素挑出来当初始种子点，并把生长判据 Q 设为像素与种子灰度的绝对差小于设定阈值。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "X 光焊缝裂纹检测：裂纹像素最亮，故取灰度高于最大值 99.9% 的像素为初始种子，生长判据设为像素与种子灰度绝对差小于阈值。"
+      "text": "因为裂纹像素最亮，右上直接把灰度高于最大值 99.9% 的像素挑出来当初始种子点，并把生长判据 Q 设为像素与种子灰度的绝对差小于设定阈值。"
     }
   },
   {
     "page": 92,
-    "paragraphs": [
-      "焊缝中间步骤：初始种子块各自腐蚀为单像素点，计算原图与种子的灰度差值图（越暗越像裂纹），再对差值图直方图用双阈值 Otsu 寻得 68 与 126 两谷底。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:39:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "接着往下走。左图把初始种子块各自腐蚀成孤立单像素点，中图计算原图与种子的灰度差值图（跟种子越接近的裂纹处越暗），右图再对差值图的直方图跑双阈值 Otsu，自动找出 68 和 126 两个谷底。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "焊缝中间步骤：初始种子块各自腐蚀为单像素点，计算原图与种子的灰度差值图（越暗越像裂纹），再对差值图直方图用双阈值 Otsu 寻得 68 与 126 两谷底。"
+      "text": "左图把初始种子块各自腐蚀成孤立单像素点，中图计算原图与种子的灰度差值图（跟种子越接近的裂纹处越暗），右图再对差值图的直方图跑双阈值 Otsu，自动找出 68 和 126 两个谷底。"
     }
   },
   {
     "page": 93,
-    "paragraphs": [
-      "区域生长胜过纯阈值的关键：仅用低阈值 68 筛选候选裂纹会误把上下大片暗背景算入；加上“仅保留与单像素种子 8 连通”一步后，孤立暗背景被一刀剔除，只留精准焊缝裂纹。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:39:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这三张收尾图直接点明了区域生长胜过纯阈值的关键，只用低阈值 68 筛选候选裂纹（中图）会把上下大片暗背景误算进来。加上“只保留与单像素种子 8 连通”这一步后（右图），孤立暗背景立刻被一刀剔除，只留下精准完整的焊缝裂纹。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "区域生长胜过纯阈值的关键：仅用低阈值 68 筛选候选裂纹会误把上下大片暗背景算入；加上“仅保留与单像素种子 8 连通”一步后，孤立暗背景被一刀剔除，只留精准焊缝裂纹。"
+      "text": "加上“只保留与单像素种子 8 连通”这一步后（右图），孤立暗背景立刻被一刀剔除，只留下精准完整的焊缝裂纹。"
     }
   },
   {
     "page": 94,
-    "paragraphs": [
-      "区域分裂与合并（Region Splitting and Merging）基于四叉树（Quadtree）：不满足一致性判据 Q 的区域四等分继续检查；分裂后须做合并，把被网格硬劈开的同属均匀区域重新粘回一体。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:42:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "第二种区域分割是区域分裂与合并（Region Splitting and Merging），底层用四叉树（Quadtree）结构，内部太杂、不满足一致性判据 Q 的区域就四等分继续检查。分裂之后之所以还要合并，是为了把原本同属一块均匀物体、却被网格硬劈开的相邻小块重新粘回一体。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "区域分裂与合并（Region Splitting and Merging）基于四叉树（Quadtree）：不满足一致性判据 Q 的区域四等分继续检查；分裂后须做合并，把被网格硬劈开的同属均匀区域重新粘回一体。"
+      "text": "分裂之后之所以还要合并，是为了把原本同属一块均匀物体、却被网格硬劈开的相邻小块重新粘回一体。"
     }
   },
   {
     "page": 95,
-    "paragraphs": [
-      "分裂合并三步：1. 对 Q(R_i) = FALSE 的区域四等分；2. 将满足 Q(R_j ∪ R_k) = TRUE 的相邻区域合并；3. 直至无法再合并。工程须设最小块尺寸下限（如 16×16）；常见变体允许各自满足 Q 的相邻块直接合并。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:42:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "分裂合并三步算法很干净：对 Q(R_i) = FALSE 的区域四等分；把满足 Q(R_j ∪ R_k) = TRUE 的相邻区域合并；重复直到再也无法合并。工程上还要设最小块尺寸下限（如 16×16）以免拆到单像素；常见变体也允许两个各自满足 Q 的相邻块直接合并。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "分裂合并三步：1. 对 Q(R_i) = FALSE 的区域四等分；2. 将满足 Q(R_j ∪ R_k) = TRUE 的相邻区域合并；3. 直至无法再合并。"
+      "text": "工程上还要设最小块尺寸下限（如 16×16）以免拆到单像素；常见变体也允许两个各自满足 Q 的相邻块直接合并。"
     }
   },
   {
     "page": 96,
-    "paragraphs": [
-      "网格与四叉树对应示意：整图 R 分为 R₁–R₄，仅 R₄ 不满足 Q 继续细分为 R₄₁–R₄₄；合并阶段仅检查空间相邻块（如 R₂ 与 R₄₁、R₄₁ 与 R₄₂），合起来满足 Q 即融合。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:42:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "左右两图把空间网格划分和四叉树对应了起来，整图 R 先劈成 R₁ 到 R₄ 四个象限，只有 R₄ 不满足 Q 于是继续细分为 R₄₁ 到 R₄₄（树上长出四个叶子）。合并阶段只检查空间相邻块（比如 R₂ 与 R₄₁、R₄₁ 与 R₄₂），合起来满足 Q 就融成一块。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "网格与四叉树对应示意：整图 R 分为 R₁–R₄，仅 R₄ 不满足 Q 继续细分为 R₄₁–R₄₄；合并阶段仅检查空间相邻块（如 R₂ 与 R₄₁、R₄₁ 与 R₄₂），合起来满足 Q 即融合。"
+      "text": "合并阶段只检查空间相邻块（比如 R₂ 与 R₄₁、R₄₁ 与 R₄₂），合起来满足 Q 就融成一块。"
     }
   },
   {
     "page": 97,
-    "paragraphs": [
-      "天鹅座环状星云（Cygnus Loop）外环提取判据 Q：外环斑驳故局部标准差 σ > a，亮度介于黑底与亮核之间故 0 < m < b，两条件同时满足为 true（课件勘误：greater 误拼为 grater）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:42:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "天鹅座环状星云（Cygnus Loop）实战要抠出斑驳的外圈星云环、甩掉全黑背景和均匀亮核，判据 Q 抓了两个统计特征。外环斑驳所以局部标准差 σ > a，亮度介于黑底与亮核之间所以 0 < m < b，两条件同时满足才判为 true（课件勘误：greater 误拼成了 grater）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "天鹅座环状星云（Cygnus Loop）外环提取判据 Q：外环斑驳故局部标准差 σ > a，亮度介于黑底与亮核之间故 0 < m < b，两条件同时满足为 true（课件勘误：greater 误拼为 grater）。"
+      "text": "外环斑驳所以局部标准差 σ > a，亮度介于黑底与亮核之间所以 0 < m < b，两条件同时满足才判为 true（课件勘误：greater 误拼成了 grater）。"
     }
   },
   {
     "page": 98,
-    "paragraphs": [
-      "最小块尺寸权衡：32×32 边缘锯齿粗糙，8×8 会在星云环内剔出细碎黑洞，16×16 兼顾轮廓精细度与区域完整性。老师讲完本页结束本次课，P99 起分水岭留待下节。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recSegProject@01:42:04",
       "recSegProject@01:49:09"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "四叉树最小块尺寸的选择存在权衡。32×32 太粗导致边缘锯齿明显，8×8 太细会在星云环内部剔出细碎黑洞，16×16 则兼顾了轮廓精细度与区域完整性。老师讲完这一页结束了本次分割课，P99 起的形态学分水岭算法留待下节课。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "最小块尺寸权衡：32×32 边缘锯齿粗糙，8×8 会在星云环内剔出细碎黑洞，16×16 兼顾轮廓精细度与区域完整性。"
+      "text": "32×32 太粗导致边缘锯齿明显，8×8 太细会在星云环内部剔出细碎黑洞，16×16 则兼顾了轮廓精细度与区域完整性。"
     }
   },
   {
@@ -1503,11 +1510,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "形态学分水岭（Morphological Watersheds）将灰度图视为三维地形（灰度即海拔），点分三类：局部极小值（regional minimum）、集水盆地（catchment basin）与分水岭线（watershed lines），算法目标是提取分水岭线。"
+      "形态学分水岭（Morphological Watersheds）先把二维灰度图想成三维地形地貌，像素灰度就是海拔高度（高灰度是山峰、低灰度是谷底）。地形上的点分成三类：洼地底部的局部极小值（regional minimum）、水滴落下会汇入同一洼地的集水盆地（catchment basin），以及水滴等概率流向多处洼地的分水岭线（watershed lines），算法要提取的正是分水岭线。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "形态学分水岭（Morphological Watersheds）将灰度图视为三维地形（灰度即海拔），点分三类：局部极小值（regional minimum）、集水盆地（catchment basin）与分水岭线（watershed lines），算法目标是提取分水岭线。"
+      "text": "形态学分水岭（Morphological Watersheds）先把二维灰度图想成三维地形地貌，像素灰度就是海拔高度（高灰度是山峰、低灰度是谷底）。"
     }
   },
   {
@@ -1517,11 +1524,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "“灰度即海拔”三维地形直观示意：原图亮边隆起为高耸山脊，暗背景与两个相邻暗目标凹陷为低矮盆地。"
+      "左右对照把“灰度即海拔”画得很直观，左图是暗背景上两个靠在一起的暗色类圆目标（外围镶着亮边），右图三维地形高度严格正比于灰度。亮边隆起成一圈高耸山脊，暗背景和两个暗目标则凹陷成低矮盆地。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "“灰度即海拔”三维地形直观示意：原图亮边隆起为高耸山脊，暗背景与两个相邻暗目标凹陷为低矮盆地。"
+      "text": "亮边隆起成一圈高耸山脊，暗背景和两个暗目标则凹陷成低矮盆地。"
     }
   },
   {
@@ -1531,11 +1538,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "打孔淹没＋筑坝原理：在每个局部极小值谷底打孔匀速注水，每当不同集水盆地水面即将汇合时即在交界处筑坝阻隔；淹没全部山脊后，露出的连续闭合坝顶即为分割边界。"
+      "分水岭分割可以用“打孔淹没＋筑坝”来理解。在每个局部极小值的谷底打孔匀速向上注水，每当两个不同集水盆地的水面即将汇合时，立刻在交界处筑起一道大坝阻止混合。等水位淹没全部山脊后，露出水面的连续闭合坝顶就是最终分割边界。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "打孔淹没＋筑坝原理：在每个局部极小值谷底打孔匀速注水，每当不同集水盆地水面即将汇合时即在交界处筑坝阻隔；淹没全部山脊后，露出的连续闭合坝顶即为分割边界。"
+      "text": "在每个局部极小值的谷底打孔匀速向上注水，每当两个不同集水盆地的水面即将汇合时，立刻在交界处筑起一道大坝阻止混合。"
     }
   },
   {
@@ -1545,11 +1552,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "红线标出地形中的局部极小值（Regional minima，含外围暗背景与亮脊围住的内部暗坑），模拟淹没将从这些极小值底部同时开孔等速注水。"
+      "图上四条红线标出了这片地形里的局部极小值（Regional minima），既包括外围大片的低矮暗背景，也包括被亮脊围住的内部暗坑。接下来的模拟淹没过程，就会从这几处极小值底部同时开孔、以相同速率注水。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "红线标出地形中的局部极小值（Regional minima，含外围暗背景与亮脊围住的内部暗坑），模拟淹没将从这些极小值底部同时开孔等速注水。"
+      "text": "图上四条红线标出了这片地形里的局部极小值（Regional minima），既包括外围大片的低矮暗背景，也包括被亮脊围住的内部暗坑。"
     }
   },
   {
@@ -1559,11 +1566,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "注水前（Before flooding）的初始地形及边界设定：图像四边默认被高于最大灰度值的高墙大坝围住，防止涨水时水流溢出边界。"
+      "这是开始注水前（Before flooding）的初始干地形状态，顺带交代了一个容易忽略的边界设定。为了防止涨水时水流从图像四条外边溢出去，算法默认图像四周被一圈高于最大灰度值的高墙大坝严密围住。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "注水前（Before flooding）的初始地形及边界设定：图像四边默认被高于最大灰度值的高墙大坝围住，防止涨水时水流溢出边界。"
+      "text": "为了防止涨水时水流从图像四条外边溢出去，算法默认图像四周被一圈高于最大灰度值的高墙大坝严密围住。"
     }
   },
   {
@@ -1573,11 +1580,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "淹没第一阶段：水位初升，海拔最低的外围暗背景最先被水覆盖成浅灰平水面，被亮环围住的内部盆地尚未明显积水。"
+      "注水进入第一阶段：水位刚刚漫起，海拔最低的外围暗色背景最先被水覆盖，变成一片平坦的浅灰色水面；而内部被亮环围住的集水盆地海拔略高且受山脊阻隔，此刻还没有明显积水。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "淹没第一阶段：水位初升，海拔最低的外围暗背景最先被水覆盖成浅灰平水面，被亮环围住的内部盆地尚未明显积水。"
+      "text": "注水进入第一阶段：水位刚刚漫起，海拔最低的外围暗色背景最先被水覆盖，变成一片平坦的浅灰色水面；而内部被亮环围住的集水盆地海拔略高且受山脊阻隔，此刻还没有明显积水。"
     }
   },
   {
@@ -1587,11 +1594,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "水位继续上升，左侧大型暗色集水盆地开始蓄水变平，但受亮脊阻隔仍与外围背景水域互不连通。"
+      "水位继续稳步上升。左侧那个大型暗色集水盆地内部也开始蓄水变平、呈浅灰色，但因为外围环形山脊和中间隔墙依然高出水面，它和外围背景水域此刻还是互相隔开的。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "水位继续上升，左侧大型暗色集水盆地开始蓄水变平，但受亮脊阻隔仍与外围背景水域互不连通。"
+      "text": "左侧那个大型暗色集水盆地内部也开始蓄水变平、呈浅灰色，但因为外围环形山脊和中间隔墙依然高出水面，它和外围背景水域此刻还是互相隔开的。"
     }
   },
   {
@@ -1601,11 +1608,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "水位再升，右侧第三个集水盆地也随之进水；至此三处主要低谷均已蓄水，水面逼近山脊鞍部，即将触发建坝。"
+      "水位进一步抬高，右侧第三个集水盆地也跟着进水并出现平坦水面。至此图中的外围背景、左盆地和右盆地三处主要低谷都已蓄水，水面正逼近山脊鞍部，很快就会触发建坝。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "水位再升，右侧第三个集水盆地也随之进水；至此三处主要低谷均已蓄水，水面逼近山脊鞍部，即将触发建坝。"
+      "text": "至此图中的外围背景、左盆地和右盆地三处主要低谷都已蓄水，水面正逼近山脊鞍部，很快就会触发建坝。"
     }
   },
   {
@@ -1615,11 +1622,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "首次临界事件：左盆地水面漫过中间低鞍即将与右盆地合流，算法立即在交界处筑起第一道短坝（Short dam）隔开两股水流。"
+      "继续涨水迎来了第一次临界事件。左盆地的水面漫过中间偏低的鞍部，眼看就要冲进右盆地合流，算法立即在两盆地交界处筑起第一道短坝（Short dam），把两股水流牢牢隔开。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "首次临界事件：左盆地水面漫过中间低鞍即将与右盆地合流，算法立即在交界处筑起第一道短坝（Short dam）隔开两股水流。"
+      "text": "左盆地的水面漫过中间偏低的鞍部，眼看就要冲进右盆地合流，算法立即在两盆地交界处筑起第一道短坝（Short dam），把两股水流牢牢隔开。"
     }
   },
   {
@@ -1629,11 +1636,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "水位进一步升高，更多山脊缺口没入水面：中间原有大坝拉长（Longer dam），外沿低矮缺口处陆续新建多道大坝（New dams）阻断内外水域汇合。"
+      "水位再往上升，更多山脊缺口没入水面。最初隔开左右两盆地的那道坝顺着交界不断拉长（Longer dam），同时盆地外沿多处低矮山脊缺口上陆续新建起多道大坝（New dams），拦住内部盆地与外围背景水体汇合。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "水位进一步升高，更多山脊缺口没入水面：中间原有大坝拉长（Longer dam），外沿低矮缺口处陆续新建多道大坝（New dams）阻断内外水域汇合。"
+      "text": "最初隔开左右两盆地的那道坝顺着交界不断拉长（Longer dam），同时盆地外沿多处低矮山脊缺口上陆续新建起多道大坝（New dams），拦住内部盆地与外围背景水体汇合。"
     }
   },
   {
@@ -1643,11 +1650,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "水位达最大灰度级时淹没结束，全部大坝连成完整分水岭线叠回原图，精准沿亮脊切分两个粘连暗区，体现其核心优势：分割边界天然连续封闭。"
+      "水位升到图像最大灰度级时淹没结束，所有大坝连成完整的分水岭线。把它叠回原灰度图（左图细黑线），边界精准沿着高亮山脊走完一整圈，干净切分出两个粘连暗区，正好体现分水岭的核心优势：分割边界天然连续封闭。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "水位达最大灰度级时淹没结束，全部大坝连成完整分水岭线叠回原图，精准沿亮脊切分两个粘连暗区，体现其核心优势：分割边界天然连续封闭。"
+      "text": "把它叠回原灰度图（左图细黑线），边界精准沿着高亮山脊走完一整圈，干净切分出两个粘连暗区，正好体现分水岭的核心优势：分割边界天然连续封闭。"
     }
   },
   {
@@ -1657,11 +1664,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "建坝底层由形态学膨胀实现：第 n − 1 步时，极小值 M₁、M₂ 的已淹没盆地 Cₙ₋₁(M₁) 与 Cₙ₋₁(M₂) 并集 C[n − 1] 仍保持为两个分离的独立连通分量。"
+      "大坝在底层其实是用形态学膨胀（morphological dilation）一步步“挤”出来的。先设第 n − 1 步的符号。极小值 M₁ 和 M₂ 对应的两个已淹没盆地是 Cₙ₋₁(M₁) 和 Cₙ₋₁(M₂)，它们的并集 C[n − 1] 此时仍保持为两个彼此分离的独立连通分量。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "建坝底层由形态学膨胀实现：第 n − 1 步时，极小值 M₁、M₂ 的已淹没盆地 Cₙ₋₁(M₁) 与 Cₙ₋₁(M₂) 并集 C[n − 1] 仍保持为两个分离的独立连通分量。"
+      "text": "极小值 M₁ 和 M₂ 对应的两个已淹没盆地是 Cₙ₋₁(M₁) 和 Cₙ₋₁(M₂)，它们的并集 C[n − 1] 此时仍保持为两个彼此分离的独立连通分量。"
     }
   },
   {
@@ -1671,11 +1678,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "建坝触发信号：若第 n 步放任淹没，原先分离的 Cₙ₋₁(M₁) 与 Cₙ₋₁(M₂) 会搭桥合并成单个连通分量 q；连通分量数减少即启动在 q 内部筑坝。"
+      "再看第 n 步的建坝触发信号：如果放任第 n 步淹没继续下去，原先分离的 Cₙ₋₁(M₁) 和 Cₙ₋₁(M₂) 会在中间搭桥接通，合成右图所示的单个连通分量 q。连通分量数量发生合并减少，就是算法启动在 q 内部筑坝的明确信号。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "建坝触发信号：若第 n 步放任淹没，原先分离的 Cₙ₋₁(M₁) 与 Cₙ₋₁(M₂) 会搭桥合并成单个连通分量 q；连通分量数减少即启动在 q 内部筑坝。"
+      "text": "连通分量数量发生合并减少，就是算法启动在 q 内部筑坝的明确信号。"
     }
   },
   {
@@ -1685,11 +1692,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "用 3×3 全 1 结构元对上一时刻两独立分量迭代膨胀，须严格遵守两条约束：1. 结构元中心必须落在 q 内；2. 凡会导致两膨胀集合粘连合并的点一律禁止膨胀。"
+      "筑坝的具体做法是用右下角这个 3×3 全 1 结构元，对上一时刻的两个独立连通分量分别迭代做形态学膨胀。每次膨胀都要严格守住两条约束：第一，结构元的中心点落进合并连通分量 q 内部；第二，凡是会导致两个膨胀集合粘连合并的点一律禁止膨胀。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "用 3×3 全 1 结构元对上一时刻两独立分量迭代膨胀，须严格遵守两条约束：1. 结构元中心必须落在 q 内；2. 凡会导致两膨胀集合粘连合并的点一律禁止膨胀。"
+      "text": "每次膨胀都要严格守住两条约束：第一，结构元的中心点落进合并连通分量 q 内部；第二，凡是会导致两个膨胀集合粘连合并的点一律禁止膨胀。"
     }
   },
   {
@@ -1699,11 +1706,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "两轮受限膨胀像素演变：第一轮（浅灰）全在 q 内且未碰头；第二轮（深黑）外围越出 q 边界处因违反条件 1 出现缺口，中间逼近处即将触发防合并条件 2。"
+      "按像素格细看两轮受限膨胀的演变。第一轮（浅灰）所有扩展点都稳稳落在 q 里面且两团还没碰头；第二轮（深黑）外围不少像素因为跑出了 q 的边界、违反条件 1 而出现缺口断线，中间逼近处则即将触发防合并条件 2。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "两轮受限膨胀像素演变：第一轮（浅灰）全在 q 内且未碰头；第二轮（深黑）外围越出 q 边界处因违反条件 1 出现缺口，中间逼近处即将触发防合并条件 2。"
+      "text": "第一轮（浅灰）所有扩展点都稳稳落在 q 里面且两团还没碰头；第二轮（深黑）外围不少像素因为跑出了 q 的边界、违反条件 1 而出现缺口断线，中间逼近处则即将触发防合并条件 2。"
     }
   },
   {
@@ -1713,11 +1720,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "受限膨胀至极限后，夹在两集合正中间的 1 像素宽缝隙路径（标 ⊗ 的 Dam points）即为第 n 步新建大坝；将其灰度置为高于图像最大值，即可永久阻隔两盆地连通。"
+      "受限膨胀逼近到极限后，留在 q 内、恰好夹在两个膨胀集合正中间的一排 1 像素宽缝隙（标叉号 ⊗ 的 Dam points）就是第 n 步新建的大坝。只要把这些大坝像素的灰度置为高于图像最大值，就能永久阻隔两个盆地连通。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "受限膨胀至极限后，夹在两集合正中间的 1 像素宽缝隙路径（标 ⊗ 的 Dam points）即为第 n 步新建大坝；将其灰度置为高于图像最大值，即可永久阻隔两盆地连通。"
+      "text": "只要把这些大坝像素的灰度置为高于图像最大值，就能永久阻隔两个盆地连通。"
     }
   },
   {
@@ -1727,11 +1734,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "分水岭提取均匀斑点状（blob-like）目标时，实战常先求梯度幅值（目标内部平坦成低谷、边缘成亮环），再对梯度图跑分水岭，使分水岭线稳稳压在目标真实边界上。"
+      "回到实际图像应用：分水岭常用来提取灰度比较均匀的斑点状（blob-like）目标。实战一般不直接对原图跑分水岭，而是先求梯度幅值（目标内部平坦成低谷、边缘陡变成亮环），再对梯度图做分水岭，这样集水盆地恰好对应一个个目标，分水岭线稳稳压在真实边界上。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "分水岭提取均匀斑点状（blob-like）目标时，实战常先求梯度幅值（目标内部平坦成低谷、边缘成亮环），再对梯度图跑分水岭，使分水岭线稳稳压在目标真实边界上。"
+      "text": "实战一般不直接对原图跑分水岭，而是先求梯度幅值（目标内部平坦成低谷、边缘陡变成亮环），再对梯度图做分水岭，这样集水盆地恰好对应一个个目标，分水岭线稳稳压在真实边界上。"
     }
   },
   {
@@ -1741,11 +1748,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "过分割（over-segmentation）痛点：噪声与细微起伏产生大量无关局部极小值，直接跑分水岭会把图像切得支离破碎。解决思路是引入先验限制允许的分割区域数量。"
+      "不过直接跑分水岭会撞上经典痛点——过分割（over-segmentation）。噪声和细微灰度起伏会产生大量无关局部极小值，每个小坑都成注水点，结果把整张图切得支离破碎（右图）。解决思路是引入先验知识，主动限制允许的分割区域数量。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "过分割（over-segmentation）痛点：噪声与细微起伏产生大量无关局部极小值，直接跑分水岭会把图像切得支离破碎。"
+      "text": "噪声和细微灰度起伏会产生大量无关局部极小值，每个小坑都成注水点，结果把整张图切得支离破碎（右图）。"
     }
   },
   {
@@ -1755,11 +1762,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "基于标记（Markers）控制区域数：内部标记（internal markers）关联前景目标，外部标记（external markers）关联背景。先平滑抑噪，再定义内部标记为被更高灰度包围、自身连通且内部等灰度的区域。"
+      "具体做法是引入标记（Markers）来控制区域数：内部标记（internal markers）关联前景目标，外部标记（external markers）关联背景。为压制杂散极小值，先做平滑抑噪，再把内部标记严格定义为被更高灰度点包围、自身构成连通分量且内部像素等灰度的区域。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "基于标记（Markers）控制区域数：内部标记（internal markers）关联前景目标，外部标记（external markers）关联背景。"
+      "text": "具体做法是引入标记（Markers）来控制区域数：内部标记（internal markers）关联前景目标，外部标记（external markers）关联背景。"
     }
   },
   {
@@ -1769,11 +1776,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "由内部标记生成外部标记：仅允许平滑找出的内部标记作局部极小值运行分水岭，所得落在目标间背景上的白色网格分水岭线即成为外部标记，将全图划为互不重叠的小格。"
+      "接着用内部标记反向生成外部标记：平滑后找出的内部标记以浅灰斑点标在各暗团中心，随后运行分水岭并强制只允许这些内部标记充当局部极小值。跑出来的白色网格分水岭线全部落在目标之间的背景里，这些白线就成了外部标记，把全图划分成互不重叠的小格。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "由内部标记生成外部标记：仅允许平滑找出的内部标记作局部极小值运行分水岭，所得落在目标间背景上的白色网格分水岭线即成为外部标记，将全图划为互不重叠的小格。"
+      "text": "跑出来的白色网格分水岭线全部落在目标之间的背景里，这些白线就成了外部标记，把全图划分成互不重叠的小格。"
     }
   },
   {
@@ -1783,11 +1790,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "外部标记化整为零：每个独立小格仅含单个前景目标与局部背景，多目标全局分割简化为格内二分类，在各小格内单独再跑分水岭（或任意分割法）即可干净提取每个目标轮廓。"
+      "外部标记真正的作用是“化整为零”。白线框出的每个独立小格里恰好只装着一个内部标记（单个前景目标）和周围一小块背景，棘手的多目标全局分割一下简化成格内二分类，在每个小格里单独再跑分水岭（或任意分割法）就能干净勾出每个目标的轮廓。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "外部标记化整为零：每个独立小格仅含单个前景目标与局部背景，多目标全局分割简化为格内二分类，在各小格内单独再跑分水岭（或任意分割法）即可干净提取每个目标轮廓。"
+      "text": "白线框出的每个独立小格里恰好只装着一个内部标记（单个前景目标）和周围一小块背景，棘手的多目标全局分割一下简化成格内二分类，在每个小格里单独再跑分水岭（或任意分割法）就能干净勾出每个目标的轮廓。"
     }
   },
   {
@@ -1797,11 +1804,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "三图终极对比：无标记直接分水岭碎成无意义网格，而基于内外标记控制的分水岭（Watersheds with markers）用单层封闭白线精准圈出每个真实暗斑，杂散伪边界几乎清零。"
+      "三图并排做终极对比。无标记直接分水岭（中）被噪声切成了毫无意义的碎网格，而基于内外标记控制的分水岭（Watersheds with markers，右）用单层封闭白线精准圈出每一个真实暗斑，杂散伪边界几乎清零。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "三图终极对比：无标记直接分水岭碎成无意义网格，而基于内外标记控制的分水岭（Watersheds with markers）用单层封闭白线精准圈出每个真实暗斑，杂散伪边界几乎清零。"
+      "text": "无标记直接分水岭（中）被噪声切成了毫无意义的碎网格，而基于内外标记控制的分水岭（Watersheds with markers，右）用单层封闭白线精准圈出每一个真实暗斑，杂散伪边界几乎清零。"
     }
   },
   {
@@ -1811,11 +1818,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "图像分割全章四大分支总览：1. 点、线与边缘检测及边缘连接；2. 阈值处理（全局、Otsu、多阈值与可变阈值）；3. 基于区域的生长与分裂合并；4. 形态学分水岭分割。按边界清晰度、光照均匀性与目标粘连度灵活选型。"
+      "最后这一页把图像分割全章归纳为四大技术分支：1. 点、线与边缘检测及边缘连接；2. 阈值处理（全局、Otsu、多阈值与可变阈值）；3. 基于区域的生长与分裂合并；4. 形态学分水岭分割。实战中按目标边界清晰度、光照均匀性和粘连程度灵活选型即可。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "图像分割全章四大分支总览：1. 点、线与边缘检测及边缘连接；2. 阈值处理（全局、Otsu、多阈值与可变阈值）；3. 基于区域的生长与分裂合并；4. 形态学分水岭分割。"
+      "text": "最后这一页把图像分割全章归纳为四大技术分支：1. 点、线与边缘检测及边缘连接；2. 阈值处理（全局、Otsu、多阈值与可变阈值）；3. 基于区域的生长与分裂合并；4. 形态学分水岭分割。"
     }
   }
 ]

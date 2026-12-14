@@ -1,1209 +1,1265 @@
 [
   {
     "page": 1,
-    "paragraphs": [
-      "本章涵盖图像复原（Image Restoration）与 CT 投影重建（Image Reconstruction）。老师强调复原与增强的本质界限：增强追求主观观感或突出特定信息，复原追求尽可能还原退化前的真实原貌。",
-      "课务提醒：下次 Quiz 范围为空间滤波后半部分至彩色图像；相关 Lab 截止日期延至 12 月 4 日。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:40:13",
       "recFreq@01:41:33"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这一讲分成两部分：前半讲图像复原（Image Restoration），怎么把变糊、变脏的图倒推回原样；后半讲 CT 投影重建（Image Reconstruction）。老师一开场就把复原和上一讲彻底划清界限：增强追求主观看着顺眼或突出特定信息，复原追求尽可能还原退化前的真实原貌。",
+      "课务提醒先记好：下次 Quiz 考空间滤波后半部分一直到彩色图像，相关 Lab 的截止时间延期到了 12 月 4 日。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调复原与增强的本质界限：增强追求主观观感或突出特定信息，复原追求尽可能还原退化前的真实原貌。"
+      "text": "老师一开场就把复原和上一讲彻底划清界限：增强追求主观看着顺眼或突出特定信息，复原追求尽可能还原退化前的真实原貌。"
     }
   },
   {
     "page": 2,
-    "paragraphs": [
-      "观测图像是物体经成像或感知系统后的结果，而非物体本身。老师对比指出：磨皮美化属主观增强，而将模糊宽灰带逆向还原为清晰细线才是图像复原。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:40:13",
       "recFreq@01:41:33"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "我们看到的图像并不是真实物体本身，而是物体经过成像或感知系统后留下的观测结果。老师对比得很直观：把照片磨皮变好看只是主观美化，而把模糊图里的一条宽灰带逆着退化过程还原成一根清晰细线，才是图像复原。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "观测图像是物体经成像或感知系统后的结果，而非物体本身。"
+      "text": "老师对比得很直观：把照片磨皮变好看只是主观美化，而把模糊图里的一条宽灰带逆着退化过程还原成一根清晰细线，才是图像复原。"
     }
   },
   {
     "page": 3,
-    "paragraphs": [
-      "四类退化诊断：A 为高斯随机噪声，B 为椒盐孤立脉冲，C 为横向周期条纹，D 为定向运动模糊。须先诊断病因再对症施治：A/B 用空域邻域统计滤波，C 切频域选择性挖除，D 需建模去卷积（deconvolution）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:42:50",
       "recFreq@01:43:10"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "四张示例图对应四种典型“病因”：A 是高斯随机噪声，B 是孤立的黑白椒盐噪声，C 是规律的横向周期条纹，D 是沿着固定方向拉出的运动模糊拖影。",
+      "处理前一定要先诊断病因再开药方：A 和 B 留在空间域用邻域统计滤波；C 在频谱上会聚成明显亮点，切到频域做选择性挖除最省事；D 的拖影单靠平滑救不回来，得建立退化模型做去卷积（deconvolution）。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "须先诊断病因再对症施治：A/B 用空域邻域统计滤波，C 切频域选择性挖除，D 需建模去卷积（deconvolution）。"
+      "paragraph": 1,
+      "text": "处理前一定要先诊断病因再开药方：A 和 B 留在空间域用邻域统计滤波；C 在频谱上会聚成明显亮点，切到频域做选择性挖除最省事；D 的拖影单靠平滑救不回来，得建立退化模型做去卷积（deconvolution）。"
     }
   },
   {
     "page": 4,
-    "paragraphs": [
-      "图像复原核心两步：识别退化过程（degradation process）并逆转。因以真实原貌为标尺、受退化模型约束，复原比增强更客观。老师结合月面图说明，复原是精准削弱网纹并保住原有地貌，而非捏造纹理。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:44:15",
       "recFreq@01:44:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "图像复原（Image Restoration）的核心就两步：先识别退化过程（degradation process），再把它逆转回来。正因为受退化模型约束、以真实原貌为标尺，复原比图像增强更客观。",
+      "老师结合底部月面图说明，右图不是凭空捏造新的岩石纹理，而是精准削弱了左图里的规则干扰网纹、保住原有地貌。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "图像复原核心两步：识别退化过程（degradation process）并逆转。"
+      "text": "图像复原（Image Restoration）的核心就两步：先识别退化过程（degradation process），再把它逆转回来。"
     }
   },
   {
     "page": 5,
-    "paragraphs": [
-      "数字图像噪声源自两大环节：采集与数字化（传感器特性及光照、温度干扰）以及传输（如卫星回传信道扰动）。排查噪点须先沿采集与传输定位来源，再用概率模型刻画。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:44:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "数字图像的噪声主要来自两个环节：一是采集与数字化（acquisition / digitization），受传感器本身特性和光照、温度等环境干扰影响；二是传输（transmission），比如右侧卫星传图回地面站，哪怕天上拍得很干净，信道扰动也会把图弄脏。",
+      "排查噪点时顺着采集和传输两条线找来源，接下来就能用统计概率模型把不同噪声的分布规律写出来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "数字图像噪声源自两大环节：采集与数字化（传感器特性及光照、温度干扰）以及传输（如卫星回传信道扰动）。"
+      "text": "数字图像的噪声主要来自两个环节：一是采集与数字化（acquisition / digitization），受传感器本身特性和光照、温度等环境干扰影响；二是传输（transmission），比如右侧卫星传图回地面站，哪怕天上拍得很干净，信道扰动也会把图弄脏。"
     }
   },
   {
     "page": 6,
-    "paragraphs": [
-      "图像复原总纲模型：原图 f(x,y) 经退化系统 H 并叠加噪声 η(x,y) 得观测图 g(x,y)，空域写作 g(x,y) = f(x,y) ∗ h(x,y) + η(x,y)（∗ 为卷积而非逐点相乘）。",
-      "老师强调：复原评判标准是估计图 f̂ 逼近原图 f 而非观测图 g；模糊项 h 与噪声项 η 将分头治理。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:45:25",
       "recFreq@01:46:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这套框图和黄色公式是全章总纲：干净原图 f(x,y) 先经过退化系统 H，再叠加噪声 η(x,y)，变成观测图 g(x,y)，空间域写成 g(x,y) = f(x,y) ∗ h(x,y) + η(x,y)（注意中间星号是卷积，不是逐像素相乘）。",
+      "老师强调：复原评判标准是估计图 f̂ 有多接近原图 f，而不是贴合已经糊掉带噪的观测图 g；模糊项 h 和噪声项 η 后面会分头解决。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "图像复原总纲模型：原图 f(x,y) 经退化系统 H 并叠加噪声 η(x,y) 得观测图 g(x,y)，空域写作 g(x,y) = f(x,y) ∗ h(x,y) + η(x,y)（∗ 为卷积而非逐点相乘）。"
+      "paragraph": 1,
+      "text": "老师强调：复原评判标准是估计图 f̂ 有多接近原图 f，而不是贴合已经糊掉带噪的观测图 g；模糊项 h 和噪声项 η 后面会分头解决。"
     }
   },
   {
     "page": 7,
-    "paragraphs": [
-      "全章选型路线紧扣 g = h ∗ f + η：随机噪声靠统计特征选空域滤波，孤立脉冲剔极端值，周期干扰去频域挖频谱尖峰，模糊叠噪声则估点扩散函数 PSF 做稳定去卷积。老师强调须先判清退化来源，并留意前提、参数与细节损失。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:43:10",
       "recFreq@01:47:30"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "全章的复原路线图都紧扣 g = h ∗ f + η 对症下药：随机噪声先估统计特征再选空域滤波，孤立脉冲靠剔除极端像素，周期干扰去频域挖集中的频谱尖峰，模糊叠噪声则靠估计点扩散函数 PSF 做稳定去卷积。",
+      "老师强调动手前先判清退化来源，学每一种方法时顺手盯紧三个问题：前提假设是什么、参数怎么选、会顺带损失哪些细节。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "全章选型路线紧扣 g = h ∗ f + η：随机噪声靠统计特征选空域滤波，孤立脉冲剔极端值，周期干扰去频域挖频谱尖峰，模糊叠噪声则估点扩散函数 PSF 做稳定去卷积。"
+      "text": "全章的复原路线图都紧扣 g = h ∗ f + η 对症下药：随机噪声先估统计特征再选空域滤波，孤立脉冲靠剔除极端像素，周期干扰去频域挖集中的频谱尖峰，模糊叠噪声则靠估计点扩散函数 PSF 做稳定去卷积。"
     }
   },
   {
     "page": 8,
-    "paragraphs": [
-      "六种噪声概率密度（PDF，横轴为幅值 z 而非空间位置）：Gaussian 对称钟形，Rayleigh 与 Gamma 单侧偏斜，Exponential 单调衰减，Uniform 区间平顶，Impulse 呈极值尖针。老师指出单像素不可预测，但大量像素统计规律可由 PDF 刻画。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:47:30"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "看这六张小图先认准坐标轴：横轴是噪声幅值 z，纵轴是概率密度（PDF），画的是数值分布规律，不是噪点在画面里的空间位置。Gaussian 是对称钟形，Rayleigh 和 Gamma 向一侧偏斜，Exponential 单调衰减，Uniform 在区间里平顶，Impulse 则像尖针扎在少数极值点上。",
+      "老师解释，单个像素下一次偏亮还是偏暗谁也猜不准，但收集大量同条件像素后，整体波动规律就能用 PDF 刻画。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "六种噪声概率密度（PDF，横轴为幅值 z 而非空间位置）：Gaussian 对称钟形，Rayleigh 与 Gamma 单侧偏斜，Exponential 单调衰减，Uniform 区间平顶，Impulse 呈极值尖针。"
+      "text": "Gaussian 是对称钟形，Rayleigh 和 Gamma 向一侧偏斜，Exponential 单调衰减，Uniform 在区间里平顶，Impulse 则像尖针扎在少数极值点上。"
     }
   },
   {
     "page": 9,
-    "paragraphs": [
-      "Gaussian 噪声呈对称钟形，源于读出、热噪声等连续幅值波动；Poisson 噪声公式 e^(−λ)λ^z / z! 刻画离散计数（老师举例光子计数、单位时间来电次数）。",
-      "课件勘误：高斯公式前置系数误印为 1/(2πσ)，标准形式应带根号即 1/(√(2π)σ)。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:48:37",
       "recFreq@01:49:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "先对比两种最常见的噪声：上方的 Gaussian（高斯噪声）呈对称钟形，常见于读出、热噪声等连续幅值波动；下方的 Poisson（泊松噪声）公式为 e^(−λ)λ^z / z!，刻画独立事件发生的离散次数，老师拿光子计数和单位时间接到的电话次数举例，帮你一眼记住它的“计数”本质。",
+      "课件小勘误：上方高斯公式的前置系数原页印成了 1/(2πσ)，标准形式分母里要带根号，即 1/(√(2π)σ)。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "课件勘误：高斯公式前置系数误印为 1/(2πσ)，标准形式应带根号即 1/(√(2π)σ)。"
+      "text": "课件小勘误：上方高斯公式的前置系数原页印成了 1/(2πσ)，标准形式分母里要带根号，即 1/(√(2π)σ)。"
     }
   },
   {
     "page": 10,
-    "paragraphs": [
-      "另四种噪声及来源：Erlang (Gamma) 对应电子倍增，Exponential 对应事件间隔，Uniform 在 [a, b] 平顶分布，Impulse（椒盐）源于开关异常仅现黑白极值。老师建议串记：数次数用 Poisson、算间隔用 Exponential。",
-      "课件勘误：Gamma 公式多印一项 (z−a)；椒盐符号 Ps、Pp 须对照黑端（0）与白端（最大值）记忆。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:49:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "接着一口气列出另外四种噪声和来源：电子倍增带来的 Erlang (Gamma) 噪声、算事件等待时间的 Exponential（指数）噪声、在 [a, b] 区间里均匀平顶分布的 Uniform 噪声，以及源于开关异常、只会在最黑或最白两端冒出极值噪点的 Impulse（脉冲/椒盐）噪声。老师建议跟上一页串起来记：数事件次数用 Poisson，算时间间隔用 Exponential。",
+      "课件小勘误：第一行 Gamma 公式多印了一项 (z−a)，别照抄；底部椒盐符号 Ps、Pp 要对着黑端（0）和白端（最大值）一起记。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师建议串记：数次数用 Poisson、算间隔用 Exponential。"
+      "text": "老师建议跟上一页串起来记：数事件次数用 Poisson，算时间间隔用 Exponential。"
     }
   },
   {
     "page": 11,
-    "paragraphs": [
-      "标准测试图仅含黑背景、灰矩形与浅色椭圆三块均匀灰度，直方图对应三根集中竖线（位置表灰度、高度表像素数）。老师选用极简图以便加噪后将分布展宽直接归因于噪声，三峰本身来自原图三个区域。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:50:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "为了看清加噪后直方图怎么变，课件选了一张极简测试图：只有黑背景、灰矩形和浅色椭圆三块均匀灰度，所以右下角直方图刚好立着三根集中的竖线，位置代表灰度值、线高反映像素数量。",
+      "老师特意选这么干净的图，就是为了让加噪后竖线展宽的变化能直接归因于噪声；注意这三根峰本身来自原图三个区域，不是三种噪声。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师选用极简图以便加噪后将分布展宽直接归因于噪声，三峰本身来自原图三个区域。"
+      "paragraph": 1,
+      "text": "老师特意选这么干净的图，就是为了让加噪后竖线展宽的变化能直接归因于噪声；注意这三根峰本身来自原图三个区域，不是三种噪声。"
     }
   },
   {
     "page": 12,
-    "paragraphs": [
-      "纯加性模型 g = f + η 下，叠加 Gaussian、Rayleigh、Gamma 噪声后三根尖峰各自展宽。老师引导对比直方图特征：聚焦最右浅色椭圆峰，Gaussian 呈对称钟形，Rayleigh 与 Gamma 明显单侧偏斜。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:50:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "底部黄色公式 g = f + η 表示先看纯加性噪声，暂不掺入模糊核。给测试图依次加上 Gaussian、Rayleigh 和 Gamma 噪声后，均匀灰块都冒出颗粒感，底下原本的三根尖峰也各自展宽。",
+      "老师教了一个省力的读图抓手：直接盯住最右边浅色椭圆对应的那组峰——Gaussian 展成对称钟形，Rayleigh 和 Gamma 明显向一侧偏斜，跟第 8 页的 PDF 形状一一对上。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师引导对比直方图特征：聚焦最右浅色椭圆峰，Gaussian 呈对称钟形，Rayleigh 与 Gamma 明显单侧偏斜。"
+      "paragraph": 1,
+      "text": "老师教了一个省力的读图抓手：直接盯住最右边浅色椭圆对应的那组峰——Gaussian 展成对称钟形，Rayleigh 和 Gamma 明显向一侧偏斜，跟第 8 页的 PDF 形状一一对上。"
     }
   },
   {
     "page": 13,
-    "paragraphs": [
-      "同图加 Exponential、Uniform 与 Salt & Pepper 后：Exponential 拖单侧长尾，Uniform 摊成平顶，Salt & Pepper 呈孤立黑白点并在灰度两端冒尖峰。因椒盐噪声中多数像素完好，为后续排序剔极值滤波埋下伏笔。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:50:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "继续用同一张测试图看另外三种噪声：Exponential 往一侧拖出长尾，Uniform 在每个原灰度周围摊成平坦的一段，而 Salt & Pepper（椒盐）只在画面里撒下孤立黑白点，直方图只在最黑和最白两端冒出尖峰。",
+      "因为椒盐噪声里大多数正常像素其实完好无损，这也为后面靠排序剔除两端极值的滤波思路埋下了伏笔。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "同图加 Exponential、Uniform 与 Salt & Pepper 后：Exponential 拖单侧长尾，Uniform 摊成平顶，Salt & Pepper 呈孤立黑白点并在灰度两端冒尖峰。"
+      "text": "继续用同一张测试图看另外三种噪声：Exponential 往一侧拖出长尾，Uniform 在每个原灰度周围摊成平坦的一段，而 Salt & Pepper（椒盐）只在画面里撒下孤立黑白点，直方图只在最黑和最白两端冒出尖峰。"
     }
   },
   {
     "page": 14,
-    "paragraphs": [
-      "不可用整图直方图估计噪声 PDF，因物体自身灰度差会与噪声混叠。老师强调正确做法：在原图亮度恒定（constant）的均匀小区域（如浅色椭圆内部、避开边界）单独统计直方图，方能真实暴露噪声分布。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:51:27"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "实战中拿到一张带噪图，千万别拿整张图的直方图去猜噪声 PDF，因为物体自身不同区域的真实灰度差会和噪声搅在一起。",
+      "老师明确强调蓝字给出的正确做法：在图里挑一块原本亮度恒定（constant）的均匀小区域，比如避开边界从浅色椭圆内部裁一小块单独做统计，去掉物体灰度跳变后，才能露出噪声原本的分布形状。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师强调正确做法：在原图亮度恒定（constant）的均匀小区域（如浅色椭圆内部、避开边界）单独统计直方图，方能真实暴露噪声分布。"
+      "paragraph": 1,
+      "text": "老师明确强调蓝字给出的正确做法：在图里挑一块原本亮度恒定（constant）的均匀小区域，比如避开边界从浅色椭圆内部裁一小块单独做统计，去掉物体灰度跳变后，才能露出噪声原本的分布形状。"
     }
   },
   {
     "page": 15,
-    "paragraphs": [
-      "空域算术均值滤波（Arithmetic Mean）对窗口 Sxy 内 mn 个像素求平均（3×3 权重均为 1/9）。虽可压低异常值，但会拉偏正常邻居并模糊边缘（It blurs the image），老师借此引出进阶均值滤波。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recFreq@01:52:08",
       "recRestColor@02:22"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "摸清噪声分布后，正式进入空间域去噪。最基础的是算术均值滤波（Arithmetic Mean Filter），把滑动窗口 Sxy 里的 mn 个像素加起来除以 mn（比如 3×3 模板九个权重都是 1/9）。",
+      "虽然它能压低个别异常噪点（如八个 10 混进一个 100 平均变成 20），但也会拉偏正常邻居、把边缘一起抹糊（It blurs the image），老师正是为了减缓这种模糊代价才引出后面的进阶均值。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "虽可压低异常值，但会拉偏正常邻居并模糊边缘（It blurs the image），老师借此引出进阶均值滤波。"
+      "paragraph": 1,
+      "text": "虽然它能压低个别异常噪点（如八个 10 混进一个 100 平均变成 20），但也会拉偏正常邻居、把边缘一起抹糊（It blurs the image），老师正是为了减缓这种模糊代价才引出后面的进阶均值。"
     }
   },
   {
     "page": 16,
-    "paragraphs": [
-      "均值家族三新成员在同一邻域窗口下改变平均规则：几何均值（Geometric）连乘开根，谐波均值（Harmonic）取倒数，反谐波均值（Contraharmonic）以阶数 Q 控权。老师强调固定窗口比规则，可看清不同平均方式保细节的差异。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@02:22"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "均值家族的另外三位成员并不是换了窗口形状，而是在同样的邻域窗口里换了“求平均”的规则：几何均值（Geometric）先把像素连乘再开根，谐波均值（Harmonic）靠取倒数，反谐波均值（Contraharmonic）引入阶数 Q 调节权重。",
+      "老师点明对比思路：先固定同样的滑动窗口大小（比如都是 3×3），这样比出来的效果差异就纯粹来自平均规则本身。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "均值家族三新成员在同一邻域窗口下改变平均规则：几何均值（Geometric）连乘开根，谐波均值（Harmonic）取倒数，反谐波均值（Contraharmonic）以阶数 Q 控权。"
+      "text": "均值家族的另外三位成员并不是换了窗口形状，而是在同样的邻域窗口里换了“求平均”的规则：几何均值（Geometric）先把像素连乘再开根，谐波均值（Harmonic）靠取倒数，反谐波均值（Contraharmonic）引入阶数 Q 调节权重。"
     }
   },
   {
     "page": 17,
-    "paragraphs": [
-      "几何均值滤波（Geometric Mean）将窗口内 mn 个像素 g(s,t) 连乘后整体开 mn 次方根（如 4 与 9 的几何均值为 6，小于算术均值 6.5）。老师指出其去噪能力与算术均值相近，但保留更多图像细节。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@02:22"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "先看几何均值滤波（Geometric Mean）：把窗口内 mn 个像素 g(s,t) 全部连乘起来，再整体开 mn 次方根（注意别算成先求和或先分别开根）。举个例子，4 和 9 的算术均值是 6.5，几何均值则是 √(4×9)=6。",
+      "老师指出，几何均值的平滑去噪能力跟算术均值差不多，但通常能少丢一些图像细节，保住更多清晰度。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师指出其去噪能力与算术均值相近，但保留更多图像细节。"
+      "paragraph": 1,
+      "text": "老师指出，几何均值的平滑去噪能力跟算术均值差不多，但通常能少丢一些图像细节，保住更多清晰度。"
     }
   },
   {
     "page": 18,
-    "paragraphs": [
-      "AWGN 电路板在同 3×3 窗口下对比：算术与几何均值均显著抑噪，但老师明确指出几何均值对芯片引脚、边角与小圆点保留更好，评估复原须兼顾去噪与细微结构保留。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@03:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "拿加了高斯白噪声（AWGN）的电路板在同样的 3×3 窗口下比拼：左下算术均值和右下几何均值都明显压下了颗粒噪声，但老师明确指出，几何均值把芯片引脚、边角和小圆点保留得更清楚。",
+      "评估去噪效果时千万别只盯着噪点少没少，细微结构保不保得住同样重要。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "AWGN 电路板在同 3×3 窗口下对比：算术与几何均值均显著抑噪，但老师明确指出几何均值对芯片引脚、边角与小圆点保留更好，评估复原须兼顾去噪与细微结构保留。"
+      "text": "拿加了高斯白噪声（AWGN）的电路板在同样的 3×3 窗口下比拼：左下算术均值和右下几何均值都明显压下了颗粒噪声，但老师明确指出，几何均值把芯片引脚、边角和小圆点保留得更清楚。"
     }
   },
   {
     "page": 19,
-    "paragraphs": [
-      "谐波均值（Harmonic Mean）f̂(x,y) = mn / Σ[1/g(s,t)]：亮脉冲（salt）取倒数极小易被压制（10 与 100 谐波均值约 18.18），而暗脉冲（pepper）近 0 取倒数飙升拉黑输出。",
-      "考点：老师反复强调小值对分母冲击极大，谐波均值适用 salt（白点）与高斯类噪声，绝不适用 pepper（黑点）噪声。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@03:31",
       "recRestColor@04:42"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "谐波均值滤波（Harmonic Mean）公式是 f̂(x,y) = mn / Σ[1/g(s,t)]，秘密全在取倒数 1/g 里：亮脉冲（salt）数值很大，取倒数后小到几乎不起作用，自然被压下去（如 10 和 100 算术均值 55、谐波均值约 18.18）；可暗脉冲（pepper）数值接近 0，一取倒数瞬间飙升甚至除零，把输出拉黑。",
+      "这是必背考点：老师反复强调小数值对分母冲击极大，谐波均值适合去 salt（白点）和高斯类噪声，绝对不能用来去 pepper（黑点）噪声。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "考点：老师反复强调小值对分母冲击极大，谐波均值适用 salt（白点）与高斯类噪声，绝不适用 pepper（黑点）噪声。"
+      "text": "这是必背考点：老师反复强调小数值对分母冲击极大，谐波均值适合去 salt（白点）和高斯类噪声，绝对不能用来去 pepper（黑点）噪声。"
     }
   },
   {
     "page": 20,
-    "paragraphs": [
-      "反谐波均值（Contraharmonic Mean）f̂(x,y) = Σg(s,t)^(Q+1) / Σg(s,t)^Q 统一均值家族：Q=0 退化为算术均值，Q=−1 退化为谐波均值。",
-      "考点：老师强调正 Q 去 pepper（黑点）、负 Q 去 salt（白点），且单次滤波无法同时消除黑白两种噪点（可用 Q=−1 谐波去白点防记反）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@06:04"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "反谐波均值滤波（Contraharmonic Mean）用一个公式 f̂(x,y) = Σg(s,t)^(Q+1) / Σg(s,t)^Q 把前面的均值家族统一了起来：阶数 Q=0 时退化成算术均值，Q=−1 时刚好退化成谐波均值。",
+      "老师强调 Q 的正负号是高频考点：正 Q 用来去 pepper（黑点），负 Q 用来去 salt（白点），而且没法用同一个 Q 同时消掉黑白两种噪点。怕记反就想 Q=−1 正是专治白点的谐波均值，就能秒对上“负 Q 去白、正 Q 去黑”。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "考点：老师强调正 Q 去 pepper（黑点）、负 Q 去 salt（白点），且单次滤波无法同时消除黑白两种噪点（可用 Q=−1 谐波去白点防记反）。"
+      "text": "老师强调 Q 的正负号是高频考点：正 Q 用来去 pepper（黑点），负 Q 用来去 salt（白点），而且没法用同一个 Q 同时消掉黑白两种噪点。"
     }
   },
   {
     "page": 21,
-    "paragraphs": [
-      "电路板实测（两列各自向下处理，p=0.1，3×3 窗口）：左列 pepper 黑点配 Q=1.5 清除干净，右列 salt 白点配 Q=−1.5 顺利抹除。老师借此夯实“正 Q 去黑、负 Q 去白”配对，并提醒顺查引脚是否糊损。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@07:18"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "看反谐波配对正确的电路板实测（注意黄色箭头是两列各自竖着往下处理）：在 3×3 窗口、噪声概率 p=0.1 下，左列 pepper 黑点配 Q=1.5 清得很干净，右列 salt 白点配 Q=−1.5 也顺利抹掉了。",
+      "老师借这两列再次把“正 Q 去黑、负 Q 去白”的配对敲实，并提醒看图时顺带查一下主板芯片和细引脚有没有一并变糊。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师借此夯实“正 Q 去黑、负 Q 去白”配对，并提醒顺查引脚是否糊损。"
+      "paragraph": 1,
+      "text": "老师借这两列再次把“正 Q 去黑、负 Q 去白”的配对敲实，并提醒看图时顺带查一下主板芯片和细引脚有没有一并变糊。"
     }
   },
   {
     "page": 22,
-    "paragraphs": [
-      "同条件故意反转 Q 符号：pepper 用 Q=−1.5 致大片变黑破坏，salt 用 Q=1.5 致严重发白失真。老师提醒反谐波选错 Q 符号不但不去噪反会剧烈放大噪点，动手前须先辨清黑白噪点。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@07:18"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这回故意把 Q 的正负号选反看看会怎样：带噪输入、p=0.1 和 3×3 窗口都没变，只是把两边符号对调——左列黑点改用 Q=−1.5、右列白点改用 Q=1.5。结果左下冒出大片黑色破坏，右下严重发白失真。",
+      "老师明确提醒，反谐波选错 Q 符号不但去不了噪，反而会把噪点剧烈放大，动手前一定要先分清是黑点还是白点。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师提醒反谐波选错 Q 符号不但不去噪反会剧烈放大噪点，动手前须先辨清黑白噪点。"
+      "paragraph": 1,
+      "text": "老师明确提醒，反谐波选错 Q 符号不但去不了噪，反而会把噪点剧烈放大，动手前一定要先分清是黑点还是白点。"
     }
   },
   {
     "page": 23,
-    "paragraphs": [
-      "排序统计滤波器（Order-Statistic Filters）在局部滑窗内计算统计量（mean、median、mode、min、max）赋给中心像素。老师带大家快速回顾，注意排序统计属非线性滤波而非线性卷积。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@08:36"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "讲完均值家族，快速回顾一下排序统计滤波器（Order-Statistic Filters）：用滑动窗口从输入图里框出一块邻域，对里面的像素算出一个统计量——比如 mean、median、mode、min 或 max，再赋给中心像素。",
+      "老师提示这部分和前几讲有重合，快步过一遍就行；注意虽然壳子都是滑窗取邻域，但排序统计属于非线性滤波，不要当成线性卷积。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师带大家快速回顾，注意排序统计属非线性滤波而非线性卷积。"
+      "paragraph": 1,
+      "text": "老师提示这部分和前几讲有重合，快步过一遍就行；注意虽然壳子都是滑窗取邻域，但排序统计属于非线性滤波，不要当成线性卷积。"
     }
   },
   {
     "page": 24,
-    "paragraphs": [
-      "四种常用排序统计：median 取中值，max 去 pepper（黑点），min 去 salt（白点），midpoint=(max+min)/2（与 median 不同，如 [0,10,10,10,100] 中 median=10 而 midpoint=50）。",
-      "老师提醒副作用：max 会抬亮抹去真实暗区，min 会侵蚀真实亮区。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@08:36",
       "recRestColor@11:16",
       "recRestColor@11:41"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "四种常用排序统计滤波器各有分工：median 取排序正中间的值；max 取最大值抬亮暗点，专去 pepper（黑点）；min 取最小值压低亮点，专去 salt（白点）；midpoint 算的是 (max+min)/2，跟排序居中的 median 完全不是一个东西（比如 [0,10,10,10,100] 里 median=10，而 midpoint=50）。",
+      "老师同时提醒 max 和 min 的副作用：去黑点的同时会把真实暗区也一起抹亮，去白点也会把真实亮区削薄。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师提醒副作用：max 会抬亮抹去真实暗区，min 会侵蚀真实亮区。"
+      "text": "老师同时提醒 max 和 min 的副作用：去黑点的同时会把真实暗区也一起抹亮，去白点也会把真实亮区削薄。"
     }
   },
   {
     "page": 25,
-    "paragraphs": [
-      "中值滤波（Median Filter）将窗内像素排序，pepper（黑）落左端、salt（白）落右端，取中间值直接屏蔽两端极端脉冲。老师强调其前提为脉冲孤立且占比低，若噪声过密占满半数以上，中值本身也会沦为噪点。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@08:36"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "中值滤波（Median Filter）把窗内像素从小到大排成一排，黑点 pepper 掉在最左端，白点 salt 掉在最右端，直接取正中间的中值就能把两端极端脉冲挡在门外（例如 [0,48,49,50,51,52,53,54,255] 取中值 51）。",
+      "老师强调这招奏效的前提是脉冲噪点孤立且占比不高；一旦噪点密到占满窗口半数以上，中值自己也会变成噪点。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "中值滤波（Median Filter）将窗内像素排序，pepper（黑）落左端、salt（白）落右端，取中间值直接屏蔽两端极端脉冲。"
+      "text": "中值滤波（Median Filter）把窗内像素从小到大排成一排，黑点 pepper 掉在最左端，白点 salt 掉在最右端，直接取正中间的中值就能把两端极端脉冲挡在门外（例如 [0,48,49,50,51,52,53,54,255] 取中值 51）。"
     }
   },
   {
     "page": 26,
-    "paragraphs": [
-      "同一椒盐图连续执行 1→4 遍 3×3 中值滤波：首遍已清大半噪点，继续迭代虽更规整，却把电路板小圆点与细线逐步磨没。老师强调中值滤波并非越多遍越好，对较干净图像反复滤只会擦掉真实细节。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@09:55"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "按标号 1→2→3→4 看，这四张图不是四种滤波器，而是同一张椒盐噪声图连续跑了 1 到 4 遍 3×3 中值滤波。第一遍就已经清掉了大半噪点，可继续一遍遍叠下去，电路板中间的小圆点和细线条也一点点被磨没了。",
+      "老师特别强调，中值滤波绝对不是做得越多遍越好，对已经比较干净的图反复再滤，只会白白擦掉真实细节。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师强调中值滤波并非越多遍越好，对较干净图像反复滤只会擦掉真实细节。"
+      "paragraph": 1,
+      "text": "老师特别强调，中值滤波绝对不是做得越多遍越好，对已经比较干净的图反复再滤，只会白白擦掉真实细节。"
     }
   },
   {
     "page": 27,
-    "paragraphs": [
-      "3×3 Max 滤波用亮邻居盖掉 pepper 黑点，Min 滤波用暗邻居压掉 salt 白点，但分别导致真实暗块缩水与亮细部削薄。老师指出二者日常少用，因无法区分噪点与真实小暗孔/亮斑。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@11:16",
       "recRestColor@11:41"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "上下成对看：左列用 3×3 最大值滤波（Max）拿亮邻居盖掉 pepper 黑点，右列用最小值滤波（Min）拿暗邻居压掉 salt 白点。噪点确实没了，但左下的真实暗块也缩水了，右下的真实亮细部也被削薄了。",
+      "老师明确指出，Max 和 Min 滤波平时用得比较少，因为它们分不清噪点和真实的小暗孔或小亮斑，去噪的同时会顺手把真实目标破坏掉。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师指出二者日常少用，因无法区分噪点与真实小暗孔/亮斑。"
+      "paragraph": 1,
+      "text": "老师明确指出，Max 和 Min 滤波平时用得比较少，因为它们分不清噪点和真实的小暗孔或小亮斑，去噪的同时会顺手把真实目标破坏掉。"
     }
   },
   {
     "page": 28,
-    "paragraphs": [
-      "阿尔法截尾均值（Alpha-trimmed Mean）排序后剔除最大、最小各 d/2 个像素，对余下 mn−d 个像素 gr(s,t) 求平均（如 3×3 取 d=2 删首尾各 1 个、余 7 个平均）。",
-      "老师称剔除的极值为 outlier，强调其最适混合噪声（先去脉冲再均随机噪），但需排序且 d 须匹配噪声密度。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@12:27",
       "recRestColor@13:28"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "阿尔法截尾均值滤波（Alpha-trimmed Mean）像跳水比赛去掉最高分和最低分：把 m×n 窗内像素排序后，砍掉最大的 d/2 个和最小的 d/2 个，剩下 mn−d 个像素 gr(s,t) 再求平均（如 3×3 取 d=2 就是删掉 1 个最大和 1 个最小，剩 7 个求平均）。",
+      "老师把踢掉的极值叫作 outlier（离群值），强调它最适合对付混合噪声：先删两头极值挡住椒盐脉冲，再求平均压制随机噪声；代价是要排序，而且 d 得和噪声密度匹配。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师称剔除的极值为 outlier，强调其最适混合噪声（先去脉冲再均随机噪），但需排序且 d 须匹配噪声密度。"
+      "text": "老师把踢掉的极值叫作 outlier（离群值），强调它最适合对付混合噪声：先删两头极值挡住椒盐脉冲，再求平均压制随机噪声；代价是要排序，而且 d 得和噪声密度匹配。"
     }
   },
   {
     "page": 29,
-    "paragraphs": [
-      "同 5×5 窗口处理混合噪声：算术与几何均值扛不住椒盐极值，中值与截尾均值更佳；老师指出截尾均值对芯片引脚和小圆点保留最清。",
-      "课件勘误：图注写 d=5 与每端删 d/2 不整除，未说明取整规则，重点看其混合去噪保细节优势。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@13:28",
       "recRestColor@14:39"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "四张图全用 5×5 窗口对付混合噪声：算术和几何均值明显扛不住椒盐极值，中值和截尾均值好得多。老师让大家把目光移到芯片细引脚和小圆点上仔细比，右下截尾均值把细节留得最清楚。",
+      "课件小勘误：右下角图注写了 d=5，按每端删 d/2 个的话 5/2 不是整数，课件和老师也没交代奇数 d 怎么取整，看图重点记住它处理混合噪声时既去噪又保细节的优势就行。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "同 5×5 窗口处理混合噪声：算术与几何均值扛不住椒盐极值，中值与截尾均值更佳；老师指出截尾均值对芯片引脚和小圆点保留最清。"
+      "text": "老师让大家把目光移到芯片细引脚和小圆点上仔细比，右下截尾均值把细节留得最清楚。"
     }
   },
   {
     "page": 30,
-    "paragraphs": [
-      "自适应滤波器（Adaptive Filter）依据局部窗口统计动态调整：mL 为局部均值，σL² 为局部方差（随位置变），ση² 为全局噪声方差估计。老师点明动机：同噪声在平坦区与边缘处不应一刀切，跨边缘窗 σL² 远大于平坦区，可借此控平滑力度。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@15:24"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "从这里起滤波不再全图一刀切，升级成自适应滤波器（Adaptive Filter）——先算局部窗口里的统计量再决定怎么滤。先分清三个符号：mL 是窗口局部均值，σL² 是局部方差（随窗口位置变化），ση² 则是全局噪声方差估计。",
+      "老师点出了自适应的动机：同样的噪声落在平坦背景和落在物体边缘上，处理力度不该相同；横跨黑白边缘的窗口 σL² 远大于平坦区，下一页就靠这个比值来动态控制平滑程度。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师点明动机：同噪声在平坦区与边缘处不应一刀切，跨边缘窗 σL² 远大于平坦区，可借此控平滑力度。"
+      "paragraph": 1,
+      "text": "老师点出了自适应的动机：同样的噪声落在平坦背景和落在物体边缘上，处理力度不该相同；横跨黑白边缘的窗口 σL² 远大于平坦区，下一页就靠这个比值来动态控制平滑程度。"
     }
   },
   {
     "page": 31,
-    "paragraphs": [
-      "局部自适应降噪公式 f̂ = g − (ση²/σL²)(g − mL) 按三分支控场：ση²=0 返回原值 g；σL²≫ση²（边缘）比值小、输出接近 g（close to g，非严格相等）以保细节；σL²=ση²（平坦区）比值为 1、输出局部均值 mL。老师重点讲解此三分支。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@16:20",
       "recRestColor@17:03",
       "recRestColor@18:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "局部自适应降噪公式 f̂ = g − (ση²/σL²)(g − mL) 全靠两个方差的比值控场，老师重点讲了三个分支：噪声方差 ση²=0 时修正项为 0，直接返回原值 g；局部方差 σL² 远大于 ση²（说明压在边缘上）时比值很小，输出接近 g（close to g，注意不是严格相等一点不动）来保住细节；σL²=ση²（平坦区）时比值为 1，直接输出局部均值 mL。",
+      "拿数感受一下：设 g=100、mL=80，方差比 0.1 时输出 98 基本不动，方差比 1 时输出 80 直接局部平均。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "局部自适应降噪公式 f̂ = g − (ση²/σL²)(g − mL) 按三分支控场：ση²=0 返回原值 g；σL²≫ση²（边缘）比值小、输出接近 g（close to g，非严格相等）以保细节；σL²=ση²（平坦区）比值为 1、输出局部均值 mL。"
+      "text": "局部自适应降噪公式 f̂ = g − (ση²/σL²)(g − mL) 全靠两个方差的比值控场，老师重点讲了三个分支：噪声方差 ση²=0 时修正项为 0，直接返回原值 g；局部方差 σL² 远大于 ση²（说明压在边缘上）时比值很小，输出接近 g（close to g，注意不是严格相等一点不动）来保住细节；σL²=ση²（平坦区）时比值为 1，直接输出局部均值 mL。"
     }
   },
   {
     "page": 32,
-    "paragraphs": [
-      "零均值、方差 1000 高斯噪图在同 7×7 窗口对比：算术与几何均值糊掉细结构，局部自适应降噪保细节最佳。老师指出它在平坦区强抑噪，在引脚、细黑线等高方差边缘手下留情。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@18:00",
       "recRestColor@19:05"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把零均值、方差 1000 的加性高斯噪声放进同样 7×7 窗口正面对比：算术和几何均值把细小结构糊成一片，右下角局部自适应降噪保留细节最好。",
+      "老师指出，盯紧芯片引脚、细黑线和小圆点就能看出来——自适应滤波在平坦背景照样用力压噪，遇到变化剧烈的边缘就手下留情。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师指出它在平坦区强抑噪，在引脚、细黑线等高方差边缘手下留情。"
+      "paragraph": 1,
+      "text": "老师指出，盯紧芯片引脚、细黑线和小圆点就能看出来——自适应滤波在平坦背景照样用力压噪，遇到变化剧烈的边缘就手下留情。"
     }
   },
   {
     "page": 33,
-    "paragraphs": [
-      "自适应中值滤波（Adaptive Median Filter）应对高密度椒盐噪，分两级且条件均为 and：Level A 检 zmin < zmedian < zmax，不满足则扩窗（超上限 Smax 时按本课件分支直接 return zxy）；通过后 Level B 检 zmin < zxy < zmax，满足则保留原像素 zxy，否则换为 zmedian。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@20:00",
       "recRestColor@20:48",
       "recRestColor@21:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "普通中值滤波碰到超高密度椒盐噪声也会把边缘抹平，自适应中值滤波（Adaptive Median Filter）拆成 Level A 和 Level B 两层来破局：Level A 先查中值是否严格夹在极值之间（zmin < zmedian < zmax），不满足就扩大窗口重算，如果窗口超过上限 Smax 则按本课件分支直接 return zxy；通过 Level A 后，Level B 再查中心像素 zxy 是否也在 zmin 和 zmax 之间，在就保留原值 zxy，不在才换成 zmedian。",
+      "写代码有两个地方别写错：两层的判断条件都是 and（两个不等式同时成立），不要写错成 or。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "自适应中值滤波（Adaptive Median Filter）应对高密度椒盐噪，分两级且条件均为 and：Level A 检 zmin < zmedian < zmax，不满足则扩窗（超上限 Smax 时按本课件分支直接 return zxy）；通过后 Level B 检 zmin < zxy < zmax，满足则保留原像素 zxy，否则换为 zmedian。"
+      "text": "普通中值滤波碰到超高密度椒盐噪声也会把边缘抹平，自适应中值滤波（Adaptive Median Filter）拆成 Level A 和 Level B 两层来破局：Level A 先查中值是否严格夹在极值之间（zmin < zmedian < zmax），不满足就扩大窗口重算，如果窗口超过上限 Smax 则按本课件分支直接 return zxy；通过 Level A 后，Level B 再查中心像素 zxy 是否也在 zmin 和 zmax 之间，在就保留原值 zxy，不在才换成 zmedian。"
     }
   },
   {
     "page": 34,
-    "paragraphs": [
-      "两层逻辑直译：Level A 判中值是否像脉冲，Level B 判中心像素是否像脉冲（如 min=0、max=255、median=100 过 A 后，中心为 120 保留，为 255 才换 100）。老师强调其精髓在于只替换极端噪点，尽量不动正常像素。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@20:48",
       "recRestColor@21:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把上页两层代码翻译成大白话就是：Level A 判断中值像不像脉冲噪点，Level B 判断当前中心像素像不像脉冲噪点（别以为过了 Level A 就把所有像素全改成中值）。",
+      "代组数走一遍：窗口 min=0、max=255、median=100 过 Level A 后，如果中心像素是 120 夹在中间就原样保留，撞到 255 极端值才换算成中值 100。老师强调，精髓就是只动像噪点的极端像素，正常像素尽量不动。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师强调其精髓在于只替换极端噪点，尽量不动正常像素。"
+      "paragraph": 1,
+      "text": "老师强调，精髓就是只动像噪点的极端像素，正常像素尽量不动。"
     }
   },
   {
     "page": 35,
-    "paragraphs": [
-      "pa=pb=0.25（半数像素污染）超高密度椒盐噪下，固定 7×7 中值抹平顶部细窄线条，而 Smax=7 自适应中值按需扩窗且不改正常像素，完整留住细部边缘。老师借此凸显自适应价值。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@22:39",
       "recRestColor@23:23"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "原图的椒盐噪声已经惨到 pa=pb=0.25，也就是整张图一半像素全坏了。中间固定 7×7 中值滤波在每个点都拿大窗口硬抹，把顶部细窄线条也磨平了；右边改用上限 Smax=7 的自适应中值，顺着红箭头看顶部细线依然保留得清清楚楚。",
+      "老师借这组对比凸显自适应的价值：Smax=7 只是封顶尺寸，窗口按局部噪点密度灵活伸缩，加上不改正常像素，哪怕半屏污染也能守住细边缘。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "pa=pb=0.25（半数像素污染）超高密度椒盐噪下，固定 7×7 中值抹平顶部细窄线条，而 Smax=7 自适应中值按需扩窗且不改正常像素，完整留住细部边缘。"
+      "paragraph": 1,
+      "text": "老师借这组对比凸显自适应的价值：Smax=7 只是封顶尺寸，窗口按局部噪点密度灵活伸缩，加上不改正常像素，哪怕半屏污染也能守住细边缘。"
     }
   },
   {
     "page": 36,
-    "paragraphs": [
-      "老师课堂 Checkpoint 必会选型：①孤立亮暗脉冲（椒盐）禁用均值，常规选中值、高密度换自适应中值；②细文字旁加性随机噪选局部自适应降噪；③随机噪掺少量极值选 Alpha-trimmed Mean。",
-      "失灵条件：中值怕过半污染，自适应降噪依赖 ση² 估准，截尾均值删过多会错杀有效像素。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@24:18",
       "recRestColor@25:04",
       "recRestColor@26:08"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这是老师课堂提问带大家过的一页 Checkpoint，三种场景对应哪种空间滤波器是必会重点：①平坦背景上的孤立亮暗脉冲（椒盐噪声）千万别用均值，常规选中值，密度极高换自适应中值；②细文字边缘旁的加性随机噪声，为了兼顾去噪和保边选局部自适应降噪；③随机噪声里掺了少量极端脉冲，选 Alpha-trimmed Mean（截尾均值）先删极值再平均。",
+      "同时记一下各自失灵条件：中值滤波怕噪点占满窗口半数以上，自适应降噪依赖噪声方差 ση² 估得准，截尾均值删太多会错杀正常像素。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师课堂 Checkpoint 必会选型：①孤立亮暗脉冲（椒盐）禁用均值，常规选中值、高密度换自适应中值；②细文字旁加性随机噪选局部自适应降噪；③随机噪掺少量极值选 Alpha-trimmed Mean。"
+      "text": "这是老师课堂提问带大家过的一页 Checkpoint，三种场景对应哪种空间滤波器是必会重点：①平坦背景上的孤立亮暗脉冲（椒盐噪声）千万别用均值，常规选中值，密度极高换自适应中值；②细文字边缘旁的加性随机噪声，为了兼顾去噪和保边选局部自适应降噪；③随机噪声里掺了少量极端脉冲，选 Alpha-trimmed Mean（截尾均值）先删极值再平均。"
     }
   },
   {
     "page": 37,
-    "paragraphs": [
-      "频域去噪主攻周期噪声（Periodic Noise）：空域铺满全图的正弦规则网纹，在傅里叶频谱中坍缩为少数成对共轭亮点。老师指出无须空域满图擦除，直接去频谱按掉尖峰即可。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@26:08"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "从这里切换到频域去噪，主攻空间域很难下手的周期噪声（Periodic Noise）。看上面月面图的规则网纹铺满全图，但在下面的傅里叶频谱里，箭头指的那几颗孤立亮点就是罪魁祸首——空间里一个正弦周期分量在频域刚好坍缩成一对共轭脉冲。",
+      "老师直接点出了频域的妙处：既然干扰老老实实待在频谱的几个固定亮点上，就不用在空间域满图擦除，直接去频谱里把这几个尖峰按掉就行。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "频域去噪主攻周期噪声（Periodic Noise）：空域铺满全图的正弦规则网纹，在傅里叶频谱中坍缩为少数成对共轭亮点。"
+      "paragraph": 1,
+      "text": "老师直接点出了频域的妙处：既然干扰老老实实待在频谱的几个固定亮点上，就不用在空间域满图擦除，直接去频谱里把这几个尖峰按掉就行。"
     }
   },
   {
     "page": 38,
-    "paragraphs": [
-      "周期噪声多源于电/电磁干扰（electrical/electromagnetic interference），形成规律重复条纹（regular pattern）。老师指出其在频谱中沿对应起伏方向聚成突出亮点，注意频谱亮点表频率与灰度变化方向而非像素坐标。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@27:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "周期噪声大多来自设备的电干扰或电磁干扰（electrical / electromagnetic interference），在图像里形成规律重复条纹（regular pattern），和前面随机乱撒的高斯、椒盐噪声完全不是一路货色。",
+      "老师指出它在频谱里会沿对应灰度起伏方向聚成突出的亮点，让人能定点清除；看图时记住频谱亮点反映的是频率和灰度变化方向，不是条纹在原图里的像素坐标。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师指出其在频谱中沿对应起伏方向聚成突出亮点，注意频谱亮点表频率与灰度变化方向而非像素坐标。"
+      "paragraph": 1,
+      "text": "老师指出它在频谱里会沿对应灰度起伏方向聚成突出的亮点，让人能定点清除；看图时记住频谱亮点反映的是频率和灰度变化方向，不是条纹在原图里的像素坐标。"
     }
   },
   {
     "page": 39,
-    "paragraphs": [
-      "理想带阻滤波器（Ideal Band Reject）在 D0−W/2 ≤ D ≤ D0+W/2 置 H=0 拦截、内外置 H=1 放行（D0 为中心半径，W 为带宽，如 D0=20、W=4 拦 18–22 环带）。老师带过复习，前提是干扰频率确集中在该环带。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@27:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "理想带阻滤波器（Ideal Band Reject Filter）专门用来挖掉中间一圈频率：只要到中心距离 D 落在 D0−W/2 到 D0+W/2 之间，就把 H 置 0 拦掉，环带内外都设 1 放行，其中 D0 定环带中心半径，W 定带宽（如 D0=20、W=4 拦掉 18 到 22 这一圈）。",
+      "老师说明这部分上一讲刚学过，课堂快速带过复习就行，使用的前提是干扰频率刚好集中落在这圈环带里。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "理想带阻滤波器（Ideal Band Reject）在 D0−W/2 ≤ D ≤ D0+W/2 置 H=0 拦截、内外置 H=1 放行（D0 为中心半径，W 为带宽，如 D0=20、W=4 拦 18–22 环带）。"
+      "text": "理想带阻滤波器（Ideal Band Reject Filter）专门用来挖掉中间一圈频率：只要到中心距离 D 落在 D0−W/2 到 D0+W/2 之间，就把 H 置 0 拦掉，环带内外都设 1 放行，其中 D0 定环带中心半径，W 定带宽（如 D0=20、W=4 拦掉 18 到 22 这一圈）。"
     }
   },
   {
     "page": 40,
-    "paragraphs": [
-      "三种带阻 3D 频率响应（凹槽即阻断频段）：Ideal 垂直悬崖截断，一阶 Butterworth 过渡较温和，Gaussian 坡度最平滑。老师视其为上讲滤波器家族的延续，曲面高度代表频率保留比例。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@27:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这三张三维曲面展示了三种带阻滤波器的频率响应，曲面上凹下去的那一圈沟槽就是被阻断的频段：Ideal 像悬崖垂直切下去，一阶 Butterworth 过渡较温和，Gaussian 坡度最平滑。",
+      "老师把它们当成上一讲滤波器家族的自然延续；看图时记住曲面高度代表频率保留比例，别看成物体本身的地形图。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "三种带阻 3D 频率响应（凹槽即阻断频段）：Ideal 垂直悬崖截断，一阶 Butterworth 过渡较温和，Gaussian 坡度最平滑。"
+      "text": "这三张三维曲面展示了三种带阻滤波器的频率响应，曲面上凹下去的那一圈沟槽就是被阻断的频段：Ideal 像悬崖垂直切下去，一阶 Butterworth 过渡较温和，Gaussian 坡度最平滑。"
     }
   },
   {
     "page": 41,
-    "paragraphs": [
-      "月面带阻去噪流程：退化图 → DFT 频谱 → 逐点乘黑环白底带阻掩膜 → 逆变换复原。老师提醒同时检视网纹消退与岩石轮廓受损，因带阻切掉整圈同半径频率易误伤正常信息，引出更精准的陷波滤波。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@27:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "四张图串起月面带阻去噪流程：被网纹污染的退化图 → DFT 频谱 → 逐点乘上黑环白底的带阻掩膜 → 逆变换复原结果（注意掩膜是乘在频谱上的，不是把黑圈扣在照片上）。",
+      "老师提醒同时盯紧两件事：网纹有没有退掉，以及岩石轮廓有没有受损。因为带阻一刀砍掉了一整圈同半径频率，难免误伤圈里的正常细节，这就引出了下一页更精准的陷波滤波。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师提醒同时检视网纹消退与岩石轮廓受损，因带阻切掉整圈同半径频率易误伤正常信息，引出更精准的陷波滤波。"
+      "paragraph": 1,
+      "text": "老师提醒同时盯紧两件事：网纹有没有退掉，以及岩石轮廓有没有受损。"
     }
   },
   {
     "page": 42,
-    "paragraphs": [
-      "陷波抑制滤波器（Notch Reject，分 Ideal/Butterworth/Gaussian）仅在选定频点挖成对小坑。老师对比带阻：干扰仅一对亮峰时，陷波定点挖洞选择性高得多、少伤同半径其他方向纹理。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@28:22",
       "recRestColor@29:33"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "陷波抑制滤波器（Notch Reject Filter，同样分 Ideal、Butterworth 和 Gaussian 三种）不再挖一整圈沟槽，而是只在选定的特定频率位置成对挖出小坑，指哪打哪。",
+      "老师拿它跟带阻做对比：如果干扰只有一对亮点峰，陷波定点挖两个小洞就能少伤及无辜，选择性高得多，也不会把同一半径上其他方向的正常纹理一锅端。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师对比带阻：干扰仅一对亮峰时，陷波定点挖洞选择性高得多、少伤同半径其他方向纹理。"
+      "paragraph": 1,
+      "text": "老师拿它跟带阻做对比：如果干扰只有一对亮点峰，陷波定点挖两个小洞就能少伤及无辜，选择性高得多，也不会把同一半径上其他方向的正常纹理一锅端。"
     }
   },
   {
     "page": 43,
-    "paragraphs": [
-      "横条纹场景 DFT 干扰能量排在竖直轴，经频域模板分离出纯横纹 Noise 与清晰 Restored image。老师结合两张结果说明，核对抽出的干扰纹与复原图即可确认模板准确剥离了干扰频率。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@28:22"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这五张图演示了一次陷波分离实战：左上场景带着横条纹，中上 DFT 频谱里干扰能量排在竖直轴上，右上频域模板先把干扰频率分离出来，中下 Noise 图就是单独抽出的纯横纹，右下 Restored image 则是去掉干扰后的清晰画面。",
+      "老师结合下面两张图说明，对照中下的纯横纹和右下的复原图，就能确认频域模板准确剥离了干扰频率，别想当然把模板里的白色都当成最终保留内容。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师结合两张结果说明，核对抽出的干扰纹与复原图即可确认模板准确剥离了干扰频率。"
+      "paragraph": 1,
+      "text": "老师结合下面两张图说明，对照中下的纯横纹和右下的复原图，就能确认频域模板准确剥离了干扰频率，别想当然把模板里的白色都当成最终保留内容。"
     }
   },
   {
     "page": 44,
-    "paragraphs": [
-      "课堂选择题：频谱仅两局部干扰峰时，老师选 Option B（陷波）而非 Option A（带阻），以保护同半径其他方向的真实细节。",
-      "考点：老师解释实值图像频谱天生共轭对称（conjugate symmetry），滤波器必须成对对称削峰，逆变换才能保证输出仍为实值图像。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@28:22",
       "recRestColor@29:33"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这是课堂选择题讨论：如果 DFT 频谱里只有两个局部干扰峰，老师直接选了 Option B（陷波，只拦掉成对峰附近小区域），不选 Option A（带阻，删掉一整圈频带），就是为了保住同一半径其他方向上的正常图像细节。",
+      "第二问是高频考点：为什么滤波器一定要遵守共轭对称（conjugate symmetry）？老师解释，实值图像的傅里叶频谱天生是成对共轭对称的，掩膜也得左右对称地成对削峰，逆变换回去才能保证输出还是正常的实值图像。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "考点：老师解释实值图像频谱天生共轭对称（conjugate symmetry），滤波器必须成对对称削峰，逆变换才能保证输出仍为实值图像。"
+      "text": "老师解释，实值图像的傅里叶频谱天生是成对共轭对称的，掩膜也得左右对称地成对削峰，逆变换回去才能保证输出还是正常的实值图像。"
     }
   },
   {
     "page": 45,
-    "paragraphs": [
-      "当频谱出现多处星状亮点（star-like components）时，干扰与真实地貌纹理挤在同一频段，全盘归零会误砍有效信息。老师引出最优陷波滤波（Optimum Notch）：先估计干扰，再按合适权重部分扣除。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@30:47"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "碰到更棘手的情况，普通陷波也不够用了：左下方地貌图的干扰在右下角频谱里不再是一对孤立亮点，而是好几处星状亮点（star-like components）。如果粗暴地把这些星状分量全部归零，很可能会把真实的地面纹理信息一并砍掉。",
+      "老师点出这页的尴尬：干扰条纹和真实纹理可能挤在同一个频段里。于是引出最优陷波滤波（Optimum Notch Filtering）——先估计出干扰，再只按合适的权重扣掉其中一部分。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师引出最优陷波滤波（Optimum Notch）：先估计干扰，再按合适权重部分扣除。"
+      "paragraph": 1,
+      "text": "于是引出最优陷波滤波（Optimum Notch Filtering）——先估计出干扰，再只按合适的权重扣掉其中一部分。"
     }
   },
   {
     "page": 46,
-    "paragraphs": [
-      "最优陷波拆为两步：先用陷波隔离星状干扰（bursts），再仅扣除其中一部分（remove a portion）。老师引入随位置变化的权重 w(m,n)，避免把混入干扰估计 η 中的有用信号一并扣光。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@30:47"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "最优陷波把破局动作拆成两步：第一步先用陷波滤波器把那些星状干扰（bursts）单独隔离出来；第二步不再全额删除，而是只减去其中的一部分（remove a portion）。",
+      "老师顺势引入随像素位置变化的权重 w(m,n)：既然提取出来的候选干扰 η 里可能混着有用信号，就得靠局部自适应的权重决定到底扣几成，而不是死板全扣。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师引入随位置变化的权重 w(m,n)，避免把混入干扰估计 η 中的有用信号一并扣光。"
+      "paragraph": 1,
+      "text": "老师顺势引入随像素位置变化的权重 w(m,n)：既然提取出来的候选干扰 η 里可能混着有用信号，就得靠局部自适应的权重决定到底扣几成，而不是死板全扣。"
     }
   },
   {
     "page": 47,
-    "paragraphs": [
-      "最优陷波三步公式：①频域 N=H(k,l)G(k,l) 提取候选干扰（注意此 H 为陷波器非 PSF）；②逆变换得空域干扰估计 η(m,n)；③按权扣除 f̂(m,n) = g(m,n) − w(m,n)η(m,n)。老师强调核心在于用局部方差最小化求最优权重 w。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@32:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "最优陷波的完整流水线就三行式子：①在频域用 N=H(k,l)G(k,l) 把候选干扰抠出来（注意这里的 H 是提取干扰的陷波滤波器，别和后面退化模型的 PSF 搞混）；②逆变换回到空间域得到干扰估计图 η(m,n)；③按权重扣掉它，算出复原结果 f̂(m,n) = g(m,n) − w(m,n)η(m,n)。",
+      "拿数算一下很好懂：原值 g=100、干扰估计 η=20，取 w=1 减完是 80，取 w=0.5 减完是 90。老师强调这一段的核心问题就一个——怎么求最优权重 w，下一页就靠局部方差最小化来解。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "最优陷波三步公式：①频域 N=H(k,l)G(k,l) 提取候选干扰（注意此 H 为陷波器非 PSF）；②逆变换得空域干扰估计 η(m,n)；③按权扣除 f̂(m,n) = g(m,n) − w(m,n)η(m,n)。"
+      "text": "最优陷波的完整流水线就三行式子：①在频域用 N=H(k,l)G(k,l) 把候选干扰抠出来（注意这里的 H 是提取干扰的陷波滤波器，别和后面退化模型的 PSF 搞混）；②逆变换回到空间域得到干扰估计图 η(m,n)；③按权重扣掉它，算出复原结果 f̂(m,n) = g(m,n) − w(m,n)η(m,n)。"
     }
   },
   {
     "page": 48,
-    "paragraphs": [
-      "最优权重目标：在 f̂ = g − wη 下最小化 (2a+1)(2b+1) 局部邻域内 f̂ 的方差（横线表局部均值）。老师解释直觉：若周期条纹未扣净，局部明暗起伏致方差偏高，最小化局部方差即可抵消残留周期起伏。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@33:23"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "怎么把最优权重 w 算出来？数学目标是让复原图像 f̂ = g − wη 在大小为 (2a+1)(2b+1) 的局部邻域里的方差尽量小（公式里符号上面的横线代表局部均值，不是另一张真值图）。",
+      "老师解释了背后的直觉：如果权重没调好、局部还残留着一明一暗的周期条纹，像素起伏就会很大、方差偏高；通过调 w 把局部方差压到最小，就能把残留的周期性起伏尽量抵消干净。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "最优权重目标：在 f̂ = g − wη 下最小化 (2a+1)(2b+1) 局部邻域内 f̂ 的方差（横线表局部均值）。"
+      "paragraph": 1,
+      "text": "老师解释了背后的直觉：如果权重没调好、局部还残留着一明一暗的周期条纹，像素起伏就会很大、方差偏高；通过调 w 把局部方差压到最小，就能把残留的周期性起伏尽量抵消干净。"
     }
   },
   {
     "page": 49,
-    "paragraphs": [
-      "将 g − wη 代入局部方差后，关键简化（simplification）是假设当前窗口内权重恒定 w(m+k,n+l)=w(m,n)。老师明确此为局部近似而非全图共用同一权重，窗口滑至新中心仍重新求新标量 w。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@34:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把 f̂ = g − wη 代入上页局部方差公式后，同时出现退化图 g、干扰 η 和每个位置各自的权重 w。破局的关键简化（simplification）是假设当前小窗口内权重恒定为同一个常数 w(m+k,n+l)=w(m,n)，公式才能化简。",
+      "老师明确这是局部近似，千万别理解成全图共用同一个权重：窗口每次滑到新的中心位置，依然会重新算一个新标量 w。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "将 g − wη 代入局部方差后，关键简化（simplification）是假设当前窗口内权重恒定 w(m+k,n+l)=w(m,n)。"
+      "paragraph": 1,
+      "text": "老师明确这是局部近似，千万别理解成全图共用同一个权重：窗口每次滑到新的中心位置，依然会重新算一个新标量 w。"
     }
   },
   {
     "page": 50,
-    "paragraphs": [
-      "对 w 求导置零得最优权重闭式解：分子为 gη 局部均值减各自均值之积（协方差），分母为 η² 局部均值减 η 均值之平方（方差，注意横线位置区分先平再均与先均再平）。老师总结其含义为观测与干扰共变程度除以干扰自身起伏，建立在窗内恒权近似上。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@34:00",
       "recRestColor@35:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把化简后的局部方差对 w 求导并令其为 0，就得出最优权重的闭式解：分子是 gη 乘积的局部均值减去各自局部均值的乘积，分母是 η² 的局部均值减去 η 局部均值的平方（看公式注意横线位置，分清先平方再平均还是先平均再平方）。",
+      "老师总结了它们的物理含义：分子衡量观测图 g 和干扰 η 共同变化的程度，分母衡量干扰自身的起伏剧烈程度，相除就是最恰当的扣除比例；这个简洁闭式解也正是建立在窗内恒权近似之上。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师总结其含义为观测与干扰共变程度除以干扰自身起伏，建立在窗内恒权近似上。"
+      "paragraph": 1,
+      "text": "老师总结了它们的物理含义：分子衡量观测图 g 和干扰 η 共同变化的程度，分母衡量干扰自身的起伏剧烈程度，相除就是最恰当的扣除比例；这个简洁闭式解也正是建立在窗内恒权近似之上。"
     }
   },
   {
     "page": 51,
-    "paragraphs": [
-      "最优陷波实战收尾：从未中心化频谱圈选多处干扰亮峰（坐标与上排居中谱不同，非换图），反变换得空域规则干扰纹，再按局部最优权重扣除。老师总结此法可大幅削弱多峰周期斜纹并保全真实景物细节。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@35:00",
       "recRestColor@36:17"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "最后看一组最优陷波实战图：上排是受多峰干扰的原场景和居中频谱，下排从左到右是未中心化频谱（所以亮峰坐标看着跟上排不一样，不是换了图）、圈选出的多处干扰亮峰、反变换出来的空间干扰纹，以及最右侧的复原结果。",
+      "老师总结道，面对多个干扰频率峰，先把它们提取成空间干扰纹，再按局部最优权重扣除，就能大幅削弱周期斜纹同时保住真实景物细节。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师总结此法可大幅削弱多峰周期斜纹并保全真实景物细节。"
+      "paragraph": 1,
+      "text": "老师总结道，面对多个干扰频率峰，先把它们提取成空间干扰纹，再按局部最优权重扣除，就能大幅削弱周期斜纹同时保住真实景物细节。"
     }
   },
   {
     "page": 52,
-    "paragraphs": [
-      "切入系统模糊退化模型 g = h ∗ f + η，h(x,y) 为冲激响应或点扩散函数（PSF）。老师拆解两核心前提：线性（linear）与位置不变（position-invariant，画面任意位置的亮点扩散光斑形状相同仅平移），满足二者方可写成统一卷积。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@37:25",
       "recRestColor@38:16"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "从这页开始，重点从“去噪声”切换到“成像系统怎么把图变模糊”，模型写作 g = h ∗ f + η，其中 h(x,y) 叫冲激响应或点扩散函数（PSF）。",
+      "老师拆解了模型的两个核心假设：线性（linear）和位置不变（position-invariant）。所谓位置不变，就是画面左上角和右下角各放一个亮点，经过模糊核扩散出的光斑形状完全一模一样、只是位置平移了；满足这两个条件，整张图的退化才能写成同一个 h 的卷积。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师拆解两核心前提：线性（linear）与位置不变（position-invariant，画面任意位置的亮点扩散光斑形状相同仅平移），满足二者方可写成统一卷积。"
+      "paragraph": 1,
+      "text": "老师拆解了模型的两个核心假设：线性（linear）和位置不变（position-invariant）。"
     }
   },
   {
     "page": 53,
-    "paragraphs": [
-      "退化模型等价式：空域卷积 g = f ∗ h + η 对应频域乘法 G = FH + N。老师强调复原前提是先估出 H，必背三条路径：图像观察（Observation）、实验测量（Experiment）与物理建模（Modeling）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@38:53",
       "recRestColor@40:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "退化模型的两种等价写法摆在一起：空间域卷积 g = f ∗ h + η，转到频域直接变成乘法 G = FH + N。老师顺势提问“已知观测图 g 怎么倒推原图 f”，并强调复原的前提是先把退化函数 H 估出来。",
+      "页底给出必背的三条估 H 路径：图像观察（Observation）、实验测量（Experiment）和物理建模（Modeling），估完 H 再去解决逆滤波里除以小 H 带来的噪声放大问题。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师强调复原前提是先估出 H，必背三条路径：图像观察（Observation）、实验测量（Experiment）与物理建模（Modeling）。"
+      "paragraph": 1,
+      "text": "页底给出必背的三条估 H 路径：图像观察（Observation）、实验测量（Experiment）和物理建模（Modeling），估完 H 再去解决逆滤波里除以小 H 带来的噪声放大问题。"
     }
   },
   {
     "page": 54,
-    "paragraphs": [
-      "图像观察法适用于仅有模糊图时：从退化图截子图 gs，凭先验估计其清晰模样 f̂s，两边 DFT 得 Hs = Gs / F̂s。老师强调两要点：选高对比度丰富特征区域以便还原 f̂s，且推广至全图依赖位置不变假设。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@40:00",
       "recRestColor@40:57",
       "recRestColor@41:43",
       "recRestColor@42:26"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "第一条路是图像观察法，用在手里只有模糊图、没法重做实验的时候：从退化图里红框截一小块子图 gs，凭先验知识在虚线框里估出它原本该有的清晰样子 f̂s，两边分别做 DFT 就能算出 Hs = Gs / F̂s。",
+      "老师点出两个实操要点：挑子图时要选对比度高、局部特征丰富的区域（比如高对比度边缘），这样才好还原出靠谱的 f̂s；把局部估出的 Hs 套到整张图上，依赖的正是第 52 页的位置不变假设。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "图像观察法适用于仅有模糊图时：从退化图截子图 gs，凭先验估计其清晰模样 f̂s，两边 DFT 得 Hs = Gs / F̂s。"
+      "paragraph": 1,
+      "text": "老师点出两个实操要点：挑子图时要选对比度高、局部特征丰富的区域（比如高对比度边缘），这样才好还原出靠谱的 f̂s；把局部估出的 Hs 套到整张图上，依赖的正是第 52 页的位置不变假设。"
     }
   },
   {
     "page": 55,
-    "paragraphs": [
-      "实验测量法适用于可用原设备重复实验时：向系统输入极小强亮点冲激 Aδ，测得扩散斑 g 即 PSF。因 Aδ 的 DFT 恒为常数 A，故直接得传递函数 H = G / A。老师指出此法免去复杂场景反推。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@42:26"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "第二条路是实验测量法，适用于手里有同一套成像设备、能按原设置重复实验的情况：直接给系统输入一个极小的强亮点（冲激信号 Aδ），穿过系统后拍出来的扩散亮斑 g 就是点扩散函数 PSF。",
+      "老师指出这么测的巧妙之处——免去了从复杂场景反推的麻烦：因为理想冲激 Aδ 的 DFT 在所有频率上都是常数 A，把亮斑频谱 G 直接除以 A，一步就能得到系统传递函数 H = G / A。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "因 Aδ 的 DFT 恒为常数 A，故直接得传递函数 H = G / A。"
+      "paragraph": 1,
+      "text": "老师指出这么测的巧妙之处——免去了从复杂场景反推的麻烦：因为理想冲激 Aδ 的 DFT 在所有频率上都是常数 A，把亮斑频谱 G 直接除以 A，一步就能得到系统传递函数 H = G / A。"
     }
   },
   {
     "page": 56,
-    "paragraphs": [
-      "物理建模法按机理直写公式（老师指出实战常用）。大气湍流模型 H(u,v) = exp[−k(u²+v²)^(5/6)] 中，k 越大高频衰减越狠，故 k=0.0025 较 0.001、0.00025 模糊最重。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@43:27"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "第三条路是物理建模法，老师说实战里用得非常多——只要摸清退化背后的物理机理，就能直接写出数学公式。右侧展示的大气湍流模型是 H(u,v) = exp[−k(u²+v²)^(5/6)]，四张图分别是原图以及 k 取 0.0025、0.001 和 0.00025 的退化效果。",
+      "老师解释，参数 k 用来模拟不同强度的湍流扰动：同一个非零频率下，k 越大指数项负得越狠、高频衰减得越厉害，所以 k=0.0025 对应的模糊最严重。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "大气湍流模型 H(u,v) = exp[−k(u²+v²)^(5/6)] 中，k 越大高频衰减越狠，故 k=0.0025 较 0.001、0.00025 模糊最重。"
+      "paragraph": 1,
+      "text": "老师解释，参数 k 用来模拟不同强度的湍流扰动：同一个非零频率下，k 越大指数项负得越狠、高频衰减得越厉害，所以 k=0.0025 对应的模糊最严重。"
     }
   },
   {
     "page": 57,
-    "paragraphs": [
-      "运动模糊（Motion Blurring）积分式：老师点透其本质为曝光 0 到 T 内移位图像 f(x+x0(t), y+y0(t)) 的时间累积，再交换积分次序以抽频谱 F。",
-      "课件勘误：页顶将 x0(t)、y0(t) 误标为 camera velocity（速度），实际直接加于空间坐标，应为随时间变化的位移。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@44:19"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "物理建模另一个典型代表是运动模糊（Motion Blurring）。老师一句话点透了第一行积分式的本质：运动模糊就是曝光时间 0 到 T 内，相机在不同时刻看到的移位图像 f(x+x0(t), y+y0(t)) 全部累积叠加的结果，下半页再把积分次序调换好为下一页抽出原图频谱 F 铺路。",
+      "课件小勘误：页顶把 x0(t)、y0(t) 写成了 camera velocity（速度），但它们直接加在空间坐标上，实际表示的是随时间变化的位移。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "运动模糊（Motion Blurring）积分式：老师点透其本质为曝光 0 到 T 内移位图像 f(x+x0(t), y+y0(t)) 的时间累积，再交换积分次序以抽频谱 F。"
+      "text": "老师一句话点透了第一行积分式的本质：运动模糊就是曝光时间 0 到 T 内，相机在不同时刻看到的移位图像 f(x+x0(t), y+y0(t)) 全部累积叠加的结果，下半页再把积分次序调换好为下一页抽出原图频谱 F 铺路。"
     }
   },
   {
     "page": 58,
-    "paragraphs": [
-      "利用“空域平移对应频域相移”将原图频谱 F(u,v) 提出积分外，余下时间积分即 H(u,v)；代入匀速 x0=at、y0=bt 得正弦乘相位闭式。老师强调掌握抽 F 思路而非死背积分。",
-      "课件勘误：积分上限为 T，最末闭式漏保留 T（恰对应下页 T=1 样例）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@45:35",
       "recRestColor@46:50"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "接着上一页往下推，黄框的核心技巧是利用“空间平移对应频域相移”，把和 t 无关的原图频谱 F(u,v) 提出积分外面，剩下的纯时间积分就是退化传递函数 H(u,v)；再代入匀速运动 x0(t)=at、y0(t)=bt 就算出正弦项乘相位项的闭式。老师强调掌握“借相移把 F 抽出来”的思路就行，不用逐行死背积分。",
+      "课件小勘误：积分上限写了 T，但最末闭式的正弦和相位里漏掉了保留 T（正好对上下一页 T=1 的例子，手推任意 T 时留意一下）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "利用“空域平移对应频域相移”将原图频谱 F(u,v) 提出积分外，余下时间积分即 H(u,v)；代入匀速 x0=at、y0=bt 得正弦乘相位闭式。"
+      "text": "老师强调掌握“借相移把 F 抽出来”的思路就行，不用逐行死背积分。"
     }
   },
   {
     "page": 59,
-    "paragraphs": [
-      "书封按匀速参数 a=b=0.1、T=1 乘运动模糊 H(u,v) 逆变换后沿对角线生拖影。老师引出复原任务：普通高通滤波只会同步加强重影边界，必须基于 H 做逆滤波或稳定去卷积。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@47:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "直接看匀速运动模糊公式的效果：左边是清晰的书封文字，取 a=b=0.1、T=1 把原图频谱乘上刚推出来的 H(u,v) 再逆变换，文字立刻沿着对角线拖出一层重影。",
+      "老师顺势引出接下来的复原任务：千万别指望拿普通高通滤波器硬锐化，高通只会把重影边界也一块加强，根本分不开叠在一起的笔画，得基于退化函数 H 做逆滤波或稳定去卷积。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师引出复原任务：普通高通滤波只会同步加强重影边界，必须基于 H 做逆滤波或稳定去卷积。"
+      "paragraph": 1,
+      "text": "老师顺势引出接下来的复原任务：千万别指望拿普通高通滤波器硬锐化，高通只会把重影边界也一块加强，根本分不开叠在一起的笔画，得基于退化函数 H 做逆滤波或稳定去卷积。"
     }
   },
   {
     "page": 60,
-    "paragraphs": [
-      "逆滤波（Inverse Filter）由 G=FH+N 得 F̂ = G/H = F + N/H。核心考点为噪声项 N/H：高频处 H 极小时会成百上千倍放大噪声（如 N=0.01、H=0.001 时 N/H=10）。",
-      "老师强调全频逆滤波罕用，折中仅在中心半径 D0 内逆滤波以避小 H 高频，代价是损失部分高频细节。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@48:32",
       "recRestColor@49:00",
       "recRestColor@50:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "有了退化函数 H 之后，最直觉的复原就是逆滤波（Inverse Filter）：把 G=FH+N 两边除以 H，得到 F̂ = G/H = F + N/H。左边红圈圈出的 N/H 就是本页核心考点——哪怕噪声 N 很小，只要某个高频处的 H 极小，一除就会把噪声成百上千倍放大（如 N=0.01、H=0.001 时噪声项飙到 10，直接盖过信号）。",
+      "老师因此强调纯全频逆滤波在实际中很少直接用，折中做法是只在中心半径 D0 以内做逆滤波，主动避开小 H 高频区，代价是会一并损失部分高频细节。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "核心考点为噪声项 N/H：高频处 H 极小时会成百上千倍放大噪声（如 N=0.01、H=0.001 时 N/H=10）。"
+      "text": "左边红圈圈出的 N/H 就是本页核心考点——哪怕噪声 N 很小，只要某个高频处的 H 极小，一除就会把噪声成百上千倍放大（如 N=0.01、H=0.001 时噪声项飙到 10，直接盖过信号）。"
     }
   },
   {
     "page": 61,
-    "paragraphs": [
-      "湍流航拍图实测不同半径逆滤波：全频严重失真，D0=40 仍糊，D0=70 最清，放宽至 D0=85 后小 H 高频引入噪声反扑。老师借 40/70/85 打破“D0 越大越清”误区，甜点值须按图像另选。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:00:55",
       "recRestColor@01:01:29",
       "recRestColor@01:02:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "拿湍流模糊航拍图实测不同半径 D0 的逆滤波效果：不设限的全频域逆滤波直接严重失真；D0=40 保留频率太窄，画面依然发糊；D0=70 在这组图里刚好最清晰；可一旦把半径放宽到 D0=85，更多不稳定的小 H 高频涌进来，噪声和伪影立刻反扑把画质拉垮。",
+      "老师拉出 40、70、85 三档来比，就是要打破“D0 越大越清晰”的直觉误区；当然 70 只是这组图的甜点值，换张图还得按实际另选。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师借 40/70/85 打破“D0 越大越清”误区，甜点值须按图像另选。"
+      "paragraph": 1,
+      "text": "老师拉出 40、70、85 三档来比，就是要打破“D0 越大越清晰”的直觉误区；当然 70 只是这组图的甜点值，换张图还得按实际另选。"
     }
   },
   {
     "page": 62,
-    "paragraphs": [
-      "维纳滤波（Wiener / MMSE）以最小化均方误差 E[(f−f̂)²] 抑制噪声爆炸，需退化函数 H、噪声功率谱 Sη 与原图功率谱 Sf（Sη/Sf 为频域功率谱比非灰度图相除）。",
-      "老师重点对照底式：较逆滤波 1/H 多出抑制因子 |H|²/(|H|² + Sη/Sf)；无噪时退化为逆滤波，H 极小且有噪时靠分母 Sη/Sf 压低增益稳住结果。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:02:00",
       "recRestColor@01:03:17",
       "recRestColor@01:04:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "为了治好逆滤波的噪声爆炸，正式引入图像复原最常用的维纳滤波（Wiener Filter / 最小均方误差 MMSE 滤波），目标是最小化均方误差 E[(f−f̂)²]。它需要退化函数 H、噪声功率谱 Sη 和未退化原图功率谱 Sf（注意 Sη/Sf 是频域里的噪信功率谱比，不是拿两张灰度图直接相除）。",
+      "老师重点带大家看最底下的写法，跟逆滤波 1/H 直接对照：维纳在 1/H 后面多乘了一个抑制因子 |H|²/(|H|² + Sη/Sf)。没有噪声时它等于 1 自动退回逆滤波；一旦某个频率 H 很小且有噪声，分母里的 Sη/Sf 就会压低增益，拦住噪声爆炸。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师重点对照底式：较逆滤波 1/H 多出抑制因子 |H|²/(|H|² + Sη/Sf)；无噪时退化为逆滤波，H 极小且有噪时靠分母 Sη/Sf 压低增益稳住结果。"
+      "text": "老师重点带大家看最底下的写法，跟逆滤波 1/H 直接对照：维纳在 1/H 后面多乘了一个抑制因子 |H|²/(|H|² + Sη/Sf)。"
     }
   },
   {
     "page": 63,
-    "paragraphs": [
-      "因真实原图未知、Sη(u,v)/Sf(u,v) 难精测，工程上以可调常数 K 近似该比值。老师指出实战常手动调 K 选最佳视觉图：加 K 可兜住小 H 处噪声放大，但 K 过大会连同有效细节一起压低。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:04:00",
       "recRestColor@01:05:27"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "红圈指出了维纳公式落地时的卡点：真实原图 f 压根没拿到，随频率变化的噪信功率谱比 Sη(u,v)/Sf(u,v) 很难精确估计。于是工程上干脆用一个可调常数 K 来近似替代这个比值。",
+      "老师指出，实战里通常手动调 K 直到挑出视觉效果最好的图：加个 K 能兜住小 H 处把噪声放大的风险，但如果把 K 拧得太大，分母 |H|²+K 整体偏大也会连有效图像细节一起压扁。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "因真实原图未知、Sη(u,v)/Sf(u,v) 难精测，工程上以可调常数 K 近似该比值。"
+      "text": "于是工程上干脆用一个可调常数 K 来近似替代这个比值。"
     }
   },
   {
     "page": 64,
-    "paragraphs": [
-      "调参须控制图像、PSF、噪声与显示尺度只变 K：K 小抑噪弱，K 大易抹细节（如 H=0.1 时 K=0.01 增益为 5，K=0.09 降至 1）。老师明确回答“最平滑不等于最好复原”，须在去噪与保细线间权衡。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:05:27",
       "recRestColor@01:06:25"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "科学对比和挑选维纳参数 K 时，要固定图像、PSF、噪声实现和显示尺度，只单独改变 K：K 偏小时对不稳定高频压得不够、残余噪点多，K 偏大时抑噪更狠但容易抹丢细节（比如实数 H=0.1 时，K=0.01 增益为 5，调到 K=0.09 增益直接跌到 1）。",
+      "对于页底提问“最平滑是否等于最好复原”，老师明确回答不是，得在去噪平滑和保住细线结构之间权衡。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师明确回答“最平滑不等于最好复原”，须在去噪与保细线间权衡。"
+      "paragraph": 1,
+      "text": "对于页底提问“最平滑是否等于最好复原”，老师明确回答不是，得在去噪平滑和保住细线结构之间权衡。"
     }
   },
   {
     "page": 65,
-    "paragraphs": [
-      "同组湍流航拍图对比全逆滤波、D0=70 截断逆滤波与全频维纳滤波：全逆滤波彻底失真，维纳滤波无爆炸伪影且比截断逆滤波拉回更多建筑与路网细节。老师总结选好 K 时维纳显著优于简单逆滤波。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:06:25"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把第 61 页的逆滤波和刚学完的维纳滤波放到同一组湍流航拍图上同台对比：全逆滤波已经彻底失真，而维纳滤波不仅全程稳定、没出爆炸伪影，还比限制 D0=70 的截断逆滤波拉回了更多建筑边缘和路网细节。",
+      "老师总结道，只要参数 K 选得合适，维纳滤波的复原质量往往明显好于简单逆滤波。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师总结选好 K 时维纳显著优于简单逆滤波。"
+      "paragraph": 1,
+      "text": "老师总结道，只要参数 K 选得合适，维纳滤波的复原质量往往明显好于简单逆滤波。"
     }
   },
   {
     "page": 66,
-    "paragraphs": [
-      "四宫格局部放大对照原图、模糊输入、D0=70 逆滤波与维纳滤波：结合上页讲解，须锁定道路交叉口与建筑细边局部比对，检视截断逆滤波是否过平滑以及维纳轮廓是否更贴近原图。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:06:25"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "延续上页同一个湍流例子，把原图、模糊输入、D0=70 截断逆滤波和维纳滤波放大成四宫格细看——很多在缩略图里看着差不多的结果，一放大局部差距立刻露馅。",
+      "结合上页老师的讲解，比对时锁定道路交叉口和建筑细边等同一个局部，检查右上截断逆滤波有没有切得太糊，再看右下维纳的轮廓是不是更贴近原图。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "四宫格局部放大对照原图、模糊输入、D0=70 逆滤波与维纳滤波：结合上页讲解，须锁定道路交叉口与建筑细边局部比对，检视截断逆滤波是否过平滑以及维纳轮廓是否更贴近原图。"
+      "paragraph": 1,
+      "text": "结合上页老师的讲解，比对时锁定道路交叉口和建筑细边等同一个局部，检查右上截断逆滤波有没有切得太糊，再看右下维纳的轮廓是不是更贴近原图。"
     }
   },
   {
     "page": 67,
-    "paragraphs": [
-      "运动模糊加 AWGN（三行噪声方差 ση² 依次为 650、325、130）：老师指出较高噪声下逆滤波满屏斜纹根本无法还原，维纳滤波稳健得多，且三行清晰度递增主要得益于输入噪声方差逐行降低。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:06:25",
       "recRestColor@01:08:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "换成“运动模糊叠加高斯白噪声（AWGN）”实战大表，三行噪声方差 ση² 依次降为 650、325、130，三列依次是模糊带噪输入、逆滤波和手动选 K 的维纳滤波。",
+      "老师拿这张表说明：运动模糊里混入较高噪声时，直接除以 H 的逆滤波中列满屏斜纹，很多时候根本还原不出来；右边维纳滤波则稳得多，而且三行效果越来越清楚主要得益于输入噪声方差本身逐行减小。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "运动模糊加 AWGN（三行噪声方差 ση² 依次为 650、325、130）：老师指出较高噪声下逆滤波满屏斜纹根本无法还原，维纳滤波稳健得多，且三行清晰度递增主要得益于输入噪声方差逐行降低。"
+      "paragraph": 1,
+      "text": "老师拿这张表说明：运动模糊里混入较高噪声时，直接除以 H 的逆滤波中列满屏斜纹，很多时候根本还原不出来；右边维纳滤波则稳得多，而且三行效果越来越清楚主要得益于输入噪声方差本身逐行减小。"
     }
   },
   {
     "page": 68,
-    "paragraphs": [
-      "优化视角复原目标 ||g − Hf||² + γ||Pf||²：第一项为数据拟合项（data fit），第二项为拉普拉斯矩阵 P（中心 4、四邻 −1）构成的平滑正则项（smoothness）。",
-      "老师强调 γ 调控二者权衡：回答页底提问，增大 γ 是加重平滑惩罚使结果更平滑，而非增大观测权重。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:08:00",
       "recRestColor@01:09:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "另一种稳定复原思路是把复原写成两项代价相加的优化问题 ||g − Hf||² + γ||Pf||²：第一项是数据拟合项（data fit），要求复原图 f 再经过 H 后能贴近观测 g；第二项是平滑正则项（smoothness），用中心为 4、四邻为 −1 的拉普拉斯矩阵 P 来惩罚过大的二阶跳变和尖锐毛刺。",
+      "老师强调参数 γ 就是调控两者的阀门；回答页底提问“增大 γ 会有什么影响”：增大 γ 是加重平滑惩罚、让输出更平滑，不是增大观测数据的权重。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师强调 γ 调控二者权衡：回答页底提问，增大 γ 是加重平滑惩罚使结果更平滑，而非增大观测权重。"
+      "text": "老师强调参数 γ 就是调控两者的阀门；回答页底提问“增大 γ 会有什么影响”：增大 γ 是加重平滑惩罚、让输出更平滑，不是增大观测数据的权重。"
     }
   },
   {
     "page": 69,
-    "paragraphs": [
-      "约束最小二乘滤波（CLS）最小化拉普拉斯平方和 C，同时约束残差 ||g − Hf̂||²（比较观测 g 与重模糊 Hf̂）匹配噪声能量。",
-      "频域闭式解 F̂ = [H*/(|H|² + γ|P|²)] G，老师强调其与维纳同形，差别仅在分母将噪信功率谱比（或 K）换成显式平滑惩罚 γ|P|²。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:10:41",
       "recRestColor@01:11:25",
       "recRestColor@01:12:21"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "约束最小二乘滤波（CLS，Constrained Least Squares）把上页思路正式写成带约束优化：让拉普拉斯响应的平方和 C 尽量小，同时约束观测残差 ||g − Hf̂||² 匹配噪声能量水平（注意残差比较的是观测图 g 和重新模糊后的 Hf̂，不是 g 直接减清晰图 f̂）。",
+      "蓝框给出频域闭式解 F̂ = [H*/(|H|² + γ|P|²)] G。老师特意提醒把它和维纳滤波对着看：两者外形几乎一模一样，唯一差别就在分母把噪信功率谱比（或常数 K）换成了显式的平滑惩罚 γ|P|²。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "频域闭式解 F̂ = [H*/(|H|² + γ|P|²)] G，老师强调其与维纳同形，差别仅在分母将噪信功率谱比（或 K）换成显式平滑惩罚 γ|P|²。"
+      "text": "老师特意提醒把它和维纳滤波对着看：两者外形几乎一模一样，唯一差别就在分母把噪信功率谱比（或常数 K）换成了显式的平滑惩罚 γ|P|²。"
     }
   },
   {
     "page": 70,
-    "paragraphs": [
-      "重温 CLS 频域公式，老师再次强调 γ 控平滑度。下方三张清晰度递增的文字图属不同退化条件示例（图注未标噪声值，须合下页大表读），并非同一噪声下的 γ 扫描。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:12:21",
       "recRestColor@01:13:28"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "上半页重温了一遍 CLS 的频域公式，老师再次强调 γ 是调节整图平滑程度的关键参数。下方三张清晰度递增的文字图展示了不同退化条件下的恢复示例。",
+      "看这页时留个心眼：图注里没重新标出三幅图各自的噪声数值，要结合下一页的大对照表一起看，别误以为这三张是同一个噪声下把 γ 从左到右调大的扫描结果。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "重温 CLS 频域公式，老师再次强调 γ 控平滑度。"
+      "text": "上半页重温了一遍 CLS 的频域公式，老师再次强调 γ 是调节整图平滑程度的关键参数。"
     }
   },
   {
     "page": 71,
-    "paragraphs": [
-      "三列大对照（运动模糊+AWGN、CLS、维纳；三行 ση²=650/325/130）：须同行横向在同噪声下公平比较。老师继续强调 CLS 借 γ 灵活控平滑，评估须看文字轮廓、底噪与细笔画分离度。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:14:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把“运动模糊+AWGN”、CLS 和维纳滤波放在同一张大表里对照，三行噪声方差 ση² 依次是 650、325 和 130。看表要按同一行横向对比，在相同噪声水平下比两种算法才公平，跨行时噪声条件已经变了。",
+      "老师继续强调 CLS 能通过 γ 灵活拿捏平滑程度，看图时别只看画面黑不黑、白不白，重点盯文字轮廓、底噪颗粒和细小笔画能不能干脆分开。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "三列大对照（运动模糊+AWGN、CLS、维纳；三行 ση²=650/325/130）：须同行横向在同噪声下公平比较。"
+      "text": "看表要按同一行横向对比，在相同噪声水平下比两种算法才公平，跨行时噪声条件已经变了。"
     }
   },
   {
     "page": 72,
-    "paragraphs": [
-      "维纳依赖信号与噪声功率谱统计，CLS 靠显式平滑惩罚与 γ，二者均能稳定去卷积，选型取决于可用先验与统计估计。老师给出过平滑（oversmoothing）视觉排查法：盯目标边缘与细结构，若笔画粘连模糊即属过平滑。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:14:00",
       "recRestColor@01:15:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "收官页点明两种稳定去卷积方法的分水岭：维纳滤波依赖信号与噪声的功率谱统计信息，约束最小二乘（CLS）靠的是显式平滑惩罚（smoothness penalty）和权衡参数 γ。两套都能稳住去卷积，选谁不看谁高级，而看手里有哪些先验假设和统计估计可用。",
+      "针对页底最后一个问题，老师给出了过平滑（oversmoothing）的排查法：别光看背景干不干净，专门去盯目标边缘和细小结构，一旦相邻文字笔画粘连模糊到一起，就已经过平滑了。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "维纳依赖信号与噪声功率谱统计，CLS 靠显式平滑惩罚与 γ，二者均能稳定去卷积，选型取决于可用先验与统计估计。"
+      "paragraph": 1,
+      "text": "针对页底最后一个问题，老师给出了过平滑（oversmoothing）的排查法：别光看背景干不干净，专门去盯目标边缘和细小结构，一旦相邻文字笔画粘连模糊到一起，就已经过平滑了。"
     }
   },
   {
     "page": 73,
-    "paragraphs": [
-      "CLS 自动调 γ 迭代：由初值 γ 算 f̂ 及残差 r = g − Hf̂，检 ||r||² 是否落入容差区间 ||η||² ± a（老师解释 a 为允许精度）；落入则停，低于下界（不够平滑）增大 γ，高于上界（过糊）减小 γ 并循环。此法只需噪声能量，无须原图 f。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:16:00",
       "recRestColor@01:17:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "CLS 的 γ 也能靠迭代自动调：先设初始 γ 算出 f̂，再算残差 r = g − Hf̂ 及其平方范数 ||r||² = rᵀr，看它落没落进目标噪声能量的容差区间 ||η||² ± a 内（老师解释 a 是允许的精度范围，比如噪声能量 100、容差 5 时落在 95 到 105 就停手）。",
+      "没落进去就按方向调：残差能量低于下界说明平滑不够，调大 γ；高于上界说明太糊了，调小 γ 再循环重算。最巧妙的是整个过程只需要噪声能量，根本不需要知道真实原图 f。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "CLS 自动调 γ 迭代：由初值 γ 算 f̂ 及残差 r = g − Hf̂，检 ||r||² 是否落入容差区间 ||η||² ± a（老师解释 a 为允许精度）；落入则停，低于下界（不够平滑）增大 γ，高于上界（过糊）减小 γ 并循环。"
+      "paragraph": 1,
+      "text": "最巧妙的是整个过程只需要噪声能量，根本不需要知道真实原图 f。"
     }
   },
   {
     "page": 74,
-    "paragraphs": [
-      "将迭代停止条件化为可算公式：由 G−HF̂ 算残差能量，由噪声均值 mη 与方差 ση² 估目标噪声能量以自动调 γ。",
-      "课件勘误：残差式多乘 1/(MN) 与上页 ||r||²=rᵀr 口径不符，且噪声能量式 MN[ση²+mη] 中 mη 漏了平方，手算须统一尺度。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:17:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把上页的迭代停止条件写成可直接编程的公式，右侧红括号分成两路：上半路由 G − HF̂ 算出当前残差能量，下半路根据噪声均值 mη 和方差 ση² 算出目标噪声能量，用来驱动 γ 自动增减。",
+      "课件小勘误：本页公式有两处记号坑——残差能量式多乘了一个 1/(MN)，跟上页 ||r||² = rᵀr 口径对不上；最底下噪声能量写成了 MN[ση² + mη]，mη 漏了平方。做题手算前记得先把尺度统一好。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "课件勘误：残差式多乘 1/(MN) 与上页 ||r||²=rᵀr 口径不符，且噪声能量式 MN[ση²+mη] 中 mη 漏了平方，手算须统一尺度。"
+      "text": "课件小勘误：本页公式有两处记号坑——残差能量式多乘了一个 1/(MN)，跟上页 ||r||² = rᵀr 口径对不上；最底下噪声能量写成了 MN[ση² + mη]，mη 漏了平方。"
     }
   },
   {
     "page": 75,
-    "paragraphs": [
-      "四图对比：正确噪声参数（ση²=10⁻⁵、初值 γ=10⁻⁵、容差 a=0.25）复原锐利；错估 ση²=10⁻² 致算法误判高噪而严重过平滑。老师强调 γ 须与真实噪声匹配，自动调参全程依赖输入的噪声估计。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:18:27"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "四张图对比了自动调 γ 对噪声估计有多敏感：正确组给出真实噪声方差 10⁻⁵（初始 γ=10⁻⁵、校正因子 10⁻⁶、容差 a=0.25），复原文字非常锐利；错误组把噪声方差错估成 10⁻²，算法误以为噪声很大而拼命平滑，结果明显发糊。",
+      "老师强调 γ 的选择极其关键，而且要和真实噪声参数匹配：自动调参全程盯着你给的噪声估计当目标，一旦输入估错，结果就会跟着跑偏。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师强调 γ 须与真实噪声匹配，自动调参全程依赖输入的噪声估计。"
+      "paragraph": 1,
+      "text": "老师强调 γ 的选择极其关键，而且要和真实噪声参数匹配：自动调参全程盯着你给的噪声估计当目标，一旦输入估错，结果就会跟着跑偏。"
     }
   },
   {
     "page": 76,
-    "paragraphs": [
-      "频域几何均值滤波器（区别于第 17 页空域几何均值）以幂次 α 与 1−α 统一逆滤波与参数化维纳滤波：α=1 为逆滤波，α=0 为参数化维纳（α=0 且 β=1 为标准维纳）。老师指出其属参数化统一思路，课上未逐项推导。",
-      "课件勘误：页底文字称“α<0.5 更像 inverse、α>0.5 更像 Wiener”与端点方向冲突，应以公式本身为准。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:19:21"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "先分清概念：这页的频域几何均值滤波器（Geometric Mean Filter）用幂次 α 和 1−α 把逆滤波和参数化维纳滤波合写成一条式子，别跟第 17 页空间域连乘开根号的几何均值搞混。代入端点就能看清：α=1 时变成逆滤波，α=0 时变成参数化维纳（如果同时 β=1 就是标准维纳）。老师说明这属于用参数统一多个滤波器的思路，课上没有逐项展开推导。",
+      "课件小勘误：页底两行文字写“α<0.5 更像 inverse、α>0.5 更像 Wiener”，和上面公式里 α=1 是逆滤波、α=0 是维纳滤波的端点方向正好冲突，复习时以公式本身为准。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "课件勘误：页底文字称“α<0.5 更像 inverse、α>0.5 更像 Wiener”与端点方向冲突，应以公式本身为准。"
+      "text": "课件小勘误：页底两行文字写“α<0.5 更像 inverse、α>0.5 更像 Wiener”，和上面公式里 α=1 是逆滤波、α=0 是维纳滤波的端点方向正好冲突，复习时以公式本身为准。"
     }
   },
   {
@@ -1213,11 +1269,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "投影重建最简模型：均匀暗背景（软组织）中嵌一个均匀亮圆（高吸收组织/病灶）。平行 X 射线束穿透截面，右侧探测器条（Detector strip）记录到对应凸起的一维吸收剖面（Absorption profile）。"
+      "从最简模型切入投影重建：把人体某一层横截面简化成均匀暗背景（软组织）里嵌着一个均匀亮圆（高吸收组织或病灶）。",
+      "右下示意图画出了采集几何：平行 X 射线束从左向右穿透截面，右侧探测器条（Detector strip）在亮圆对应的高度上记录到一条明显凸起的一维吸收剖面（Absorption profile）。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "平行 X 射线束穿透截面，右侧探测器条（Detector strip）记录到对应凸起的一维吸收剖面（Absorption profile）。"
+      "paragraph": 1,
+      "text": "右下示意图画出了采集几何：平行 X 射线束从左向右穿透截面，右侧探测器条（Detector strip）在亮圆对应的高度上记录到一条明显凸起的一维吸收剖面（Absorption profile）。"
     }
   },
   {
@@ -1227,11 +1284,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "单次 X 射线投影采集：平行射线穿透目标后部分能量被吸收，对侧探测器阵列逐点测得剩余能量，排成一维吸收信号（absorption signal），记录射线沿整条路径的累积总吸收。"
+      "细看单次 X 射线投影是怎么采到的：一束平行 X 射线穿透目标，目标吸收掉一部分能量，对侧一排探测器逐点测出剩下的能量。",
+      "把各探测器测到的吸收量按空间位置排成一条曲线，就是这一视角下收集到的一维吸收信号（absorption signal），它记下来的是射线沿整条路径累积的总吸收。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "单次 X 射线投影采集：平行射线穿透目标后部分能量被吸收，对侧探测器阵列逐点测得剩余能量，排成一维吸收信号（absorption signal），记录射线沿整条路径的累积总吸收。"
+      "paragraph": 1,
+      "text": "把各探测器测到的吸收量按空间位置排成一条曲线，就是这一视角下收集到的一维吸收信号（absorption signal），它记下来的是射线沿整条路径累积的总吸收。"
     }
   },
   {
@@ -1241,11 +1299,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "反投影（back-projection）将 1D 吸收曲线沿射线方向平铺复制回二维平面。局限直观：居中白圆被拉成贯穿全图的横亮带，无法判断目标在射线路径上的前后深度。"
+      "反过来想从一维吸收信号猜原图，最朴素的办法叫反投影（back-projection）：把右侧测到的 1D 吸收曲线沿着射线原本穿过的方向，原封不动地平铺复制回整个二维平面。",
+      "看下方对照图一眼就能发现它的局限：本来居中的一个小白圆被拉成了一条贯穿全图的横亮带，只知道目标在这条带上，完全判不出它在射线路径上的前后深度。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "反投影（back-projection）将 1D 吸收曲线沿射线方向平铺复制回二维平面。"
+      "paragraph": 1,
+      "text": "看下方对照图一眼就能发现它的局限：本来居中的一个小白圆被拉成了一条贯穿全图的横亮带，只知道目标在这条带上，完全判不出它在射线路径上的前后深度。"
     }
   },
   {
@@ -1255,11 +1314,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "单方向投影无法区分单大目标与串联小目标；将放射源与探测器旋转 90° 再采一条 1D 投影并反投影叠加，横竖亮带交汇出最亮方区，首次将目标大致锁定在中心。"
+      "只靠一个方向的投影，甚至分不清射线路径上到底是一个大目标还是排成一列的几个小目标。于是把放射源和探测器一起旋转（图中转了 90° 改成从上往下照），再采一条 1D 投影并做同样的反投影。",
+      "把横竖两次反投影结果逐像素相加，两条亮带在正中交汇出一个最亮的方形区域，第一次把目标大致锁到了画面中央。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "单方向投影无法区分单大目标与串联小目标；将放射源与探测器旋转 90° 再采一条 1D 投影并反投影叠加，横竖亮带交汇出最亮方区，首次将目标大致锁定在中心。"
+      "paragraph": 1,
+      "text": "把横竖两次反投影结果逐像素相加，两条亮带在正中交汇出一个最亮的方形区域，第一次把目标大致锁到了画面中央。"
     }
   },
   {
@@ -1269,11 +1329,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "Fig. 5.33 演示增加角度：(b)–(e) 按 45° 间隔叠 1–4 次，(f) 按 5.625° 叠 32 次。角度越密，真实目标处反复累加渐显圆形轮廓，背景条纹错开相对变淡。"
+      "Fig. 5.33 展示了继续增加投影角度的变化：(a) 是原始小白圆，(b)–(e) 按 45° 间隔依次叠加 1、2、3、4 次反投影，(f) 则按 5.625° 间隔叠加了 32 次。",
+      "角度越加密集，各方向的亮带在真实目标位置反复累加变得越来越亮、渐渐勾出圆形轮廓；而只擦过背景的条纹彼此错开、相对变淡，慢慢退成灰暗底色。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "角度越密，真实目标处反复累加渐显圆形轮廓，背景条纹错开相对变淡。"
+      "paragraph": 1,
+      "text": "角度越加密集，各方向的亮带在真实目标位置反复累加变得越来越亮、渐渐勾出圆形轮廓；而只擦过背景的条纹彼此错开、相对变淡，慢慢退成灰暗底色。"
     }
   },
   {
@@ -1283,11 +1344,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "Fig. 5.33(f) 揭示两事实：其一，32 角度叠加后白圆外仍拖星芒状光晕模糊（blurring），属直接反投影固有缺陷；其二，平行束仅需扫 0°–180°，因差 180° 的投影互为镜像无新信息。"
+      "再细看 Fig. 5.33(f) 能发现两个关键事实：第一，哪怕已经叠加到 32 个角度，白圆外围依然拖着一圈星芒状的光晕模糊（blurring），这是直接反投影避不开的固有缺陷。",
+      "第二，平行束扫描只需覆盖 0° 到 180° 就够了，因为相差 180° 的两条平行射线投影只是互为镜像，不会带来新信息。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Fig. 5.33(f) 揭示两事实：其一，32 角度叠加后白圆外仍拖星芒状光晕模糊（blurring），属直接反投影固有缺陷；其二，平行束仅需扫 0°–180°，因差 180° 的投影互为镜像无新信息。"
+      "text": "再细看 Fig. 5.33(f) 能发现两个关键事实：第一，哪怕已经叠加到 32 个角度，白圆外围依然拖着一圈星芒状的光晕模糊（blurring），这是直接反投影避不开的固有缺陷。"
     }
   },
   {
@@ -1297,11 +1359,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "Fig. 5.34 双目标（高吸收大椭圆+较暗小圆）经 1、2、4、32、64 次反投影：即便密至 64 角度（2.8125°），形状位置虽可辨，外围发白模糊雾气仍未消除，证明单靠加密角度治不了反投影模糊。"
+      "Fig. 5.34 换成更贴近真实的双目标测试：(a) 里有一个吸收率更高的亮椭圆和一个较暗的小圆，(b)–(d) 是 45° 间隔的 1、2、4 次反投影，(e) 和 (f) 密到 32 次和 64 次（间隔 2.8125°）。",
+      "哪怕拉到 64 个角度，两个目标的形状、位置和相对明暗都能看清了，外围那圈发白的模糊雾气还是消不掉，证明单靠加密角度治不了反投影模糊。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "Fig. 5.34 双目标（高吸收大椭圆+较暗小圆）经 1、2、4、32、64 次反投影：即便密至 64 角度（2.8125°），形状位置虽可辨，外围发白模糊雾气仍未消除，证明单靠加密角度治不了反投影模糊。"
+      "paragraph": 1,
+      "text": "哪怕拉到 64 个角度，两个目标的形状、位置和相对明暗都能看清了，外围那圈发白的模糊雾气还是消不掉，证明单靠加密角度治不了反投影模糊。"
     }
   },
   {
@@ -1311,11 +1374,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "计算机断层成像（CT）目标为多方向 X 射线还原内部三维结构。单张胸片是三维压扁的 2D 投影，绕体多角度拍 2D 投影再反投影原则上即可拼出 3D 体数据。"
+      "计算机断层成像（CT）的目标，是通过从多个不同方向发射 X 射线，还原物体内部的三维结构。",
+      "拿传统胸片来类比很好懂。单张胸片相当于把三维胸腔压扁成一张二维投影；只要绕着身体从各个方向拍下多张二维 X 光片再做反投影，原则上就能拼出整个胸腔的三维体数据。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "计算机断层成像（CT）目标为多方向 X 射线还原内部三维结构。"
+      "paragraph": 1,
+      "text": "单张胸片相当于把三维胸腔压扁成一张二维投影；只要绕着身体从各个方向拍下多张二维 X 光片再做反投影，原则上就能拼出整个胸腔的三维体数据。"
     }
   },
   {
@@ -1325,11 +1389,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "实际 CT 逐层重建横截面切片（slices）再堆叠成 3D，大幅降低探测器数量、成本、计算量与辐射剂量。里程碑：1917 年 J. Radon 奠定数学理论，1964 年 Cormack 与 Hounsfield 独立实现工程应用并获 1979 年诺奖。"
+      "实际 CT 不会直接拿大面积 2D 探测器去拍，而是先逐层重建人体横截面切片（slices），再把一层层切片堆叠成三维体积，这样探测器数量、成本、计算量和患者辐射剂量都能大幅降下来。",
+      "历史里程碑记三个年份：1917 年数学家 J. Radon 奠定投影重建数学理论；1964 年 Cormack 和 Hounsfield 独立实现 CT 工程应用，两人共同获得 1979 年诺贝尔奖。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "实际 CT 逐层重建横截面切片（slices）再堆叠成 3D，大幅降低探测器数量、成本、计算量与辐射剂量。"
+      "text": "实际 CT 不会直接拿大面积 2D 探测器去拍，而是先逐层重建人体横截面切片（slices），再把一层层切片堆叠成三维体积，这样探测器数量、成本、计算量和患者辐射剂量都能大幅降下来。"
     }
   },
   {
@@ -1339,11 +1404,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "Fig. 5.35 四代 CT 演进：(a) 一代单源单探平移+旋转耗时极长；(b) 二代窄扇形束配少量探测器仍需平移+旋转。(c) 三代宽扇形束配弧形阵列同步旋转省去平移；(d) 四代 360° 静止探测器环仅源旋转（叉号示床步进）。"
+      "Fig. 5.35 对比了四代 CT 扫描仪的机械演进：(a) 第一代单源配单探测器，扫完一层要平移加旋转，非常耗时；(b) 第二代改成窄扇形束配少量探测器阵列，仍需要平移加增量旋转。",
+      "(c) 第三代用覆盖整个截面的宽扇形束配弧形探测器阵列，源和探测器同步旋转，彻底省掉平移；(d) 第四代把探测器排成 360° 静止圆环，只让 X 射线源自己旋转（人物头上的叉号表示检查床垂直纸面的步进运动）。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "(c) 三代宽扇形束配弧形阵列同步旋转省去平移；(d) 四代 360° 静止探测器环仅源旋转（叉号示床步进）。"
+      "paragraph": 1,
+      "text": "(c) 第三代用覆盖整个截面的宽扇形束配弧形探测器阵列，源和探测器同步旋转，彻底省掉平移；(d) 第四代把探测器排成 360° 静止圆环，只让 X 射线源自己旋转（人物头上的叉号表示检查床垂直纸面的步进运动）。"
     }
   },
   {
@@ -1353,11 +1419,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "斜截式 y=ax+b 在竖直线处斜率趋无穷，不适用旋转射线；改用法线式 x cos θ + y sin θ = ρ（ρ 为原点到直线垂距，θ 为垂线倾角），360° 任意角度皆无奇点。"
+      "进入 Radon 变换前先挑好直线的表示法：斜截式 y = ax + b 一碰到竖直线斜率 a 就冲到无穷大，不适合绕圈旋转的射线。",
+      "改用法线式 x cos θ + y sin θ = ρ（Fig. 5.36）就能优雅绕开这个奇点：ρ 是原点到直线的垂直距离，θ 是这条垂线与 x 轴的夹角，360° 任意方向都不会出无穷大。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "斜截式 y=ax+b 在竖直线处斜率趋无穷，不适用旋转射线；改用法线式 x cos θ + y sin θ = ρ（ρ 为原点到直线垂距，θ 为垂线倾角），360° 任意角度皆无奇点。"
+      "paragraph": 1,
+      "text": "改用法线式 x cos θ + y sin θ = ρ（Fig. 5.36）就能优雅绕开这个奇点：ρ 是原点到直线的垂直距离，θ 是这条垂线与 x 轴的夹角，360° 任意方向都不会出无穷大。"
     }
   },
   {
@@ -1367,11 +1434,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "固定角度 θₖ 的平行束可建模为截距 ρⱼ 不同的直线族 x cos θₖ + y sin θₖ = ρⱼ。沿旋转坐标系 (x′, y′) 中单条直线做射线和（ray-sum），即得 1D 投影曲线取值 g(ρⱼ, θₖ)。"
+      "固定旋转角度 θₖ 时，一束平行 X 射线恰好可以写成一族截距 ρⱼ 不同的法线式直线 x cos θₖ + y sin θₖ = ρⱼ。",
+      "下方脑部切片示意图画出了旋转坐标系 (x′, y′)：沿着其中任意一条直线对截面灰度做射线和（ray-sum），就得到该角度 1D 投影曲线在点 (ρⱼ, θₖ) 处的取值 g(ρⱼ, θₖ)。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "沿旋转坐标系 (x′, y′) 中单条直线做射线和（ray-sum），即得 1D 投影曲线取值 g(ρⱼ, θₖ)。"
+      "paragraph": 1,
+      "text": "下方脑部切片示意图画出了旋转坐标系 (x′, y′)：沿着其中任意一条直线对截面灰度做射线和（ray-sum），就得到该角度 1D 投影曲线在点 (ρⱼ, θₖ) 处的取值 g(ρⱼ, θₖ)。"
     }
   },
   {
@@ -1381,11 +1449,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "单射线积分写作 g(ρⱼ, θₖ) = ∬ f(x, y) δ(x cos θₖ + y sin θₖ − ρⱼ) dx dy（−∞ 至 +∞）：狄拉克 δ 函数如极细筛子，仅在直线方程满足处放行，将平面积分精准限制到该射线上。"
+      "单条射线的线积分写成精确数学式就是 g(ρⱼ, θₖ) = ∬ f(x, y) δ(x cos θₖ + y sin θₖ − ρⱼ) dx dy（积分限从 −∞ 到 +∞）。",
+      "二维积分里塞进狄拉克 δ 函数就像一把极细的筛子：只在满足直线方程 x cos θₖ + y sin θₖ = ρⱼ 的点上放行，把整个平面的积分精准限制到这一条射线上。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "单射线积分写作 g(ρⱼ, θₖ) = ∬ f(x, y) δ(x cos θₖ + y sin θₖ − ρⱼ) dx dy（−∞ 至 +∞）：狄拉克 δ 函数如极细筛子，仅在直线方程满足处放行，将平面积分精准限制到该射线上。"
+      "paragraph": 1,
+      "text": "二维积分里塞进狄拉克 δ 函数就像一把极细的筛子：只在满足直线方程 x cos θₖ + y sin θₖ = ρⱼ 的点上放行，把整个平面的积分精准限制到这一条射线上。"
     }
   },
   {
@@ -1395,11 +1464,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "推广至连续参数即标准 Radon 变换：g(ρ, θ) = ∬ f(x, y) δ(x cos θ + y sin θ − ρ) dx dy，将二维空域图像 f(x, y) 整体映射为以径向位置 ρ 与角度 θ 为坐标的投影数据 g(ρ, θ)。"
+      "把刚才固定的离散参数 (ρⱼ, θₖ) 推广到所有连续取值的 ρ 和 θ，就得到了标准的 Radon 变换公式：g(ρ, θ) = ∬ f(x, y) δ(x cos θ + y sin θ − ρ) dx dy。",
+      "从输入输出看，Radon 变换把二维空域图像 f(x, y) 整体映射成以径向位置 ρ 和投影角度 θ 为坐标的二维投影数据 g(ρ, θ)。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "推广至连续参数即标准 Radon 变换：g(ρ, θ) = ∬ f(x, y) δ(x cos θ + y sin θ − ρ) dx dy，将二维空域图像 f(x, y) 整体映射为以径向位置 ρ 与角度 θ 为坐标的投影数据 g(ρ, θ)。"
+      "text": "把刚才固定的离散参数 (ρⱼ, θₖ) 推广到所有连续取值的 ρ 和 θ，就得到了标准的 Radon 变换公式：g(ρ, θ) = ∬ f(x, y) δ(x cos θ + y sin θ − ρ) dx dy。"
     }
   },
   {
@@ -1409,11 +1479,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "将 g(ρ, θ)（横轴 ρ、纵轴 θ∈[0°,180°]）绘成灰度图称正弦图（sinogram），每行即一角度 1D 投影。Fig. 5.39 中白竖条呈倾斜亮带，Shepp-Logan 脑体模呈交叠正弦波纹，肉眼难以直读原图。"
+      "把 Radon 变换结果 g(ρ, θ) 画成二维灰度图（横轴是 ρ、纵轴是 0° 到 180° 的 θ），每一行就是某个角度的一条 1D 投影，这种图叫作正弦图（sinogram）。",
+      "Fig. 5.39 里，上方白竖条对应正弦图里一条倾斜起伏的亮带；下方经典的 Shepp-Logan 脑部体模则变成层层交叠的正弦波纹，肉眼很难直接看出原图长什么样。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "将 g(ρ, θ)（横轴 ρ、纵轴 θ∈[0°,180°]）绘成灰度图称正弦图（sinogram），每行即一角度 1D 投影。"
+      "text": "把 Radon 变换结果 g(ρ, θ) 画成二维灰度图（横轴是 ρ、纵轴是 0° 到 180° 的 θ），每一行就是某个角度的一条 1D 投影，这种图叫作正弦图（sinogram）。"
     }
   },
   {
@@ -1423,11 +1494,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "CT 重建总路线：将各角度 1D 投影反投影回图像平面叠加得 2D 切片，再沿轴向堆叠成 3D 体积。接下来将反投影严格公式化，为去模糊铺路。"
+      "梳理一下 CT 从投影回到三维体的总路线：先把每个角度采到的 1D 投影反投影回图像平面并累加，拼出一张 2D 横截面切片，再把多层切片沿轴向堆叠成 3D 体积。",
+      "前面已经看过了反投影的图形直觉，接下来把反投影严格写成数学公式，为用频域方法彻底消掉模糊铺路。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "CT 重建总路线：将各角度 1D 投影反投影回图像平面叠加得 2D 切片，再沿轴向堆叠成 3D 体积。"
+      "text": "梳理一下 CT 从投影回到三维体的总路线：先把每个角度采到的 1D 投影反投影回图像平面并累加，拼出一张 2D 横截面切片，再把多层切片沿轴向堆叠成 3D 体积。"
     }
   },
   {
@@ -1437,11 +1509,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "单射线反投影的数学操作：固定 θₖ 与 ρⱼ，将标量投影值 g(ρⱼ, θₖ) 原样复制给直线 x cos θₖ + y sin θₖ = ρⱼ 经过的所有像素，即沿原射线涂满投影高度。"
+      "把单条射线的反投影写成数学操作：固定角度 θₖ 和截距 ρⱼ，标量投影值 g(ρⱼ, θₖ) 的反投影就是把这个值原样复制给直线 x cos θₖ + y sin θₖ = ρⱼ 经过的所有像素。",
+      "对照下方脑切片示意图看，就是把射线出口测到的那一个投影高度，沿着原本穿过来的直线一路涂满回去。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "单射线反投影的数学操作：固定 θₖ 与 ρⱼ，将标量投影值 g(ρⱼ, θₖ) 原样复制给直线 x cos θₖ + y sin θₖ = ρⱼ 经过的所有像素，即沿原射线涂满投影高度。"
+      "text": "把单条射线的反投影写成数学操作：固定角度 θₖ 和截距 ρⱼ，标量投影值 g(ρⱼ, θₖ) 的反投影就是把这个值原样复制给直线 x cos θₖ + y sin θₖ = ρⱼ 经过的所有像素。"
     }
   },
   {
@@ -1451,11 +1524,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "对固定角度 θₖ 所有射线赋值后，任一像素 (x,y) 落于 ρ = x cos θₖ + y sin θₖ 上，得 fθₖ(x,y) = g(x cos θₖ + y sin θₖ, θₖ)；推广至连续角度即通用单角度反投影式 fθ(x,y) = g(x cos θ + y sin θ, θ)。"
+      "对固定角度 θₖ 下的所有射线 ρⱼ 都做完这个赋值后，平面上任意一点 (x, y) 都会落在 ρ = x cos θₖ + y sin θₖ 这条射线上，所以该角度的反投影图就是 fθₖ(x, y) = g(x cos θₖ + y sin θₖ, θₖ)。",
+      "这对任意连续角度 θ 都成立，去掉下标就写成通用的单角度反投影公式：fθ(x, y) = g(x cos θ + y sin θ, θ)。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "对固定角度 θₖ 所有射线赋值后，任一像素 (x,y) 落于 ρ = x cos θₖ + y sin θₖ 上，得 fθₖ(x,y) = g(x cos θₖ + y sin θₖ, θₖ)；推广至连续角度即通用单角度反投影式 fθ(x,y) = g(x cos θ + y sin θ, θ)。"
+      "paragraph": 1,
+      "text": "这对任意连续角度 θ 都成立，去掉下标就写成通用的单角度反投影公式：fθ(x, y) = g(x cos θ + y sin θ, θ)。"
     }
   },
   {
@@ -1465,11 +1539,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "总反投影公式将 0 到 π 积分累加：f(x,y) = ∫₀^π fθ(x,y) dθ。白矩形与 Shepp-Logan 体模直接反投影均蒙厚重白雾、细节糊散，亟待频域理论消除模糊。"
+      "把 0 到 π 所有角度的反投影图积分累加起来，就得到总反投影公式：f(x, y) = ∫₀^π fθ(x, y) dθ。",
+      "下方摆出了白矩形和 Shepp-Logan 体模直接反投影的实拍结果——两张图都像蒙了一层厚厚白雾、轮廓发散糊成一片，接下来就用频域理论把这层模糊彻底剥掉。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "白矩形与 Shepp-Logan 体模直接反投影均蒙厚重白雾、细节糊散，亟待频域理论消除模糊。"
+      "paragraph": 1,
+      "text": "下方摆出了白矩形和 Shepp-Logan 体模直接反投影的实拍结果——两张图都像蒙了一层厚厚白雾、轮廓发散糊成一片，接下来就用频域理论把这层模糊彻底剥掉。"
     }
   },
   {
@@ -1479,11 +1554,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "引入解析重建核心基石——傅里叶切片定理（Fourier-slice / central slice theorem），直接连通“单角度 1D 投影的 1D 傅里叶变换”与“原图 2D 傅里叶变换”。"
+      "引入 CT 重建最核心的理论基石——傅里叶切片定理（Fourier-slice theorem），也叫中心切片定理（central slice theorem）。",
+      "它把“单角度 1D 投影的一维傅里叶变换”和“原始二维图像的二维傅里叶变换”直接连在了一起，几乎所有经典解析重建算法都建立在这条定理之上。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "引入解析重建核心基石——傅里叶切片定理（Fourier-slice / central slice theorem），直接连通“单角度 1D 投影的 1D 傅里叶变换”与“原图 2D 傅里叶变换”。"
+      "paragraph": 1,
+      "text": "它把“单角度 1D 投影的一维傅里叶变换”和“原始二维图像的二维傅里叶变换”直接连在了一起，几乎所有经典解析重建算法都建立在这条定理之上。"
     }
   },
   {
@@ -1493,11 +1569,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "定理推导前半：对 g(ρ,θ) 关于 ρ 做 1D 傅里叶变换 G(ω,θ) = ∫ g(ρ,θ) e^(−j2πωρ) dρ，代入 Radon 积分并交换次序，借 δ 筛选性将 ρ 换为 x cos θ + y sin θ，化简得 ∬ f(x,y) e^(−j2πω(x cos θ + y sin θ)) dx dy。"
+      "定理推导前半步：先对角度 θ 的 1D 投影 g(ρ, θ) 关于 ρ 做一维傅里叶变换 G(ω, θ) = ∫ g(ρ, θ) e^(−j2πωρ) dρ。",
+      "接着把 Radon 变换的二重积分代进去并交换积分次序，内层的 ∫ δ(x cos θ + y sin θ − ρ) e^(−j2πωρ) dρ 借 δ 函数的筛选性质直接把 ρ 替换成 x cos θ + y sin θ，化简成 ∬ f(x, y) e^(−j2πω(x cos θ + y sin θ)) dx dy。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "定理推导前半：对 g(ρ,θ) 关于 ρ 做 1D 傅里叶变换 G(ω,θ) = ∫ g(ρ,θ) e^(−j2πωρ) dρ，代入 Radon 积分并交换次序，借 δ 筛选性将 ρ 换为 x cos θ + y sin θ，化简得 ∬ f(x,y) e^(−j2πω(x cos θ + y sin θ)) dx dy。"
+      "paragraph": 1,
+      "text": "接着把 Radon 变换的二重积分代进去并交换积分次序，内层的 ∫ δ(x cos θ + y sin θ − ρ) e^(−j2πωρ) dρ 借 δ 函数的筛选性质直接把 ρ 替换成 x cos θ + y sin θ，化简成 ∬ f(x, y) e^(−j2πω(x cos θ + y sin θ)) dx dy。"
     }
   },
   {
@@ -1507,11 +1584,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "推导收尾：令 u = ω cos θ、v = ω sin θ，上页二重积分即原图 2D 傅里叶变换 F(u,v) 在该点的取值，直接得出核心等式 G(ω,θ) = F(ω cos θ, ω sin θ)。"
+      "定理推导收尾非常干脆：把上页化简出来的指数项拆开，令频域坐标 u = ω cos θ、v = ω sin θ，整个二重积分刚好就是原图二维傅里叶变换 F(u, v) 在 (ω cos θ, ω sin θ) 处的取值。",
+      "于是直接得出傅里叶切片定理的核心等式：G(ω, θ) = F(ω cos θ, ω sin θ)。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "推导收尾：令 u = ω cos θ、v = ω sin θ，上页二重积分即原图 2D 傅里叶变换 F(u,v) 在该点的取值，直接得出核心等式 G(ω,θ) = F(ω cos θ, ω sin θ)。"
+      "paragraph": 1,
+      "text": "于是直接得出傅里叶切片定理的核心等式：G(ω, θ) = F(ω cos θ, ω sin θ)。"
     }
   },
   {
@@ -1521,11 +1599,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "傅里叶切片定理几何直觉：角度 θ 下 1D 投影的 1D 傅里叶变换 G(ω,θ)，恰为原图 2D 频谱 F(u,v) 中过原点、倾角 θ 的一条径向切片，扫描 0°–180° 即覆遍整个频谱平面。"
+      "用几何眼光秒懂傅里叶切片定理 G(ω, θ) = F(ω cos θ, ω sin θ)：把角度 θ 下的 1D 投影做一次 1D 傅里叶变换，结果恰好等于原图 2D 频谱 F(u, v) 中穿过原点、倾角为 θ 的那一条径向切片。",
+      "对照底部配图，空域沿角度 θ 投影一次，频域就切下同角度过原点的一条直线，从 0° 扫到 180° 就把整个二维频谱平面扫遍了。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "傅里叶切片定理几何直觉：角度 θ 下 1D 投影的 1D 傅里叶变换 G(ω,θ)，恰为原图 2D 频谱 F(u,v) 中过原点、倾角 θ 的一条径向切片，扫描 0°–180° 即覆遍整个频谱平面。"
+      "text": "用几何眼光秒懂傅里叶切片定理 G(ω, θ) = F(ω cos θ, ω sin θ)：把角度 θ 下的 1D 投影做一次 1D 傅里叶变换，结果恰好等于原图 2D 频谱 F(u, v) 中穿过原点、倾角为 θ 的那一条径向切片。"
     }
   },
   {
@@ -1535,11 +1614,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "直接拼回 2D 频谱再做 2D 逆 FFT 存在硬伤：切片采样呈极坐标放射状（中心低频密、外围高频稀），转入 2D 逆 FFT 所需的均匀直角网格须做不规则插值，高频稀疏插值误差严重拉低重建质量。"
+      "顺着定理很容易想到一个直接方案：把每个角度算出的 1D 傅里叶变换拼回 2D 频谱 F(u, v)，再做一次 2D 逆傅里叶变换还原原图。",
+      "但右下角的极坐标采样图暴露了它的硬伤：径向切片拼出来的采样点呈放射状分布（中心低频密密麻麻、外围高频越来越稀），要塞进 2D 逆 FFT 需要的均匀直角网格就得做不规则插值，高频区的稀疏插值误差会严重拉低重建质量。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "直接拼回 2D 频谱再做 2D 逆 FFT 存在硬伤：切片采样呈极坐标放射状（中心低频密、外围高频稀），转入 2D 逆 FFT 所需的均匀直角网格须做不规则插值，高频稀疏插值误差严重拉低重建质量。"
+      "paragraph": 1,
+      "text": "但右下角的极坐标采样图暴露了它的硬伤：径向切片拼出来的采样点呈放射状分布（中心低频密密麻麻、外围高频越来越稀），要塞进 2D 逆 FFT 需要的均匀直角网格就得做不规则插值，高频区的稀疏插值误差会严重拉低重建质量。"
     }
   },
   {
@@ -1549,11 +1629,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "为避开频域插值，对 2D 逆傅里叶变换做极坐标换元 u=ω cos θ、v=ω sin θ，面积微元补雅可比因子 du dv = ω dω dθ，得 f(x,y) = ∫₀^(2π) ∫₀^(+∞) F(ω cos θ, ω sin θ) e^(j2πω(x cos θ+y sin θ)) ω dω dθ，因子 ω 即去模糊关键。"
+      "为了绕开不规则频域插值，直接从二维逆傅里叶变换 f(x, y) = ∫∫ F(u, v) e^(j2π(ux + vy)) du dv 出发，在积分公式里做极坐标换元 u = ω cos θ、v = ω sin θ。",
+      "换元时面积微元要补上雅可比行列式因子 du dv = ω dω dθ，于是写成 f(x, y) = ∫₀^(2π) ∫₀^(+∞) F(ω cos θ, ω sin θ) e^(j2πω(x cos θ + y sin θ)) ω dω dθ——这个多出来的因子 ω，正好就是后面去模糊的关键。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "为避开频域插值，对 2D 逆傅里叶变换做极坐标换元 u=ω cos θ、v=ω sin θ，面积微元补雅可比因子 du dv = ω dω dθ，得 f(x,y) = ∫₀^(2π) ∫₀^(+∞) F(ω cos θ, ω sin θ) e^(j2πω(x cos θ+y sin θ)) ω dω dθ，因子 ω 即去模糊关键。"
+      "paragraph": 1,
+      "text": "换元时面积微元要补上雅可比行列式因子 du dv = ω dω dθ，于是写成 f(x, y) = ∫₀^(2π) ∫₀^(+∞) F(ω cos θ, ω sin θ) e^(j2πω(x cos θ + y sin θ)) ω dω dθ——这个多出来的因子 ω，正好就是后面去模糊的关键。"
     }
   },
   {
@@ -1563,11 +1644,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "代入切片定理 F=G 并借 θ 与 θ+π 对称性将积分折半至 θ∈[0,π]、ω∈(−∞,+∞)，权重写作 |ω|，得滤波反投影解析式：f(x,y) = ∫₀^π [∫ |ω| G(ω,θ) e^(j2πωρ) dω] dθ（代入 ρ=x cos θ+y sin θ）。"
+      "把傅里叶切片定理 F(ω cos θ, ω sin θ) = G(ω, θ) 代入上式，再利用 θ 和 θ + π 的对称性把积分范围折半改写成 θ ∈ [0, π]、ω ∈ (−∞, +∞)，雅可比权重 ω 随之写成绝对值 |ω|。",
+      "因为 ρ = x cos θ + y sin θ 与 ω 无关，把对 ω 的积分包进内层，就得到滤波反投影的核心解析式：f(x, y) = ∫₀^π [∫ |ω| G(ω, θ) e^(j2πωρ) dω] dθ（最后代入 ρ = x cos θ + y sin θ）。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "代入切片定理 F=G 并借 θ 与 θ+π 对称性将积分折半至 θ∈[0,π]、ω∈(−∞,+∞)，权重写作 |ω|，得滤波反投影解析式：f(x,y) = ∫₀^π [∫ |ω| G(ω,θ) e^(j2πωρ) dω] dθ（代入 ρ=x cos θ+y sin θ）。"
+      "paragraph": 1,
+      "text": "因为 ρ = x cos θ + y sin θ 与 ω 无关，把对 ω 的积分包进内层，就得到滤波反投影的核心解析式：f(x, y) = ∫₀^π [∫ |ω| G(ω, θ) e^(j2πωρ) dω] dθ（最后代入 ρ = x cos θ + y sin θ）。"
     }
   },
   {
@@ -1577,11 +1659,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "物理含义：内层先将 1D 投影频谱 G(ω,θ) 乘以 V 形斜坡滤波器（ramp filter）|ω| 再做 1D 逆变换，外层再沿 0 到 π 反投影累加。因直接反投影中心低频过叠致糊，先用高通 |ω| 压低频、补高频即可彻底去模糊。"
+      "拆解上页公式的物理含义：对每个角度 θ，内层中括号做的就是把该角度 1D 投影的傅里叶变换 G(ω, θ) 先乘以一个 V 字形斜坡滤波器（ramp filter）|ω|，再做 1D 逆傅里叶变换。",
+      "外层还是熟悉的 0 到 π 反投影累加。直接反投影发糊的根源是低频在中心过度叠加，所以反投影之前先用高通斜坡滤波器 |ω| 压低低频、补回高频，就能把模糊彻底消掉。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "因直接反投影中心低频过叠致糊，先用高通 |ω| 压低频、补高频即可彻底去模糊。"
+      "paragraph": 1,
+      "text": "直接反投影发糊的根源是低频在中心过度叠加，所以反投影之前先用高通斜坡滤波器 |ω| 压低低频、补回高频，就能把模糊彻底消掉。"
     }
   },
   {
@@ -1591,11 +1674,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "理想斜坡 |ω| 向正负无穷抬升不可积，工程须频域截断；直接乘矩形箱式窗（box filter）硬截断会引发刺眼振铃（ringing），需改用边缘过渡平缓的平滑窗。"
+      "理想斜坡滤波器 H(ω) = |ω| 落地时会遇到硬障碍：它在正负频率方向无限往上抬升，逆傅里叶变换不可积，工程上需要在频域做截断。",
+      "最省事的做法是直接乘一个矩形箱式窗（box filter），但频域刀切一样的硬截断会在重建图里引发刺眼的振铃伪影（ringing），所以实际需要换用边缘过渡平缓的平滑窗。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "理想斜坡 |ω| 向正负无穷抬升不可积，工程须频域截断；直接乘矩形箱式窗（box filter）硬截断会引发刺眼振铃（ringing），需改用边缘过渡平缓的平滑窗。"
+      "paragraph": 1,
+      "text": "最省事的做法是直接乘一个矩形箱式窗（box filter），但频域刀切一样的硬截断会在重建图里引发刺眼的振铃伪影（ringing），所以实际需要换用边缘过渡平缓的平滑窗。"
     }
   },
   {
@@ -1605,11 +1689,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "M 点离散平滑窗公式 h(ω) = c + (c−1) cos[2πω/(M−1)]（0≤ω≤M−1）：c=0.54 为 Hamming 窗，c=0.5 为 Hann 窗。斜坡乘平滑窗使高频末端柔顺衰减，有效压低振铃。"
+      "频域截断常用的 M 点离散平滑窗公式为 h(ω) = c + (c − 1) cos[2πω / (M − 1)]（0 ≤ ω ≤ M − 1，区间外为 0）。",
+      "按系数 c 取值分两种经典窗：c = 0.54 是 Hamming 窗，c = 0.5 是 Hann 窗；把斜坡滤波器乘上平滑窗让高频末端柔顺衰减，就能有效压低振铃。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "M 点离散平滑窗公式 h(ω) = c + (c−1) cos[2πω/(M−1)]（0≤ω≤M−1）：c=0.54 为 Hamming 窗，c=0.5 为 Hann 窗。"
+      "paragraph": 1,
+      "text": "按系数 c 取值分两种经典窗：c = 0.54 是 Hamming 窗，c = 0.5 是 Hann 窗；把斜坡滤波器乘上平滑窗让高频末端柔顺衰减，就能有效压低振铃。"
     }
   },
   {
@@ -1619,11 +1704,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "波形对比：斜坡乘箱式窗在频域陡崖掉零，空域核主峰两侧生剧烈正负旁瓣；乘钟形 Hamming 窗频域两端圆滑回零，空域旁瓣大幅收敛，同步抑制振铃与高频噪声放大。"
+      "上下两排波形把“为什么换窗能减振铃”画得一清二楚：上排把 V 形斜坡乘上矩形箱式窗，频域在截断处陡崖式掉零，换到右边空域滤波核时，主尖峰两侧带着剧烈的正负旁瓣振荡。",
+      "下排把斜坡乘上钟形 Hamming 窗，频域两端圆滑回落到 0，对应的空域冲激响应旁瓣立刻大幅收敛，既明显抑制振铃伪影，也减轻高频噪声放大。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "波形对比：斜坡乘箱式窗在频域陡崖掉零，空域核主峰两侧生剧烈正负旁瓣；乘钟形 Hamming 窗频域两端圆滑回零，空域旁瓣大幅收敛，同步抑制振铃与高频噪声放大。"
+      "paragraph": 1,
+      "text": "下排把斜坡乘上钟形 Hamming 窗，频域两端圆滑回落到 0，对应的空域冲激响应旁瓣立刻大幅收敛，既明显抑制振铃伪影，也减轻高频噪声放大。"
     }
   },
   {
@@ -1633,11 +1719,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "滤波反投影四步编程流程：①各角度 1D 投影做 1D FFT；②频谱乘加窗斜坡滤波器（如 |ω| 乘 Hamming 窗）；③逐一做 1D 逆 FFT 回空域；④将滤波后 1D 信号常规反投影累加得清晰切片。"
+      "把前面推导浓缩成一套可直接写代码的四步完整流程：①对每个角度的 1D 投影做 1D FFT；②把每个频谱乘上加窗后的斜坡滤波器（如 |ω| 乘 Hamming 窗）。",
+      "③对滤波后的频谱逐一做 1D 逆 FFT 回到空域；④把所有角度滤波后的 1D 信号按常规方式反投影累加，直接得到清晰切片。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "滤波反投影四步编程流程：①各角度 1D 投影做 1D FFT；②频谱乘加窗斜坡滤波器（如 |ω| 乘 Hamming 窗）；③逐一做 1D 逆 FFT 回空域；④将滤波后 1D 信号常规反投影累加得清晰切片。"
+      "text": "把前面推导浓缩成一套可直接写代码的四步完整流程：①对每个角度的 1D 投影做 1D FFT；②把每个频谱乘上加窗后的斜坡滤波器（如 |ω| 乘 Hamming 窗）。"
     }
   },
   {
@@ -1647,11 +1734,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "这套主流 CT 算法得名滤波反投影（FBP）。离散实现防混叠（aliasing）须控两项采样：单角度射线数（决定径向点数）与旋转角度总数（决定投影幅数），任一欠采样均生混叠或条纹伪影。"
+      "正因为在反投影前加了斜坡滤波这一步，这套主流 CT 重建方法得名滤波反投影（Filtered Back-Projection, FBP）。",
+      "离散实现时要盯紧两个防混叠（aliasing）采样指标：一是每个角度发射的射线数量（决定单条投影的径向采样点数），二是旋转扫描的角度总数（决定参与累加的投影幅数），哪一维欠采样都会带来混叠或条纹伪影。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "离散实现防混叠（aliasing）须控两项采样：单角度射线数（决定径向点数）与旋转角度总数（决定投影幅数），任一欠采样均生混叠或条纹伪影。"
+      "paragraph": 1,
+      "text": "离散实现时要盯紧两个防混叠（aliasing）采样指标：一是每个角度发射的射线数量（决定单条投影的径向采样点数），二是旋转扫描的角度总数（决定参与累加的投影幅数），哪一维欠采样都会带来混叠或条纹伪影。"
     }
   },
   {
@@ -1661,11 +1749,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "白竖矩形 FBP 拐角放大对比：Box 窗边界最利落，但边沿与灰背景留有细微振铃条痕；Hamming 窗边缘与背景显著洁净平滑，仅直角锐度略柔和。"
+      "对比白竖矩形用 Box 窗 FBP（左）和 Hamming 窗 FBP（右）重建的效果，底部蓝圈特意放大了黑白拐角。",
+      "左图 Box 窗边界切得最利落，但紧贴边沿和灰背景里留着细微的明暗波纹和条痕（振铃）；右图 Hamming 窗的边缘过渡和背景显著更干净平滑，代价只是直角锐度稍微柔和一点。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "白竖矩形 FBP 拐角放大对比：Box 窗边界最利落，但边沿与灰背景留有细微振铃条痕；Hamming 窗边缘与背景显著洁净平滑，仅直角锐度略柔和。"
+      "paragraph": 1,
+      "text": "左图 Box 窗边界切得最利落，但紧贴边沿和灰背景里留着细微的明暗波纹和条痕（振铃）；右图 Hamming 窗的边缘过渡和背景显著更干净平滑，代价只是直角锐度稍微柔和一点。"
     }
   },
   {
@@ -1675,29 +1764,30 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "Shepp-Logan 脑体模三图终极对比：直接反投影白雾糊没内部病灶；Ramp FBP 与 Hamming FBP 均剥离光晕、颅骨与低对比度细节分明，且 Hamming FBP 背景更均匀、抑噪与控振铃最稳健。"
+      "Shepp-Logan 脑部体模的终极三图并排对比：最左侧的简单反投影白雾漫天，内部灰暗病灶几乎糊没了；中间 Ramp FBP 和右侧 Hamming FBP 都彻底剥掉了模糊光晕，颅骨外圈和内部细小低对比度结构粒粒分明。",
+      "再细看右侧两张，Hamming FBP 在保持内部小椭圆清晰可辨的同时，背景质地更均匀、噪声和振铃控制得更稳健，完整收束了从直接反投影到滤波反投影的演进。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "Shepp-Logan 脑体模三图终极对比：直接反投影白雾糊没内部病灶；Ramp FBP 与 Hamming FBP 均剥离光晕、颅骨与低对比度细节分明，且 Hamming FBP 背景更均匀、抑噪与控振铃最稳健。"
+      "paragraph": 1,
+      "text": "再细看右侧两张，Hamming FBP 在保持内部小椭圆清晰可辨的同时，背景质地更均匀、噪声和振铃控制得更稳健，完整收束了从直接反投影到滤波反投影的演进。"
     }
   },
   {
     "page": 111,
-    "paragraphs": [
-      "第五讲复原主线清单：退化与噪声模型 → 纯噪用空域滤波（椒盐优先中值忌均值）→ 周期噪用频域选择性滤波（成对尖峰用陷波）→ 线性位置不变模糊先估 H 再选逆滤波、维纳、CLS 或频域几何均值（权衡锐度防过平滑）。",
-      "考试与实验范围：老师明确 P77–110 CT 投影重建不讲不考；上机实验覆盖图像复原与彩色图像，理论考纲以正式通知为准。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:20:38",
       "recRestColor@24:18",
       "recRestColor@01:15:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "第五讲的图像复原主线串成一份复习清单：先搭起退化与复原模型、认清各类噪声分布；接着分场景解题——纯随机噪声或脉冲用空域滤波（椒盐优先中值、别用均值），周期噪声去频域做选择性滤波（成对尖峰用陷波），线性位置不变模糊先估计 H，再根据先验与噪声情况选用逆滤波、维纳滤波（Wiener）、约束最小二乘（CLS）或频域几何均值（权衡锐度、避免过平滑）。",
+      "考试和作业范围划重点：老师明确说过 P77–110 的 CT 投影重建（Image Reconstruction）不讲也不考，上机实验覆盖图像复原与彩色图像，最终理论考试范围以另行发布的正式通知为准。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "考试与实验范围：老师明确 P77–110 CT 投影重建不讲不考；上机实验覆盖图像复原与彩色图像，理论考纲以正式通知为准。"
+      "text": "考试和作业范围划重点：老师明确说过 P77–110 的 CT 投影重建（Image Reconstruction）不讲也不考，上机实验覆盖图像复原与彩色图像，最终理论考试范围以另行发布的正式通知为准。"
     }
   }
 ]

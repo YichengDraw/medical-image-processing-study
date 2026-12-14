@@ -1,1308 +1,1308 @@
 [
   {
     "page": 1,
-    "paragraphs": [
-      "本章进入彩色图像处理（Color Image Processing）：前半部分讲 RGB、CMY、HSI 色彩模型及互转，后半部分讲伪彩色、彩色变换、平滑、锐化与彩色噪声。",
-      "老师说明：上章末尾 CT 图像重建不讲；本章偏概念理解，重点掌握各模型套路及彩色与灰度处理的区别。下一次 Quiz 覆盖空间滤波后半到彩色图像，上机覆盖图像复原与彩色处理，理论考纲以正式通知为准。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:20:38",
       "recRestColor@01:22:13",
       "recColorMorph@31:02"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这一讲从单通道灰度图进入彩色图像处理（Color Image Processing）：前半部分讲 RGB、CMY、HSI 色彩模型和互转关系，后半部分讲伪彩色、彩色变换、平滑、锐化与彩色噪声。比如把彩色图调亮，在 RGB 里得同时协调三个通道，换到 HSI 里直接改 Intensity 分量就行。",
+      "老师开场先交代了范围和安排：上章末尾的 CT 图像重建不讲；本章整体偏概念理解，重点摸清各模型套路以及彩色与灰度处理的区别。下一次 Quiz 覆盖空间滤波后半到彩色图像，上机覆盖图像复原与彩色处理，理论考纲以正式通知为准。"
+    ],
     "keySentence": {
-      "paragraph": 1,
-      "text": "下一次 Quiz 覆盖空间滤波后半到彩色图像，上机覆盖图像复原与彩色处理，理论考纲以正式通知为准。"
+      "paragraph": 0,
+      "text": "这一讲从单通道灰度图进入彩色图像处理（Color Image Processing）：前半部分讲 RGB、CMY、HSI 色彩模型和互转关系，后半部分讲伪彩色、彩色变换、平滑、锐化与彩色噪声。"
     }
   },
   {
     "page": 2,
-    "paragraphs": [
-      "开篇名言点出核心动机：彩色比黑白明暗多出独立信息维度。同一亮度的区域在灰度图里无法区分，换成彩色即可一眼分辨红、绿、蓝，从而将颜色作为可计算的图像特征（descriptor）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:22:13"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "左边这两句开篇名言点出一个直觉：彩色比单纯的黑白明暗多出了独立的信息维度。同一块亮度接近的区域在灰度图里根本分不出差别，换成彩色就能一眼辨认红、绿、蓝，从而把颜色当成可计算的图像特征（descriptor）来用。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "同一亮度的区域在灰度图里无法区分，换成彩色即可一眼分辨红、绿、蓝，从而将颜色作为可计算的图像特征（descriptor）。"
+      "text": "同一块亮度接近的区域在灰度图里根本分不出差别，换成彩色就能一眼辨认红、绿、蓝，从而把颜色当成可计算的图像特征（descriptor）来用。"
     }
   },
   {
     "page": 3,
-    "paragraphs": [
-      "彩色图像处理的两大动机：第一，颜色是强有力的图像描述符（descriptor），常能大幅简化目标识别与提取；第二，人眼可分辨数千种色彩组合，但对纯灰度层次仅能分辨几十种。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:22:13",
       "recRestColor@01:23:18"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "学彩色图像处理主要有两大动机：第一，颜色是强有力的图像描述符（descriptor），经常能大幅简化目标识别与提取；第二，人眼能轻松分辨数千种色彩组合，但对纯灰度层次通常只能分出几十种。当目标和背景明暗几乎相近时，颜色能补上关键的区分线索。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "彩色图像处理的两大动机：第一，颜色是强有力的图像描述符（descriptor），常能大幅简化目标识别与提取；第二，人眼可分辨数千种色彩组合，但对纯灰度层次仅能分辨几十种。"
+      "text": "学彩色图像处理主要有两大动机：第一，颜色是强有力的图像描述符（descriptor），经常能大幅简化目标识别与提取；第二，人眼能轻松分辨数千种色彩组合，但对纯灰度层次通常只能分出几十种。"
     }
   },
   {
     "page": 4,
-    "paragraphs": [
-      "黑白草地对照（老师课上提问）：画面左下偏中藏着一只小兔子，去掉色彩后它与草丛的明暗、纹理极接近，轮廓融入背景、难以辨认。本页与第 5 页像素清晰度完全相同，仅缺少色彩信息。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:23:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "先看这张黑白草地图，老师课上在这里停下来让大家找目标。其实画面左下偏中藏着一只小兔子，但去掉色彩后，它和周围草丛的明暗、纹理过于接近，轮廓完全融进背景里。它和第 5 页像素清晰度一模一样，唯一拿掉的只是色彩信息。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "黑白草地对照（老师课上提问）：画面左下偏中藏着一只小兔子，去掉色彩后它与草丛的明暗、纹理极接近，轮廓融入背景、难以辨认。"
+      "text": "其实画面左下偏中藏着一只小兔子，但去掉色彩后，它和周围草丛的明暗、纹理过于接近，轮廓完全融进背景里。"
     }
   },
   {
     "page": 5,
-    "paragraphs": [
-      "同画面的彩色版中，绿色草地与左下偏中的灰褐色兔子形成鲜明色差，轮廓一目了然。老师借此印证：即使目标与背景明暗和纹理相近，色彩对比仍能大幅降低识别与分割难度。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:23:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "翻到同一画面的彩色版就一目了然了：草地铺开一片绿色，左下偏中那只灰褐色兔子立刻拉开反差，轮廓清清楚楚。老师借这组对照印证了前面的结论：哪怕目标和背景在明暗与纹理上难分伯仲，色彩对比依然能大幅降低识别与分割难度。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师借此印证：即使目标与背景明暗和纹理相近，色彩对比仍能大幅降低识别与分割难度。"
+      "text": "老师借这组对照印证了前面的结论：哪怕目标和背景在明暗与纹理上难分伯仲，色彩对比依然能大幅降低识别与分割难度。"
     }
   },
   {
     "page": 6,
-    "paragraphs": [
-      "颜色的物理基础始于 1666 年牛顿玻璃棱镜分光实验：白光经棱镜色散为红到紫的连续可见光谱，两端外侧为红外（infrared）与紫外（ultraviolet）。白光并非单色，而是多波长光的混合，经物体选择性吸收与反射后形成人眼所见色彩。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:24:27"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "颜色的物理基础源于 1666 年牛顿的玻璃棱镜分光实验：白光射进棱镜后，色散成从红到紫的连续可见光谱，两端外侧是人眼看不见的红外（infrared）与紫外（ultraviolet）。这说明白光并非单色，而是多种波长光混合的结果，经物体选择性吸收与反射后才形成我们看到的颜色。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "白光并非单色，而是多波长光的混合，经物体选择性吸收与反射后形成人眼所见色彩。"
+      "text": "这说明白光并非单色，而是多种波长光混合的结果，经物体选择性吸收与反射后才形成我们看到的颜色。"
     }
   },
   {
     "page": 7,
-    "paragraphs": [
-      "白光照射绿色物体时，其余波长大多被吸收，主要将 500–570 nm 绿光反射入眼。老师强调：颜色并非物体自带固定 RGB 值，而是照明光、吸收特性与反射光共同作用的结果（图中绿箭头是由物体反射指向眼睛的光）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:24:27"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "白光照到绿色物体表面时，其余波长的光大多被吸收，主要把 500–570 nm 的绿光反射进观察者眼里，所以看起来是绿色。老师特别强调：颜色不是物体天生自带的固定 RGB 数值，而是照明光、吸收特性和反射光共同作用的结果，图中绿色箭头也是从物体反射指向眼睛的光。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调：颜色并非物体自带固定 RGB 值，而是照明光、吸收特性与反射光共同作用的结果（图中绿箭头是由物体反射指向眼睛的光）。"
+      "text": "老师特别强调：颜色不是物体天生自带的固定 RGB 数值，而是照明光、吸收特性和反射光共同作用的结果，图中绿色箭头也是从物体反射指向眼睛的光。"
     }
   },
   {
     "page": 8,
-    "paragraphs": [
-      "描述彩色光源的三个基本量：Radiance（辐射度）是光源辐射的客观总能量；Luminance（光亮度）是按人眼敏感度加权后感知到的能量；Brightness（亮度）为主观明暗感受，难以直接量化。",
-      "老师提醒：光能量与感知亮度须分开看，取决于探测器对波长的灵敏度。如红外光符合“high radiance but low luminance”：辐射能量很高，但人眼几乎不敏感，故 Luminance 极低、看起来漆黑。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:26:00",
       "recRestColor@01:27:35"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "描述彩色光源有三个基本量：Radiance（辐射度）是光源辐射出的客观总能量；Luminance（光亮度）是按人眼视觉敏感度加权后感知到的能量；Brightness（亮度）则是主观明暗感受，很难直接量化。",
+      "老师提醒，光能量和人眼感受到的亮度要分开看，关键取决于探测器对波长的灵敏度。比如红外光符合“high radiance but low luminance”：它辐射能量很高，但人眼几乎不敏感，所以 Luminance 极低、看起来一片漆黑。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "如红外光符合“high radiance but low luminance”：辐射能量很高，但人眼几乎不敏感，故 Luminance 极低、看起来漆黑。"
+      "text": "比如红外光符合“high radiance but low luminance”：它辐射能量很高，但人眼几乎不敏感，所以 Luminance 极低、看起来一片漆黑。"
     }
   },
   {
     "page": 9,
-    "paragraphs": [
-      "整个电磁波谱中，人眼可见的彩色光（chromatic light）仅占约 400–700 nm 的极窄波段，彩色视觉由视网膜视锥细胞（cones）完成。红外线落在可见红光之外，再提高能量也不会被肉眼看见。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:28:24"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "从整个电磁波谱来看，人眼可见的彩色光（chromatic light）只占大约 400–700 nm 的极窄波段，彩色视觉由视网膜上的视锥细胞（cones）完成。红外线落在可见红光波段之外，就算把能量提得再高，也不会变成肉眼看得见的颜色。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "整个电磁波谱中，人眼可见的彩色光（chromatic light）仅占约 400–700 nm 的极窄波段，彩色视觉由视网膜视锥细胞（cones）完成。"
+      "text": "从整个电磁波谱来看，人眼可见的彩色光（chromatic light）只占大约 400–700 nm 的极窄波段，彩色视觉由视网膜上的视锥细胞（cones）完成。"
     }
   },
   {
     "page": 10,
-    "paragraphs": [
-      "人眼彩色视觉依靠短、中、长波长三类视锥细胞（cones），其光谱敏感度相互重叠（overlap），并非三个互不干涉的独立滤光通道。",
-      "CIE 标准三原色波长为红 700 nm、绿 546.1 nm、蓝 435.8 nm。老师提醒：人眼生理响应与标准原色定义并不重合，同一束单色光常同时激活两类或三类视锥细胞。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:28:24"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "人眼彩色视觉依靠短、中、长波长三类视锥细胞（cones），它们的光谱敏感度相互重叠（overlap），并不是三个互不干涉的独立滤光通道。",
+      "下方同时给出 CIE 规定的三原色标准波长：红 700 nm、绿 546.1 nm、蓝 435.8 nm。老师提醒，人眼生理响应和这套标准原色定义并不完全重合，同一束单色光往往会同时激活两类甚至三类视锥细胞。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "人眼彩色视觉依靠短、中、长波长三类视锥细胞（cones），其光谱敏感度相互重叠（overlap），并非三个互不干涉的独立滤光通道。"
+      "text": "人眼彩色视觉依靠短、中、长波长三类视锥细胞（cones），它们的光谱敏感度相互重叠（overlap），并不是三个互不干涉的独立滤光通道。"
     }
   },
   {
     "page": 11,
-    "paragraphs": [
-      "三类视锥细胞的生理吸收峰分别位于蓝 445 nm、绿 535 nm、红 575 nm，其中 G 与 R 曲线峰位极近、大片重叠（须与上页 CIE 标准波长 435.8、546.1、700 nm 区分）。",
-      "老师指出：大脑辨色靠三类细胞联合响应的相对比例，而非单一细胞独立报色；例如 550 nm 附近绿、红曲线响应都很强。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:29:54"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "三类视锥细胞的生理吸收峰分别在蓝 445 nm、绿 535 nm 和红 575 nm，其中 G 与 R 两条曲线峰位极近、大片重叠在一起，注意别和上一页的 CIE 标准波长（435.8、546.1、700 nm）记混了。",
+      "老师指出，大脑辨色靠的是三类细胞联合响应的相对比例，而不是某一种细胞单独报出颜色名称；直接看曲线就能发现，在 550 nm 附近绿和红两条曲线的响应都很强。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师指出：大脑辨色靠三类细胞联合响应的相对比例，而非单一细胞独立报色；例如 550 nm 附近绿、红曲线响应都很强。"
+      "text": "老师指出，大脑辨色靠的是三类细胞联合响应的相对比例，而不是某一种细胞单独报出颜色名称；直接看曲线就能发现，在 550 nm 附近绿和红两条曲线的响应都很强。"
     }
   },
   {
     "page": 12,
-    "paragraphs": [
-      "老师强调（极其重要）：认为固定的 R、G、B 三原色经线性组合能配出所有可见颜色是错的（Wrong）。若要凑齐全部可见色就必须改变原色波长，但波长改变后它们不再是同一组固定原色（primaries）。",
-      "联系第 17 页 CIE 色度图：任意三个固定原色只能围出一个三角形色域，总有大片马蹄形可见色落在三角形之外。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:30:29",
       "recRestColor@01:32:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "老师在这里重点强调“非常重要”：认为固定的 R、G、B 三原色通过线性组合就能配出所有可见颜色，这个说法是错的（Wrong）。如果想凑齐全部可见色就得改变原色的波长，可波长一旦变了，它们就不再是同一组固定原色（primaries）了。",
+      "结合第 17 页的 CIE 色度图来看会更清楚：任意三个固定原色在色度图里只能围出一个三角形色域，总有大片马蹄形的可见颜色落在三角形之外。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调（极其重要）：认为固定的 R、G、B 三原色经线性组合能配出所有可见颜色是错的（Wrong）。"
+      "text": "老师在这里重点强调“非常重要”：认为固定的 R、G、B 三原色通过线性组合就能配出所有可见颜色，这个说法是错的（Wrong）。"
     }
   },
   {
     "page": 13,
-    "paragraphs": [
-      "光的三原色为红、绿、蓝（RGB），主动发光、走加色混色，叠加趋向白色；颜料（pigments/colorants）的三原色为青、品红、黄（Cyan、Magenta、Yellow，CMY），吸收部分光并反射其余光、走减色混色，叠加趋向黑色。",
-      "老师提醒：显示器发光与纸面印刷机制相反，做题须先分清对象是光还是颜料；实际打印引入黑色 K（CMYK）见第 27 页。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:32:00",
       "recRestColor@01:33:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "光的三原色是红、绿、蓝（RGB），主动发光、走加色混色，叠加后趋向白色；颜料（pigments/colorants）的三原色是青、品红、黄（Cyan、Magenta、Yellow，简称 CMY），靠吸收部分光再反射其余光走减色混色，叠加后趋向黑色。",
+      "老师提醒，显示器屏幕发光和纸面印刷吸收反射的机制正好相反，做题前要先分清对象是光还是颜料；至于实际打印为什么还要加黑色墨盒 K 组成 CMYK，第 27 页会专门说明。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "光的三原色为红、绿、蓝（RGB），主动发光、走加色混色，叠加趋向白色；颜料（pigments/colorants）的三原色为青、品红、黄（Cyan、Magenta、Yellow，CMY），吸收部分光并反射其余光、走减色混色，叠加趋向黑色。"
+      "text": "光的三原色是红、绿、蓝（RGB），主动发光、走加色混色，叠加后趋向白色；颜料（pigments/colorants）的三原色是青、品红、黄（Cyan、Magenta、Yellow，简称 CMY），靠吸收部分光再反射其余光走减色混色，叠加后趋向黑色。"
     }
   },
   {
     "page": 14,
-    "paragraphs": [
-      "维恩图对照加色与减色：右上光加色中红+绿=黄、绿+蓝=青、红+蓝=品红，三光叠加中心为白；右下颜料减色中 CMY 叠加吸收，中心为黑（“mixing the three primaries produces white”仅适用于光加色）。",
-      "老师补充互补色：青光即绿光加蓝光，与红光相加（red + cyan）凑齐 RGB 即得白光。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:33:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "右边两张维恩图刚好对照加色和减色：右上光加色里红+绿=黄、绿+蓝=青、红+蓝=品红，三光叠加中心为白；右下颜料减色里 CMY 叠加吸收后中心为黑，所以“mixing the three primaries produces white”只适用于光加色。",
+      "老师还补充了互补色的概念：比如青光本身就是绿光加蓝光，再补上红光（red + cyan）正好凑齐 RGB 三原色，结果就是白光。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "维恩图对照加色与减色：右上光加色中红+绿=黄、绿+蓝=青、红+蓝=品红，三光叠加中心为白；右下颜料减色中 CMY 叠加吸收，中心为黑（“mixing the three primaries produces white”仅适用于光加色）。"
+      "text": "右边两张维恩图刚好对照加色和减色：右上光加色里红+绿=黄、绿+蓝=青、红+蓝=品红，三光叠加中心为白；右下颜料减色里 CMY 叠加吸收后中心为黑，所以“mixing the three primaries produces white”只适用于光加色。"
     }
   },
   {
     "page": 15,
-    "paragraphs": [
-      "考点（老师明确强调常考三量定义）：Brightness（亮度）是无彩色的主观明暗强弱；Hue（色调）是感知到的主导颜色（红或绿）；Saturation（饱和度）衡量颜色相对纯度即混入白光的程度；Hue 与 Saturation 合称 Chromaticity（色度）。",
-      "易错点：混入白光越多饱和度越低（正红变粉红是降饱和度）；Brightness 是主观感受，须与后文 HSI 中客观可计算的 Intensity 区分。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:34:25",
       "recRestColor@01:34:50",
       "recRestColor@01:35:44"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "考点预警，老师明确强调考试经常考这三个量各自代表什么：Brightness（亮度）是不带色彩的主观明暗强弱；Hue（色调）是人眼感知到的主导颜色，决定它看起来是红还是绿；Saturation（饱和度）衡量颜色的相对纯度，也就是混入白光的程度，而 Hue 和 Saturation 合在一起称为 Chromaticity（色度）。",
+      "两个易错点要避开：第一，混入的白光越多饱和度越低，正红掺白变粉红是在降饱和度；第二，这里的 Brightness 是主观感受，要和后面 HSI 模型里客观可计算的强度 Intensity 区分开。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "考点（老师明确强调常考三量定义）：Brightness（亮度）是无彩色的主观明暗强弱；Hue（色调）是感知到的主导颜色（红或绿）；Saturation（饱和度）衡量颜色相对纯度即混入白光的程度；Hue 与 Saturation 合称 Chromaticity（色度）。"
+      "text": "考点预警，老师明确强调考试经常考这三个量各自代表什么：Brightness（亮度）是不带色彩的主观明暗强弱；Hue（色调）是人眼感知到的主导颜色，决定它看起来是红还是绿；Saturation（饱和度）衡量颜色的相对纯度，也就是混入白光的程度，而 Hue 和 Saturation 合在一起称为 Chromaticity（色度）。"
     }
   },
   {
     "page": 16,
-    "paragraphs": [
-      "CIE 色度图（CIE Chromaticity Diagram）用红、绿、蓝三原色的相对比例定位颜色，如 Green 为 62% 绿、25% 红、13% 蓝，Red 为 32% 绿、67% 红、1% 蓝。",
-      "由于三比例之和恒为 100%，老师提示第三项直接等于 1 减去另两项，故二维平面坐标即可唯一确定三维比例。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:36:34"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "右边的马蹄形彩图就是 CIE 色度图（CIE Chromaticity Diagram），用红、绿、蓝三原色的相对比例来定位颜色，例如 Green 点是 62% 绿、25% 红、13% 蓝，Red 点是 32% 绿、67% 红、1% 蓝。",
+      "因为三项比例加起来恒等于 100%，老师提示第三项直接等于 1 减去另外两项，所以二维平面坐标就足以唯一确定三维比例。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "由于三比例之和恒为 100%，老师提示第三项直接等于 1 减去另两项，故二维平面坐标即可唯一确定三维比例。"
+      "text": "因为三项比例加起来恒等于 100%，老师提示第三项直接等于 1 减去另外两项，所以二维平面坐标就足以唯一确定三维比例。"
     }
   },
   {
     "page": 17,
-    "paragraphs": [
-      "色域（gamut）几何证明了第 12 页结论：外圈马蹄形是全部可见色，内部直边三角形是三个固定纯色能混合出的显示色域，更内侧不规则闭合线为典型打印色域。",
-      "无论三个固定顶点如何选在马蹄形内，三角形外总有大片可见色无法靠调节三原色比例混出。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:37:49"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这幅色域（gamut）图正好给第 12 页的结论提供了几何证明：最外圈马蹄形是人眼能看到的全部可见色，内部直边三角形是选定三个固定纯色能混合出的显示色域，更内侧那圈不规则闭合线则是典型打印设备的色域。",
+      "无论把三个固定顶点选在马蹄形内的哪三个位置，三角形外面总会漏出一大片可见颜色，落在外面的颜色单靠调节这三个原色比例怎么也混不出来。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "无论三个固定顶点如何选在马蹄形内，三角形外总有大片可见色无法靠调节三原色比例混出。"
+      "text": "无论把三个固定顶点选在马蹄形内的哪三个位置，三角形外面总会漏出一大片可见颜色，落在外面的颜色单靠调节这三个原色比例怎么也混不出来。"
     }
   },
   {
     "page": 18,
-    "paragraphs": [
-      "显示器色域为直边三角形，而打印色域（printing gamut）呈不规则形状，原因是打印同时混杂加色（additive）与减色（subtractive）机制，成像远比屏幕发光复杂。老师对此作了解性带过。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:38:59"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "为什么显示器色域是规整的直边三角形，而里面的打印色域（printing gamut）却呈不规则形状？因为实际打印并非纯粹减色，而是同时混杂了加色（additive）与减色（subtractive）两种机制，成像过程比屏幕发光复杂得多，老师把这一页作为背景了解快速带过。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "显示器色域为直边三角形，而打印色域（printing gamut）呈不规则形状，原因是打印同时混杂加色（additive）与减色（subtractive）机制，成像远比屏幕发光复杂。"
+      "text": "因为实际打印并非纯粹减色，而是同时混杂了加色（additive）与减色（subtractive）两种机制，成像过程比屏幕发光复杂得多，老师把这一页作为背景了解快速带过。"
     }
   },
   {
     "page": 19,
-    "paragraphs": [
-      "CIE 色度图最外圈马蹄形边界均为完全饱和的纯色（fully saturated / Pure colors），中央等能点 Point of Equal Energy（PEE）代表三原色等量的纯白参照点。",
-      "从白点 PEE 沿射线走向外圈纯色，色调方向大致不变，混入白光减少、饱和度升高。老师说明 CIE 色度图细节以背景了解为主。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:38:59"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "CIE 色度图最外圈马蹄形边界上的点都是完全饱和的纯色（fully saturated / Pure colors），中央标出的等能点 Point of Equal Energy（PEE）则代表三原色等量的纯白参照点。",
+      "从中心白点 PEE 沿直线走向外圈纯色时，色调方向大致不变，混入的白光越来越少、饱和度升高；老师说明 CIE 色度图的具体细节主要作背景了解。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "CIE 色度图最外圈马蹄形边界均为完全饱和的纯色（fully saturated / Pure colors），中央等能点 Point of Equal Energy（PEE）代表三原色等量的纯白参照点。"
+      "text": "CIE 色度图最外圈马蹄形边界上的点都是完全饱和的纯色（fully saturated / Pure colors），中央标出的等能点 Point of Equal Energy（PEE）则代表三原色等量的纯白参照点。"
     }
   },
   {
     "page": 20,
-    "paragraphs": [
-      "CIE 色度图画线规则：任意两点连线代表两色加色混合能配出的全部颜色；从白点 PEE 连向边界某纯色的线段，则表示该纯色混入不同比例白光，即同一色调下的饱和度渐变。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:38:59"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "CIE 色度图上有两条直观的几何画线规则：连接任意两个颜色点的直线段，代表这两种颜色加色混合能配出的全部颜色；如果从中央白点 PEE 连向最外圈边界的某个纯色点，沿这条线得到的就是该纯色混入不同比例白光的结果，也就是同一色调下的饱和度渐变。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "CIE 色度图画线规则：任意两点连线代表两色加色混合能配出的全部颜色；从白点 PEE 连向边界某纯色的线段，则表示该纯色混入不同比例白光，即同一色调下的饱和度渐变。"
+      "text": "CIE 色度图上有两条直观的几何画线规则：连接任意两个颜色点的直线段，代表这两种颜色加色混合能配出的全部颜色；如果从中央白点 PEE 连向最外圈边界的某个纯色点，沿这条线得到的就是该纯色混入不同比例白光的结果，也就是同一色调下的饱和度渐变。"
     }
   },
   {
     "page": 21,
-    "paragraphs": [
-      "将“两点连线”推广至三点：任意三个固定给定颜色（given colors）线性混合所能生成的全部颜色，恰好铺满三顶点围成的三角形内部——但仍不能覆盖整个马蹄形可见色区。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:40:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把上一页的“两点连线”推广到三个点：先给定任意三个颜色（given colors）作为顶点，它们线性混合所能生成的全部颜色，恰好铺满这三个顶点围成的三角形内部——但即便能混出三角形内的大片颜色，依然覆盖不了整个马蹄形可见色区。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "将“两点连线”推广至三点：任意三个固定给定颜色（given colors）线性混合所能生成的全部颜色，恰好铺满三顶点围成的三角形内部——但仍不能覆盖整个马蹄形可见色区。"
+      "text": "把上一页的“两点连线”推广到三个点：先给定任意三个颜色（given colors）作为顶点，它们线性混合所能生成的全部颜色，恰好铺满这三个顶点围成的三角形内部——但即便能混出三角形内的大片颜色，依然覆盖不了整个马蹄形可见色区。"
     }
   },
   {
     "page": 22,
-    "paragraphs": [
-      "颜色模型（color model / color space）用于标准地指定颜色，三类模型分工明确：RGB 面向显示器与相机硬件，CMY/CMYK 面向彩色打印，HSI 贴近人类描述与理解颜色的习惯。",
-      "老师指出：人脑习惯按色调、浓淡、明暗理解颜色而非 R/G/B 数值，故调亮且保色时转 HSI 操作更顺手，显示前再转回 RGB。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:40:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "接下来进入颜色模型（color model / color space），它用来按统一标准指定颜色。三类核心模型的分工很清楚：RGB 面向显示器与相机硬件，CMY 和 CMYK 面向彩色打印，HSI 则贴近人类描述与理解颜色的习惯。",
+      "老师点出切换模型的理由：人脑习惯按色调、浓淡、明暗来理解颜色，而不是记 R、G、B 数值，所以调亮图片又想保色时转到 HSI 里操作更顺手，显示前再转回 RGB 就行。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "颜色模型（color model / color space）用于标准地指定颜色，三类模型分工明确：RGB 面向显示器与相机硬件，CMY/CMYK 面向彩色打印，HSI 贴近人类描述与理解颜色的习惯。"
+      "text": "三类核心模型的分工很清楚：RGB 面向显示器与相机硬件，CMY 和 CMYK 面向彩色打印，HSI 则贴近人类描述与理解颜色的习惯。"
     }
   },
   {
     "page": 23,
-    "paragraphs": [
-      "RGB 模型将颜色拆为红、绿、蓝三个主光谱分量，置于三维笛卡尔坐标系（Cartesian coordinate system）中。三轴代表 R、G、B 通道值而非空间坐标，每个像素对应颜色空间中的一个点（如归一化纯红 (1, 0, 0)）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:42:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "先看 RGB 模型：它把颜色拆成红、绿、蓝三个主光谱分量，放进三维笛卡尔坐标系（Cartesian coordinate system）里。注意这里的三个轴代表 R、G、B 通道分量，而不是图像平面里的空间坐标；每个像素都对应颜色空间里的一个点，例如归一化纯红就是 (1, 0, 0)。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "三轴代表 R、G、B 通道值而非空间坐标，每个像素对应颜色空间中的一个点（如归一化纯红 (1, 0, 0)）。"
+      "text": "注意这里的三个轴代表 R、G、B 通道分量，而不是图像平面里的空间坐标；每个像素都对应颜色空间里的一个点，例如归一化纯红就是 (1, 0, 0)。"
     }
   },
   {
     "page": 24,
-    "paragraphs": [
-      "归一化到 [0, 1] 得 RGB 单位立方体：原点 (0, 0, 0) 为黑，(1, 1, 1) 为白；单轴顶点为红、绿、蓝，双轴为 1 的顶点为黄、青 (0, 1, 1)、品红。",
-      "连接黑白的体对角线满足 R = G = B，即灰度轴（Gray scale，如 (0.5, 0.5, 0.5) 为中灰），也是后文 HSI 的强度轴。24 位全彩图指三通道共占 24 位（每通道 8 位）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:42:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把 R、G、B 归一化到 [0, 1] 就得到这个单位立方体：原点 (0, 0, 0) 是纯黑，对角顶点 (1, 1, 1) 是纯白；三条坐标轴的单轴顶点是红、绿、蓝，双轴为 1 的顶点则是黄、青 (0, 1, 1) 和品红。",
+      "从黑到白的体对角线满足 R = G = B，也就是灰度轴（Gray scale，如 (0.5, 0.5, 0.5) 是中灰），后面立起立方体定义 HSI 强度轴时会直接用到它。另外，24 位全彩图是指三个通道合起来共占 24 位（每通道 8 位）。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "连接黑白的体对角线满足 R = G = B，即灰度轴（Gray scale，如 (0.5, 0.5, 0.5) 为中灰），也是后文 HSI 的强度轴。"
+      "text": "从黑到白的体对角线满足 R = G = B，也就是灰度轴（Gray scale，如 (0.5, 0.5, 0.5) 是中灰），后面立起立方体定义 HSI 强度轴时会直接用到它。"
     }
   },
   {
     "page": 25,
-    "paragraphs": [
-      "RGB 彩色图由红、绿、蓝三张分量图叠加合成显示。24-bit RGB 指每像素共占 24 位（R、G、B 各 8 位），并非每通道 24 位。",
-      "老师对比 8-bit 灰度图（256 级亮度）：24-bit 彩色图可编码 (2⁸)³ = 2²⁴ = 16,777,216 种组合，但仍受限于三原色色域，不能覆盖全部可见色。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:42:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "RGB 彩色图由红、绿、蓝三张分量图叠加送入显示器合成。常说的 24-bit RGB 指的是每个像素总共占 24 位（R、G、B 各占 8 位），而不是每个通道占 24 位。",
+      "老师特意拿 8-bit 灰度图作对比：灰度图只有 256 级亮度，而 24-bit 彩色图能编码 (2⁸)³ = 2²⁴ = 16,777,216 种组合，不过编码数多不代表能覆盖全部可见色，它仍受限于三原色色域。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "24-bit RGB 指每像素共占 24 位（R、G、B 各 8 位），并非每通道 24 位。"
+      "paragraph": 1,
+      "text": "老师特意拿 8-bit 灰度图作对比：灰度图只有 256 级亮度，而 24-bit 彩色图能编码 (2⁸)³ = 2²⁴ = 16,777,216 种组合，不过编码数多不代表能覆盖全部可见色，它仍受限于三原色色域。"
     }
   },
   {
     "page": 26,
-    "paragraphs": [
-      "上排展示 Red、Green、Blue 三张灰度分量图送入彩色显示器合成彩色平面（此处 Red 均匀、Green 左右渐变、Blue 上下渐变）；下排 R=0、G=0、B=0 展示 RGB 立方体三个隐藏背面（老师快速带过）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:42:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "上排展示了 Red、Green、Blue 三张灰度分量图送入彩色显示器合成彩色平面（本例中 Red 均匀不变、Green 左右渐变、Blue 上下渐变）；下排标着 R=0、G=0、B=0 的三张图，则是把 RGB 立方体原本看不见的三个背面摊开展示，老师课上快速带过。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "上排展示 Red、Green、Blue 三张灰度分量图送入彩色显示器合成彩色平面（此处 Red 均匀、Green 左右渐变、Blue 上下渐变）；下排 R=0、G=0、B=0 展示 RGB 立方体三个隐藏背面（老师快速带过）。"
+      "text": "上排展示了 Red、Green、Blue 三张灰度分量图送入彩色显示器合成彩色平面（本例中 Red 均匀不变、Green 左右渐变、Blue 上下渐变）；下排标着 R=0、G=0、B=0 的三张图，则是把 RGB 立方体原本看不见的三个背面摊开展示，老师课上快速带过。"
     }
   },
   {
     "page": 27,
-    "paragraphs": [
-      "打印采用青（C）、品红（M）、黄（Y）减色模型，它们是光的二次色（secondary colors）也是 RGB 补色；归一化下换算公式为 C = 1 − R、M = 1 − G、Y = 1 − B（如纯红 (1, 0, 0) 对应 CMY = (0, 1, 1)）。",
-      "老师补充：实际彩墨混合难出纯黑且费墨，因此打印机常增加独立黑色墨盒 K 构成 CMYK。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:43:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "纸面打印采用青（C）、品红（M）、黄（Y）减色模型，它们是光的二次色（secondary colors）也是 RGB 的补色。在 [0, 1] 归一化下换算非常直接：C = 1 − R、M = 1 − G、Y = 1 − B，例如纯红 (1, 0, 0) 换算成 CMY 就是 (0, 1, 1)。",
+      "老师也顺带解释了为什么打印机通常用 CMYK：理论上把青、品红、黄混在一起该得到黑，但实际彩墨很难精准调出纯黑而且费墨，所以常额外增加一管独立黑色墨盒 K。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "打印采用青（C）、品红（M）、黄（Y）减色模型，它们是光的二次色（secondary colors）也是 RGB 补色；归一化下换算公式为 C = 1 − R、M = 1 − G、Y = 1 − B（如纯红 (1, 0, 0) 对应 CMY = (0, 1, 1)）。"
+      "text": "在 [0, 1] 归一化下换算非常直接：C = 1 − R、M = 1 − G、Y = 1 − B，例如纯红 (1, 0, 0) 换算成 CMY 就是 (0, 1, 1)。"
     }
   },
   {
     "page": 28,
-    "paragraphs": [
-      "核心结论：RGB 适合颜色生成（color generation，贴合显示器与传感器硬件），HSI 适合颜色描述（color description，贴合人类按色相、纯度、明暗理解颜色的习惯）。调鲜艳度或提亮时在 HSI 下直接改 S、I 远比凑 RGB 数值直观。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:43:00",
       "recRestColor@01:44:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页核心结论浓缩在最后一句：RGB 适合颜色生成（color generation，贴合显示器与传感器硬件），HSI 适合颜色描述（color description，贴合人类按色相、纯度、明暗理解颜色的习惯）。想把发白的红色调鲜艳再提亮，在 HSI 里直接改 S 和 I 远比同时凑 R、G、B 数值顺手得多。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "核心结论：RGB 适合颜色生成（color generation，贴合显示器与传感器硬件），HSI 适合颜色描述（color description，贴合人类按色相、纯度、明暗理解颜色的习惯）。"
+      "text": "这页核心结论浓缩在最后一句：RGB 适合颜色生成（color generation，贴合显示器与传感器硬件），HSI 适合颜色描述（color description，贴合人类按色相、纯度、明暗理解颜色的习惯）。"
     }
   },
   {
     "page": 29,
-    "paragraphs": [
-      "考点（老师再次强调常考）：Hue（色调）为主导纯色（黄、橙、红）；Saturation（饱和度）衡量纯色被白光稀释的程度；Intensity（强度）为无彩色明暗量。",
-      "须区分主观 Brightness 与客观可计算的 Intensity：锁死 Hue 为红，降 Saturation 得粉红，降 Intensity 得暗红，三维度相互独立。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:34:25",
       "recRestColor@01:44:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "老师再次强调这里是考试常考的重点：Hue（色调）代表主导纯色，比如黄、橙、红；Saturation（饱和度）衡量纯色被白光稀释的程度，稀释越少越鲜艳；Intensity（强度）则是无彩色的明暗量。",
+      "注意要把主观感受的 Brightness 和这里客观可计算的 Intensity 区分开。拿红色打比方：锁死 Hue 为红不变，调低 Saturation 会变成粉红，调低 Intensity 会变成暗红，三个维度互不干扰。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "考点（老师再次强调常考）：Hue（色调）为主导纯色（黄、橙、红）；Saturation（饱和度）衡量纯色被白光稀释的程度；Intensity（强度）为无彩色明暗量。"
+      "text": "老师再次强调这里是考试常考的重点：Hue（色调）代表主导纯色，比如黄、橙、红；Saturation（饱和度）衡量纯色被白光稀释的程度，稀释越少越鲜艳；Intensity（强度）则是无彩色的明暗量。"
     }
   },
   {
     "page": 30,
-    "paragraphs": [
-      "HSI 立体几何来自把 RGB 立方体“立起来”：纯黑 (0, 0, 0) 置底、纯白 (1, 1, 1) 置顶，使 R = G = B 的主对角线成为竖直中轴，其余六顶点相对位置不变。",
-      "这根竖直黑白中轴即强度（Intensity）轴：底黑顶白，沿轴向上明暗递增。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:45:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "HSI 的立体几何其实就是老师说的把前面那个 RGB 立方体“立起来”：把纯黑 (0, 0, 0) 拧到最底端，把纯白 (1, 1, 1) 拧到最顶端，让连接黑白的 R = G = B 主对角线变成竖直中轴，其余六个颜色顶点的相对位置保持不变。",
+      "这样一来，中间那根竖直黑白轴就是强度（Intensity）轴，底黑顶白，越往上明暗越高。"
+    ],
     "keySentence": {
-      "paragraph": 1,
-      "text": "这根竖直黑白中轴即强度（Intensity）轴：底黑顶白，沿轴向上明暗递增。"
+      "paragraph": 0,
+      "text": "HSI 的立体几何其实就是老师说的把前面那个 RGB 立方体“立起来”：把纯黑 (0, 0, 0) 拧到最底端，把纯白 (1, 1, 1) 拧到最顶端，让连接黑白的 R = G = B 主对角线变成竖直中轴，其余六个颜色顶点的相对位置保持不变。"
     }
   },
   {
     "page": 31,
-    "paragraphs": [
-      "立正立方体中的几何读法：过颜色点作垂直于黑白轴的水平面，交点高度为强度（Intensity）；点到黑白轴的距离决定饱和度（Saturation，increases as a function of distance）。",
-      "强度与饱和度方向正交：同一水平截面上中心为无彩色灰、向外饱和度升高，上下移动截面仅改变明暗。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:45:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "在立起来的立方体里读强度和饱和度非常直观：过颜色点切一个垂直于黑白轴的水平面，交点高度就是强度（Intensity）；点到黑白轴的距离则决定饱和度（Saturation，随离轴距离增大而升高，increases as a function of distance）。",
+      "强度和饱和度是两个彼此垂直的方向：在同一水平强度截面上，正中心落在黑白轴上是无彩色灰，越往外走饱和度越高；上下移动截面改变的才是整体明暗。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "立正立方体中的几何读法：过颜色点作垂直于黑白轴的水平面，交点高度为强度（Intensity）；点到黑白轴的距离决定饱和度（Saturation，increases as a function of distance）。"
+      "text": "在立起来的立方体里读强度和饱和度非常直观：过颜色点切一个垂直于黑白轴的水平面，交点高度就是强度（Intensity）；点到黑白轴的距离则决定饱和度（Saturation，随离轴距离增大而升高，increases as a function of distance）。"
     }
   },
   {
     "page": 32,
-    "paragraphs": [
-      "色调（Hue）几何表示为过黑白轴的半平面（老师称“色调的面”）：如图中青（Cyan）、黑、白三点围成的三角形切面，纯色掺黑或掺白仅改明暗与纯度、不改色相，故切面内彩色点同属青色调；绕轴旋转才换色相。",
-      "注意：严格落在黑白轴上的点（S = 0 的黑、白、灰）没有有效彩色色调。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:45:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "再看色调（Hue）在立体图里的样子：它是穿过黑白轴的半平面（老师称作“色调的面”），如图中青（Cyan）、黑、白三点围成的三角形切面。往纯色里掺黑或掺白只会改明暗与纯度、不会生出新色相，所以这整个切面内的彩色点都同属青色调，只有绕轴旋转才会换到别的色相。",
+      "还要留意一个细节：严格落在黑白轴上的点（即 S = 0 的纯黑、纯白和纯灰）并没有有效的彩色色调，别把轴上的点也算进青色调里。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "色调（Hue）几何表示为过黑白轴的半平面（老师称“色调的面”）：如图中青（Cyan）、黑、白三点围成的三角形切面，纯色掺黑或掺白仅改明暗与纯度、不改色相，故切面内彩色点同属青色调；绕轴旋转才换色相。"
+      "text": "往纯色里掺黑或掺白只会改明暗与纯度、不会生出新色相，所以这整个切面内的彩色点都同属青色调，只有绕轴旋转才会换到别的色相。"
     }
   },
   {
     "page": 33,
-    "paragraphs": [
-      "HSI 六边形横截面读图口诀（老师总结）：色调 H 看参考方向起的角度，饱和度 S 看离中心远近，强度 I 看截面在黑白轴上的高度。",
-      "注意：S 是取值 [0, 1] 的归一化量（normalized quantity），须按当前边界归一化，而非绝对欧氏长度。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:46:41"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页把立体的 HSI 拍扁成六边形横截面，老师给了一个好记的读图口诀：色调 H 看从参考方向量起的角度，饱和度 S 看离中心的远近，强度 I 看截面在黑白轴上的高度位置。",
+      "同时留意左上文字对 S 的严格限定：S 是一个取值在 [0, 1] 的归一化量（normalized quantity），算 S 时要按当前边界归一化，不能直接拿绝对欧氏长度当 S 值。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "HSI 六边形横截面读图口诀（老师总结）：色调 H 看参考方向起的角度，饱和度 S 看离中心远近，强度 I 看截面在黑白轴上的高度。"
+      "text": "这页把立体的 HSI 拍扁成六边形横截面，老师给了一个好记的读图口诀：色调 H 看从参考方向量起的角度，饱和度 S 看离中心的远近，强度 I 看截面在黑白轴上的高度位置。"
     }
   },
   {
     "page": 34,
-    "paragraphs": [
-      "HSI 立体切片（上排三角形截面、下排圆形截面）对比 I = 0.5 与 I = 0.75：同一切片内沿射线移改 S、绕圈改 H，切换切片高度改 I；接近白顶时颜色双锥变窄，故 I = 0.75 切片更小。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:48:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "HSI 立体切片把上面三角形截面和下面圆形截面摆在一起，并抽出 I = 0.5 和 I = 0.75 两层对比。在同一个切片内沿射线移动改的是饱和度 S、绕圈转改的是色调 H，切换切片高度才改强度 I；由于颜色双锥接近白顶时变窄，I = 0.75 的切片看起来比 I = 0.5 更小。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "HSI 立体切片（上排三角形截面、下排圆形截面）对比 I = 0.5 与 I = 0.75：同一切片内沿射线移改 S、绕圈改 H，切换切片高度改 I；接近白顶时颜色双锥变窄，故 I = 0.75 切片更小。"
+      "text": "在同一个切片内沿射线移动改的是饱和度 S、绕圈转改的是色调 H，切换切片高度才改强度 I；由于颜色双锥接近白顶时变窄，I = 0.75 的切片看起来比 I = 0.5 更小。"
     }
   },
   {
     "page": 35,
-    "paragraphs": [
-      "RGB 转 HSI 公式：I = (R + G + B) / 3；S = 1 − 3 min(R, G, B) / (R + G + B)（最小通道衡量掺白底色）；H 先用反余弦算 θ ∈ [0°, 180°]，再按 B ≤ G 取 θ、B > G 取 360° − θ。",
-      "特例验算：纯红 (1, 0, 0) 得 I = 1/3、S = 1、H = 0°；R = G = B 时 S = 0 且 H 无定义。老师快速带过但未排除考点，需懂含义并会代特例。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:48:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "RGB 转 HSI 的完整公式可以这样理解：I = (R + G + B) / 3 是三通道平均；S = 1 − 3 min(R, G, B) / (R + G + B)，用最小通道衡量掺了多少白灰底色；H 先用反余弦算出 θ ∈ [0°, 180°]，再按 B ≤ G 取 θ、B > G 取 360° − θ。",
+      "代入特例验算最稳妥：纯红 (1, 0, 0) 算出来是 I = 1/3、S = 1、H = 0°；当 R = G = B 时，S = 0 且 H 无定义。老师课上对这组公式只是快速带过，但没有排除考点，至少要懂含义并会代简单特例。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "RGB 转 HSI 公式：I = (R + G + B) / 3；S = 1 − 3 min(R, G, B) / (R + G + B)（最小通道衡量掺白底色）；H 先用反余弦算 θ ∈ [0°, 180°]，再按 B ≤ G 取 θ、B > G 取 360° − θ。"
+      "text": "RGB 转 HSI 的完整公式可以这样理解：I = (R + G + B) / 3 是三通道平均；S = 1 − 3 min(R, G, B) / (R + G + B)，用最小通道衡量掺了多少白灰底色；H 先用反余弦算出 θ ∈ [0°, 180°]，再按 B ≤ G 取 θ、B > G 取 360° − θ。"
     }
   },
   {
     "page": 36,
-    "paragraphs": [
-      "HSI 转 RGB 按 120° 分为三扇区，RG 扇区（0° ≤ H < 120°）三步：先求最弱通道 B = I(1 − S)，再用 R = I[1 + S cos H / cos(60° − H)] 求主通道，最后 G = 3I − (R + B) 补齐。",
-      "验算纯红 H = 0°、S = 1、I = 1/3 得 RGB = (1, 0, 0)。老师未展开推导，记“最弱通道 → 余弦主通道 → 3I 减法补齐”套路即可。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:48:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "从 HSI 转回 RGB，色轮被 120° 切成三个扇区，这页先看 RG 扇区（0° ≤ H < 120°）。计算固定分三步：先求最弱通道 B = I(1 − S)，再用 R = I[1 + S cos H / cos(60° − H)] 算出主通道，最后用 G = 3I − (R + B) 补齐第三通道。",
+      "拿纯红 H = 0°、S = 1、I = 1/3 验算，正好回到 RGB = (1, 0, 0)。老师没有展开推导，记住“先算最弱通道、再用余弦算主通道、最后 3I 做减法补齐”的套路就行。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "HSI 转 RGB 按 120° 分为三扇区，RG 扇区（0° ≤ H < 120°）三步：先求最弱通道 B = I(1 − S)，再用 R = I[1 + S cos H / cos(60° − H)] 求主通道，最后 G = 3I − (R + B) 补齐。"
+      "text": "计算固定分三步：先求最弱通道 B = I(1 − S)，再用 R = I[1 + S cos H / cos(60° − H)] 算出主通道，最后用 G = 3I − (R + B) 补齐第三通道。"
     }
   },
   {
     "page": 37,
-    "paragraphs": [
-      "GB 扇区（120° ≤ H < 240°）结构与 RG 对称、三通道轮换：先平移 H ← H − 120°，再依次算 R = I(1 − S)、余弦公式求 G、B = 3I − (R + G)（纯绿 H = 120° 验算得 (0, 1, 0)）。务必先判扇区再平移，老师快速带过。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:48:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "GB 扇区（120° ≤ H < 240°）的公式结构和上一页完全对称，只是三通道轮换：先把角度平移回局部区间 H ← H − 120°，再依次算 R = I(1 − S)、余弦公式求 G、B = 3I − (R + G) 补齐。代入纯绿 H = 120°、S = 1、I = 1/3 正好回到 (0, 1, 0)。做题时一定要先判清原 H 落在哪个扇区再平移，老师课上同样快速带过。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "GB 扇区（120° ≤ H < 240°）结构与 RG 对称、三通道轮换：先平移 H ← H − 120°，再依次算 R = I(1 − S)、余弦公式求 G、B = 3I − (R + G)（纯绿 H = 120° 验算得 (0, 1, 0)）。"
+      "text": "做题时一定要先判清原 H 落在哪个扇区再平移，老师课上同样快速带过。"
     }
   },
   {
     "page": 38,
-    "paragraphs": [
-      "BR 扇区（240° ≤ H < 360°）完成 360° 逆变换：先平移 H ← H − 240°，再依次算 G = I(1 − S)、余弦公式求 B、R = 3I − (G + B)（纯蓝 H = 240° 验算得 (0, 0, 1)）。串联 0° 红、120° 绿、240° 蓝可快速核对通道轮换。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:48:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "最后一个是 BR 扇区（240° ≤ H < 360°），三段合起来构成完整的 360° 逆变换：先把 H 平移成 H ← H − 240°，再依次算 G = I(1 − S)、余弦比例求 B、R = 3I − (G + B) 补齐。拿纯蓝 H = 240°、S = 1、I = 1/3 一代，正好得出 (0, 0, 1)。把 0° 纯红、120° 纯绿和 240° 纯蓝串起来记，就能快速核对通道轮换有没有写错，老师对这三页数学推导均未细讲。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "BR 扇区（240° ≤ H < 360°）完成 360° 逆变换：先平移 H ← H − 240°，再依次算 G = I(1 − S)、余弦公式求 B、R = 3I − (G + B)（纯蓝 H = 240° 验算得 (0, 0, 1)）。"
+      "text": "把 0° 纯红、120° 纯绿和 240° 纯蓝串起来记，就能快速核对通道轮换有没有写错，老师对这三页数学推导均未细讲。"
     }
   },
   {
     "page": 39,
-    "paragraphs": [
-      "RGB 立方体拆解为 H、S、I 三张灰度分量图：三图均用灰度显示数值高低，H 图灰度编码色轮角度、S 图编码纯度，仅 I 图对应明暗强度，切忌把 H 图较亮处误读为原图更亮。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:48:42"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把上面的 RGB 立方体拆解成下面 H、S、I 三张分量图时，三张图全都是用黑白灰度来展示数值高低的。千万不要看到 H 图哪一块更白就以为“原图那里更亮”：H 图的灰度编码的是色轮角度，S 图编码的是纯度，只有最右边的 I 图才真正对应明暗强度。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "RGB 立方体拆解为 H、S、I 三张灰度分量图：三图均用灰度显示数值高低，H 图灰度编码色轮角度、S 图编码纯度，仅 I 图对应明暗强度，切忌把 H 图较亮处误读为原图更亮。"
+      "text": "千万不要看到 H 图哪一块更白就以为“原图那里更亮”：H 图的灰度编码的是色轮角度，S 图编码的是纯度，只有最右边的 I 图才真正对应明暗强度。"
     }
   },
   {
     "page": 40,
-    "paragraphs": [
-      "HSI 彩色处理标准流水线：RGB → HSI → Manipulations（分量加工）→ RGB。前后转换本身不改变画质；老师指出，相比 RGB 调亮须协调三通道且易偏色，HSI 可保住 H、S 不变而仅修改 I，实现保色亮度/对比度调整。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:48:42",
       "recRestColor@01:49:19"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "HSI 彩色处理的标准流水线就三步：RGB → HSI → Manipulations（对目标分量做加工）→ RGB，前后两步转换本身不改变画质。老师指出，在 RGB 模型里调亮度得同时协调三通道，一不小心就会偏色；而切进 HSI 后可以保住 H、S 不变只改 I，再转回 RGB，就能在不偏色的前提下调整亮度或对比度。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "前后转换本身不改变画质；老师指出，相比 RGB 调亮须协调三通道且易偏色，HSI 可保住 H、S 不变而仅修改 I，实现保色亮度/对比度调整。"
+      "text": "老师指出，在 RGB 模型里调亮度得同时协调三通道，一不小心就会偏色；而切进 HSI 后可以保住 H、S 不变只改 I，再转回 RGB，就能在不偏色的前提下调整亮度或对比度。"
     }
   },
   {
     "page": 41,
-    "paragraphs": [
-      "红绿蓝三重叠圆盘拆解为 H、S、I：中心三色重叠的纯白区在 S 图中全黑（S = 0）而在 I 图中最亮（I = 1），直观区分饱和度与强度。",
-      "老师提醒关键坑点：当饱和度 S = 0 时，色调 H 彻底失去区分颜色的意义，因此中心区域在 H 图中无论显示何种灰度都不能解读为有效色相。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:49:19"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "用红绿蓝三个重叠圆盘实战演练 RGB 拆解到 HSI：盯紧正中间三色重叠的纯白区域，它在左下的 S 图中是一团黑（S = 0），而在右下的 I 图中却最亮（I = 1），一眼就能区分饱和度和强度。",
+      "老师特别提醒了一个极易踩坑的特性：一旦饱和度 S = 0，色调 H 就彻底失去了区分颜色的意义，所以中心纯白区在右上 H 图中无论画成什么灰度，都不能解读为有效色相。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师提醒关键坑点：当饱和度 S = 0 时，色调 H 彻底失去区分颜色的意义，因此中心区域在 H 图中无论显示何种灰度都不能解读为有效色相。"
+      "text": "老师特别提醒了一个极易踩坑的特性：一旦饱和度 S = 0，色调 H 就彻底失去了区分颜色的意义，所以中心纯白区在右上 H 图中无论画成什么灰度，都不能解读为有效色相。"
     }
   },
   {
     "page": 42,
-    "paragraphs": [
-      "将修改后的 H、S、I 还原为 RGB：外圈三圆因 H 改变而变色，但中心重叠区 S 仍为 0，无论怎么改 H 都只还原为无彩色灰。",
-      "老师补全提醒：S = 0 时 H 无效，但强度 I 仍完全控制灰度明暗（如 R = G = B = 0.2 为深灰、0.8 为亮灰），并非 S = 0 就一律同灰。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recRestColor@01:49:19",
       "recRestColor@01:50:24",
       "recColorMorph@00:02"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "反过来把修改过的 H、S、I 拼回右下的 RGB 彩色图：外面三个圆盘因为 H 被改动而换了颜色，但中心重叠区在 S 图里依然为 0，所以不管怎么折腾 H，中心还原出来都只是一块无彩色的灰。",
+      "老师顺着这组图把上一页的提醒补完整：S = 0 时虽然得不到彩色色调，但强度 I 仍然完全控制着无彩色灰度的明暗（比如 R = G = B = 0.2 是深灰，0.8 是亮灰），并不是只要 S = 0 就一律同一种灰。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师补全提醒：S = 0 时 H 无效，但强度 I 仍完全控制灰度明暗（如 R = G = B = 0.2 为深灰、0.8 为亮灰），并非 S = 0 就一律同灰。"
+      "text": "老师顺着这组图把上一页的提醒补完整：S = 0 时虽然得不到彩色色调，但强度 I 仍然完全控制着无彩色灰度的明暗（比如 R = G = B = 0.2 是深灰，0.8 是亮灰），并不是只要 S = 0 就一律同一种灰。"
     }
   },
   {
     "page": 43,
-    "paragraphs": [
-      "伪彩色图像处理（Pseudocolor / False color）按人为规则给灰度值赋色，仅用于直观展示数值大小，不代表物体真实颜色。",
-      "老师指出：人眼对细微灰阶分辨力有限，映射为高反差色彩可显著提升可辨识度（如热成像图），但底层信息全来自原灰度图，读图须对照色标。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@00:02",
       "recColorMorph@01:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "接着进入伪彩色图像处理（Pseudocolor / False color），做法是按人为设定的规则给原始灰度图“上色”，用来直观展示数值大小，并不代表物体的真实颜色。",
+      "老师解释了这么做的原因：人眼对细微灰阶的分辨力很有限，映射到高反差的红黄蓝绿之后细节立刻跳出来（如热成像图）。不过底层信息全部来自原始灰度图，读图时一定要对照色标。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "伪彩色图像处理（Pseudocolor / False color）按人为规则给灰度值赋色，仅用于直观展示数值大小，不代表物体真实颜色。"
+      "text": "接着进入伪彩色图像处理（Pseudocolor / False color），做法是按人为设定的规则给原始灰度图“上色”，用来直观展示数值大小，并不代表物体的真实颜色。"
     }
   },
   {
     "page": 44,
-    "paragraphs": [
-      "强度分层（Intensity slicing）是最简单的伪彩色方法：老师将其比作给地形图按海拔涂色——将灰度 f(x, y) 视为 (x, y) 平面上的三维高度曲面，用水平切平面横切，平面以下涂一色、以上涂另一色（如 0–127 涂蓝、128–255 涂黄），增加切面即得更多色彩层次。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@00:02"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "强度分层（Intensity slicing）是伪彩色里最简单直观的方法，老师把它比作给地形图按海拔涂色：把二维像素坐标 (x, y) 当成地面、灰度值 f(x, y) 拔高成海拔曲面，再用一张水平面把它横切开，平面以下涂一种颜色、以上涂另一种颜色（比如 0–127 涂蓝、128–255 涂黄），想分更多层次就多放几张水平切面。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "强度分层（Intensity slicing）是最简单的伪彩色方法：老师将其比作给地形图按海拔涂色——将灰度 f(x, y) 视为 (x, y) 平面上的三维高度曲面，用水平切平面横切，平面以下涂一色、以上涂另一色（如 0–127 涂蓝、128–255 涂黄），增加切面即得更多色彩层次。"
+      "text": "强度分层（Intensity slicing）是伪彩色里最简单直观的方法，老师把它比作给地形图按海拔涂色：把二维像素坐标 (x, y) 当成地面、灰度值 f(x, y) 拔高成海拔曲面，再用一张水平面把它横切开，平面以下涂一种颜色、以上涂另一种颜色（比如 0–127 涂蓝、128–255 涂黄），想分更多层次就多放几张水平切面。"
     }
   },
   {
     "page": 45,
-    "paragraphs": [
-      "强度分层示意图：左图竖轴为灰度值（非真实物理高度），在阈值 lᵢ 处水平切分灰度曲面；右图为等价阶梯映射函数——低于 lᵢ 输出颜色 c₁、高于 lᵢ 输出 c₂，从而高亮全图满足该灰度区间的像素。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@00:02"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页把“切海拔”画成了左右两张示意图：左图竖轴代表灰度值大小（而不是真实物理高度），切平面在阈值 lᵢ 处把灰度曲面劈成上下两层。右图则是等价的阶梯映射函数——低于 lᵢ 统一输出颜色 c₁，高于 lᵢ 统一输出颜色 c₂，从而把全图满足该灰度区间的像素一并高亮出来。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "强度分层示意图：左图竖轴为灰度值（非真实物理高度），在阈值 lᵢ 处水平切分灰度曲面；右图为等价阶梯映射函数——低于 lᵢ 输出颜色 c₁、高于 lᵢ 输出 c₂，从而高亮全图满足该灰度区间的像素。"
+      "text": "右图则是等价的阶梯映射函数——低于 lᵢ 统一输出颜色 c₁，高于 lᵢ 统一输出颜色 c₂，从而把全图满足该灰度区间的像素一并高亮出来。"
     }
   },
   {
     "page": 46,
-    "paragraphs": [
-      "甲状腺体模（thyroid phantom）灰度图经 8 色强度分层后，原本难辨的细微明暗化作清晰色带，而器官轮廓与空间位置不变。老师借此展示伪彩实用价值，同时注意色带生硬边界来自人为阈值，未必对应真实解剖物理边界。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@00:02",
       "recColorMorph@01:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "左边是甲状腺体模（thyroid phantom）原始灰度图，右边是用强度分层切成 8 种颜色后的结果。对比同一位置能看出，左图里糊成一片的细微明暗在右图里化作了清晰色带，而器官轮廓和空间位置丝毫没变。老师借此展示伪彩色的实用价值，同时提醒色带之间生硬的边界是人为阈值切出来的，未必对应解剖上的物理边界。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "甲状腺体模（thyroid phantom）灰度图经 8 色强度分层后，原本难辨的细微明暗化作清晰色带，而器官轮廓与空间位置不变。"
+      "text": "老师借此展示伪彩色的实用价值，同时提醒色带之间生硬的边界是人为阈值切出来的，未必对应解剖上的物理边界。"
     }
   },
   {
     "page": 47,
-    "paragraphs": [
-      "焊缝二值化强度分层：仅将最高灰度 255 标为明黄、其余全涂蓝，使细亮线在蓝底上瞬间凸显。老师说明两三色高反差常比多色更高效，但黄色严格只表示灰度等于 255，是否裂纹仍需结合原图与检测背景判读。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@01:07"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页的焊缝图演示了最干脆的二值化强度分层：只把最高灰度 255 单独标成明黄，其余所有灰度统统涂蓝，混在灰底里的细亮线瞬间在蓝底上跳了出来。老师借此说明两三种高反差颜色往往比五颜六色更高效，不过黄色严格只代表灰度等于 255，至于是不是真正的焊缝裂纹仍要结合原图与检测背景去判断。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "焊缝二值化强度分层：仅将最高灰度 255 标为明黄、其余全涂蓝，使细亮线在蓝底上瞬间凸显。"
+      "text": "老师借此说明两三种高反差颜色往往比五颜六色更高效，不过黄色严格只代表灰度等于 255，至于是不是真正的焊缝裂纹仍要结合原图与检测背景去判断。"
     }
   },
   {
     "page": 48,
-    "paragraphs": [
-      "全球降雨图将灰度强度按色标映为冷暖渐变（并局部放大南美），强降雨中心与梯度一目了然。老师提醒：伪彩色无绝对数值含义，须对照色标；对比两张伪彩图时必须先核对色标范围是否一致。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@02:21"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "全球降雨图用同一份数据对比了黑白灰度与冷暖渐变伪彩（右下角局部放大了南美洲），强降雨中心和分布梯度一眼就能看清。老师提醒，伪彩色本身没有绝对数值含义，一定要对照旁边的色标去读；如果要把两张不同的伪彩图放在一起比较，务必先核对两张图的色标范围是否一致。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师提醒：伪彩色无绝对数值含义，须对照色标；对比两张伪彩图时必须先核对色标范围是否一致。"
+      "text": "老师提醒，伪彩色本身没有绝对数值含义，一定要对照旁边的色标去读；如果要把两张不同的伪彩图放在一起比较，务必先核对两张图的色标范围是否一致。"
     }
   },
   {
     "page": 49,
-    "paragraphs": [
-      "灰度到彩色变换（Gray Level to Color Transformations）将同一输入灰度 f(x, y) 并行送入 R、G、B 三条独立变换支路，拼成 RGB 三通道像素（非三输出相加）。",
-      "老师强调：颜色完全由连续可自由设计的映射曲线决定，而非物体真实颜色，比离散强度分层更灵活。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@02:59"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "灰度到彩色变换（Gray Level to Color Transformations）把同一个输入灰度 f(x, y) 并行送进 R、G、B 三条独立的变换支路，再拼成 RGB 三通道像素，而不是把三个输出相加。",
+      "老师强调，最终显示出来的颜色完全取决于你设计的映射曲线，并不是物体的真实颜色；相比离散分段的强度分层，这里三条连续曲线可以更自由地设计。"
+    ],
     "keySentence": {
-      "paragraph": 1,
-      "text": "老师强调：颜色完全由连续可自由设计的映射曲线决定，而非物体真实颜色，比离散强度分层更灵活。"
+      "paragraph": 0,
+      "text": "灰度到彩色变换（Gray Level to Color Transformations）把同一个输入灰度 f(x, y) 并行送进 R、G、B 三条独立的变换支路，再拼成 RGB 三通道像素，而不是把三个输出相加。"
     }
   },
   {
     "page": 50,
-    "paragraphs": [
-      "机场行李 X 光原图对照（右图底部藏有偏暗的塑性炸药）。老师引出设计问题：背景、行李与炸药各占一段灰度，赋予相近色还是高反差色直接决定安检员能否一眼发现目标。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@02:59"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "左边的机场行李 X 光原图用来给后面几页做对照：右图行李下部多出了一块偏暗的塑性炸药。老师由此引出关键的设计问题：背景、行李主体和塑性炸药各占一段灰度，给它们分配相近颜色还是高反差颜色，直接决定了安检员能不能一眼揪出目标。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师引出设计问题：背景、行李与炸药各占一段灰度，赋予相近色还是高反差色直接决定安检员能否一眼发现目标。"
+      "text": "老师由此引出关键的设计问题：背景、行李主体和塑性炸药各占一段灰度，给它们分配相近颜色还是高反差颜色，直接决定了安检员能不能一眼揪出目标。"
     }
   },
   {
     "page": 51,
-    "paragraphs": [
-      "三条正弦（Sinusoidal）曲线将灰度分别映为 R、G、B，任意灰度作竖线与三曲线的交点高度即其 RGB 值。老师指出：调整相位或频率可让目标灰度撞出强反差，但周期函数也可能把相距很远的两个灰度映成相近颜色。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@04:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "右边三条正弦（Sinusoidal）曲线分别把灰度映射成 R、G、B 数值：在任意灰度位置画一条竖线，和三条曲线交出的三个高度就是它的 RGB 颜色。老师指出，调节正弦曲线的相位或频率能让原本接近的灰度撞出强反差，但周期函数有回绕特性，也可能把相距很远的两个灰度映成相近的颜色。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师指出：调整相位或频率可让目标灰度撞出强反差，但周期函数也可能把相距很远的两个灰度映成相近颜色。"
+      "text": "老师指出，调节正弦曲线的相位或频率能让原本接近的灰度撞出强反差，但周期函数有回绕特性，也可能把相距很远的两个灰度映成相近的颜色。"
     }
   },
   {
     "page": 52,
-    "paragraphs": [
-      "周期曲线反面案例：正弦函数回绕使原本灰度不相邻的塑性炸药与背景同被映为红橙色，行李偏蓝。老师强调：伪彩色仅反映映射规则而非物体属性，配不好反而会掩盖目标、误导判断。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@04:55",
       "recColorMorph@06:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页就是周期曲线翻车的反面教材：正弦函数回绕之后，把原本灰度并不相邻的塑性炸药和背景同时映成了红橙色，行李主体反而偏蓝，炸药直接混进背景里。老师强调，伪彩色只反映映射规则而不代表物体真实属性，曲线配不好不仅帮不上忙，反而会掩盖目标、误导判断。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调：伪彩色仅反映映射规则而非物体属性，配不好反而会掩盖目标、误导判断。"
+      "text": "老师强调，伪彩色只反映映射规则而不代表物体真实属性，曲线配不好不仅帮不上忙，反而会掩盖目标、误导判断。"
     }
   },
   {
     "page": 53,
-    "paragraphs": [
-      "更换三路曲线后，塑性炸药与行李内部映成相近色系、脱离红橙背景，实现“see through”效果。与上页相比并未增加任何 X 光信息量，仅改变了已有数据的配色与视觉分组方式。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@04:55",
       "recColorMorph@06:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "换一套三路映射曲线后效果立刻反转：这回塑性炸药和行李内部被映成相近色系，明显脱离了红橙背景，形成课件说的“see through”效果。和上一页相比，原 X 光图没有任何信息增量，改变的只是已有数据的配色与视觉分组方式。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "与上页相比并未增加任何 X 光信息量，仅改变了已有数据的配色与视觉分组方式。"
+      "text": "和上一页相比，原 X 光图没有任何信息增量，改变的只是已有数据的配色与视觉分组方式。"
     }
   },
   {
     "page": 54,
-    "paragraphs": [
-      "多波段遥感伪彩合成：将卫星不同光谱波段（含不可见近红外）的灰度响应分别赋给显示器的 R、G、B 通道。老师点明本质：近红外赋给红通道后呈现的鲜红仅代表该波段反射强，不代表地面物体本身是红色。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@06:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "多波段遥感伪彩合成把卫星不同光谱波段（包含肉眼看不见的近红外波段）的灰度响应，分别赋给显示器的 R、G、B 通道。老师点破了它的本质：把近红外反射最强的区域赋给红通道，画面就会呈现一片鲜红，但这只代表该波段反射强，并不意味着地面上的物体本身是红色的。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师点明本质：近红外赋给红通道后呈现的鲜红仅代表该波段反射强，不代表地面物体本身是红色。"
+      "text": "老师点破了它的本质：把近红外反射最强的区域赋给红通道，画面就会呈现一片鲜红，但这只代表该波段反射强，并不意味着地面上的物体本身是红色的。"
     }
   },
   {
     "page": 55,
-    "paragraphs": [
-      "木卫一（Io）及局部放大图同理将多通道非可见光谱数据赋给 RGB 显示。老师说明其目的是提供有意义的视觉展示以区分光谱响应差异，但具体物理/化学含义仍须对照波段配色标定解读。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@07:21"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "木卫一（Io）整星图和下面的局部放大图，同样是把多通道非可见光谱数据分别赋给 RGB 通道来显示。老师说明，这样做的目的是给出一个有意义的视觉展示，让光谱响应差异和区域边界一目了然，但各种颜色背后的具体物理或化学含义，仍然需要对照波段配色标定来解读。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师说明其目的是提供有意义的视觉展示以区分光谱响应差异，但具体物理/化学含义仍须对照波段配色标定解读。"
+      "text": "老师说明，这样做的目的是给出一个有意义的视觉展示，让光谱响应差异和区域边界一目了然，但各种颜色背后的具体物理或化学含义，仍然需要对照波段配色标定来解读。"
     }
   },
   {
     "page": 56,
-    "paragraphs": [
-      "进入全彩色图像处理（Full Color Image Processing）：每像素表示为三维颜色向量 c(x, y) = [R, G, B]ᵀ，M×N 彩图即 M×N 个共定位的三维向量。老师对比灰度处理指出，彩色操作需同时兼顾多通道比例关系。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@08:23"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "从这页正式进入全彩色图像处理（Full Color Image Processing），输入本身就是真彩图。每个像素写成三维颜色向量 c(x, y) = [R, G, B]ᵀ，一张 M×N 彩图装的就是 M×N 个共定位的三维向量。老师对比单通道灰度处理指出，彩色处理每次操作都要同时顾及多个分量之间的比例关系。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "进入全彩色图像处理（Full Color Image Processing）：每像素表示为三维颜色向量 c(x, y) = [R, G, B]ᵀ，M×N 彩图即 M×N 个共定位的三维向量。"
+      "text": "老师对比单通道灰度处理指出，彩色处理每次操作都要同时顾及多个分量之间的比例关系。"
     }
   },
   {
     "page": 57,
-    "paragraphs": [
-      "彩色空间邻域在叠放的 R、G、B 三平面上取空间位置严格对齐的对应窗口（如 3×3 均值滤波分别在三层同位置窗口计算再合成新像素），确保输出仍对应同一像素位置。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@08:23"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "对应地，彩色图像的空间邻域是在叠放的 R、G、B 三层平面上取空间位置严格对齐的窗口。比如做 3×3 均值滤波时，要在 R、G、B 三层各自同位置的 3×3 窗口里分别求平均，再拼回一个新的三维颜色向量，这样才能保证输出像素依然对应原图里的同一个位置。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "彩色空间邻域在叠放的 R、G、B 三平面上取空间位置严格对齐的对应窗口（如 3×3 均值滤波分别在三层同位置窗口计算再合成新像素），确保输出仍对应同一像素位置。"
+      "text": "比如做 3×3 均值滤波时，要在 R、G、B 三层各自同位置的 3×3 窗口里分别求平均，再拼回一个新的三维颜色向量，这样才能保证输出像素依然对应原图里的同一个位置。"
     }
   },
   {
     "page": 58,
-    "paragraphs": [
-      "通用彩色变换（Color Transformation）逐通道写作 sᵢ = Tᵢ(r₁, …, rₙ)（RGB 中 n = 3），每一输出分量可依赖单个或多个输入分量（如仅调红用 s₁ = T₁(r₁)，算强度 I 则依赖三通道）。老师强调按目标先选空间再定映射。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@09:25",
       "recColorMorph@09:57"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "通用的彩色变换（Color Transformation）逐通道写作 sᵢ = Tᵢ(r₁, …, rₙ)（RGB 中 n = 3），每个输出分量既可以只依赖一个输入分量，也可以同时依赖多个输入分量——比如单独调红只需要 s₁ = T₁(r₁)，而算强度 I 就得把三通道都算进来。老师强调，动手前要先按处理目标选定合适的颜色空间和映射公式。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "通用彩色变换（Color Transformation）逐通道写作 sᵢ = Tᵢ(r₁, …, rₙ)（RGB 中 n = 3），每一输出分量可依赖单个或多个输入分量（如仅调红用 s₁ = T₁(r₁)，算强度 I 则依赖三通道）。"
+      "text": "老师强调，动手前要先按处理目标选定合适的颜色空间和映射公式。"
     }
   },
   {
     "page": 59,
-    "paragraphs": [
-      "红草莓拆解为 CMYK、RGB、HSI 分量图（均以灰度表数值）。老师提醒看 Hue 图两大坑点：一是角度在 0°/360° 交界存在断层跳变（Discontinuity），相近红色编码可能差异巨大；二是 S = 0（如白碟）时色相无定义，不可按灰度硬解颜色。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@09:57",
       "recColorMorph@11:06"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页把红草莓拆成 CMYK、RGB、HSI 三组灰度分量图。老师重点提醒看 Hue（色相）图有两个大坑：一是 H 本质是角度，在 0° 和 360° 交界处有断层跳变（Discontinuity），两个肉眼很接近的红色编码出来的数值可能差一大截；二是白碟子这种饱和度 S = 0 的区域色相无定义，不能根据它在 H 图里的灰度硬解出颜色。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师提醒看 Hue 图两大坑点：一是角度在 0°/360° 交界存在断层跳变（Discontinuity），相近红色编码可能差异巨大；二是 S = 0（如白碟）时色相无定义，不可按灰度硬解颜色。"
+      "text": "老师重点提醒看 Hue（色相）图有两个大坑：一是 H 本质是角度，在 0° 和 360° 交界处有断层跳变（Discontinuity），两个肉眼很接近的红色编码出来的数值可能差一大截；二是白碟子这种饱和度 S = 0 的区域色相无定义，不能根据它在 H 图里的灰度硬解出颜色。"
     }
   },
   {
     "page": 60,
-    "paragraphs": [
-      "将整体强度降为 70%（k = 0.7）的三模型对比：RGB 三通道同乘 k（sᵢ = krᵢ）；CMY 因互补写为 sᵢ = krᵢ + (1 − k)；HSI 最简，保持 H、S 不变（s₁ = r₁、s₂ = r₂），仅令 I′ = 0.7I。老师借此凸显 HSI 调明暗不偏色的便利。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@11:06",
       "recColorMorph@12:18"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "要实现把整张图强度降到 70%（k = 0.7）的同一目标，三种模型的写法高下立判：RGB 要把三通道都乘以 k（sᵢ = krᵢ），CMY 因为与 RGB 互补得写成 sᵢ = krᵢ + (1 − k)。HSI 最省事，H 和 S 原封不动（s₁ = r₁、s₂ = r₂），只令 I′ = 0.7I 就行。老师借此凸显了 HSI 只改亮度而不偏色的便利。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "将整体强度降为 70%（k = 0.7）的三模型对比：RGB 三通道同乘 k（sᵢ = krᵢ）；CMY 因互补写为 sᵢ = krᵢ + (1 − k)；HSI 最简，保持 H、S 不变（s₁ = r₁、s₂ = r₂），仅令 I′ = 0.7I。"
+      "text": "HSI 最省事，H 和 S 原封不动（s₁ = r₁、s₂ = r₂），只令 I′ = 0.7I 就行。"
     }
   },
   {
     "page": 61,
-    "paragraphs": [
-      "补色变换（Color Complements）相当于彩图灰度取反，用于增强暗区细节。色环直径相对互为补色（红–青、绿–品红、蓝–黄），归一化 RGB 精确公式为逐通道 1 − R、1 − G、1 − B。",
-      "老师特别指出：HSI 补色的饱和度不能仅由原 S 算出，“H 转对面且 S 不变”仅是近似而非精确等价；同时须与彩色分层区分。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@13:15",
       "recColorMorph@14:11"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "补色变换（Color Complements）相当于彩色版的灰度取反，常用来增强暗区细节。色环直径正对的颜色互为补色（红对青、绿对品红、蓝对黄），归一化 RGB 的精确公式就是逐通道算 1 − R、1 − G、1 − B。",
+      "老师特别提醒：HSI 补色的饱和度不能只由原来的 S 算出来，“把 H 转到对面且 S 不变”只是近似而不是精确等价，注意也别和后面的彩色分层搞混。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师特别指出：HSI 补色的饱和度不能仅由原 S 算出，“H 转对面且 S 不变”仅是近似而非精确等价；同时须与彩色分层区分。"
+      "text": "老师特别提醒：HSI 补色的饱和度不能只由原来的 S 算出来，“把 H 转到对面且 S 不变”只是近似而不是精确等价，注意也别和后面的彩色分层搞混。"
     }
   },
   {
     "page": 62,
-    "paragraphs": [
-      "对比 RGB 精确补色（三通道用 1 − x）与 HSI 近似补色（H 平移半环回绕、I 翻为 1 − I、S 保持不变）。老师提醒该 HSI 方案仅为近似（Approximation），求精确补色仍应按 RGB 算 1 − R、1 − G、1 − B。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@14:11",
       "recColorMorph@15:32"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页直接同台对比 RGB 精确补色（三通道用 1 − x）和 HSI 近似补色（H 平移半圈回绕、I 翻成 1 − I、S 沿对角线保持不变）。老师再次提醒，让 S 保持不变只是图注里标明的近似（Approximation）方案，真要算精确补色，还是应该先按 RGB 定义计算 1 − R、1 − G、1 − B。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师提醒该 HSI 方案仅为近似（Approximation），求精确补色仍应按 RGB 算 1 − R、1 − G、1 − B。"
+      "text": "老师再次提醒，让 S 保持不变只是图注里标明的近似（Approximation）方案，真要算精确补色，还是应该先按 RGB 定义计算 1 − R、1 − G、1 − B。"
     }
   },
   {
     "page": 63,
-    "paragraphs": [
-      "彩色分层（Color Slicing）在颜色空间圈定目标范围，范围内保留原色、范围外统一置为中性灰 (0.5, 0.5, 0.5)，既突出目标色又可作掩膜（Mask）。公式中 a 为目标色中心、W 为允许宽度，任一通道偏离超 W/2 即置 0.5。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@16:29",
       "recColorMorph@17:24"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "彩色分层（Color Slicing）在颜色空间里圈定一个目标范围：范围内的像素保留原色，范围外的全部置成中性灰 (0.5, 0.5, 0.5)，既能让目标色跳出来，也能直接当掩膜（Mask）用。公式里 a 是目标色中心、W 是允许宽度，只要任意一个通道偏离中心超过 W/2，三通道就统统置为 0.5。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "彩色分层（Color Slicing）在颜色空间圈定目标范围，范围内保留原色、范围外统一置为中性灰 (0.5, 0.5, 0.5)，既突出目标色又可作掩膜（Mask）。"
+      "text": "彩色分层（Color Slicing）在颜色空间里圈定一个目标范围：范围内的像素保留原色，范围外的全部置成中性灰 (0.5, 0.5, 0.5)，既能让目标色跳出来，也能直接当掩膜（Mask）用。"
     }
   },
   {
     "page": 64,
-    "paragraphs": [
-      "彩色分层两种筛选几何：立方体（Cube，n > 3 称超立方体）要求各通道均满足 |rⱼ − aⱼ| ≤ W/2；球体（Sphere）要求偏差平方和 ≤ R₀²，圈外均置 0.5 灰。",
-      "老师举数值例对比：三通道各偏离 0.1 时，W = 0.2 立方体刚好包含，但半径 R₀ = 0.1 球体（欧氏距离约 0.173）不包含。注意与整图取反的补色区分。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@17:24"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "圈定目标颜色有两种几何形状：立方体（Cube，通道数 n > 3 时称超立方体）要求每个通道都满足 |rⱼ − aⱼ| ≤ W/2；球体（Sphere）要求各通道偏差平方和不超过 R₀²，圈外同样全置 0.5 灰。",
+      "老师拿一组数作对比：若三个通道各偏离中心 0.1，边长 W = 0.2 的立方体刚好把它包在边界上，但半径 R₀ = 0.1 的球体就不包含它（欧氏距离约 0.173）。记住补色是整图取反，彩色分层则是按距离筛目标颜色。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "彩色分层两种筛选几何：立方体（Cube，n > 3 称超立方体）要求各通道均满足 |rⱼ − aⱼ| ≤ W/2；球体（Sphere）要求偏差平方和 ≤ R₀²，圈外均置 0.5 灰。"
+      "paragraph": 1,
+      "text": "老师拿一组数作对比：若三个通道各偏离中心 0.1，边长 W = 0.2 的立方体刚好把它包在边界上，但半径 R₀ = 0.1 的球体就不包含它（欧氏距离约 0.173）。"
     }
   },
   {
     "page": 65,
-    "paragraphs": [
-      "草莓的立方体（左）与球形（右）分层结果对比：因几何边界不同，保留细节略有差异。老师指出彩色分层仅按像素到目标色的距离机械筛选，非语义分割，故草莓上的高光与阴影偏离目标红时也会变灰。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@18:31"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "对比草莓的立方体（左）和球形（右）分层结果，虽然目标中心相同，但由于几何边界不同，保留下的细节仍有细微差别。老师指出，彩色分层只按每个像素到目标色的距离机械筛选，并不是在做语义分割，所以草莓表面偏离目标红的高光亮斑和深暗阴影照样会被刷成灰色。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师指出彩色分层仅按像素到目标色的距离机械筛选，非语义分割，故草莓上的高光与阴影偏离目标红时也会变灰。"
+      "text": "老师指出，彩色分层只按每个像素到目标色的距离机械筛选，并不是在做语义分割，所以草莓表面偏离目标红的高光亮斑和深暗阴影照样会被刷成灰色。"
     }
   },
   {
     "page": 66,
-    "paragraphs": [
-      "色调校正（Tone Corrections）实为明暗层次校正。强度分布（Tonal range / key-type）分为亮区扎堆的 High-key、暗区扎堆的 Low-key 与中间集中的 Middle-key。",
-      "老师强调：此处的 Tone 指明暗强度分布，与色相 Hue 完全不同；须按信息聚集区间选取映射曲线。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@19:15"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "色调校正（Tone Corrections）讲的其实是明暗层次校正。图像强度的整体分布（Tonal range / key-type）分成三类：信息扎堆在亮区叫 High-key，扎堆在暗区叫 Low-key，集中在中间段叫 Middle-key。",
+      "老师强调，这里的 Tone 指的是明暗强度分布，和表示颜色角度的 Hue 完全是两回事，选择映射曲线前需要先看清信息主要挤在哪一段。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "老师强调：此处的 Tone 指明暗强度分布，与色相 Hue 完全不同；须按信息聚集区间选取映射曲线。"
+      "text": "老师强调，这里的 Tone 指的是明暗强度分布，和表示颜色角度的 Hue 完全是两回事，选择映射曲线前需要先看清信息主要挤在哪一段。"
     }
   },
   {
     "page": 67,
-    "paragraphs": [
-      "Middle-key 校正：R、G、B 三通道共用 S 形曲线（中间陡、两头平），放大中间强度段反差并压缩两端。老师提示三通道共用非线性曲线仍可能微调色彩比例，严格保色调亮应在 HSI 中仅处理 I。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@20:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "Middle-key 图像校正让 R、G、B 三通道共用同一条 S 形曲线（中间陡、两头平），把中间强度段的反差用力拉开，同时压缩极暗和极亮两端。老师提示，三通道共用非线性曲线仍可能轻微改动色彩比例，如果想严格保色调亮度，还是切到 HSI 里单独处理 I 更稳妥。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "Middle-key 校正：R、G、B 三通道共用 S 形曲线（中间陡、两头平），放大中间强度段反差并压缩两端。"
+      "text": "老师提示，三通道共用非线性曲线仍可能轻微改动色彩比例，如果想严格保色调亮度，还是切到 HSI 里单独处理 I 更稳妥。"
     }
   },
   {
     "page": 68,
-    "paragraphs": [
-      "High-key（偏白高调图）校正：曲线在低中段压低、亮端陡峭，将挤在高亮区的微小差异拉开，使色块与边界分明。注意增强并非一味提亮，本例实将大量像素压暗。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@20:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "High-key（整体发白的高调图）校正用了一条在低中段压低、靠近亮端突然变陡的曲线，把原来挤在高亮区的微小差异拉开，使各个色块和暗色边界一下子变分明。注意看清楚曲线对应关系：增强绝不是一味把画面提亮，这页实际上是把大量像素压暗了。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "High-key（偏白高调图）校正：曲线在低中段压低、亮端陡峭，将挤在高亮区的微小差异拉开，使色块与边界分明。"
+      "text": "注意看清楚曲线对应关系：增强绝不是一味把画面提亮，这页实际上是把大量像素压暗了。"
     }
   },
   {
     "page": 69,
-    "paragraphs": [
-      "Low-key（偏暗低调图）校正：曲线暗端陡峭、后段平缓（与上页相反），提亮低中强度以显露阴影细节。老师总结核心原则：曲线最陡段必须对准主要信息聚集区间，但已截断为同一纯黑的区域无法凭空恢复细节。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@20:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "Low-key（整体偏暗的低调图）用的曲线刚好和上一页反着来：暗端很陡、后段变平，把低中强度整体提亮，让阴影里的岩石和溪流细节显出来。老师总结了选曲线的核心原则：曲线最陡的那一段一定要对准主要信息聚集的区间，不过已经截断成同一个纯黑值的区域没法凭空恢复细节。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师总结核心原则：曲线最陡段必须对准主要信息聚集区间，但已截断为同一纯黑的区域无法凭空恢复细节。"
+      "text": "老师总结了选曲线的核心原则：曲线最陡的那一段一定要对准主要信息聚集的区间，不过已经截断成同一个纯黑值的区域没法凭空恢复细节。"
     }
   },
   {
     "page": 70,
-    "paragraphs": [
-      "色彩校正（Color Corrections）通过调整分量比例实现色彩平衡。按色环关系，品红（Magenta）位于红蓝之间、正对互补色绿，故压低品红可减少红蓝或增加绿色（加重则反之），与侧重明暗分布的 Tone Correction 不同。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@21:17",
       "recColorMorph@22:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "色彩校正（Color Corrections）是通过调整各分量相对比例来实现色彩平衡。对照左边色环，品红（Magenta）夹在红和蓝之间、正对互补色绿，所以想压低品红就有两条路：减少相邻的红和蓝，或者增加互补的绿色（加重品红则反过来）。注意区分：前面 Tone 侧重明暗分布，这里侧重校正偏色。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "按色环关系，品红（Magenta）位于红蓝之间、正对互补色绿，故压低品红可减少红蓝或增加绿色（加重则反之），与侧重明暗分布的 Tone Correction 不同。"
+      "text": "对照左边色环，品红（Magenta）夹在红和蓝之间、正对互补色绿，所以想压低品红就有两条路：减少相邻的红和蓝，或者增加互补的绿色（加重品红则反过来）。"
     }
   },
   {
     "page": 71,
-    "paragraphs": [
-      "CMYK 色彩平衡实例：按 Black、Cyan、Magenta、Yellow 分别展示偏重/偏弱及对应曲线。老师结合品红行说明：品红偏重呈紫红、偏弱偏绿，调色须以正常参考色为基准；单独的 Black 行体现了 CMYK 与 RGB 的差异。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@22:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这组 CMYK 色彩平衡实例按 Black、Cyan、Magenta、Yellow 四行分别展示了偏重、偏弱和对应变换曲线。老师结合品红那一行解释：品红偏重时肤色发紫红，偏弱时就往互补的绿方向偏，调色都要以正常参考色为基准；第一行单独出现的 Black 分量也体现了 CMYK 与 RGB 的不同。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师结合品红行说明：品红偏重呈紫红、偏弱偏绿，调色须以正常参考色为基准；单独的 Black 行体现了 CMYK 与 RGB 的差异。"
+      "text": "老师结合品红那一行解释：品红偏重时肤色发紫红，偏弱时就往互补的绿方向偏，调色都要以正常参考色为基准；第一行单独出现的 Black 分量也体现了 CMYK 与 RGB 的不同。"
     }
   },
   {
     "page": 72,
-    "paragraphs": [
-      "彩色直方图均衡化（Histogram Equalization）：老师强调通常不能对 R、G、B 各自独立均衡化，否则三套不同映射会打乱通道比例导致严重偏色。",
-      "正确做法是在 HSI 中保持 H、S 不变而仅均衡化 I 分量再转回 RGB；若需更鲜明色彩，再另行微调 S 分量。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@23:50",
       "recColorMorph@25:00"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "做彩色直方图均衡化（Histogram Equalization）时，老师强调通常不能把 R、G、B 三个通道各自独立均衡化，因为三套不同的映射会打乱颜色比例，造成严重偏色。",
+      "更稳的做法是先转进 HSI，保持 H、S 不变而只均衡化 I 分量再转回 RGB（左下），如果还希望色彩更鲜明，再另行微调一下 S 分量（右下）。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "彩色直方图均衡化（Histogram Equalization）：老师强调通常不能对 R、G、B 各自独立均衡化，否则三套不同映射会打乱通道比例导致严重偏色。"
+      "text": "做彩色直方图均衡化（Histogram Equalization）时，老师强调通常不能把 R、G、B 三个通道各自独立均衡化，因为三套不同的映射会打乱颜色比例，造成严重偏色。"
     }
   },
   {
     "page": 73,
-    "paragraphs": [
-      "彩色图像平滑（Color Image Smoothing）将邻域 Sₓᵧ 中 K 个颜色向量 c 求平均，展开即 R、G、B 三通道分别在各自平面做均值滤波再拼回三维向量（如 3×3 窗口 K = 9，三通道各平均 9 个值）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@25:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "彩色图像平滑（Color Image Smoothing）把邻域 Sₓᵧ 中 K 个颜色向量 c 求平均，展开来看其实就是 R、G、B 三个通道在各自平面里分别做均值滤波再拼回三维向量。例如 3×3 窗口中 K = 9，三通道各平均 9 个数值再合成新像素，而不是把 27 个数揉成一个灰度。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "彩色图像平滑（Color Image Smoothing）将邻域 Sₓᵧ 中 K 个颜色向量 c 求平均，展开即 R、G、B 三通道分别在各自平面做均值滤波再拼回三维向量（如 3×3 窗口 K = 9，三通道各平均 9 个值）。"
+      "text": "彩色图像平滑（Color Image Smoothing）把邻域 Sₓᵧ 中 K 个颜色向量 c 求平均，展开来看其实就是 R、G、B 三个通道在各自平面里分别做均值滤波再拼回三维向量。"
     }
   },
   {
     "page": 74,
-    "paragraphs": [
-      "将暖色调原彩图拆为 R、G、B 三张灰度通道（脸与帽在 R 中最亮、B 中最暗），用以直观展示“分别平滑 RGB”即对这三张单通道图各自做局部均值后再合成。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@25:29"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页先把偏暖色调的原彩图拆成 Red、Green、Blue 三张单通道灰度图（脸部和帽子在 R 中很亮、在 B 中很暗），用来直观展示上一页“分别平滑 RGB”到底在对谁动手——其实就是把局部均值分别做在这三张单通道图上，滤波后再重新合成彩色图。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "将暖色调原彩图拆为 R、G、B 三张灰度通道（脸与帽在 R 中最亮、B 中最暗），用以直观展示“分别平滑 RGB”即对这三张单通道图各自做局部均值后再合成。"
+      "text": "这页先把偏暖色调的原彩图拆成 Red、Green、Blue 三张单通道灰度图（脸部和帽子在 R 中很亮、在 B 中很暗），用来直观展示上一页“分别平滑 RGB”到底在对谁动手——其实就是把局部均值分别做在这三张单通道图上，滤波后再重新合成彩色图。"
     }
   },
   {
     "page": 75,
-    "paragraphs": [
-      "同图拆为 HSI 分量：H 图与 S 图的斑块突变代表色相或纯度跳变，非光强噪声。老师强调 HSI 将亮度 I 与色彩解耦，只想柔化明暗且保色时，只需单独平滑 I 并保持 H、S 不变（同时避免对角度型 H 直接平均）。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@25:29",
       "recColorMorph@26:44"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "同一张图拆成 HSI 分量时，H 图和 S 图里扎眼的斑块突变反映的是色相或纯度跳变，可别当成光强噪声。老师强调，HSI 最大的优势在于把亮度 I 和色彩解耦：如果只想柔化明暗又不改变颜色，只要单独平滑 I 分量并保持 H、S 不变再转回 RGB 就行，同时也避开了对角度型 H 直接做普通平均的麻烦。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调 HSI 将亮度 I 与色彩解耦，只想柔化明暗且保色时，只需单独平滑 I 并保持 H、S 不变（同时避免对角度型 H 直接平均）。"
+      "text": "老师强调，HSI 最大的优势在于把亮度 I 和色彩解耦：如果只想柔化明暗又不改变颜色，只要单独平滑 I 分量并保持 H、S 不变再转回 RGB 就行，同时也避开了对角度型 H 直接做普通平均的麻烦。"
     }
   },
   {
     "page": 76,
-    "paragraphs": [
-      "5×5 均值滤波路线对比：分别平滑 RGB（左）、仅平滑 HSI 的 I（中）及其差异图（右）在边缘存在明显残差，两者不等价。如纯红与纯蓝相邻，只平 I 不串色，直接平 RGB 则混出紫色 (0.5, 0, 0.5)。",
-      "老师提醒：平滑窗口越大对彩色结构影响越大，保色调应只平 I，允许混色才直接平 RGB。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@25:29",
       "recColorMorph@26:44"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "同台对比 5×5 均值滤波两条路线：分别平滑 RGB（左）、仅平滑 HSI 的 I（中）以及两者的差异图（右），帽沿和轮廓处有明显残差，说明两者并不等价。算一对相邻的纯红和纯蓝像素就能看透：两者 I 都是 1/3，只平均 I 不会串色，而直接平均 RGB 会混出紫色 (0.5, 0, 0.5)。",
+      "老师提醒，平滑窗口越大对彩色结构影响越大，想保色调就只平 I，允许邻域混色才直接平 RGB。"
+    ],
     "keySentence": {
-      "paragraph": 1,
-      "text": "老师提醒：平滑窗口越大对彩色结构影响越大，保色调应只平 I，允许混色才直接平 RGB。"
+      "paragraph": 0,
+      "text": "算一对相邻的纯红和纯蓝像素就能看透：两者 I 都是 1/3，只平均 I 不会串色，而直接平均 RGB 会混出紫色 (0.5, 0, 0.5)。"
     }
   },
   {
     "page": 77,
-    "paragraphs": [
-      "彩色拉普拉斯锐化（Color Image Sharpening）：颜色向量的拉普拉斯 ∇²[c(x, y)] 按分量分别对 R、G、B 在空间坐标 (x, y) 上求二阶导数再合成（并非通道间做差），再按符号约定与原图叠加。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@26:44"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "彩色拉普拉斯锐化（Color Image Sharpening）按向量分量展开，就是分别对 R、G、B 三张单通道在空间坐标 (x, y) 上求二阶导数 ∇²[c(x, y)] 再拼回三维向量（千万别理解成在 R、G、B 通道之间互相做差），最后按算子的符号约定和原图叠加即可增强细节。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "彩色拉普拉斯锐化（Color Image Sharpening）：颜色向量的拉普拉斯 ∇²[c(x, y)] 按分量分别对 R、G、B 在空间坐标 (x, y) 上求二阶导数再合成（并非通道间做差），再按符号约定与原图叠加。"
+      "text": "彩色拉普拉斯锐化（Color Image Sharpening）按向量分量展开，就是分别对 R、G、B 三张单通道在空间坐标 (x, y) 上求二阶导数 ∇²[c(x, y)] 再拼回三维向量（千万别理解成在 R、G、B 通道之间互相做差），最后按算子的符号约定和原图叠加即可增强细节。"
     }
   },
   {
     "page": 78,
-    "paragraphs": [
-      "锐化路线对比：分别锐化 RGB、仅锐化 HSI 的 I 及其差异图在帽沿、头发等边缘存在明显差异。老师指出：分别锐化 RGB 会改变边缘通道比例，而只锐化 I 仅增强明暗反差并保持 H、S 不变，需按是否保色选用。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@26:44"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "和第 76 页平滑对比同一套路，三图依次是分别锐化 RGB、只锐化 HSI 的 I 以及两者的差异图，在帽沿、头发等边缘仍有明显差异。老师指出，分别锐化 RGB 会连带改变边缘处的三通道比例，而只锐化 I 只增强明暗反差、保持 H 和 S 不变，具体选用哪种要看任务是否需要保色。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师指出：分别锐化 RGB 会改变边缘通道比例，而只锐化 I 仅增强明暗反差并保持 H、S 不变，需按是否保色选用。"
+      "text": "老师指出，分别锐化 RGB 会连带改变边缘处的三通道比例，而只锐化 I 只增强明暗反差、保持 H 和 S 不变，具体选用哪种要看任务是否需要保色。"
     }
   },
   {
     "page": 79,
-    "paragraphs": [
-      "彩色图像噪声（Noise in Color Images）：高斯、椒盐等模型同样适用，但实际三通道受污染程度常不同（如单通道噪声重）。",
-      "考点（老师特别提醒）：由于 H、S、I 均由 R、G、B 联合计算，即便仅单个 RGB 通道含噪，转入 HSI 后也会产生噪声扩散，同时污染多个分量。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@27:40"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "进入彩色图像噪声（Noise in Color Images）：高斯、椒盐这些模型同样适用，只是实战中三个通道受污染的程度往往不同，有时只有单个通道噪点特别重。",
+      "老师特别给出考点预警：因为 H、S、I 全都是由 R、G、B 联合算出来的，哪怕原图只有一个 RGB 通道含噪，转入 HSI 后也会出现噪声扩散，同时污染多个分量。"
+    ],
     "keySentence": {
       "paragraph": 1,
-      "text": "考点（老师特别提醒）：由于 H、S、I 均由 R、G、B 联合计算，即便仅单个 RGB 通道含噪，转入 HSI 后也会产生噪声扩散，同时污染多个分量。"
+      "text": "老师特别给出考点预警：因为 H、S、I 全都是由 R、G、B 联合算出来的，哪怕原图只有一个 RGB 通道含噪，转入 HSI 后也会出现噪声扩散，同时污染多个分量。"
     }
   },
   {
     "page": 80,
-    "paragraphs": [
-      "R、G、B 三通道均加高斯噪声时，单通道灰度图颗粒扎眼，合成彩图后视觉上反而更不显眼。老师强调这只是人眼观感差异，噪声并未消除，仍需做去噪滤波。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@28:37"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "给 R、G、B 三个通道都加上高斯噪声后，单通道灰度图里满屏都是扎眼的颗粒，但合回右下的彩色图后视觉上反而没那么显眼了。老师强调这只是人眼的观感差异，放大依然能看到彩色颗粒，噪声并没有真正消失，改善画质还是得老老实实做去噪滤波。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调这只是人眼观感差异，噪声并未消除，仍需做去噪滤波。"
+      "text": "老师强调这只是人眼的观感差异，放大依然能看到彩色颗粒，噪声并没有真正消失，改善画质还是得老老实实做去噪滤波。"
     }
   },
   {
     "page": 81,
-    "paragraphs": [
-      "将上页三通道高斯噪声图转至 HSI：H、S 因含 cos、min 等强非线性运算而被严重破坏（低饱和区尤甚），I 因三通道取平均 I = (R + G + B)/3 抵消部分扰动而更平滑。老师借此说明噪声转换后对各分量破坏力悬殊。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@28:37",
       "recColorMorph@29:46"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "把上一页三通道高斯噪声图直接转成 HSI 后，三个分量表现两极分化。H 和 S 因为公式里含有 cos、min 等强非线性运算而被严重破坏（低饱和度区域尤其夸张），而最右边的 I 因为对三通道取平均 I = (R + G + B)/3 抵消了部分随机扰动，显得平滑得多。老师借这组图说明，同样一批噪声转进 HSI 后对各分量的破坏力悬殊。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "将上页三通道高斯噪声图转至 HSI：H、S 因含 cos、min 等强非线性运算而被严重破坏（低饱和区尤甚），I 因三通道取平均 I = (R + G + B)/3 抵消部分扰动而更平滑。"
+      "text": "H 和 S 因为公式里含有 cos、min 等强非线性运算而被严重破坏（低饱和度区域尤其夸张），而最右边的 I 因为对三通道取平均 I = (R + G + B)/3 抵消了部分随机扰动，显得平滑得多。"
     }
   },
   {
     "page": 82,
-    "paragraphs": [
-      "单通道噪声扩散实证：仅对绿色通道（G）加椒盐噪声，转成 HSI 后 H、S、I 三分量全部被污染。老师强调：G 通道扰动 δ 会使 I 偏移 δ/3 并带偏 H、S，切忌未摸清噪声分布就盲目“先转 HSI 再去噪”。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@29:46"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "这页用单通道噪声扩散实证坐实了第 79 页的考点：源头上只给绿色通道（G）加了椒盐噪声，转成 HSI 后 H、S、I 三个分量却全部被污染。老师解释说，G 通道出现一个扰动 δ 就会让 I 跟着偏移 δ/3，同时三通道比例变化把 H 和 S 一并带偏，所以没摸清噪声分布前千万别盲目“先转 HSI 再去噪”。"
+    ],
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调：G 通道扰动 δ 会使 I 偏移 δ/3 并带偏 H、S，切忌未摸清噪声分布就盲目“先转 HSI 再去噪”。"
+      "text": "老师解释说，G 通道出现一个扰动 δ 就会让 I 跟着偏移 δ/3，同时三通道比例变化把 H 和 S 一并带偏，所以没摸清噪声分布前千万别盲目“先转 HSI 再去噪”。"
     }
   },
   {
     "page": 83,
-    "paragraphs": [
-      "Lec6 总结：涵盖彩色基础（亮度/色调/饱和度）、三大模型（RGB、CMY/CMYK、HSI）、伪彩色、彩色变换（补色、彩色分层、色调与色彩校正、直方图处理）及彩色平滑锐化与噪声。老师定调本章偏概念理解，重在掌握各方法适用场景。",
-      "按需求选工具：保色调亮/滤波/均衡化切 HSI 仅动 I；突出灰度段用伪彩色；提取特定色域用彩色分层（color slicing）；滤波与空间转换注意通道耦合与噪声传播。后续转入 Lec8 形态学。"
-    ],
+    "visualReviewed": true,
+    "audioSupported": true,
     "sourceIds": [
       "recColorMorph@31:02"
     ],
-    "visualReviewed": true,
-    "audioSupported": true,
+    "paragraphs": [
+      "Lec6 收官总结把全章五块内容串成一条线：彩色基础（亮度/色调/饱和度）、三大模型（RGB、CMY/CMYK、HSI）、伪彩色、彩色变换（补色、彩色分层、色调与色彩校正、直方图处理）以及彩色平滑锐化与噪声。老师定调本章偏概念理解，重在搞清各模型和方法的适用场景。",
+      "复习时按需求挑工具最顺手：想调明暗、滤波或均衡化又怕偏色，切到 HSI 只动 I；想突出特定灰度段用伪彩色；想抠出特定色域用彩色分层（color slicing）；涉及滤波和空间转换时记得留意通道耦合与噪声传播，后续将转入 Lec8 形态学。"
+    ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "老师定调本章偏概念理解，重在掌握各方法适用场景。"
+      "paragraph": 1,
+      "text": "复习时按需求挑工具最顺手：想调明暗、滤波或均衡化又怕偏色，切到 HSI 只动 I；想突出特定灰度段用伪彩色；想抠出特定色域用彩色分层（color slicing）；涉及滤波和空间转换时记得留意通道耦合与噪声传播，后续将转入 Lec8 形态学。"
     }
   }
 ]

@@ -6,18 +6,18 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "AI301 第 5 讲《数据通路》（Datapath）封面页：由寄存器堆、ALU、存储器与多路选择器组装单周期 MIPS 处理器，并设计主控制器与 ALU 控制器。"
+      "AI301 第 5 讲《数据通路》（Datapath）把前面讲过的寄存器堆、ALU、存储器和多路选择器组装成完整的单周期 MIPS 处理器，并配套设计主控制器与 ALU 控制器。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "AI301 第 5 讲《数据通路》（Datapath）封面页：由寄存器堆、ALU、存储器与多路选择器组装单周期 MIPS 处理器，并设计主控制器与 ALU 控制器。"
+      "text": "AI301 第 5 讲《数据通路》（Datapath）把前面讲过的寄存器堆、ALU、存储器和多路选择器组装成完整的单周期 MIPS 处理器，并配套设计主控制器与 ALU 控制器。"
     }
   },
   {
     "page": 2,
     "paragraphs": [
-      "本讲聚焦三类核心指令：访存（lw/sw）、算术逻辑（add/sub/and/or/slt）与分支跳转（beq/j）。单周期设计要求每条指令从取指、译码到执行写回都在同一个时钟周期内完成。",
-      "例如 add $t0,$t1,$t2：按 PC 取 32 位指令 → 译码读 $t1/$t2 → ALU 相加 → 写回 $t0；每条指令占 4 字节，顺序下一地址为 PC+4。"
+      "这一讲开始正式搭 CPU 硬件，先把 MIPS 精简成三类核心指令来实现：访存（lw/sw）、算术逻辑（add/sub/and/or/slt）以及分支跳转（beq/j）。单周期设计非常干脆：每条指令从取指、译码到执行写回，全都要在同一个时钟周期内一气呵成。",
+      "拿 add $t0,$t1,$t2 顺着流程走一遍：先按 PC 从指令存储器取出 32 位机器码，译码读出 $t1 和 $t2 送进 ALU 相加，再把结果写回 $t0；因为每条 MIPS 指令占 4 字节，顺序下一条地址就是 PC+4。"
     ],
     "sourceIds": [
       "rec05@54:34",
@@ -34,14 +34,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "单周期设计要求每条指令从取指、译码到执行写回都在同一个时钟周期内完成。"
+      "text": "单周期设计非常干脆：每条指令从取指、译码到执行写回，全都要在同一个时钟周期内一气呵成。"
     }
   },
   {
     "page": 3,
     "paragraphs": [
-      "状态元件（State element，如寄存器）存状态，组合逻辑（ALU、MUX、译码器）按当前输入即时计算。数据须在下一个有效时钟边沿前穿过组合逻辑并稳定，才会被锁存。",
-      "老师强调：状态更新须同时满足时钟边沿与显式写使能（write control）；如 sw 写内存时 RegWrite=0，防止改坏寄存器堆。"
+      "单周期 CPU 的节拍规矩很明确：两头的状态元件（State element，如寄存器）负责存状态，中间的组合逻辑（ALU、MUX、译码器）按当前输入即时计算。数据从左侧状态元件读出、穿过组合逻辑，一定要在下一个有效时钟边沿之前稳定下来，才会被锁存进右侧。",
+      "老师强调：状态元件不是每条指令都要改写，所以光靠时钟边沿不够，还得加上显式的写使能控制（write control），两个条件同时满足才会真写。比如 sw 只写内存不写寄存器，此时 RegWrite=0，哪怕导线上挂着别的数也不会把寄存器堆改坏。"
     ],
     "sourceIds": [
       "rec05@57:58",
@@ -56,14 +56,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师强调：状态更新须同时满足时钟边沿与显式写使能（write control）；如 sw 写内存时 RegWrite=0，防止改坏寄存器堆。"
+      "text": "老师强调：状态元件不是每条指令都要改写，所以光靠时钟边沿不够，还得加上显式的写使能控制（write control），两个条件同时满足才会真写。"
     }
   },
   {
     "page": 4,
     "paragraphs": [
-      "取指阶段两条并行通路：PC 一路送指令存储器（Instruction memory）取 32 位指令，另一路送独立加法器算 PC+4 备作候选下一地址。",
-      "简化单周期无暂停，PC 每拍必更新（省去写使能），指令存储器只读（省去读控制）；PC 仅在时钟边沿更新，后续分支/跳转用 MUX 选定最终地址。"
+      "取指阶段并行干两件事：PC 一路送进指令存储器（Instruction memory）取出 32 位指令，另一路送进专用加法器算出 PC+4，提前备好候选的下一条顺序地址。",
+      "细看电路会发现 PC 没画写使能、指令存储器也没画读使能，这是因为在没有暂停的简化单周期里，PC 每拍都会更新，而指令存储器只读不写、按组合逻辑工作。算出的 PC+4 要等时钟边沿才真正写回 PC，后面加上分支和跳转后，会再用 MUX 挑出最终的下一地址。"
     ],
     "sourceIds": [
       "rec05@01:02:55",
@@ -79,14 +79,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "取指阶段两条并行通路：PC 一路送指令存储器（Instruction memory）取 32 位指令，另一路送独立加法器算 PC+4 备作候选下一地址。"
+      "text": "取指阶段并行干两件事：PC 一路送进指令存储器（Instruction memory）取出 32 位指令，另一路送进专用加法器算出 PC+4，提前备好候选的下一条顺序地址。"
     }
   },
   {
     "page": 5,
     "paragraphs": [
-      "译码拆分指令字段：opcode（高 6 位）与 funct 送控制单元，rs/rt 送寄存器堆两读口。注意区分：Read register 1/2 是 5 位寄存器编号，Read data 1/2 是读出的 32 位数据。",
-      "老师说明：funct 仅 R 型有效，但硬件可按固定位段直连控制电路；两读口不改状态，可并行读取。"
+      "取出 32 位指令后进入译码阶段，字段按功能分头接出：opcode（高 6 位）和 funct 送往控制单元，rs 和 rt 送进寄存器堆的两个读地址口。别把端口名和位宽搞混：Read register 1/2 是输入的 5 位寄存器编号，Read data 1/2 才是按编号读出的 32 位数据。",
+      "老师说明：funct 只对 R 型指令有效，但硬件可以先按固定位置把线路都接到控制电路，再由指令类型决定用不用；两个读口不会改写寄存器内容，因此可以并行同时读取。"
     ],
     "sourceIds": [
       "rec05@01:05:37",
@@ -100,14 +100,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "注意区分：Read register 1/2 是 5 位寄存器编号，Read data 1/2 是读出的 32 位数据。"
+      "text": "别把端口名和位宽搞混：Read register 1/2 是输入的 5 位寄存器编号，Read data 1/2 才是按编号读出的 32 位数据。"
     }
   },
   {
     "page": 6,
     "paragraphs": [
-      "硬件提速采用“Just in case（以防万一）”策略：不等完整译码，直接按 rs、rt 固定位置先读出两路寄存器数据，无用路后续由 MUX 和写使能屏蔽。",
-      "如 lw $t0,8($s0) 虽顺手读出 rt（$t0）旧值，但算地址选立即数 8 且不写回该旧值，多读一口绝不污染状态。"
+      "硬件提速采用“Just in case（以防万一）”策略：不用等指令完全译码，直接按 rs 和 rt 的固定位置先把两路寄存器数据读出来。就算后面发现某一路用不上，靠下游的多路选择器和写使能就能把它挡在状态之外。",
+      "比如 lw $t0,8($s0) 要用 rs（$s0）算地址，rt 位段放的其实是目标寄存器 $t0；虽然第二个读口顺手把 $t0 旧值也读了出来，但 ALU 选的是立即数 8 且写回时会覆盖它，多读一口完全不会污染状态。"
     ],
     "sourceIds": [
       "rec06@11:47",
@@ -118,14 +118,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "硬件提速采用“Just in case（以防万一）”策略：不等完整译码，直接按 rs、rt 固定位置先读出两路寄存器数据，无用路后续由 MUX 和写使能屏蔽。"
+      "text": "硬件提速采用“Just in case（以防万一）”策略：不用等指令完全译码，直接按 rs 和 rt 的固定位置先把两路寄存器数据读出来。"
     }
   },
   {
     "page": 7,
     "paragraphs": [
-      "R 型指令（add/sub/slt/and/or）通路：读 rs、rt 送 ALU，按 opcode 与 funct 运算后，结果沿 Write data 写回 rd。",
-      "老师追问：除 R 型外还有谁令 RegWrite=1？答案是 lw（内存数据写回寄存器）；sw 只写内存，RegWrite=0，导线上无关数值不会改写寄存器堆。"
+      "R 型算术逻辑指令（add、sub、slt、and、or）的通路很直接：从 rs 和 rt 读出两个数送进 ALU，按 opcode 和 funct 算出结果，再沿 Write data 写回 rd 指定的目标寄存器。",
+      "老师课上追问：除了 R 型指令，还有谁需要把 RegWrite 置 1？答案是 lw，因为它也要把内存读出的数据写回寄存器；而 sw 只写内存，所以 RegWrite=0，导线上就算飘着无关数值也不会写坏寄存器堆。"
     ],
     "sourceIds": [
       "rec06@13:39",
@@ -143,14 +143,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师追问：除 R 型外还有谁令 RegWrite=1？"
+      "text": "老师课上追问：除了 R 型指令，还有谁需要把 RegWrite 置 1？"
     }
   },
   {
     "page": 8,
     "paragraphs": [
-      "lw/sw 有效地址计算相同：rs 的 32 位基址 + 符号扩展后的 16 位 offset（如 lw $t0,-4($s0)，0xFFFC 扩成 0xFFFFFFFC 与基址相加）。注意：访存 offset 已是字节偏移，绝不左移 2 位。",
-      "随后读写分流：sw 写内存、不写寄存器（RegWrite=0）；lw 读内存写回 rt（RegWrite=1）。"
+      "lw 和 sw 的第一步完全一样，都要计算目标内存地址：把 rs 里的 32 位基址，加上符号扩展成 32 位的 16 位 offset（比如 lw $t0,-4($s0)，0xFFFC 符号扩展成 0xFFFFFFFC 再与基址相加）。记住访存的 offset 本来就是字节偏移，这里千万别左移 2 位。",
+      "地址算好后两条路才分开：sw 把 rt 的内容写进内存，不写寄存器（RegWrite=0）；lw 从内存读出数据写回 rt（RegWrite=1）。"
     ],
     "sourceIds": [
       "rec06@23:00",
@@ -167,14 +167,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "注意：访存 offset 已是字节偏移，绝不左移 2 位。"
+      "text": "记住访存的 offset 本来就是字节偏移，这里千万别左移 2 位。"
     }
   },
   {
     "page": 9,
     "paragraphs": [
-      "lw/sw 硬件连线：Read data 1（rs 基址）与 Sign-extend（offset）经 ALU 相加，ALU result 接数据存储器 Address 口。sw 将 Read data 2（rt）直连 Write data（MemWrite=1、MemRead=0、RegWrite=0）；lw 令 MemRead=1、MemWrite=0、RegWrite=1，读出数据写回 rt。",
-      "老师追问为何无 RegRead：因两寄存器读口常开且不改状态，仅访存与写回需显式使能保护。"
+      "顺着图看 lw/sw 的具体连线：Read data 1（rs 基址）和 Sign-extend（offset）经 ALU 相加，输出的 ALU result 连到数据存储器的 Address 口（传过去的是地址，不是要读写的数据）。sw 时 Read data 2（rt）绕过 ALU 直连 Write data，同时 MemWrite=1、MemRead=0、RegWrite=0；lw 时 MemRead=1、MemWrite=0、RegWrite=1，把读出的内存数据写回 rt。",
+      "老师追问为什么图里有 MemRead、MemWrite、RegWrite 却没有 RegRead：因为寄存器两个读口常开且读操作不改状态，只有访存和写回才需要显式控制保护。"
     ],
     "sourceIds": [
       "rec06@27:33",
@@ -195,14 +195,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师追问为何无 RegRead：因两寄存器读口常开且不改状态，仅访存与写回需显式使能保护。"
+      "text": "老师追问为什么图里有 MemRead、MemWrite、RegWrite 却没有 RegRead：因为寄存器两个读口常开且读操作不改状态，只有访存和写回才需要显式控制保护。"
     }
   },
   {
     "page": 10,
     "paragraphs": [
-      "beq 需完成比较与算目标两件事：ALU 算 rs−rt，结果全 0 时 1 位 Zero=1（非取最低位）。",
-      "分支目标公式：PC+4 + (sign-extend(offset) 左移 2 位)。须先符号扩展至 32 位再左移 2 位（字偏移转字节偏移）；如 PC=100、offset=3 → 116，offset=−2 → 96。"
+      "条件分支 beq 要同时搞定两件事：比较 rs 和 rt 相不相等，以及算出跳转目标地址。判相等让 ALU 做减法 rs−rt，32 位结果全为 0 时 1 位的 Zero 信号拉高成 1（Zero 不是取结果最低位）。",
+      "分支目标公式要记死：PC+4 + (sign-extend(offset) 左移 2 位)。因为 offset 按指令字编号，需要先符号扩展到 32 位再左移 2 位转成字节偏移；比如 PC=100、offset=3 时候选目标是 116，offset=−2 时则是 96。"
     ],
     "sourceIds": [
       "rec06@38:00",
@@ -220,14 +220,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "分支目标公式：PC+4 + (sign-extend(offset) 左移 2 位)。"
+      "text": "分支目标公式要记死：PC+4 + (sign-extend(offset) 左移 2 位)。"
     }
   },
   {
     "page": 11,
     "paragraphs": [
-      "beq 分上下两路：上方专用加法器算 PC+4+(offset 左移 2 位)，下方主 ALU 算 rs−rt 输出 Zero（32 位差值不写回）。",
-      "老师追问先后顺序：两路输入互不依赖，可并行计算；单周期不能复用同一 ALU，故须单配地址加法器，最终由 Branch 与 Zero 共同决定是否跳转。"
+      "beq 在图上走上下两条路：上方专用加法器算 PC+4+(符号扩展位移左移 2 位)，下方主 ALU 算 rs−rt 输出 Zero 给分支控制（32 位减法结果不写回）。",
+      "老师追问这两路谁先谁后：它们的输入互不依赖，可以直接并行计算；而且单周期里同一个 ALU 不能分时复用两次，所以得单配一个分支地址加法器。最终能否跳转，后面还会把 Branch 和 Zero 结合起来判断。"
     ],
     "sourceIds": [
       "rec06@45:31",
@@ -246,14 +246,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师追问先后顺序：两路输入互不依赖，可并行计算；单周期不能复用同一 ALU，故须单配地址加法器，最终由 Branch 与 Zero 共同决定是否跳转。"
+      "text": "老师追问这两路谁先谁后：它们的输入互不依赖，可以直接并行计算；而且单周期里同一个 ALU 不能分时复用两次，所以得单配一个分支地址加法器。"
     }
   },
   {
     "page": 12,
     "paragraphs": [
-      "无条件跳转 j 用左移加位拼接算目标：低 26 位末尾补 00 成 28 位（不做符号扩展），高位直接拼 PC+4[31:28]，绝非像 beq 那样加到 PC+4 上。",
-      "勘误与边界：高 4 位必取 PC+4 而非当前 PC；如 PC=0x0FFFFFFC 时 PC+4=0x10000000，目标字段为 0 时应跳至 0x10000000。"
+      "无条件跳转 j 算目标地址的套路和 beq 完全不同，核心是左移加位拼接：把指令低 26 位末尾补两个 0 变成 28 位（不做符号扩展），前面直接拼上 PC+4 的高 4 位，凑成 32 位目标地址，千万别像 beq 那样加到 PC+4 上。",
+      "注意边界与勘误：高 4 位一定要取 PC+4 而不是当前 PC。平时两者高 4 位往往相同，但遇到跨界（比如 PC=0x0FFFFFFC，PC+4=0x10000000），若目标字段为 0 就应当跳到 0x10000000。"
     ],
     "sourceIds": [
       "rec06@01:01:42",
@@ -267,14 +267,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "无条件跳转 j 用左移加位拼接算目标：低 26 位末尾补 00 成 28 位（不做符号扩展），高位直接拼 PC+4[31:28]，绝非像 beq 那样加到 PC+4 上。"
+      "text": "无条件跳转 j 算目标地址的套路和 beq 完全不同，核心是左移加位拼接：把指令低 26 位末尾补两个 0 变成 28 位（不做符号扩展），前面直接拼上 PC+4 的高 4 位，凑成 32 位目标地址，千万别像 beq 那样加到 PC+4 上。"
     }
   },
   {
     "page": 13,
     "paragraphs": [
-      "单周期拼图原则：单条指令内冲突的资源必须拆分两份，不同指令间共享的资源用 MUX 复用，且时钟周期须容纳最长有效路径。",
-      "老师举例：lw 同周期既取指又访数，故指令/数据存储器分离；beq 比较与算目标并行，故主 ALU 与分支加法器分离；R 型与 lw/sw 互斥，共用主 ALU 加 MUX 即可。"
+      "现在把各部件拼成一张单周期数据通路，拼图遵循一条铁律：单条指令内部会撞车的资源拆成两份，不同指令之间才会碰上的资源用 MUX 共享一份，同时时钟周期要能容纳最长的有效路径。",
+      "老师举例说明：lw 在同一周期既要取指又要访存，所以指令和数据存储器分开；beq 要同时比较和算目标，所以主 ALU 和分支加法器分开；而 R 型和 lw/sw 互斥，共用同一个主 ALU 再在入口加 MUX 就够了。"
     ],
     "sourceIds": [
       "rec06@01:04:53",
@@ -294,14 +294,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "单周期拼图原则：单条指令内冲突的资源必须拆分两份，不同指令间共享的资源用 MUX 复用，且时钟周期须容纳最长有效路径。"
+      "text": "现在把各部件拼成一张单周期数据通路，拼图遵循一条铁律：单条指令内部会撞车的资源拆成两份，不同指令之间才会碰上的资源用 MUX 共享一份，同时时钟周期要能容纳最长的有效路径。"
     }
   },
   {
     "page": 14,
     "paragraphs": [
-      "合并 R 型与 lw/sw 靠两个 MUX：ALUSrc 选 ALU 第二输入（0 为 rt，1 为符号扩展偏移）；MemtoReg 选写回寄存器数据（0 为 ALU 结果，1 为内存读数据）。",
-      "对照：add（ALUSrc=0, MemtoReg=0）；lw（1, 1，ALU 算出的地址仅用于访存，写回的是内存数据）；sw（ALUSrc=1，RegWrite=0 故 MemtoReg 无关）。"
+      "把 R 型和 lw/sw 合并进同一套通路全靠两个 MUX：ALUSrc 挑选主 ALU 的第二个输入（0 选 rt，1 选符号扩展后的偏移）；MemtoReg 挑选写回寄存器的数据来源（0 选 ALU 结果，1 选内存读出的数据）。",
+      "对照三条指令很好记：add 是 ALUSrc=0、MemtoReg=0；lw 是 ALUSrc=1、MemtoReg=1（ALU 算出的 $s0+8 只拿去寻址，写回的是内存数据）；sw 是 ALUSrc=1，且 RegWrite=0 不写寄存器，MemtoReg 取啥都不影响结果。"
     ],
     "sourceIds": [
       "rec06@01:12:44",
@@ -322,14 +322,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "合并 R 型与 lw/sw 靠两个 MUX：ALUSrc 选 ALU 第二输入（0 为 rt，1 为符号扩展偏移）；MemtoReg 选写回寄存器数据（0 为 ALU 结果，1 为内存读数据）。"
+      "text": "把 R 型和 lw/sw 合并进同一套通路全靠两个 MUX：ALUSrc 挑选主 ALU 的第二个输入（0 选 rt，1 选符号扩展后的偏移）；MemtoReg 挑选写回寄存器的数据来源（0 选 ALU 结果，1 选内存读出的数据）。"
     }
   },
   {
     "page": 15,
     "paragraphs": [
-      "接入 beq 后右上角新增 PCSrc 控制的 MUX：0 选 PC+4，1 选分支目标地址。老师课上由相等比较引出 PCSrc 的生成逻辑。",
-      "完整电路必须用 PCSrc = Branch AND Zero，绝不能单用 Zero（否则 add 算出 0 也会误跳）；beq 同时关掉 RegWrite/MemRead/MemWrite。"
+      "把 beq 也接进来后，右上角多了一个由 PCSrc 控制的 MUX：0 选 PC+4，1 选分支目标地址。老师课上顺着相等比较的结果提问，引出这个分支切换信号是怎么生成的。",
+      "完整电路里一定要用 PCSrc = Branch AND Zero，千万不能只拿 Zero 当开关（否则普通 add 碰巧算出 0 也会误跳）；同时 beq 要把 RegWrite、MemRead、MemWrite 全关成 0。"
     ],
     "sourceIds": [
       "rec06@01:20:22",
@@ -349,14 +349,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "完整电路必须用 PCSrc = Branch AND Zero，绝不能单用 Zero（否则 add 算出 0 也会误跳）；beq 同时关掉 RegWrite/MemRead/MemWrite。"
+      "text": "完整电路里一定要用 PCSrc = Branch AND Zero，千万不能只拿 Zero 当开关（否则普通 add 碰巧算出 0 也会误跳）；同时 beq 要把 RegWrite、MemRead、MemWrite 全关成 0。"
     }
   },
   {
     "page": 16,
     "paragraphs": [
-      "PC、寄存器堆与数据存储器在时钟边沿且写使能有效时才更新；组合逻辑需在边沿前稳定。老师强调：时钟周期由总传播延迟最大的路径决定，而非经过模块最多的路径。",
-      "例如两条有效路径需 6ns 与 9ns，则周期至少 9ns；MemWrite=0 时即便地址数据已稳也不会写入内存。"
+      "把时序规则放回总图里看：PC、寄存器堆和数据存储器都在时钟边沿且写使能有效时更新，中间组合逻辑只要在边沿前稳定下来就行。老师强调：时钟周期受限于总传播延迟最大的路径，而不是图上经过模块最多或画得最远的路径。",
+      "比如两条有效路径分别要 6ns 和 9ns，时钟周期就至少得 9ns；另外写使能和边沿缺一不可，MemWrite=0 时哪怕地址和数据早已稳定，也绝对不会写入内存。"
     ],
     "sourceIds": [
       "rec06@01:28:59",
@@ -374,14 +374,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "老师强调：时钟周期由总传播延迟最大的路径决定，而非经过模块最多的路径。"
+      "text": "老师强调：时钟周期受限于总传播延迟最大的路径，而不是图上经过模块最多或画得最远的路径。"
     }
   },
   {
     "page": 17,
     "paragraphs": [
-      "MIPS 指令字段高度对齐：opcode=[31:26]，rs=[25:21]，rt=[20:16]，偏移=[15:0]。老师说明：固定位置可直连硬件布线，省去查找电路。",
-      "唯独写回目标位段不同：R 型写 rd=[15:11]，lw 写 rt=[20:16]，因此写地址口必须加 RegDst 选择器。"
+      "在接控制单元前先看指令字段对齐：三种格式的 opcode 都在 [31:26]，两个读寄存器都在 [25:21]（rs）和 [20:16]（rt），lw/sw/beq 的 16 位偏移都在 [15:0]。老师解释：正因为位置固定对齐，硬件才能直接布线连过去，省掉先判断再找位的电路。",
+      "唯一会错位的是写回目标寄存器：R 型写 rd=[15:11]，lw 写 rt=[20:16]，虽然汇编里目标都写在最前面，机器码位置却不一样，所以下一页在写地址口一定要加 RegDst 多路选择器。"
     ],
     "sourceIds": [
       "rec06@01:35:15",
@@ -394,14 +394,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "唯独写回目标位段不同：R 型写 rd=[15:11]，lw 写 rt=[20:16]，因此写地址口必须加 RegDst 选择器。"
+      "text": "唯一会错位的是写回目标寄存器：R 型写 rd=[15:11]，lw 写 rt=[20:16]，虽然汇编里目标都写在最前面，机器码位置却不一样，所以下一页在写地址口一定要加 RegDst 多路选择器。"
     }
   },
   {
     "page": 18,
     "paragraphs": [
-      "区分两核心 MUX：RegDst 选 5 位写回编号（0 为 lw 的 rt[20:16]，1 为 R 型的 rd[15:11]）；MemtoReg 选 32 位写回数据（0 为 ALU 结果，1 为内存读数）。",
-      "老师复盘：仅部分指令写寄存器或访存，故设使能；PC 与读口常开故省去。注意：Instruction[5:0] 仅对 R 型作 funct；ALUOp 为 2 位，ALU control 输出为 4 位。"
+      "先分清图上左右两个最容易搞混的 MUX：左边 RegDst 选 5 位写回寄存器编号（0 选 lw 的 rt[20:16]，1 选 R 型的 rd[15:11]）；右边 MemtoReg 选 32 位写回数据（0 选 ALU 结果，1 选内存读数）。",
+      "老师复盘时补充：只有部分指令写寄存器或访存，才加了读写使能；而简化模型里 PC 每拍都更新、读口常开不改状态，就省掉了 PC 写使能和寄存器读使能。另外注意：Instruction[5:0] 只对 R 型当 funct 用；控制线里 ALUOp 占 2 位，ALU control 输出占 4 位。"
     ],
     "sourceIds": [
       "rec06@01:38:45",
@@ -433,14 +433,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "区分两核心 MUX：RegDst 选 5 位写回编号（0 为 lw 的 rt[20:16]，1 为 R 型的 rd[15:11]）；MemtoReg 选 32 位写回数据（0 为 ALU 结果，1 为内存读数）。"
+      "text": "先分清图上左右两个最容易搞混的 MUX：左边 RegDst 选 5 位写回寄存器编号（0 选 lw 的 rt[20:16]，1 选 R 型的 rd[15:11]）；右边 MemtoReg 选 32 位写回数据（0 选 ALU 结果，1 选内存读数）。"
     }
   },
   {
     "page": 19,
     "paragraphs": [
-      "主 ALU 操作由指令大类决定：lw/sw 做加法算地址，beq 做减法判 Zero（老师提醒：勿与上方独立分支地址加法器混淆），R 型再由 funct 细分。",
-      "课件勘误：下表 subtract 误印为 0011，正确减法控制码为 0110！牢记 4 位码：0000 AND、0001 OR、0010 加、0110 减、0111 slt。"
+      "主 ALU 要做什么运算先看指令大类：lw/sw 做加法算地址，beq 做减法看 Zero（老师提醒别和上方独立分支地址加法器混淆），R 型再结合 funct 细分。",
+      "课件勘误：下表 subtract 误印成了 0011，正确减法控制码应该是 0110！牢记这五个 4 位控制码：0000 是 AND、0001 是 OR、0010 是加法、0110 是减法、0111 是 slt。"
     ],
     "sourceIds": [
       "ai301-r07-s012",
@@ -454,14 +454,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "课件勘误：下表 subtract 误印为 0011，正确减法控制码为 0110！"
+      "text": "课件勘误：下表 subtract 误印成了 0011，正确减法控制码应该是 0110！"
     }
   },
   {
     "page": 20,
     "paragraphs": [
-      "两级 ALU 译码：主控制器据 opcode 输出 2 位 ALUOp（00 加法用于 lw/sw，01 减法用于 beq，10 看 R 型 funct），ALU 控制器再结合 funct 输出 4 位控制码。勘误：funct=100100、输出 0000 一行 Operation 误作 ADD，应为 AND。",
-      "老师追问为何分级：拆小主控制真值表可降低规模与复杂度，并可能改善电路速度。"
+      "这里把 ALU 译码拆成两级配合：主控制器先根据 opcode 给出 2 位 ALUOp（00 表示 lw/sw 做加法，01 表示 beq 做减法，10 表示 R 型要看 funct 细分），ALU 控制器再把 ALUOp 和低 6 位 funct 组合输出 4 位控制码。勘误：表中 funct=100100、输出 0000 那一行 Operation 错写成了 ADD，应该改读 AND。",
+      "老师课上追问为什么要分两级：把大真值表拆小后，主控制逻辑的规模和复杂度都会下降，而且电路速度也可能更好。"
     ],
     "sourceIds": [
       "ai301-r07-s018",
@@ -477,14 +477,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师追问为何分级：拆小主控制真值表可降低规模与复杂度，并可能改善电路速度。"
+      "text": "老师课上追问为什么要分两级：把大真值表拆小后，主控制逻辑的规模和复杂度都会下降，而且电路速度也可能更好。"
     }
   },
   {
     "page": 21,
     "paragraphs": [
-      "本表实为 ALU 控制器真值表：输入 2 位 ALUOp 与 6 位 funct（F5–F0），输出 4 位 Operation。老师逐行解释 X（不关心项）：该位取 0 或 1 均不影响输出，可压缩真值表。",
-      "如 ALUOp=00 恒出 0010；ALUOp=10 且 F3–F0=1010 出 0111（slt）。表内省略 F5/F4 及简写 X1/1X 基于当前指令子集与 ALUOp 不取 11 的前提。"
+      "别被标题带偏，这张表其实是 ALU 控制器的真值表：输入 2 位 ALUOp 和 6 位 funct（F5–F0），输出 4 位 ALU 控制码 Operation。老师逐行解释了 X（不关心项）：该位取 0 或 1 都不影响输出，用来把等价行压缩成一条。",
+      "比如 ALUOp=00 恒输出 0010 做加法；ALUOp=10 且 F3–F0=1010 时输出 0111 做 slt。表里敢省略 F5/F4 并简写 X1/1X，是因为当前指令子集只用低 4 位就够区分，且主控制器只会出 00、01、10 而不会出 11。"
     ],
     "sourceIds": [
       "ai301-r07-s026",
@@ -498,14 +498,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "老师逐行解释 X（不关心项）：该位取 0 或 1 均不影响输出，可压缩真值表。"
+      "text": "老师逐行解释了 X（不关心项）：该位取 0 或 1 都不影响输出，用来把等价行压缩成一条。"
     }
   },
   {
     "page": 22,
     "paragraphs": [
-      "对照三类格式设计主控制器：opcode=[31:26]、rs=[25:21]、rt=[20:16] 对齐，写回目标 rd/rt 由 RegDst 选，当前子集低 16 位统一符号扩展。",
-      "区分 rt 角色：sw 读 rt 作待存数据，lw 仅以 rt 作写回目标（读口仍常开但不用其旧值）；注意逻辑立即数 andi/ori 不在本子集内，其做零扩展。"
+      "把 R 型、访存和分支指令的位段上下对齐，主控制器就很好设计：opcode 都在 [31:26]，rs 和 rt 都在 [25:21] 和 [20:16]，写回目标 rd/rt 由 RegDst 选，当前子集的低 16 位统一先做符号扩展。",
+      "分清 rt 在两条访存指令里的角色：sw 读 rt 作为待存数据，而 lw 只拿 rt 当写回目标（读口虽常开但不用它的旧值）；另外逻辑立即数 andi/ori 不在这个简化子集里，它们做的是零扩展。"
     ],
     "sourceIds": [
       "ai301-r07-s032",
@@ -516,14 +516,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "区分 rt 角色：sw 读 rt 作待存数据，lw 仅以 rt 作写回目标（读口仍常开但不用其旧值）；注意逻辑立即数 andi/ori 不在本子集内，其做零扩展。"
+      "text": "分清 rt 在两条访存指令里的角色：sw 读 rt 作为待存数据，而 lw 只拿 rt 当写回目标（读口虽常开但不用它的旧值）；另外逻辑立即数 andi/ori 不在这个简化子集里，它们做的是零扩展。"
     }
   },
   {
     "page": 23,
     "paragraphs": [
-      "总图已接入 ALU control（收 Instruction[5:0] 与 2 位 ALUOp，出 4 位码控主 ALU），尚待下一页补入主控制器以统一驱动 ALUOp、读写使能与各 MUX。",
-      "如 lw $t0,8($s0)：ALUOp=00 令 ALU control 出 0010 算地址（忽略低 6 位偏移），后续还需主控制器拉起 MemRead、MemtoReg 与 RegWrite。"
+      "把两级 ALU 译码放回总图里看：下方已经接入了 ALU control，它吃进 Instruction[5:0] 和 2 位 ALUOp，输出 4 位码控主 ALU；还差主控制器来统一发出 ALUOp、读写使能和各路 MUX 控制信号。",
+      "比如执行 lw $t0,8($s0)，主控制器给 ALUOp=00，ALU control 就输出 0010 算地址（不会把偏移的低 6 位当成 funct 乱解释），随后再由主控制器拉高 MemRead、MemtoReg 和 RegWrite。"
     ],
     "sourceIds": [
       "ai301-r07-s001",
@@ -543,14 +543,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "总图已接入 ALU control（收 Instruction[5:0] 与 2 位 ALUOp，出 4 位码控主 ALU），尚待下一页补入主控制器以统一驱动 ALUOp、读写使能与各 MUX。"
+      "text": "把两级 ALU 译码放回总图里看：下方已经接入了 ALU control，它吃进 Instruction[5:0] 和 2 位 ALUOp，输出 4 位码控主 ALU；还差主控制器来统一发出 ALUOp、读写使能和各路 MUX 控制信号。"
     }
   },
   {
     "page": 24,
     "paragraphs": [
-      "主控制器 Control 正式接入：读 Instruction[31:26] 输出读写使能、各 MUX 选择、Branch 与 2 位 ALUOp，右上角新增与门合成 PCSrc = Branch AND Zero。",
-      "老师要求顺图推导各指令控制位与 X：先问改写什么状态（寄存器/内存/PC），再问数据从哪路来，切忌死背。"
+      "主控制器 Control 正式接入总图：读取 Instruction[31:26]，输出读写使能、各 MUX 选择、Branch 以及 2 位 ALUOp，右上角也加上了与门合成 PCSrc = Branch AND Zero。",
+      "老师让大家顺着图自己推每条指令的控制位和 X，千万不要死背 0/1 串：先问这条指令改写什么状态（寄存器、内存还是 PC），再看数据从哪一路流过来，一推就准。"
     ],
     "sourceIds": [
       "ai301-r07-s035",
@@ -563,14 +563,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师要求顺图推导各指令控制位与 X：先问改写什么状态（寄存器/内存/PC），再问数据从哪路来，切忌死背。"
+      "text": "老师让大家顺着图自己推每条指令的控制位和 X，千万不要死背 0/1 串：先问这条指令改写什么状态（寄存器、内存还是 PC），再看数据从哪一路流过来，一推就准。"
     }
   },
   {
     "page": 25,
     "paragraphs": [
-      "R 型有效通路与控制位：RegDst=1（选 rd）、ALUSrc=0（选 rt）、MemtoReg=0（选 ALU）、RegWrite=1、MemRead=0、MemWrite=0、Branch=0、ALUOp=10。",
-      "即使 add 算出 0 使 Zero=1，因 Branch=0，与门输出仍为 0，PC 照走 PC+4；灰色未使用通路不会改写任何状态。"
+      "高亮红线展示了 R 型指令的完整通路与控制位：RegDst=1 选 rd，ALUSrc=0 选 rt，MemtoReg=0 写回 ALU 结果，RegWrite=1；不用内存和跳转，所以 MemRead=0、MemWrite=0、Branch=0，ALUOp=10 交给 funct 定具体操作。",
+      "就算 add 碰巧算出 0 让 Zero 拉高成 1，因为 Branch=0，右上角与门输出依然是 0，PC 还是正常走 PC+4；图上灰掉的通路也不会改写任何状态。"
     ],
     "sourceIds": [
       "ai301-r07-s040",
@@ -584,14 +584,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "R 型有效通路与控制位：RegDst=1（选 rd）、ALUSrc=0（选 rt）、MemtoReg=0（选 ALU）、RegWrite=1、MemRead=0、MemWrite=0、Branch=0、ALUOp=10。"
+      "text": "高亮红线展示了 R 型指令的完整通路与控制位：RegDst=1 选 rd，ALUSrc=0 选 rt，MemtoReg=0 写回 ALU 结果，RegWrite=1；不用内存和跳转，所以 MemRead=0、MemWrite=0、Branch=0，ALUOp=10 交给 funct 定具体操作。"
     }
   },
   {
     "page": 26,
     "paragraphs": [
-      "lw 走完算地址、读内存、写回 rt 三步：RegDst=0、ALUSrc=1、ALUOp=00、MemRead=1、MemWrite=0、MemtoReg=1、RegWrite=1、Branch=0。老师追问除 R 型外谁开 RegWrite，即 lw。",
-      "如 lw $t0,8($s0)，ALU 算出的 $s0+8 仅作访存地址，写回 $t0 的是内存读出的数据。老师强调：MemtoReg=1 绝不代表 ALU 结果无用。"
+      "lw 走完算地址、读内存、写回 rt 三步：RegDst=0、ALUSrc=1、ALUOp=00、MemRead=1、MemWrite=0、MemtoReg=1、RegWrite=1、Branch=0。老师又顺势追问了一句除了 R 型谁还开 RegWrite，正是 lw。",
+      "比如 lw $t0,8($s0)，ALU 算出的 $s0+8 早就送去寻址了，写回 $t0 的是内存读出来的值。老师强调：MemtoReg=1 绝不代表 ALU 结果没用，只是最后写回寄存器时不选它而已。"
     ],
     "sourceIds": [
       "ai301-r07-s046",
@@ -604,14 +604,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师强调：MemtoReg=1 绝不代表 ALU 结果无用。"
+      "text": "老师强调：MemtoReg=1 绝不代表 ALU 结果没用，只是最后写回寄存器时不选它而已。"
     }
   },
   {
     "page": 27,
     "paragraphs": [
-      "beq 上下并行：下方主 ALU 算 rs−rt（ALUSrc=0、ALUOp=01→0110），RegWrite/MemRead/MemWrite 全为 0；上方专用加法器同步算分支目标地址。",
-      "老师圈出右上角与门：PCSrc = Branch AND Zero，须同时满足是 beq 且 Zero=1 才跳转（Branch=1 不代表必跳，且 beq 照样读 rs/rt）。"
+      "beq 上下两路并行：下方主 ALU 读 rs 和 rt 做减法判相等（ALUSrc=0、ALUOp=01→0110），RegWrite、MemRead、MemWrite 全是 0；上方专用加法器同步算好分支目标地址。",
+      "老师专门圈出右上角与门：PCSrc = Branch AND Zero，得同时满足是 beq 且 Zero=1 才会跳。别把 Branch=1 当成肯定会跳，也别因为 RegWrite=0 就以为 beq 不读寄存器。"
     ],
     "sourceIds": [
       "ai301-r07-s050",
@@ -623,14 +623,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师圈出右上角与门：PCSrc = Branch AND Zero，须同时满足是 beq 且 Zero=1 才跳转（Branch=1 不代表必跳，且 beq 照样读 rs/rt）。"
+      "text": "老师专门圈出右上角与门：PCSrc = Branch AND Zero，得同时满足是 beq 且 Zero=1 才会跳。"
     }
   },
   {
     "page": 28,
     "paragraphs": [
-      "主控制真值表（RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp）：R 型 1,0,0,1,0,0,0,10；lw 0,1,1,1,1,0,0,00；sw X,1,X,0,0,1,0,00；beq X,0,X,0,0,0,1,01。仅 R 型与 lw 令 RegWrite=1。",
-      "老师追问 X 的由来：sw 与 beq 因 RegWrite=0 关掉写回，RegDst 与 MemtoReg 不影响结果故为 X；但 sw 的 ALUSrc=1、MemWrite=1 不可省。"
+      "主控制真值表是核心速查（按 RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp 排列）：R 型 1,0,0,1,0,0,0,10；lw 0,1,1,1,1,0,0,00；sw X,1,X,0,0,1,0,00；beq X,0,X,0,0,0,1,01。只有 R 型和 lw 拉高 RegWrite=1。",
+      "老师追问表里的 X 怎么来的：sw 和 beq 的 RegWrite=0 把写回关死了，RegDst 和 MemtoReg 选谁都写不进去，所以可以写 X；但 sw 的 ALUSrc=1 和 MemWrite=1 缺一不可，不能省。"
     ],
     "sourceIds": [
       "ai301-r07-s054",
@@ -643,14 +643,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师追问 X 的由来：sw 与 beq 因 RegWrite=0 关掉写回，RegDst 与 MemtoReg 不影响结果故为 X；但 sw 的 ALUSrc=1、MemWrite=1 不可省。"
+      "text": "老师追问表里的 X 怎么来的：sw 和 beq 的 RegWrite=0 把写回关死了，RegDst 和 MemtoReg 选谁都写不进去，所以可以写 X；但 sw 的 ALUSrc=1 和 MemWrite=1 缺一不可，不能省。"
     }
   },
   {
     "page": 29,
     "paragraphs": [
-      "加入无条件跳转 j（opcode=2）：将低 26 位字索引左移 2 位成 28 位，高位拼接 PC+4[31:28] 得 32 位目标地址，主控制器新增 1 位 Jump 控制信号。",
-      "课件勘误：左页正文误写“old PC”高 4 位，老师与下一页连线均明确以 PC+4[31:28] 为准（如 PC=0x0FFFFFFC、索引 0 时跳至 0x10000000）。"
+      "最后把无条件跳转 j（opcode=2）接进来：低 26 位字索引左移 2 位变成 28 位，高位直接拼上 PC+4[31:28] 凑出 32 位目标地址，主控制器新增 1 位 Jump 信号。",
+      "课件勘误：左页文字误写了“old PC”的高 4 位，但下一页电路连线以及老师课上都明确是以 PC+4[31:28] 为准（比如 PC=0x0FFFFFFC、索引 0 时应跳到 0x10000000）。"
     ],
     "sourceIds": [
       "ai301-r07-s059",
@@ -661,14 +661,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "课件勘误：左页正文误写“old PC”高 4 位，老师与下一页连线均明确以 PC+4[31:28] 为准（如 PC=0x0FFFFFFC、索引 0 时跳至 0x10000000）。"
+      "text": "课件勘误：左页文字误写了“old PC”的高 4 位，但下一页电路连线以及老师课上都明确是以 PC+4[31:28] 为准（比如 PC=0x0FFFFFFC、索引 0 时应跳到 0x10000000）。"
     }
   },
   {
     "page": 30,
     "paragraphs": [
-      "完整通路顶部拼接 PC+4[31:28] 与 Instruction[25:0]<<2，右上角在分支 MUX 后串联 Jump MUX：Jump=0 沿用前级结果，Jump=1 直接切向 j 目标。",
-      "老师对比：beq 需与门判 Branch AND Zero，j 为无条件跳转无需 Zero，一根 Jump 线直控 MUX；此通路仅支持 j（不写 $ra，非 jal）。"
+      "完整数据通路在顶部把 PC+4[31:28] 和 Instruction[25:0]<<2 拼起来，右上角在分支 MUX 后串了一个 Jump MUX：Jump=0 走前级选出的地址，Jump=1 直接切到 j 目标。",
+      "老师特意对比了 beq 和 j：beq 得过与门算 Branch AND Zero，而 j 是无条件跳转不用看 Zero，一根 Jump 线直控 MUX 就行。另外注意这个通路只管 j，不支持要写 $ra 的 jal。"
     ],
     "sourceIds": [
       "ai301-r07-s060",
@@ -683,14 +683,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师对比：beq 需与门判 Branch AND Zero，j 为无条件跳转无需 Zero，一根 Jump 线直控 MUX；此通路仅支持 j（不写 $ra，非 jal）。"
+      "text": "老师特意对比了 beq 和 j：beq 得过与门算 Branch AND Zero，而 j 是无条件跳转不用看 Zero，一根 Jump 线直控 MUX 就行。"
     }
   },
   {
     "page": 31,
     "paragraphs": [
-      "单周期延迟计算（I-Mem/D-Mem 4ns，ALU/加法器 2ns，Reg 读/写各 1ns，其余忽略）：R 型 4+1+2+1=8ns，lw 4+1+2+4+1=12ns，sw 4+1+2+4=11ns，beq 4+1+2=7ns，j 4ns。",
-      "老师追问高频考点：双读口并行读取 rs/rt，故 Reg Rd 均为 1ns 而非 2ns；lw 比 sw 多的 1ns 是寄存器写回。时钟周期被最慢的 lw 卡死在 12ns（注意单位 ns）。"
+      "进入单周期延迟计算，按题目给的 I-Mem 和 D-Mem 各 4ns，ALU/加法器 2ns，寄存器读或写各 1ns，其余忽略：R 型 4+1+2+1=8ns，lw 4+1+2+4+1=12ns，sw 4+1+2+4=11ns，beq 4+1+2=7ns，j 4ns。",
+      "老师追问高频考点：为什么读两个寄存器和读一个一样都只算 1ns？因为两个读端口并行同时工作，千万别写成 2ns；lw 比 sw 多的那 1ns 是最后的寄存器写回。全机时钟周期被最慢的 lw 卡死在 12ns（做题看清单位是 ns，后续流水线会用 ps）。"
     ],
     "sourceIds": [
       "ai301-r07-s067",
@@ -708,14 +708,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师追问高频考点：双读口并行读取 rs/rt，故 Reg Rd 均为 1ns 而非 2ns；lw 比 sw 多的 1ns 是寄存器写回。"
+      "text": "因为两个读端口并行同时工作，千万别写成 2ns；lw 比 sw 多的那 1ns 是最后的寄存器写回。"
     }
   },
   {
     "page": 32,
     "paragraphs": [
-      "单周期时钟周期由最长关键路径（Critical Path）决定，即串行经历 I-Mem → Reg → ALU → D-Mem → Reg 五站、耗时 12ns 的 lw。",
-      "老师复盘强调：统一固定时钟下快指令（j 4ns、R 型 8ns）只能干等 12ns 结束，效率低下，由此引出多周期与流水线架构。"
+      "单周期时钟周期完全由最长关键路径（Critical Path）决定，也就是串行经过 I-Mem → Reg → ALU → D-Mem → Reg 整整五站、耗时 12ns 的 lw 指令。",
+      "老师复盘强调：统一固定时钟下，j（4ns）和 R 型（8ns）虽然早早算完，也只能干等到 12ns 结束。快指令陪最慢指令干等的低效率，正是下面引出多周期与流水线的动机。"
     ],
     "sourceIds": [
       "ai301-r07-s081",
@@ -726,14 +726,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "单周期时钟周期由最长关键路径（Critical Path）决定，即串行经历 I-Mem → Reg → ALU → D-Mem → Reg 五站、耗时 12ns 的 lw。"
+      "text": "单周期时钟周期完全由最长关键路径（Critical Path）决定，也就是串行经过 I-Mem → Reg → ALU → D-Mem → Reg 整整五站、耗时 12ns 的 lw 指令。"
     }
   },
   {
     "page": 33,
     "paragraphs": [
-      "单周期总复盘：如图 sw（11ns）在 12ns 周期内空等 1ns（灰色 waste）；若再加入更慢指令，全机时钟周期会被继续拉长。",
-      "老师总结：单周期结构直观，但既浪费时间（快指令等最慢路径）又浪费面积（同周期无法复用功能单元，须配多份硬件）；下一讲用流水线重叠执行破局。"
+      "最后一页复盘单周期的局限：如图 sw 只用 11ns，在 12ns 周期末尾白等 1ns（灰色 waste）；以后如果再加进更慢的指令，全机时钟周期还会被进一步拉长。",
+      "老师总结得很透：单周期胜在直观，但既浪费时间（快指令陪跑最慢路径），又浪费面积（同周期没法复用硬件，只能多配副本）；下一讲就用流水线把指令重叠执行来破局。"
     ],
     "sourceIds": [
       "ai301-r07-s084",
@@ -745,7 +745,7 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师总结：单周期结构直观，但既浪费时间（快指令等最慢路径）又浪费面积（同周期无法复用功能单元，须配多份硬件）；下一讲用流水线重叠执行破局。"
+      "text": "老师总结得很透：单周期胜在直观，但既浪费时间（快指令陪跑最慢路径），又浪费面积（同周期没法复用硬件，只能多配副本）；下一讲就用流水线把指令重叠执行来破局。"
     }
   }
 ]

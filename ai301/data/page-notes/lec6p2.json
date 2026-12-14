@@ -2,8 +2,8 @@
   {
     "page": 1,
     "paragraphs": [
-      "将单周期通路切为 IF、ID、EX、MEM、WB 五级，黑线自左向右流，两条蓝色回头线直指流水线两大冒险。",
-      "上方蓝线（分支目标回 PC MUX）引发控制冒险（判分支晚于下拍取指）；下方蓝线（结果写回寄存器堆）引发数据冒险（后条读早于前条写回）。"
+      "把单周期通路用虚线切成 IF、ID、EX、MEM、WB 五级，流水线跑满时五条指令各占一级同步往前推。看图抓两类线：黑线表示数据从左往右正常流转，两条蓝色回头线则直指流水线最头疼的两大冒险。",
+      "上面那条蓝线把分支目标送回 PC 前的多路选择器，对应控制冒险（分支判晚于下一拍取指）；下面那条蓝线把运算或访存结果写回寄存器堆，对应数据冒险（后一条读寄存器早于前一条写回）。"
     ],
     "sourceIds": [
       "ai301-r08-s109",
@@ -22,14 +22,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "将单周期通路切为 IF、ID、EX、MEM、WB 五级，黑线自左向右流，两条蓝色回头线直指流水线两大冒险。"
+      "text": "看图抓两类线：黑线表示数据从左往右正常流转，两条蓝色回头线则直指流水线最头疼的两大冒险。"
     }
   },
   {
     "page": 2,
     "paragraphs": [
-      "相邻阶段间须插入四组流水寄存器（IF/ID、ID/EX、EX/MEM、MEM/WB），每拍时钟边沿同步锁存本级结果供下级使用。老师比作洗衣篮：放好交接，前级立刻接下条指令。",
-      "老师追问为何 WB 后不放流水寄存器：因结果已写入寄存器堆这一状态元件，五级间仅四个边界，故只需四组。"
+      "光画虚线还不够，相邻阶段之间得插上四组流水寄存器（IF/ID、ID/EX、EX/MEM、MEM/WB），每拍时钟边沿一到，就把这一级的输出稳稳锁存交给下一级。老师拿洗衣篮打比方：上一级把活干完放进篮子交接出去，腾出手立刻接下一条指令。",
+      "老师追问：为什么 WB 后面不再放一组流水寄存器？因为 lw 和 add 的结果已经写入寄存器堆这个状态元件了，五个阶段之间只有四个边界，所以只需四组流水寄存器。"
     ],
     "sourceIds": [
       "ai301-r08-s120",
@@ -55,14 +55,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师追问为何 WB 后不放流水寄存器：因结果已写入寄存器堆这一状态元件，五级间仅四个边界，故只需四组。"
+      "text": "老师追问：为什么 WB 后面不再放一组流水寄存器？"
     }
   },
   {
     "page": 3,
     "paragraphs": [
-      "纯数据通路下四组流水寄存器位宽（64/128/97/64）按穿过的数据累加：IF/ID 64 位（指令+PC+4）；ID/EX 128 位（PC+4+两读数+符号扩展立即数）；EX/MEM 97 位（分支目标+ALU 结果+sw 待写数据+1 位 Zero）；MEM/WB 64 位（内存读数+ALU 结果）。",
-      "后续补入 5 位写回目的编号与控制信号后，总位宽还会增加，切忌死背固定数。"
+      "蓝色竖条顶上标的 64、128、97、64 不用死背，把穿过该竖条、后面还要用的数据位宽加起来就是：IF/ID 64 位（32 位指令 + 32 位 PC+4）；ID/EX 128 位（PC+4 + 两个 32 位读数 + 32 位符号扩展立即数）；EX/MEM 97 位（分支目标 + ALU 结果 + sw 待写数据 + 1 位 Zero）；MEM/WB 64 位（内存读数 + ALU 结果）。",
+      "这组数只是纯数据通路下的宽度，等后面把 5 位写回目的编号和各级控制信号补进去，总位宽还会继续往上涨，做题时按“后面要啥就加几位”现场累加。"
     ],
     "sourceIds": [
       "ai301-r08-s138",
@@ -81,14 +81,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "纯数据通路下四组流水寄存器位宽（64/128/97/64）按穿过的数据累加：IF/ID 64 位（指令+PC+4）；ID/EX 128 位（PC+4+两读数+符号扩展立即数）；EX/MEM 97 位（分支目标+ALU 结果+sw 待写数据+1 位 Zero）；MEM/WB 64 位（内存读数+ALU 结果）。"
+      "text": "蓝色竖条顶上标的 64、128、97、64 不用死背，把穿过该竖条、后面还要用的数据位宽加起来就是：IF/ID 64 位（32 位指令 + 32 位 PC+4）；ID/EX 128 位（PC+4 + 两个 32 位读数 + 32 位符号扩展立即数）；EX/MEM 97 位（分支目标 + ALU 结果 + sw 待写数据 + 1 位 Zero）；MEM/WB 64 位（内存读数 + ALU 结果）。"
     }
   },
   {
     "page": 4,
     "paragraphs": [
-      "多周期时间线图读图口诀：横看单条指令走五级，竖看单拍内各硬件归属。3 条 lw 共需 5+2=7 拍（单条仍 5 拍），如 CC3 三条分别占 EX、ID、IF。",
-      "图中元件右半阴影为读、左半阴影为写。老师提醒：硬件始终只有一套，多行仅为同一套部件在各拍的展开。"
+      "看多周期时间线图记住一句口诀：横着看一条指令怎么闯过五级，竖着看同一拍里各个部件归谁用。三条 lw 分别在 CC5、CC6、CC7 写回，一共跑 5+2=7 拍（单条依然老老实实走完 5 拍）；比如在 CC3 这一列，三条指令分别占着 EX、ID 和 IF。",
+      "图里元件右半涂阴影代表读、左半涂阴影代表写。老师特别提醒：别被画出来的多行图表迷惑，硬件始终只有一套，多行只是同一套部件在各个时钟周期的展开。"
     ],
     "sourceIds": [
       "ai301-r08-s149",
@@ -103,14 +103,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师提醒：硬件始终只有一套，多行仅为同一套部件在各拍的展开。"
+      "text": "老师特别提醒：别被画出来的多行图表迷惑，硬件始终只有一套，多行只是同一套部件在各个时钟周期的展开。"
     }
   },
   {
     "page": 5,
     "paragraphs": [
-      "区分两类图：多周期图看时间推进，单周期流水线图（Single-clock-cycle pipeline diagram）是对某一拍硬件状态的竖切片快照（非单周期 CPU）。",
-      "后续跟踪 lw/sw 时仅蓝标目标指令通路，其余未高亮阶段实为其他在途指令占用。"
+      "区分两种画法：多周期图看时间推进，而单周期流水线图（Single-clock-cycle pipeline diagram）是对某一个时钟周期硬件状态的竖切片快照，并不是前面学的单周期 CPU。",
+      "接下来逐拍跟踪 lw 和 sw 时，图上只把目标指令走过的通路标成蓝色，其余没高亮的阶段并不是闲着，而是正被流水线里其他在途指令占用着。"
     ],
     "sourceIds": [
       "ai301-r08-s156",
@@ -126,13 +126,13 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "区分两类图：多周期图看时间推进，单周期流水线图（Single-clock-cycle pipeline diagram）是对某一拍硬件状态的竖切片快照（非单周期 CPU）。"
+      "text": "区分两种画法：多周期图看时间推进，而单周期流水线图（Single-clock-cycle pipeline diagram）是对某一个时钟周期硬件状态的竖切片快照，并不是前面学的单周期 CPU。"
     }
   },
   {
     "page": 6,
     "paragraphs": [
-      "lw 第 1 拍（IF）：PC 送指令存储器读 32 位机器码（右半变蓝表示读），并行算 PC+4 更新 PC；拍末将指令与 PC+4 写入 64 位 IF/ID（左半变蓝表示写），下拍取指单元即接下条指令。"
+      "正式跟跑 lw 的第 1 拍（IF）：PC 送去指令存储器读出 32 位机器码（右半涂蓝表示正在读），同时加法器并行算出 PC+4 更新 PC；拍末把刚取出的指令和 PC+4 写进 64 位的 IF/ID（左半涂蓝表示正在写），下一拍取指单元就能立刻去取下一条指令。注意这里取出的只是 lw 的机器码，真正要加载的数据得等到 MEM 阶段才读。"
     ],
     "sourceIds": [
       "ai301-r08-s164",
@@ -143,7 +143,7 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "lw 第 1 拍（IF）：PC 送指令存储器读 32 位机器码（右半变蓝表示读），并行算 PC+4 更新 PC；拍末将指令与 PC+4 写入 64 位 IF/ID（左半变蓝表示写），下拍取指单元即接下条指令。"
+      "text": "正式跟跑 lw 的第 1 拍（IF）：PC 送去指令存储器读出 32 位机器码（右半涂蓝表示正在读），同时加法器并行算出 PC+4 更新 PC；拍末把刚取出的指令和 PC+4 写进 64 位的 IF/ID（左半涂蓝表示正在写），下一拍取指单元就能立刻去取下一条指令。"
     }
   },
   {
@@ -153,11 +153,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "lw 第 2 拍（ID）：从 IF/ID 右半读出指令，寄存器堆按 rs 读基址（Read data 1），16 位偏移经 Sign-extend 扩至 32 位；拍末将读出值、扩展偏移与 PC+4 一并写入 ID/EX 左半。"
+      "lw 进入第 2 拍（ID）：从 IF/ID 右半读出指令，寄存器堆按 rs 字段读出基址数据（Read data 1 等），同时 16 位立即数偏移经 Sign-extend 扩展成 32 位。",
+      "拍末把读出来的寄存器值、符号扩展后的偏移，连同顺路传过来的 PC+4，一起写进 ID/EX 寄存器的左半边，交接给下一拍。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "lw 第 2 拍（ID）：从 IF/ID 右半读出指令，寄存器堆按 rs 读基址（Read data 1），16 位偏移经 Sign-extend 扩至 32 位；拍末将读出值、扩展偏移与 PC+4 一并写入 ID/EX 左半。"
+      "text": "lw 进入第 2 拍（ID）：从 IF/ID 右半读出指令，寄存器堆按 rs 字段读出基址数据（Read data 1 等），同时 16 位立即数偏移经 Sign-extend 扩展成 32 位。"
     }
   },
   {
@@ -167,11 +168,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "lw 第 3 拍（EX）：从 ID/EX 读出基址与 32 位符号扩展偏移，经 MUX 选中偏移送 ALU 相加算出有效地址，拍末写入 EX/MEM（分支加法器未用保持空白）。"
+      "lw 进入第 3 拍（EX）：从 ID/EX 读出基址和 32 位符号扩展偏移，经 ALU 前面的多路选择器选中偏移，送进 ALU 相加算出访存有效地址，拍末写进 EX/MEM（上方算分支地址的加法器没用到，保持空白）。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "lw 第 3 拍（EX）：从 ID/EX 读出基址与 32 位符号扩展偏移，经 MUX 选中偏移送 ALU 相加算出有效地址，拍末写入 EX/MEM（分支加法器未用保持空白）。"
+      "text": "lw 进入第 3 拍（EX）：从 ID/EX 读出基址和 32 位符号扩展偏移，经 ALU 前面的多路选择器选中偏移，送进 ALU 相加算出访存有效地址，拍末写进 EX/MEM（上方算分支地址的加法器没用到，保持空白）。"
     }
   },
   {
@@ -181,18 +182,18 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "lw 第 4 拍（MEM）：从 EX/MEM 取出有效地址送数据存储器 Address 口发起读操作，读出的 32 位字在拍末写入 MEM/WB，备第 5 拍写回寄存器。"
+      "lw 进入第 4 拍（MEM）：从 EX/MEM 取出上拍算好的有效地址，送到数据存储器 Address 口发起读内存操作，读出来的 32 位字在拍末写入 MEM/WB，准备下一拍写回寄存器。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "lw 第 4 拍（MEM）：从 EX/MEM 取出有效地址送数据存储器 Address 口发起读操作，读出的 32 位字在拍末写入 MEM/WB，备第 5 拍写回寄存器。"
+      "text": "lw 进入第 4 拍（MEM）：从 EX/MEM 取出上拍算好的有效地址，送到数据存储器 Address 口发起读内存操作，读出来的 32 位字在拍末写入 MEM/WB，准备下一拍写回寄存器。"
     }
   },
   {
     "page": 10,
     "paragraphs": [
-      "红圈揭示经典连线 Bug：lw 到 WB 时写回数据来自 MEM/WB，但 Write register 错接在 IF/ID 输出上，而此时 IF/ID 已是后续新指令，导致 lw $5 错写进新指令目标（如 $8）。",
-      "老师强调铁律：后面阶段还会用到的信息必须随指令打包逐级下传，5 位目的寄存器编号同样必须穿过各级流水寄存器。"
+      "红圈抓出了一个经典的流水线连线 Bug：lw 走到 WB 时，要写回的数据确实来自 MEM/WB，但决定写进哪个寄存器的 Write register 口却错接在 IF/ID 输出上——此时 IF/ID 里早就换成了后面新进来的指令，结果 lw $5 算完会把数据错写到新指令的目标（比如 $8）里。",
+      "老师直接点出贯穿流水线设计的一条铁律：后面阶段还会用到的信息，都得跟着指令一起打包逐级往下传，所以这 5 位目的寄存器编号也得穿过各级流水寄存器。"
     ],
     "sourceIds": [
       "ai301-r09-s004",
@@ -202,14 +203,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师强调铁律：后面阶段还会用到的信息必须随指令打包逐级下传，5 位目的寄存器编号同样必须穿过各级流水寄存器。"
+      "text": "老师直接点出贯穿流水线设计的一条铁律：后面阶段还会用到的信息，都得跟着指令一起打包逐级往下传，所以这 5 位目的寄存器编号也得穿过各级流水寄存器。"
     }
   },
   {
     "page": 11,
     "paragraphs": [
-      "底部蓝线修正 Bug：将 5 位目的寄存器编号（lw 取 rt，R-type 取 rd，由 RegDst 选）依次经 ID/EX、EX/MEM、MEM/WB 传至 WB 再绕回 Write register，确保数据与目标锁死在同一条指令。",
-      "老师重申随指令逐级传递原则，并通知：Quiz 3 考查范围覆盖至下一部分的转发条件（Forwarding conditions）。"
+      "图底部的蓝线就是标准修法：把 5 位目的寄存器编号（lw 选 rt，R-type 选 rd，靠 RegDst 挑）依次存进 ID/EX、EX/MEM、MEM/WB，跟着指令一起走到 WB 再绕回 Write register，这样写回数据和写回目标就锁死在同一条指令上了。",
+      "老师重申了随指令逐级传递的原则，并通知 Quiz 3 的考查范围会一直覆盖到下一部分的转发条件（Forwarding conditions）。"
     ],
     "sourceIds": [
       "ai301-r09-s004",
@@ -223,13 +224,13 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "底部蓝线修正 Bug：将 5 位目的寄存器编号（lw 取 rt，R-type 取 rd，由 RegDst 选）依次经 ID/EX、EX/MEM、MEM/WB 传至 WB 再绕回 Write register，确保数据与目标锁死在同一条指令。"
+      "text": "图底部的蓝线就是标准修法：把 5 位目的寄存器编号（lw 选 rt，R-type 选 rd，靠 RegDst 挑）依次存进 ID/EX、EX/MEM、MEM/WB，跟着指令一起走到 WB 再绕回 Write register，这样写回数据和写回目标就锁死在同一条指令上了。"
     }
   },
   {
     "page": 12,
     "paragraphs": [
-      "sw 的 EX 阶段有两条蓝色通路：上方 ALU 算基址+偏移得目标地址送 EX/MEM；下方直通线将 ID 阶段读出的 rt 待写数据绕过 ALU 原样传进 EX/MEM（如 sw $5,12($1) 同送地址 112 与数据 42）。"
+      "换成 sw 指令看 EX 阶段里的两条蓝色通路：上面进 ALU 把基址和偏移相加算出内存地址送入 EX/MEM；下面有一条绕过 ALU 的直通线，把 ID 阶段早已从 rt 读出的待写数据原样接力送进 EX/MEM（比如 sw $5,12($1) 会同时把地址 112 和待写数据 42 传往下一拍）。"
     ],
     "sourceIds": [
       "ai301-r09-s011",
@@ -240,14 +241,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "sw 的 EX 阶段有两条蓝色通路：上方 ALU 算基址+偏移得目标地址送 EX/MEM；下方直通线将 ID 阶段读出的 rt 待写数据绕过 ALU 原样传进 EX/MEM（如 sw $5,12($1) 同送地址 112 与数据 42）。"
+      "text": "换成 sw 指令看 EX 阶段里的两条蓝色通路：上面进 ALU 把基址和偏移相加算出内存地址送入 EX/MEM；下面有一条绕过 ALU 的直通线，把 ID 阶段早已从 rt 读出的待写数据原样接力送进 EX/MEM（比如 sw $5,12($1) 会同时把地址 112 和待写数据 42 传往下一拍）。"
     }
   },
   {
     "page": 13,
     "paragraphs": [
-      "sw 的 MEM 阶段高亮 Data memory 左半（表示写）：EX/MEM 将 ALU 算出的地址（112）送 Address、下方直通传来的 rt 数据（42）送 Write data，在 MemWrite 有效时完成写入。",
-      "老师强调：待写数据早在 ID 读出，全靠流水寄存器接力护送至 MEM 与地址汇合。"
+      "sw 走到 MEM 阶段，蓝色高亮落在 Data memory 左半边（表示写内存）：EX/MEM 同时把 ALU 算出的地址（112）送到 Address 口、把下方直通传过来的 rt 数据（42）送到 Write data 口，在 MemWrite 有效时写入内存。",
+      "老师顺着底下的线点出：待写数据早在 ID 阶段就读出来了，全靠各级流水寄存器一路接力护送到 MEM 才和地址汇合。"
     ],
     "sourceIds": [
       "ai301-r09-s012",
@@ -257,14 +258,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "sw 的 MEM 阶段高亮 Data memory 左半（表示写）：EX/MEM 将 ALU 算出的地址（112）送 Address、下方直通传来的 rt 数据（42）送 Write data，在 MemWrite 有效时完成写入。"
+      "text": "sw 走到 MEM 阶段，蓝色高亮落在 Data memory 左半边（表示写内存）：EX/MEM 同时把 ALU 算出的地址（112）送到 Address 口、把下方直通传过来的 rt 数据（42）送到 Write data 口，在 MemWrite 有效时写入内存。"
     }
   },
   {
     "page": 14,
     "paragraphs": [
-      "sw 的 WB 阶段无任何高亮：内存已在 MEM 写完，此时 RegWrite=0，寄存器堆不变。",
-      "老师强调：即便 WB 挂空挡，sw 也绝不能跳过该级提前退出，必须随统一时钟节拍自然流过以防与后续指令撞车。"
+      "来到 sw 的 WB 阶段，整张图没有任何蓝色高亮——因为内存上一拍已经写完，此时 RegWrite=0，寄存器堆什么都不改，等于挂空挡。",
+      "老师强调：就算 WB 阶段没事干，sw 也绝对不能跳过这一级提前下车，还是得跟着统一的时钟节拍自然流过去，免得跟后面紧跟着的其他指令撞车。"
     ],
     "sourceIds": [
       "ai301-r09-s014",
@@ -275,14 +276,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师强调：即便 WB 挂空挡，sw 也绝不能跳过该级提前退出，必须随统一时钟节拍自然流过以防与后续指令撞车。"
+      "text": "老师强调：就算 WB 阶段没事干，sw 也绝对不能跳过这一级提前下车，还是得跟着统一的时钟节拍自然流过去，免得跟后面紧跟着的其他指令撞车。"
     }
   },
   {
     "page": 15,
     "paragraphs": [
-      "五条指令（lw/sub/add/lw/add）在 CC1–CC9 的硬件级多周期图：横看单条指令全程，竖看单拍部件占用。老师以 CC4 为例：lw 占 DM、sub 占 ALU、add 占 Reg、次条 lw 占 IM，各部件错峰并行。",
-      "R-type 经 MEM 时方框留白不访存，仅顺路传结果至 WB。"
+      "把五条指令（lw/sub/add/lw/add）在 CC1–CC9 的硬件占用画成多周期图：横着看单条指令走完全程，竖着看某一拍谁在用哪个硬件。老师拿 CC4 这一列举例：第一条 lw 在用 DM，sub 在用 ALU，add 在用 Reg，第二条 lw 刚在用 IM，四条指令错峰并行。",
+      "像 sub、add 这类 R-type 指令路过 MEM 时方框留白不访存，只把结果顺路往 WB 传。"
     ],
     "sourceIds": [
       "ai301-r09-s017",
@@ -294,14 +295,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "老师以 CC4 为例：lw 占 DM、sub 占 ALU、add 占 Reg、次条 lw 占 IM，各部件错峰并行。"
+      "text": "老师拿 CC4 这一列举例：第一条 lw 在用 DM，sub 在用 ALU，add 在用 Reg，第二条 lw 刚在用 IM，四条指令错峰并行。"
     }
   },
   {
     "page": 16,
     "paragraphs": [
-      "同五条指令的文字阶段版多周期图：CC5 流水线满载（WB/MEM/EX/ID/IF），总计 CC1–CC9 共 9 拍。",
-      "老师对比两种画法：硬件图标版适合核对资源与读写冲突，阶段标签版适合快速排演与算总周期数。"
+      "还是这五条指令，这页把硬件小图标换成纯文字阶段名：到 CC5 时流水线正好满载（WB/MEM/EX/ID/IF），整段从 CC1 到 CC9 一共跑 9 拍。",
+      "老师对比了两种画法：画硬件图标适合核对资源占用和读写冲突，写阶段标签则适合快速排演推进顺序和算总周期数。"
     ],
     "sourceIds": [
       "ai301-r09-s018",
@@ -312,14 +313,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师对比两种画法：硬件图标版适合核对资源与读写冲突，阶段标签版适合快速排演与算总周期数。"
+      "text": "老师对比了两种画法：画硬件图标适合核对资源占用和读写冲突，写阶段标签则适合快速排演推进顺序和算总周期数。"
     }
   },
   {
     "page": 17,
     "paragraphs": [
-      "CC5 单周期流水线图即多周期图的“竖切片”：顶部五条指令从左到右为 IF(add $14)、ID(lw $13)、EX(add $12)、MEM(sub $11)、WB(lw $10)——与程序顺序相反，老指令跑得越靠右。",
-      "读图先看阶段顶部指令名，再顺该级数据线查读写对象。"
+      "这页就是上一页 CC5 的单周期流水线图，相当于把时间线竖着切一列贴回数据通路上。顶部五条指令从左到右依次是 IF(add $14)、ID(lw $13)、EX(add $12)、MEM(sub $11)、WB(lw $10)——注意和程序顺序相反，越老的指令跑得越靠右。",
+      "读图时先看每个阶段顶上标的是哪条指令，再顺着这一级的数据线去查读写对象。"
     ],
     "sourceIds": [
       "ai301-r09-s021",
@@ -332,14 +333,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "CC5 单周期流水线图即多周期图的“竖切片”：顶部五条指令从左到右为 IF(add $14)、ID(lw $13)、EX(add $12)、MEM(sub $11)、WB(lw $10)——与程序顺序相反，老指令跑得越靠右。"
+      "text": "顶部五条指令从左到右依次是 IF(add $14)、ID(lw $13)、EX(add $12)、MEM(sub $11)、WB(lw $10)——注意和程序顺序相反，越老的指令跑得越靠右。"
     }
   },
   {
     "page": 18,
     "paragraphs": [
-      "控制信号接入流水通路，老师提问按使用阶段分组：EX 组（RegDst、ALUOp、ALUSrc）、MEM 组（Branch、MemRead、MemWrite）、WB 组（MemtoReg、RegWrite）。",
-      "考点：RegWrite 虽画在寄存器堆旁，但只在写回生效，必须归入 WB 组。"
+      "控制信号正式接进流水通路，老师课上提问怎么把它们按使用阶段分组：EX 组管 RegDst（rt/rd 二选一）、ALUOp 和 ALUSrc（寄存器值或立即数）；MEM 组管 Branch（配合 Zero 算 PCSrc）、MemRead 和 MemWrite；WB 组管 MemtoReg（内存数据或 ALU 结果）和 RegWrite。",
+      "考点提醒：RegWrite 在图上虽然画在左边寄存器堆旁边，但它是写回阶段才生效的，一定归进 WB 组。"
     ],
     "sourceIds": [
       "ai301-r09-s026",
@@ -367,15 +368,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 0,
-      "text": "控制信号接入流水通路，老师提问按使用阶段分组：EX 组（RegDst、ALUOp、ALUSrc）、MEM 组（Branch、MemRead、MemWrite）、WB 组（MemtoReg、RegWrite）。"
+      "paragraph": 1,
+      "text": "考点提醒：RegWrite 在图上虽然画在左边寄存器堆旁边，但它是写回阶段才生效的，一定归进 WB 组。"
     }
   },
   {
     "page": 19,
     "paragraphs": [
-      "流水线控制信号共 9 位：EX 4 位（RegDst、2 位 ALUOp、ALUSrc）、MEM 3 位（Branch、MemRead、MemWrite）、WB 2 位（RegWrite、MemtoReg）。sw/beq 不写寄存器故 RegDst 与 MemtoReg 为 X。",
-      "注意：beq 在译码仅置 Branch=1，真正切换 PC 的 PCSrc = Branch AND Zero 须待 ALU 比较后才定。"
+      "算上 2 位的 ALUOp，流水线控制信号一共 9 位：EX 4 位（RegDst、2 位 ALUOp、ALUSrc）、MEM 3 位（Branch、MemRead、MemWrite）、WB 2 位（RegWrite、MemtoReg）。拿 lw 对一下：EX 设 0,00,1 算地址，MEM 设 0,1,0 读内存，WB 设 1,1 写回寄存器；sw 和 beq 不写寄存器，所以 RegDst 和 MemtoReg 可以标成 X。",
+      "注意 beq 在译码时只把 Branch 置 1，真正控制 PC 跳转的 PCSrc = Branch AND Zero 要等 ALU 比较出结果才能定。"
     ],
     "sourceIds": [
       "ai301-r09-s037",
@@ -396,14 +397,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "流水线控制信号共 9 位：EX 4 位（RegDst、2 位 ALUOp、ALUSrc）、MEM 3 位（Branch、MemRead、MemWrite）、WB 2 位（RegWrite、MemtoReg）。"
+      "text": "算上 2 位的 ALUOp，流水线控制信号一共 9 位：EX 4 位（RegDst、2 位 ALUOp、ALUSrc）、MEM 3 位（Branch、MemRead、MemWrite）、WB 2 位（RegWrite、MemtoReg）。"
     }
   },
   {
     "page": 20,
     "paragraphs": [
-      "Control 在 ID 一次性生成全部 9 位控制信号并写入 ID/EX，随后随指令逐级传递、用完即弃，牢记递减规律 9→5→2：ID/EX 存 9 位，EX 用掉 4 位传 5 位（M+WB）入 EX/MEM，MEM 用掉 3 位传 2 位（WB）入 MEM/WB。",
-      "课上再次提醒：Quiz 3 考至下一部分转发条件。"
+      "Control 在 ID 阶段一次生成全部 9 位控制信号写进 ID/EX，然后绑在指令上逐级传递、用完即弃，记住这个递减规律 9→5→2：ID/EX 存 9 位，EX 用掉 4 位把剩下 5 位（M+WB）传进 EX/MEM，MEM 用掉 3 位把最后 2 位（WB）传进 MEM/WB。",
+      "课上再次提醒：Quiz 3 会一路考到下一部分的转发条件。"
     ],
     "sourceIds": [
       "ai301-r09-s050",
@@ -425,14 +426,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "Control 在 ID 一次性生成全部 9 位控制信号并写入 ID/EX，随后随指令逐级传递、用完即弃，牢记递减规律 9→5→2：ID/EX 存 9 位，EX 用掉 4 位传 5 位（M+WB）入 EX/MEM，MEM 用掉 3 位传 2 位（WB）入 MEM/WB。"
+      "text": "Control 在 ID 阶段一次生成全部 9 位控制信号写进 ID/EX，然后绑在指令上逐级传递、用完即弃，记住这个递减规律 9→5→2：ID/EX 存 9 位，EX 用掉 4 位把剩下 5 位（M+WB）传进 EX/MEM，MEM 用掉 3 位把最后 2 位（WB）传进 MEM/WB。"
     }
   },
   {
     "page": 21,
     "paragraphs": [
-      "完整五级流水线架构图将 9→5→2 控制传递装入数据通路：ID/EX 驱 EX 信号，EX/MEM 驱 M 信号，MEM/WB 驱 MemtoReg 并将 RegWrite 绕回寄存器堆，多条在途指令各用自家控制位绝不串台。",
-      "分析三问：本级跑哪条指令、数据在前面哪组流水寄存器、当前生效哪组控制信号。"
+      "把 9→5→2 的控制传递真正装进数据通路，就成了这张完整的五级流水线架构图：ID/EX 驱动 EX 控制，EX/MEM 驱动 M 控制，MEM/WB 驱动 MemtoReg 并把 RegWrite 绕回寄存器堆，多条在途指令各用自己的控制位绝不串台。",
+      "以后看图分析按万能三问过一遍就稳：这一级跑着哪条指令、它的数据在前面哪组流水寄存器里、此刻生效的是哪组控制信号。"
     ],
     "sourceIds": [
       "ai301-r09-s064",
@@ -442,7 +443,7 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "分析三问：本级跑哪条指令、数据在前面哪组流水寄存器、当前生效哪组控制信号。"
+      "text": "以后看图分析按万能三问过一遍就稳：这一级跑着哪条指令、它的数据在前面哪组流水寄存器里、此刻生效的是哪组控制信号。"
     }
   }
 ]

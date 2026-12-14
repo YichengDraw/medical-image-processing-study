@@ -6,11 +6,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "AI301 第 1 讲导论：从摩尔定律、设备分类与八大设计思想切入，展开软硬件层次、五大部件与 CPU 性能公式。"
+      "AI301《计算机体系结构》第 1 讲导论：从摩尔定律、设备分类和八大设计思想切入，串起软硬件层次、五大部件与 CPU 性能公式。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "AI301 第 1 讲导论：从摩尔定律、设备分类与八大设计思想切入，展开软硬件层次、五大部件与 CPU 性能公式。"
+      "text": "AI301《计算机体系结构》第 1 讲导论：从摩尔定律、设备分类和八大设计思想切入，串起软硬件层次、五大部件与 CPU 性能公式。"
     }
   },
   {
@@ -20,11 +20,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "摩尔定律（Moore’s Law）：Gordon Moore 于 1965 年预言单芯片集成电路资源每 18–24 个月翻倍，推动设备更小、更快、更便宜。"
+      "算力一路飙升的背后是摩尔定律（Moore’s Law）：Gordon Moore 在 1965 年预言单芯片集成电路资源每 18–24 个月翻一倍，推动设备越做越小、越来越快、也越来越便宜。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "摩尔定律（Moore’s Law）：Gordon Moore 于 1965 年预言单芯片集成电路资源每 18–24 个月翻倍，推动设备更小、更快、更便宜。"
+      "text": "算力一路飙升的背后是摩尔定律（Moore’s Law）：Gordon Moore 在 1965 年预言单芯片集成电路资源每 18–24 个月翻一倍，推动设备越做越小、越来越快、也越来越便宜。"
     }
   },
   {
@@ -34,11 +34,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "智能手机、智能出行、超级计算机与医疗可穿戴设备形态各异，但共享同一套底层体系结构原理。"
+      "智能手机、智能汽车、超级计算机和医疗可穿戴设备形态各异，但它们底层都在遵循同一套计算机体系结构原理。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "智能手机、智能出行、超级计算机与医疗可穿戴设备形态各异，但共享同一套底层体系结构原理。"
+      "text": "智能手机、智能汽车、超级计算机和医疗可穿戴设备形态各异，但它们底层都在遵循同一套计算机体系结构原理。"
     }
   },
   {
@@ -48,12 +48,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "传统计算机分四类：个人电脑（Personal Computers）平衡单人性能、成本与软件兼容；服务器（Servers）面向多用户网络服务，重可靠性、扩展性与高吞吐。",
-      "超级计算机（Supercomputers）追求极致科学计算性能；嵌入式计算机（Embedded Computers）内置于专用设备，侧重小体积、低成本与低功耗。"
+      "传统计算机分四大类：个人电脑（Personal Computers）面向单人，讲究性能、价格与软件兼容的平衡；服务器（Servers）通过网络服务多用户，重可靠性、扩展性与高吞吐。",
+      "超级计算机（Supercomputers）专攻复杂科学计算，追求极致性能；嵌入式计算机（Embedded Computers）藏在专用设备里，最看重小体积、低成本和低功耗。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "传统计算机分四类：个人电脑（Personal Computers）平衡单人性能、成本与软件兼容；服务器（Servers）面向多用户网络服务，重可靠性、扩展性与高吞吐。"
+      "text": "传统计算机分四大类：个人电脑（Personal Computers）面向单人，讲究性能、价格与软件兼容的平衡；服务器（Servers）通过网络服务多用户，重可靠性、扩展性与高吞吐。"
     }
   },
   {
@@ -63,11 +63,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "后 PC 时代（Post-PC Era）分化为两端：个人移动设备（PMDs，电池供电、无线触控）倒逼低功耗设计；云计算依托仓库级计算机（WSCs），以 SaaS 模式将软件与数据留在云端。"
+      "后 PC 时代（Post-PC Era）的计算走向一轻一重两端：一边是靠电池、无线触控的个人移动设备（PMDs），倒逼低功耗设计；另一边是云计算依托的仓库级计算机（WSCs），以 SaaS 模式把软件和数据留在云端。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "后 PC 时代（Post-PC Era）分化为两端：个人移动设备（PMDs，电池供电、无线触控）倒逼低功耗设计；云计算依托仓库级计算机（WSCs），以 SaaS 模式将软件与数据留在云端。"
+      "text": "后 PC 时代（Post-PC Era）的计算走向一轻一重两端：一边是靠电池、无线触控的个人移动设备（PMDs），倒逼低功耗设计；另一边是云计算依托的仓库级计算机（WSCs），以 SaaS 模式把软件和数据留在云端。"
     }
   },
   {
@@ -77,11 +77,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "八大思想（1/4）：01 面向摩尔定律设计（按流片时工艺规划）；02 用抽象简化设计（隐藏底层细节、暴露简洁接口控复杂度）。"
+      "八大设计思想先看前两条：01 面向摩尔定律设计，因为流片周期长，设计芯片要瞄准几年后流片时的工艺；02 用抽象简化设计，把底层细节藏起来、只露出简洁接口来控制复杂度。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "八大思想（1/4）：01 面向摩尔定律设计（按流片时工艺规划）；02 用抽象简化设计（隐藏底层细节、暴露简洁接口控复杂度）。"
+      "text": "八大设计思想先看前两条：01 面向摩尔定律设计，因为流片周期长，设计芯片要瞄准几年后流片时的工艺；02 用抽象简化设计，把底层细节藏起来、只露出简洁接口来控制复杂度。"
     }
   },
   {
@@ -91,11 +91,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "八大思想（2/4）：03 加速大概率事件（优化高频路径）；04 通过并行提升性能（多核与并发同时执行多任务）。"
+      "接着看两条效率原则：03 加速大概率事件，把有限硬件资源砸在最常走的路径上，比死磕冷门情况划算得多；04 通过并行提升性能，靠多核和并发同时推进多个任务。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "八大思想（2/4）：03 加速大概率事件（优化高频路径）；04 通过并行提升性能（多核与并发同时执行多任务）。"
+      "text": "接着看两条效率原则：03 加速大概率事件，把有限硬件资源砸在最常走的路径上，比死磕冷门情况划算得多；04 通过并行提升性能，靠多核和并发同时推进多个任务。"
     }
   },
   {
@@ -105,11 +105,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "八大思想（3/4）：05 流水线（拆分取指、译码、执行、写回阶段重叠推进）；06 预测（提前猜测分支或访存结果减少停顿）。"
+      "处理器内部提速靠第 5、6 条：05 流水线把取指、译码、执行、写回拆成装配线重叠推进；06 预测不等分支或访存结果落地就先猜着跑，猜得够准就能省下大量停顿。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "八大思想（3/4）：05 流水线（拆分取指、译码、执行、写回阶段重叠推进）；06 预测（提前猜测分支或访存结果减少停顿）。"
+      "text": "处理器内部提速靠第 5、6 条：05 流水线把取指、译码、执行、写回拆成装配线重叠推进；06 预测不等分支或访存结果落地就先猜着跑，猜得够准就能省下大量停顿。"
     }
   },
   {
@@ -119,11 +119,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "八大思想（4/4）：07 存储器层次结构（顶层快小贵 Cache、底层慢大廉价存储）；08 冗余实现高可靠（部件失效时冗余接替）。"
+      "最后两条管存储与可靠：07 存储器层次结构把快而小贵的 Cache 摆在最顶层贴着 CPU，慢而大便宜的存储垫在底层；08 通过冗余实现高可靠，给关键部件配备份，坏了一个立刻顶上。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "八大思想（4/4）：07 存储器层次结构（顶层快小贵 Cache、底层慢大廉价存储）；08 冗余实现高可靠（部件失效时冗余接替）。"
+      "text": "最后两条管存储与可靠：07 存储器层次结构把快而小贵的 Cache 摆在最顶层贴着 CPU，慢而大便宜的存储垫在底层；08 通过冗余实现高可靠，给关键部件配备份，坏了一个立刻顶上。"
     }
   },
   {
@@ -133,11 +133,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "软件栈最外层为 01 应用层（Application Layer）：高级语言（Python、Java、C++）简洁且可移植；例如 C 函数 swap(int v[], int k) 经编译器（Compiler）译为 MIPS 汇编（multi、add、lw、sw、jr）。"
+      "软件栈最外层是 01 应用层（Application Layer）：Python、Java、C++ 等高级语言既好读又能跨平台。比如 C 语言的 swap(int v[], int k) 函数，经过编译器（Compiler）一转就成了 MIPS 汇编指令（multi、add、lw、sw、jr）。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "软件栈最外层为 01 应用层（Application Layer）：高级语言（Python、Java、C++）简洁且可移植；例如 C 函数 swap(int v[], int k) 经编译器（Compiler）译为 MIPS 汇编（multi、add、lw、sw、jr）。"
+      "text": "比如 C 语言的 swap(int v[], int k) 函数，经过编译器（Compiler）一转就成了 MIPS 汇编指令（multi、add、lw、sw、jr）。"
     }
   },
   {
@@ -147,11 +147,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "中间层 02 系统软件（System Software）衔接应用与硬件，核心包含编译器（Compiler，高级语言→汇编）和操作系统（OS，管理硬件资源、内存、I/O 与任务调度）。"
+      "中间层是 02 系统软件（System Software），核心就两位：编译器把高级语言翻译成汇编，操作系统（OS）统一管好硬件资源、内存、I/O 读写以及程序任务调度。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "中间层 02 系统软件（System Software）衔接应用与硬件，核心包含编译器（Compiler，高级语言→汇编）和操作系统（OS，管理硬件资源、内存、I/O 与任务调度）。"
+      "text": "中间层是 02 系统软件（System Software），核心就两位：编译器把高级语言翻译成汇编，操作系统（OS）统一管好硬件资源、内存、I/O 读写以及程序任务调度。"
     }
   },
   {
@@ -161,11 +161,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "最内层 03 硬件层（Hardware Layer）仅识别 0/1 二进制机器指令：汇编器（Assembler）将 swap 的 MIPS 汇编逐条翻译为 32 位二进制机器码，交由硬件直接执行。"
+      "最内层是 03 硬件层（Hardware Layer），只认 0 和 1 组成的二进制机器码。刚才的 swap 汇编还得再过一遍汇编器（Assembler），逐条翻译成 32 位二进制指令，硬件才能执行。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "最内层 03 硬件层（Hardware Layer）仅识别 0/1 二进制机器指令：汇编器（Assembler）将 swap 的 MIPS 汇编逐条翻译为 32 位二进制机器码，交由硬件直接执行。"
+      "text": "刚才的 swap 汇编还得再过一遍汇编器（Assembler），逐条翻译成 32 位二进制指令，硬件才能执行。"
     }
   },
   {
@@ -175,11 +175,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "计算机经典五大部件：输入（Input）、输出（Output）、存储器（Memory，存程序与数据），以及构成 CPU 的数据通路（Datapath，执行算术逻辑运算）与控制器（Control，按指令发控制信号统筹协同）。"
+      "硬件逃不出经典的五大部件：输入（Input）、输出（Output）、存程序和数据的存储器（Memory），以及组成 CPU 的两个核心——做算术逻辑运算的数据通路（Datapath），还有按指令发控制信号的控制器（Control）。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "计算机经典五大部件：输入（Input）、输出（Output）、存储器（Memory，存程序与数据），以及构成 CPU 的数据通路（Datapath，执行算术逻辑运算）与控制器（Control，按指令发控制信号统筹协同）。"
+      "text": "硬件逃不出经典的五大部件：输入（Input）、输出（Output）、存程序和数据的存储器（Memory），以及组成 CPU 的两个核心——做算术逻辑运算的数据通路（Datapath），还有按指令发控制信号的控制器（Control）。"
     }
   },
   {
@@ -189,11 +189,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "芯片版图将抽象五大部件映射为硅片上的物理分区：处理器数据通路（Processor Data Path）、ARM 核心、GPIO/USB 接口、DDR SDRAM 内存接口及数字逻辑控制块。"
+      "把五大部件落到真实芯片版图上，就能直接看到多组处理器数据通路（Processor Data Path）、ARM 核心、GPIO/USB 接口、DDR SDRAM 内存接口以及数字逻辑控制块等物理分区。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "芯片版图将抽象五大部件映射为硅片上的物理分区：处理器数据通路（Processor Data Path）、ARM 核心、GPIO/USB 接口、DDR SDRAM 内存接口及数字逻辑控制块。"
+      "text": "把五大部件落到真实芯片版图上，就能直接看到多组处理器数据通路（Processor Data Path）、ARM 核心、GPIO/USB 接口、DDR SDRAM 内存接口以及数字逻辑控制块等物理分区。"
     }
   },
   {
@@ -203,11 +203,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "执行闭环（1/5）输入目标代码：32 位二进制目标代码（Object Code）经输入设备进入系统。"
+      "接下来用五步串起程序执行的完整闭环。第 1 步是输入目标代码：32 位二进制目标代码（Object Code）先通过输入设备送进系统。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "执行闭环（1/5）输入目标代码：32 位二进制目标代码（Object Code）经输入设备进入系统。"
+      "text": "第 1 步是输入目标代码：32 位二进制目标代码（Object Code）先通过输入设备送进系统。"
     }
   },
   {
@@ -217,11 +217,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "执行闭环（2/5）存入内存：32 位机器指令写入存储器（Memory），体现存储程序模式（指令与数据同驻内存）。"
+      "第 2 步是存入内存：输入的 32 位机器指令写进存储器（Memory）存好，指令与数据同住内存，这就是存储程序模式。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "执行闭环（2/5）存入内存：32 位机器指令写入存储器（Memory），体现存储程序模式（指令与数据同驻内存）。"
+      "text": "第 2 步是存入内存：输入的 32 位机器指令写进存储器（Memory）存好，指令与数据同住内存，这就是存储程序模式。"
     }
   },
   {
@@ -231,11 +231,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "执行闭环（3/5）取指：控制器从内存取出当前 32 位指令（如 000000 00100 00010 0001000000100000）以识别操作与操作数。"
+      "第 3 步是从内存取指：控制器（Control）按顺序从内存中拿出当前 32 位指令（如图里框出的 000000 00100 00010 0001000000100000），准备识别操作类型和对象。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "执行闭环（3/5）取指：控制器从内存取出当前 32 位指令（如 000000 00100 00010 0001000000100000）以识别操作与操作数。"
+      "text": "第 3 步是从内存取指：控制器（Control）按顺序从内存中拿出当前 32 位指令（如图里框出的 000000 00100 00010 0001000000100000），准备识别操作类型和对象。"
     }
   },
   {
@@ -245,11 +245,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "执行闭环（4/5）译码与执行：控制器解析为“Add Reg #4 and Reg #2, put result in Reg #2”，指挥数据通路相加并写回 2 号寄存器。"
+      "第 4 步是译码与执行：控制器把刚才的二进制解析为“Add Reg #4 and Reg #2, put result in Reg #2”，再指挥数据通路把 4 号和 2 号寄存器相加并写回 2 号寄存器。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "执行闭环（4/5）译码与执行：控制器解析为“Add Reg #4 and Reg #2, put result in Reg #2”，指挥数据通路相加并写回 2 号寄存器。"
+      "text": "第 4 步是译码与执行：控制器把刚才的二进制解析为“Add Reg #4 and Reg #2, put result in Reg #2”，再指挥数据通路把 4 号和 2 号寄存器相加并写回 2 号寄存器。"
     }
   },
   {
@@ -259,11 +259,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "执行闭环（5/5）输出结果：运算结果从内存经输出设备送出，完成程序执行全流程。"
+      "第 5 步是输出结果：算出来的二进制结果数据从内存经输出设备送出，整个“输入—存内存—取指—译码执行—输出”的闭环就跑完了。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "执行闭环（5/5）输出结果：运算结果从内存经输出设备送出，完成程序执行全流程。"
+      "text": "第 5 步是输出结果：算出来的二进制结果数据从内存经输出设备送出，整个“输入—存内存—取指—译码执行—输出”的闭环就跑完了。"
     }
   },
   {
@@ -273,12 +273,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "底层制造工艺：晶体管（Transistors）为基本开关，集成构成超大规模集成电路（VLSI）；在厚度 ≤0.1 英寸硅晶圆（Wafer）上批量加工芯片，完好比例为良率（Yield）。",
-      "三类存储器：快而贵的 SRAM（Cache）、高密度低价的 DRAM（主存）、断电不丢数据的非易失 Flash 闪存。"
+      "底层制造上，晶体管（Transistors）充当基本通断开关，海量晶体管集成到一起就是超大规模集成电路（VLSI）；它们在厚度不超过 0.1 英寸的硅晶圆（Wafer）上批量加工，完好比例叫良率（Yield）。",
+      "三类常用存储器分工明确：快而贵的 SRAM 做 Cache，高密度低价的 DRAM 做主存，断电不丢数据的非易失 Flash 做闪存。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "底层制造工艺：晶体管（Transistors）为基本开关，集成构成超大规模集成电路（VLSI）；在厚度 ≤0.1 英寸硅晶圆（Wafer）上批量加工芯片，完好比例为良率（Yield）。"
+      "paragraph": 1,
+      "text": "三类常用存储器分工明确：快而贵的 SRAM 做 Cache，高密度低价的 DRAM 做主存，断电不丢数据的非易失 Flash 做闪存。"
     }
   },
   {
@@ -288,12 +288,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "性能两指标：响应时间/执行时间（Response Time / Execution Time）为单任务总耗时，吞吐率/带宽（Throughput / Bandwidth）为单位时间完成任务量。",
-      "性能定义为执行时间倒数：Performance = 1 / Execution Time；A 用 10 s、B 用 15 s，则 A 比 B 快 15 / 10 = 1.5 倍。"
+      "衡量快慢要分清两个词：响应/执行时间（Response Time / Execution Time）看单个任务总耗时，吞吐率/带宽（Throughput / Bandwidth）看单位时间完成多少任务。",
+      "性能定义成执行时间的倒数：Performance = 1 / Execution Time。若跑同一程序 A 用 10 s、B 用 15 s，A 就比 B 快 15 / 10 = 1.5 倍。"
     ],
     "keySentence": {
       "paragraph": 1,
-      "text": "性能定义为执行时间倒数：Performance = 1 / Execution Time；A 用 10 s、B 用 15 s，则 A 比 B 快 15 / 10 = 1.5 倍。"
+      "text": "性能定义成执行时间的倒数：Performance = 1 / Execution Time。"
     }
   },
   {
@@ -303,12 +303,12 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "核心公式：CPU Time = Instruction Count × CPI × Clock Cycle Time = Instruction Count × CPI / Clock Rate。",
-      "三因子为总指令数（IC）、每条指令平均时钟周期数（CPI）与时钟周期时长；提升 CPU 性能必须降低其中至少一项。"
+      "整门课最核心的公式是 CPU Time = Instruction Count × CPI × Clock Cycle Time，也写成 Instruction Count × CPI / Clock Rate。",
+      "公式里就三个旋钮：总指令数（IC）、每条指令平均时钟周期数（CPI）和时钟周期时长，要提速至少得把其中一项压下去。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "核心公式：CPU Time = Instruction Count × CPI × Clock Cycle Time = Instruction Count × CPI / Clock Rate。"
+      "text": "整门课最核心的公式是 CPU Time = Instruction Count × CPI × Clock Cycle Time，也写成 Instruction Count × CPI / Clock Rate。"
     }
   },
   {
@@ -318,11 +318,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "功耗墙（The Power Wall）使拉高主频导致功耗与发热失控，行业遂转向多处理器/多核（Multiprocessors），靠软件并行拆分任务继续提速。"
+      "以前提速全靠猛拉主频，后来撞上了功耗墙（The Power Wall）——频率再飙，功耗和散热压不住，于是行业转向多处理器/多核（Multiprocessors），靠把任务拆给多核并行跑来继续提速。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "功耗墙（The Power Wall）使拉高主频导致功耗与发热失控，行业遂转向多处理器/多核（Multiprocessors），靠软件并行拆分任务继续提速。"
+      "text": "以前提速全靠猛拉主频，后来撞上了功耗墙（The Power Wall）——频率再飙，功耗和散热压不住，于是行业转向多处理器/多核（Multiprocessors），靠把任务拆给多核并行跑来继续提速。"
     }
   }
 ]
