@@ -2,9 +2,8 @@
   {
     "page": 1,
     "paragraphs": [
-      "顺着左边代码里标蓝的 $2 一眼就能看穿这页的麻烦：第一条 sub 刚算出新的 $2，后面四条指令全盯着它用——and 拿它当第一个操作数，or 拿它当第二个操作数，add 两个输入全用它，sw 拿它当内存基址。这种“前一条写、后一条读”的接力关系，就是 ALU 指令里的数据依赖（Data dependency）。",
-      "流水线把指令叠在一起跑，后面几条可能还没等 sub 把新结果写回寄存器堆，就提前去读旧值了，这就触发数据冒险（Data hazard）。好在算完的值其实早就出来了，转发（Forwarding）就是直接拉条近路把新值递给后面正在运算的指令，不用傻等写回。比如 sub $2,$1,$3 算出 $2=-20 后，and 要立刻用 -20 运算，最后的 sw $15,100($2) 也要拿 -20 算出地址 100+(-20)=80，再把 $15 存进去。",
-      "接下来几页只攻克两个硬件问题：电路怎么自动揪出这种依赖，以及该从流水线哪一级把新值送过去。考点提醒：11月23日课堂通知的 Quiz 3 范围正好涵盖这一块，截至第 10 页修正后的转发条件。"
+      "首条 sub $2,$1,$3 算出新 $2（−20）后，紧邻四条指令（and/or/add/sw）均读 $2，形成数据依赖（Data dependency）。流水线重叠时后条若早于写回读取旧值即成数据冒险，转发（Forwarding）通过旁路将新值直接递给后条运算。",
+      "考点：Quiz 3 范围覆盖至第 10 页修正后的转发条件。"
     ],
     "sourceIds": [
       "ai301-r09-s078",
@@ -15,16 +14,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "好在算完的值其实早就出来了，转发（Forwarding）就是直接拉条近路把新值递给后面正在运算的指令，不用傻等写回。"
+      "paragraph": 0,
+      "text": "流水线重叠时后条若早于写回读取旧值即成数据冒险，转发（Forwarding）通过旁路将新值直接递给后条运算。"
     }
   },
   {
     "page": 2,
     "paragraphs": [
-      "左边这张多周期时序图横轴是时钟周期 CC1 到 CC9，纵轴从上到下排指令，方块 IM、Reg、ALU、DM、Reg 分别对应取指、读寄存器、运算、访存和写回。盯住最上面那行 $2 的数值变化：原本是 10，要等到 CC5 的 sub 写回（WB）之后，寄存器堆里才更新成 -20。",
-      "顺着蓝线挨个看谁会撞上旧值：and 在 CC3 读、or 在 CC4 读，拿到的都是过时的 10，必出冒险；sw 在 CC6 读，早已安全。老师课上追问：add 在 CC5 读寄存器，刚好撞上 sub 同一拍写回，会读到什么？答案是能读到新值 -20，因为本课寄存器堆设计成前半拍写、后半拍读，同一周期内写完立刻就能读到。",
-      "老师接着追问：sub 的结果最早何时可用，and 又在何时真正需要？顺着图就能看出，sub 在 CC3 的 EX 结束时已算出 -20，而 and 到 CC4 进 ALU 才用它，时间完全接得上。所以就算 and 在 CC3 读到了旧值 10，CC4 进 EX 时照样能从流水寄存器把 -20 转发过去，具体旁路连线第 5 页会画出。"
+      "时序追踪：寄存器堆中 $2 到 CC5 才更新为 −20，故 CC3 读的 and 与 CC4 读的 or 必拿旧值 10；CC6 读的 sw 安全。老师追问 CC5 同拍读写的 add：因寄存器堆前半拍写、后半拍读，add 当拍即可读到新值 −20。",
+      "老师再追问最早可用时刻：sub 在 CC3 的 EX 末已算出 −20，赶得上 and 在 CC4 进 ALU，故可从流水寄存器直接转发。"
     ],
     "sourceIds": [
       "ai301-r09-s082",
@@ -48,16 +46,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 2,
-      "text": "顺着图就能看出，sub 在 CC3 的 EX 结束时已算出 -20，而 and 到 CC4 进 ALU 才用它，时间完全接得上。"
+      "paragraph": 0,
+      "text": "老师追问 CC5 同拍读写的 add：因寄存器堆前半拍写、后半拍读，add 当拍即可读到新值 −20。"
     }
   },
   {
     "page": 3,
     "paragraphs": [
-      "光传数据值不够，流水线还得把寄存器编号一路带着往后走，比如 ID/EX.RegisterRs 和 ID/EX.RegisterRt 存的就是当前 EX 级指令要读的两个源寄存器编号。别把“编号”和“值”搞混：比如 $2 的编号是 2，里面存的值才是 -20，转发检测比对的是编号，对上后再去抓对应的数值。",
-      "课件列出的 1a、1b、2a、2b 四条式子其实就是一个“两路来源乘两个输入”的组合：1 开头看紧挨着的前一条结果（EX/MEM.RegisterRd），2 开头看隔一条的结果（MEM/WB.RegisterRd）。老师强调：只要带 A（1a、2a 和后面的 ForwardA）一律对应第一个源寄存器 Rs，送进 ALU 的 A 口；带 B（1b、2b 和 ForwardB）一律对应第二个源寄存器 Rt，送进 ALU 的 B 口。",
-      "代回刚才的例子就彻底透亮：and $12,$2,$5 进 EX 时，sub 刚好在 EX/MEM，目的编号 2 撞上 and 的 Rs=2，命中 1a；再下一拍 or $13,$6,$2 进 EX 时，sub 挪到了 MEM/WB，编号 2 撞上 or 的 Rt=2，命中 2b。另外，流水寄存器里统一叫 RegisterRd 的其实是“已选好的目的寄存器号”，R 型指令取自 rd 字段，lw 则取自 rt 字段。"
+      "转发检测比对的是寄存器编号（如 ID/EX.RegisterRs/Rt），而非数据值。四条基础条件按来源分：1a/1b 查紧邻前条（EX/MEM.RegisterRd），2a/2b 查隔条（MEM/WB.RegisterRd）；RegisterRd 均指已选好的写回目的号（R 型 rd 或 lw 的 rt）。",
+      "老师强调：凡带 A（1a/2a/ForwardA）一律对应 Rs（ALU 的 A 口），带 B（1b/2b/ForwardB）一律对应 Rt（ALU 的 B 口）；如 and 命中 1a，or 命中 2b。"
     ],
     "sourceIds": [
       "ai301-r09-s098",
@@ -77,14 +74,13 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师强调：只要带 A（1a、2a 和后面的 ForwardA）一律对应第一个源寄存器 Rs，送进 ALU 的 A 口；带 B（1b、2b 和 ForwardB）一律对应第二个源寄存器 Rt，送进 ALU 的 B 口。"
+      "text": "老师强调：凡带 A（1a/2a/ForwardA）一律对应 Rs（ALU 的 A 口），带 B（1b/2b/ForwardB）一律对应 Rt（ALU 的 B 口）；如 and 命中 1a，or 命中 2b。"
     }
   },
   {
     "page": 4,
     "paragraphs": [
-      "光对上寄存器编号还不能直接转发，硬件必须先卡住两个前提：前序指令真的会写寄存器（EX/MEM.RegWrite=1 或 MEM/WB.RegWrite=1），而且写进去的目标不能是 $zero（RegisterRd≠0）。老师强调：每条检测条件都要先验 RegWrite 和目标编号非零，再去比对依赖关系。",
-      "这两个条件专防两种误触发：sw 只写内存不写寄存器（RegWrite=0），却仍带着残余位字段在流水线里传，不验 RegWrite 就会乱转发；$zero 硬件规定恒为 0，即便前面执行 add $zero,$1,$2 结果也会丢弃，不排除 RegisterRd=0 就会把非零脏数据喂给后面读 $zero 的指令。做题按“会写回、非零号、编号匹配”三关逐项核对，绝不漏判。"
+      "转发前须卡住两道前提：前序指令确实写寄存器（RegWrite=1）且目的非 $zero（RegisterRd≠0）。老师强调：先验这两项再比编号，防止 sw（RegWrite=0）残余字段或写入 $zero 的无效值误触发转发。"
     ],
     "sourceIds": [
       "ai301-r09-s110",
@@ -97,15 +93,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "光对上寄存器编号还不能直接转发，硬件必须先卡住两个前提：前序指令真的会写寄存器（EX/MEM.RegWrite=1 或 MEM/WB.RegWrite=1），而且写进去的目标不能是 $zero（RegisterRd≠0）。"
+      "text": "转发前须卡住两道前提：前序指令确实写寄存器（RegWrite=1）且目的非 $zero（RegisterRd≠0）。"
     }
   },
   {
     "page": 5,
     "paragraphs": [
-      "这页直接把第 2 页的依赖线升级成真实的转发旁路。先盯顶部三行数值表：虽然寄存器堆里的 $2 要到 CC5 才改成 -20，但 EX/MEM 在 CC4 就已经存着算好的 -20，MEM/WB 在 CC5 也稳稳带着这个 -20，表格里的 X 表示那一拍和我们要追的 sub 结果无关。",
-      "老师课上追问：揪出数据依赖后，到底该从哪把正确数据拿过来？顺着图里两条蓝色旁路线一看就懂：紧挨着的 and 在 CC4 进 ALU，直接从 EX/MEM 把 -20 抄近路送到第一个输入口；隔了一条的 or 在 CC5 进 ALU，直接从 MEM/WB 把 -20 送到第二个输入口。",
-      "再往下两条就根本不需要额外转发：add 在 CC5 译码读寄存器，靠本课“前半拍写、后半拍读”的机制当拍就能读到刚写回的 -20，顺着 ID/EX 传进下一拍；sw 在 CC6 读 $2，自然更是走正常的寄存器堆读取路径。"
+      "数据旁路实景：EX/MEM 在 CC4、MEM/WB 在 CC5 均已持有 sub 算出的 −20。老师追问新值从何处取：紧邻的 and 在 CC4 从 EX/MEM 转发至 ALU 的 A 口，隔条的 or 在 CC5 从 MEM/WB 转发至 B 口。",
+      "add（CC5 同拍后半拍读）与 sw（CC6 读）直接走正常寄存器堆读取，无需转发。"
     ],
     "sourceIds": [
       "ai301-r09-s115",
@@ -121,16 +116,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "顺着图里两条蓝色旁路线一看就懂：紧挨着的 and 在 CC4 进 ALU，直接从 EX/MEM 把 -20 抄近路送到第一个输入口；隔了一条的 or 在 CC5 进 ALU，直接从 MEM/WB 把 -20 送到第二个输入口。"
+      "paragraph": 0,
+      "text": "老师追问新值从何处取：紧邻的 and 在 CC4 从 EX/MEM 转发至 ALU 的 A 口，隔条的 or 在 CC5 从 MEM/WB 转发至 B 口。"
     }
   },
   {
     "page": 6,
     "paragraphs": [
-      "左图把刚才的时序想法焊成了真实电路，核心就加了两大件：ALU 左边的两个三选一 MUX，以及右下角蓝色的 Forwarding unit（转发单元）。上面那个 MUX 管 ALU 的 A 输入，下面管 B 输入，两根黑色长回线把后面 EX/MEM 算出的结果，以及 MEM/WB 经写回 MUX 选出的值，一起拉回 ALU 门口待命。",
-      "两个三选一 MUX 各自独立，由 2 位控制信号 ForwardA 和 ForwardB 分别指挥，可以在 ID/EX 原值、EX/MEM 较新结果、MEM/WB 写回值里随便挑。比如当前指令 add $4,$2,$3 只有 $2 刚被前面改过，那就让 A 口选 EX/MEM 拿新 $2，B 口照旧走 ID/EX 拿旧 $3，两条输入互不干扰。",
-      "老师课上提问：右下角这个 Forwarding unit 到底需要接哪些输入信号？倒推判断条件就能一次找齐：要比对依赖，必须接进当前指令的 ID/EX.RegisterRs、ID/EX.RegisterRt 和前面两级的 EX/MEM.RegisterRd、MEM/WB.RegisterRd；要验证来源有效，还得接进 EX/MEM.RegWrite 和 MEM/WB.RegWrite，并在内部排除目的编号为 0 的情况。"
+      "转发硬件核心为 ALU 前两个 3 选 1 MUX（由 2 位 ForwardA/ForwardB 独立控制，分别在 ID/EX 原值、EX/MEM 结果、MEM/WB 写回值间切换）与 Forwarding unit。",
+      "老师提问转发单元输入：须接 ID/EX.RegisterRs/Rt、EX/MEM.RegisterRd、MEM/WB.RegisterRd 及 EX/MEM.RegWrite、MEM/WB.RegWrite（内部再判 Rd≠0）。"
     ],
     "sourceIds": [
       "ai301-r09-s126",
@@ -149,15 +143,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "两个三选一 MUX 各自独立，由 2 位控制信号 ForwardA 和 ForwardB 分别指挥，可以在 ID/EX 原值、EX/MEM 较新结果、MEM/WB 写回值里随便挑。"
+      "paragraph": 0,
+      "text": "转发硬件核心为 ALU 前两个 3 选 1 MUX（由 2 位 ForwardA/ForwardB 独立控制，分别在 ID/EX 原值、EX/MEM 结果、MEM/WB 写回值间切换）与 Forwarding unit。"
     }
   },
   {
     "page": 7,
     "paragraphs": [
-      "这张控制编码表非常好记，ForwardA 和 ForwardB 的规则完全一致：00 选 ID/EX 原值（不转发），10 选 EX/MEM 的上一条 ALU 结果，01 选 MEM/WB 经写回 MUX 选出的值。注意 MEM/WB 那一路既可能是较早的 ALU 运算结果，也可能是刚从数据存储器读出来的数据。",
-      "老师强调：一定要分清冒险来源和 A、B 通道，ForwardA 永远对应当前指令的 Rs（第一个输入），ForwardB 永远对应 Rt（第二个输入）。代回前面的例子做题：and $12,$2,$5 要从 EX/MEM 拿第一个操作数，所以 ForwardA=10；or $13,$6,$2 要从 MEM/WB 拿第二个操作数，所以 ForwardB=01。"
+      "ForwardA/ForwardB 编码统一：00 选 ID/EX 原值（不转发），10 选 EX/MEM 上条 ALU 结果，01 选 MEM/WB 写回值（可为 ALU 结果或内存读数）。",
+      "老师强调：ForwardA 管 Rs（如 and 设 10），ForwardB 管 Rt（如 or 设 01），务必分清来源与通道。"
     ],
     "sourceIds": [
       "ai301-r09-s138",
@@ -172,15 +166,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "这张控制编码表非常好记，ForwardA 和 ForwardB 的规则完全一致：00 选 ID/EX 原值（不转发），10 选 EX/MEM 的上一条 ALU 结果，01 选 MEM/WB 经写回 MUX 选出的值。"
+      "text": "ForwardA/ForwardB 编码统一：00 选 ID/EX 原值（不转发），10 选 EX/MEM 上条 ALU 结果，01 选 MEM/WB 写回值（可为 ALU 结果或内存读数）。"
     }
   },
   {
     "page": 8,
     "paragraphs": [
-      "这页把前面讲的规则正式写成四条硬件判断式，结构全按“会写寄存器、目的非零、编号相等”三步排开。上半页 EX hazard 查的是 EX/MEM：满足 EX/MEM.RegWrite=1 且 EX/MEM.RegisterRd≠0 后，目的号等于 ID/EX.RegisterRs 就设 ForwardA=10，等于 ID/EX.RegisterRt 就设 ForwardB=10；下半页 MEM hazard 把来源换成 MEM/WB，命中后相应输出 01。",
-      "老师特意拆解了考试常考的两种问法：题目问属于 EX hazard 还是 MEM hazard，是在考新值来自 EX/MEM（紧邻前一条）还是 MEM/WB（隔一条）；题目问设 ForwardA 还是 ForwardB，是在考当前指令是 Rs 还是 Rt 用到了这个值。老师同时再次强调，写判断条件务必先查 RegWrite 和目的编号非零，再比对编号。",
-      "拿组具体数练一下：如果 EX/MEM.RegWrite=1、EX/MEM.RegisterRd=8，且当前 ID/EX.RegisterRt=8，三条全满足，说明 B 口该走 EX/MEM，直接判 ForwardB=10；要是换成 MEM/WB 和 Rs 匹配，就对应 A 口的 MEM hazard，设 ForwardA=01。不过这四条只是基础版，两路同时撞车时的优先级马上在后两页补齐。"
+      "四条基础硬件判断式均须先验 RegWrite=1 且 RegisterRd≠0：EX hazard 查 EX/MEM.RegisterRd，匹配 ID/EX.RegisterRs 设 ForwardA=10，匹配 Rt 设 ForwardB=10；MEM hazard 查 MEM/WB.RegisterRd，匹配对应设 01。",
+      "老师拆解考法：问 EX/MEM hazard 是考数据来自哪级，问 ForwardA/B 是考当前指令 Rs 还是 Rt 消费；两路冲突优先级见后两页。"
     ],
     "sourceIds": [
       "ai301-r09-s145",
@@ -195,14 +188,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师特意拆解了考试常考的两种问法：题目问属于 EX hazard 还是 MEM hazard，是在考新值来自 EX/MEM（紧邻前一条）还是 MEM/WB（隔一条）；题目问设 ForwardA 还是 ForwardB，是在考当前指令是 Rs 还是 Rt 用到了这个值。"
+      "text": "老师拆解考法：问 EX/MEM hazard 是考数据来自哪级，问 ForwardA/B 是考当前指令 Rs 还是 Rt 消费；两路冲突优先级见后两页。"
     }
   },
   {
     "page": 9,
     "paragraphs": [
-      "看左边这三行连续往 $1 里累加的指令：第三条 add $1,$1,$4 进 EX 时，第二条刚算完待在 EX/MEM，第一条待在 MEM/WB，两级的目的寄存器号全都是 1，于是第三条的 A 输入同时触发了 EX hazard 和 MEM hazard，这就是双重数据冒险（Double Data Hazard）。",
-      "老师强调：两条转发条件同时命中时，永远选最新产生的值，也就是距离当前指令更近的 EX/MEM。带具体数一算最清楚：假设最初 $1=10、$2=2、$3=3、$4=4，第一条算出 12，第二条接着算出 15，第三条要算出正确的 19，A 口必须拿到第二条放在 EX/MEM 里的 15（ForwardA=10），绝不能用第一条过时的 12，因此 MEM/WB 的转发条件必须补上一句“同一输入没命中 EX/MEM”。"
+      "连续累加同一寄存器（如三条 add 均写 $1）引发双重数据冒险（Double Data Hazard）：第三条进 EX 时，第二条在 EX/MEM、第一条在 MEM/WB，A 口同时命中 EX 与 MEM hazard。",
+      "老师强调：双路命中必选最新值即更近的 EX/MEM（ForwardA=10），因此 MEM hazard 条件须补充“同一操作数未命中 EX hazard”。"
     ],
     "sourceIds": [
       "ai301-r09-s152",
@@ -214,15 +207,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 1,
-      "text": "老师强调：两条转发条件同时命中时，永远选最新产生的值，也就是距离当前指令更近的 EX/MEM。"
+      "text": "老师强调：双路命中必选最新值即更近的 EX/MEM（ForwardA=10），因此 MEM hazard 条件须补充“同一操作数未命中 EX hazard”。"
     }
   },
   {
     "page": 10,
     "paragraphs": [
-      "课件里新添的那几行蓝字，就是把上一页“最新值优先”的铁律正式写进 MEM hazard 的判断式里：选 MEM/WB（01）之前，必须先确认同一个操作数没有命中 EX/MEM。翻译成人话其实就是一个 if-else 顺序：先看 EX/MEM 有没有有效匹配，有就选 10；没有再看 MEM/WB，有就选 01；两边都没中才选 00 用原值，每次判定都少不了 RegWrite=1、目的非零、编号相等这三关。",
-      "避坑细节：这个优先级是 A 口（Rs）和 B 口（Rt）完全分开算的，互不耽误。比如当前指令的 A 口同时撞上 EX/MEM 和 MEM/WB，按优先规则选 10；如果同时它的 B 口只命中了 MEM/WB，B 口照样老老实实选 01，让两个操作数各自拿到属于自己的最新值。",
-      "考试范围划重点：11月23日当堂正好讲到本页收尾，老师明确通知下周的 Quiz 3 范围截至这里的修正转发条件，后面还没讲到的 load-use 停顿、分支冒险和异常等不考，但可以顺着往后预习。"
+      "修正版 MEM hazard 加入“NOT(EX/MEM 命中同一操作数)”：逻辑等价于 if EX/MEM 命中选 10，else if MEM/WB 命中选 01，else 00，且 A 口（Rs）与 B 口（Rt）完全独立判定。",
+      "考点：老师明确 Quiz 3 范围截至本页修正转发条件，后面的 load-use 停顿、分支冒险与异常不考。"
     ],
     "sourceIds": [
       "ai301-r09-s156",
@@ -233,7 +225,7 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "翻译成人话其实就是一个 if-else 顺序：先看 EX/MEM 有没有有效匹配，有就选 10；没有再看 MEM/WB，有就选 01；两边都没中才选 00 用原值，每次判定都少不了 RegWrite=1、目的非零、编号相等这三关。"
+      "text": "修正版 MEM hazard 加入“NOT(EX/MEM 命中同一操作数)”：逻辑等价于 if EX/MEM 命中选 10，else if MEM/WB 命中选 01，else 00，且 A 口（Rs）与 B 口（Rt）完全独立判定。"
     }
   },
   {
@@ -243,20 +235,18 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "这页给出集成前递单元（Forwarding unit）后的完整流水线数据通路：ALU 的两个输入口前方各加了一个 3 选 1 MUX，除了正常从 ID/EX 取寄存器值，还能直接旁路接入 EX/MEM 的 ALU 结果或 MEM/WB 的写回结果。",
-      "底部的前递单元实时比对 ID/EX.RegisterRs、ID/EX.RegisterRt 与下游 EX/MEM.RegisterRd、MEM/WB.RegisterRd（并结合 WB 写使能信号），一旦发现 RAW 数据冒险就立刻切 MUX 把最新值送进 ALU，免去停顿浪费。"
+      "集成前递单元（Forwarding unit）的完整通路：ALU 两输入前各置 3 选 1 MUX，可旁路接入 EX/MEM 或 MEM/WB 结果；前递单元实时比对 ID/EX.RegisterRs/Rt 与下游 RegisterRd 及 RegWrite，消除可转发的 RAW 冒险。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "这页给出集成前递单元（Forwarding unit）后的完整流水线数据通路：ALU 的两个输入口前方各加了一个 3 选 1 MUX，除了正常从 ID/EX 取寄存器值，还能直接旁路接入 EX/MEM 的 ALU 结果或 MEM/WB 的写回结果。"
+      "text": "集成前递单元（Forwarding unit）的完整通路：ALU 两输入前各置 3 选 1 MUX，可旁路接入 EX/MEM 或 MEM/WB 结果；前递单元实时比对 ID/EX.RegisterRs/Rt 与下游 RegisterRd 及 RegWrite，消除可转发的 RAW 冒险。"
     }
   },
   {
     "page": 12,
     "paragraphs": [
-      "转发并不是万能的，遇到左边这种 lw $2,20($1) 紧跟 and $4,$2,$5 的组合就直接卡壳了——这就是经典的 Load-use data hazard（加载后立即使用数据冒险）。前面 ALU 指令能无缝转发，是因为 EX 结束就已经算出新值；可 lw 算完的只是内存地址，真正的数据还得等到下一拍去数据存储器里读出来。",
-      "盯住图里红圈标出的那条依赖线，你会发现箭头竟然往时间左边倒着指了：lw 在 CC4 的 MEM 阶段结束时才从内存拿到 $2，可 and 原本在 CC4 的 EX 阶段一开头就要把它喂进 ALU，数据造出来的时刻比用它的时刻还晚，再怎么拉旁路也没法穿越回过去。",
-      "老师强调：Load-use 冒险必须先停顿（stall）一拍，再靠转发拿新值。只要把 and 的 EX 从 CC4 硬往后推一拍到 CC5，lw 刚好读完内存，数据就能顺着 MEM/WB 稳稳转发给 and 的 ALU；平时做题看要不要停顿，永远先对齐“数据何时产生、何时要用”这两个时间点。"
+      "Load-use 数据冒险（lw $2,20($1) 紧接 and $4,$2,$5）：lw 在 CC4 的 MEM 末才读出 $2，而 and 原定 CC4 的 EX 开头就要用它，时间倒指无法直接转发。",
+      "老师强调：Load-use 必须先停顿（stall）一拍，把 and 推至 CC5 进 EX，再从 MEM/WB 转发新 $2。"
     ],
     "sourceIds": [
       "ai301-r10-s042",
@@ -268,16 +258,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 2,
-      "text": "老师强调：Load-use 冒险必须先停顿（stall）一拍，再靠转发拿新值。"
+      "paragraph": 1,
+      "text": "老师强调：Load-use 必须先停顿（stall）一拍，把 and 推至 CC5 进 EX，再从 MEM/WB 转发新 $2。"
     }
   },
   {
     "page": 13,
     "paragraphs": [
-      "既然要在下一条指令进 EX 之前拦住它，冒险检测就必须在 ID 阶段出手。此时前一条 lw 已经走到 EX 级，信息存在 ID/EX 流水寄存器里；紧随其后等着用数据的指令正停在 ID 级，信息存在 IF/ID 流水寄存器里。",
-      "课件给的简化检测条件非常直白：先查 ID/EX.MemRead=1，确认前面真的是条加载指令；再比对它的目的编号 ID/EX.RegisterRt 是否等于后面指令的 IF/ID.RegisterRs 或 IF/ID.RegisterRt。避坑提醒：lw 属于 I 型指令，目的寄存器写在 rt 字段里，所以这里查加载目标用的是 ID/EX.RegisterRt 而不是 RegisterRd。",
-      "拿 lw $2,20($1) 接 and $4,$2,$5 走一遍：ID/EX.MemRead=1，lw 目标 rt=2，and 源寄存器 rs=2，条件立刻成立，检测单元便把 and 按在 ID 多留一拍并往后塞一个气泡，等下一拍 and 进 EX 时再交给转发单元接手。另外手工分析真实指令时要留个心眼，确认碰上的 IF/ID 字段确实是那条指令要读的源寄存器。"
+      "Load-use 须在 ID 阶段检测：此时 lw 在 EX（信息在 ID/EX），后条指令在 ID（信息在 IF/ID）。简化条件：ID/EX.MemRead=1 且 (ID/EX.RegisterRt == IF/ID.RegisterRs 或 IF/ID.RegisterRt)。",
+      "注意：lw 为 I 型指令，目的号在 rt 字段，故比对 ID/EX.RegisterRt 而非 RegisterRd。"
     ],
     "sourceIds": [
       "ai301-r10-s048",
@@ -290,16 +279,14 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "课件给的简化检测条件非常直白：先查 ID/EX.MemRead=1，确认前面真的是条加载指令；再比对它的目的编号 ID/EX.RegisterRt 是否等于后面指令的 IF/ID.RegisterRs 或 IF/ID.RegisterRt。"
+      "paragraph": 0,
+      "text": "简化条件：ID/EX.MemRead=1 且 (ID/EX.RegisterRt == IF/ID.RegisterRs 或 IF/ID.RegisterRt)。"
     }
   },
   {
     "page": 14,
     "paragraphs": [
-      "硬件上怎么让流水线精准停顿（Stall）一拍？核心是让前面的 lw 照常往下访存写回，把等数据的指令及后续指令按在原地，同时在中间塞进一个空转的气泡（Bubble）。",
-      "第一个动作是把写进 ID/EX 的控制信号全部强制清零，这样插进去的气泡流经 EX、MEM、WB 时既不会写内存也不会写寄存器，完全等同于 nop。注意别误解课件里的“EX、MEM、WB do nop”，它指的是这个气泡后续经过的阶段，排在前面的 lw 照常完成 MEM 和 WB。",
-      "第二个动作是禁止更新 PC 和 IF/ID：PC 冻结让下一条指令重取一次，IF/ID 冻结让等待数据的 and 在 CC4 重译码一次，等到 CC5 再进 EX 接住转发过来的 $2。一句话记住停顿三件套：冻结 PC、冻结 IF/ID、把写进 ID/EX 的控制信号清零。"
+      "硬件停顿一拍的核心是放行前方 lw、按住等待指令并在中间插气泡（nop）。牢记停顿三件套：冻结 PC（重取下条）、冻结 IF/ID（重译等待指令）、将写进 ID/EX 的控制信号清零（使气泡流经 EX/MEM/WB 无任何写副作用）。"
     ],
     "sourceIds": [
       "ai301-r10-s056",
@@ -312,16 +299,14 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 2,
-      "text": "一句话记住停顿三件套：冻结 PC、冻结 IF/ID、把写进 ID/EX 的控制信号清零。"
+      "paragraph": 0,
+      "text": "牢记停顿三件套：冻结 PC（重取下条）、冻结 IF/ID（重译等待指令）、将写进 ID/EX 的控制信号清零（使气泡流经 EX/MEM/WB 无任何写副作用）。"
     }
   },
   {
     "page": 15,
     "paragraphs": [
-      "这张时序图把上一页的“停顿三件套”画活了：最上面的 lw 丝毫不受影响，按部就班在 CC4 访存、CC5 写回；下面那排蓝色泡泡（bubble）占掉了原本属于 and 的 EX、MEM、WB 坑位，沿着 CC4、CC5、CC6 一路空转着往右流走。",
-      "真正的 and 在 CC4 被按在 ID 重新译码，推到 CC5 才进 EX；紧跟它的 or 也在 CC4 重复取指一次，后面的指令全队顺延一拍。图里之所以把“and becomes nop”和真正往下跑的 and 拆成两行，只是为了同时让你看清被清空的空泡和保留下来的原指令，别以为多冒出一条指令。",
-      "老师强调的“先停一拍再转发”就在 CC5 完美兑现：蓝色转发线把 lw 存在 MEM/WB 里的 $2 直接送进 and 的 ALU，时间严丝合缝。继续顺着图往下追，还能看到 and 算出的新 $4 照样靠转发直接递给了后面的 add。"
+      "停顿后时序实景：lw 照常在 CC4 访存、CC5 写回；气泡（and becomes nop）沿 CC4–CC6 空转；真正的 and 在 CC4 重译码、CC5 进 EX，通过蓝色旁路线无缝接住 MEM/WB 转发的 $2，后续指令全队顺延一拍。"
     ],
     "sourceIds": [
       "ai301-r10-s067",
@@ -333,16 +318,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 2,
-      "text": "老师强调的“先停一拍再转发”就在 CC5 完美兑现：蓝色转发线把 lw 存在 MEM/WB 里的 $2 直接送进 and 的 ALU，时间严丝合缝。"
+      "paragraph": 0,
+      "text": "停顿后时序实景：lw 照常在 CC4 访存、CC5 写回；气泡（and becomes nop）沿 CC4–CC6 空转；真正的 and 在 CC4 重译码、CC5 进 EX，通过蓝色旁路线无缝接住 MEM/WB 转发的 $2，后续指令全队顺延一拍。"
     }
   },
   {
     "page": 16,
     "paragraphs": [
-      "看左图左上角新加的蓝色模块——Hazard detection unit（冒险检测单元），它的连线全按第 13 页的条件和第 14 页的动作一一对号入座。输入端接了四个信号：1 位的 ID/EX.MemRead，加上各 5 位的 ID/EX.RegisterRt、IF/ID.RegisterRs 和 IF/ID.RegisterRt，刚好够判断 load-use。",
-      "再追它的三条蓝色输出线：PCWrite 管 PC 能不能更新，IF/IDWrite 管 IF/ID 能不能更新，第三条接在上方 MUX 上决定往 ID/EX 塞正常控制信号还是全零。一旦查出 load-use 冒险，它立刻把 PCWrite 和 IF/IDWrite 拉成 0 锁死前端，同时让 MUX 切到全零把气泡送进 ID/EX。",
-      "这张完整图把两大模块的分工写得明明白白：比如 lw 写 $2 紧接 and 读 $2，先由左上角冒险检测单元管“现在能不能往前走”把 and 按停一拍，下一拍再由右下角 Forwarding unit 管“ALU 该从哪抄数据”把刚读出的 $2 送进去。老师顺带总结了画控制电路的通用套路：按判断条件找输入，按要做的动作找输出，不用死背连线图。"
+      "左上角 Hazard detection unit 接四输入（ID/EX.MemRead、ID/EX.RegisterRt、IF/ID.RegisterRs/Rt），出三控制线：命中 load-use 时置 PCWrite=0、IF/IDWrite=0 冻结前端，并切 MUX 向 ID/EX 塞全零气泡，下拍再交右下角 Forwarding unit 转发。",
+      "老师总结画控制电路套路：按判断条件找输入，按执行动作找输出。"
     ],
     "sourceIds": [
       "ai301-r10-s073",
@@ -358,15 +342,14 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "一旦查出 load-use 冒险，它立刻把 PCWrite 和 IF/IDWrite 拉成 0 锁死前端，同时让 MUX 切到全零把气泡送进 ID/EX。"
+      "paragraph": 0,
+      "text": "左上角 Hazard detection unit 接四输入（ID/EX.MemRead、ID/EX.RegisterRt、IF/ID.RegisterRs/Rt），出三控制线：命中 load-use 时置 PCWrite=0、IF/IDWrite=0 冻结前端，并切 MUX 向 ID/EX 塞全零气泡，下拍再交右下角 Forwarding unit 转发。"
     }
   },
   {
     "page": 17,
     "paragraphs": [
-      "回到性能账上来算：每一次 stall 都要白白多耗一个时钟周期，拖慢流水线，但硬件绝不能省掉它——紧跟 lw 的 and 如果不等一拍就硬算，拿到的就是过时的 $2，算得再快结果也是错的。",
-      "想既保正确又少挨罚，就靠编译器做指令调度（code scheduling）：只要不破坏原有的数据依赖和执行结果，就可以把一条无关的独立指令（比如无关的 add）插到 lw $2,20($1) 和后面的 and 之间，把原本浪费的气泡变成有效工作。记住分工：硬件负责兜底保证正确，编译器掌握流水线读写时机来排顺序省周期，接下来转入控制冒险。"
+      "硬件停顿虽多耗 1 拍但为正确性兜底；性能提速靠编译器指令调度（code scheduling），在不破坏依赖的前提下将无关独立指令插入 lw 与消费指令之间，变废泡为有效工作。"
     ],
     "sourceIds": [
       "ai301-r10-s084",
@@ -377,16 +360,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "想既保正确又少挨罚，就靠编译器做指令调度（code scheduling）：只要不破坏原有的数据依赖和执行结果，就可以把一条无关的独立指令（比如无关的 add）插到 lw $2,20($1) 和后面的 and 之间，把原本浪费的气泡变成有效工作。"
+      "paragraph": 0,
+      "text": "硬件停顿虽多耗 1 拍但为正确性兜底；性能提速靠编译器指令调度（code scheduling），在不破坏依赖的前提下将无关独立指令插入 lw 与消费指令之间，变废泡为有效工作。"
     }
   },
   {
     "page": 18,
     "paragraphs": [
-      "从这页起换赛道讲分支冒险（Branch Hazard）：麻烦不再是数据没算完，而是“下一条到底该从哪取指”。看左边时序图，地址 40 的 beq 要拖到 CC4 的 MEM 阶段才能敲定跳不跳；在结果揭晓前，流水线只能先猜“不跳”，顺着往下把地址 44 的 and、48 的 or、52 的 add 连着全取了进来。",
-      "结果人家偏偏要跳去地址 72！盯着右边标着 Discard / Flush 的括号：这三条走错路的指令必须统统冲刷清掉，绝不能让它们乱改寄存器或内存，真正的目标指令 72 号 lw 直到 CC5 才开始取指。所以在 MEM 才判分支的原始方案下，猜错一次“不跳”就要白白清掉三条指令，付出整整 3 个周期的分支代价。",
-      "课件符号避坑：这页写的是 beq $1,$3,28，里面的 28 是按字节算的位移，所以目标地址=40+4+28=72；第 20 页同一个例子会改写成 beq $1,$3,7，那个 7 是 MIPS 真实的字偏移，左移 2 位乘以 4 照样是 28 字节，别以为课件印错了。"
+      "分支冒险（Branch Hazard）：若 beq（地址 40）拖到 CC4 的 MEM 才判跳向 72，期间按“不跳”误取的 44/48/52 三条指令须全部冲刷（Discard/Flush），目标 lw 到 CC5 才取指，猜错代价高达 3 拍。",
+      "符号说明：本页 beq $1,$3,28 的 28 为字节位移（40+4+28=72），第 20 页写作 7 为 MIPS 字偏移（7×4=28），两者等价。"
     ],
     "sourceIds": [
       "ai301-r10-s089",
@@ -399,16 +381,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "所以在 MEM 才判分支的原始方案下，猜错一次“不跳”就要白白清掉三条指令，付出整整 3 个周期的分支代价。"
+      "paragraph": 0,
+      "text": "分支冒险（Branch Hazard）：若 beq（地址 40）拖到 CC4 的 MEM 才判跳向 72，期间按“不跳”误取的 44/48/52 三条指令须全部冲刷（Discard/Flush），目标 lw 到 CC5 才取指，猜错代价高达 3 拍。"
     }
   },
   {
     "page": 19,
     "paragraphs": [
-      "Control hazard（控制冒险）说白了就是指令不再乖乖按 PC+4 顺序往下走，导致取指时还不知道下一条该去哪。引发跳转的来源主要有三类：beq、bne 这类条件分支，j、jal、jr 这类无条件跳转，以及异常和中断——老师课上举了两个经典例子：运算碰到除零错误，或者系统突然收到键盘输入，都会打断当前流程先切去处理程序。",
-      "解决控制冒险的思路可以串成一条升级路线：最老实的是原地傻等结果，稳妥但狂拉高 CPI；聪明点就先猜一个方向往前跑，猜错了再 flush 清场；还可以拉编译器帮忙填延迟槽（delayed branch）；最直接的硬件优化则是把分支判断电路往流水线前面挪。",
-      "归根结底，控制冒险的代价取决于多晚知道真实去向，以及这期间流水线已经提前取进了多少条错指令。比如地址 40 的 beq，拖到 MEM 才决定跳 72 会取错三条，要是提前到 ID 就拍板，通常只取错紧挨着的那一条，后两页马上拆解怎么把判断搬进 ID。"
+      "控制冒险源于非顺序跳转：条件分支（beq/bne）、无条件跳转（j/jal/jr）及异常/中断（老师举例：除零错误、键盘输入）。",
+      "解法演进：原地等待 → 预测加冲刷（flush） → 延迟槽（delayed branch） → 硬件提前判分支；代价取决于判出前已误取的指令条数。"
     ],
     "sourceIds": [
       "ai301-r10-s097",
@@ -422,15 +403,14 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 2,
-      "text": "归根结底，控制冒险的代价取决于多晚知道真实去向，以及这期间流水线已经提前取进了多少条错指令。"
+      "paragraph": 1,
+      "text": "解法演进：原地等待 → 预测加冲刷（flush） → 延迟槽（delayed branch） → 硬件提前判分支；代价取决于判出前已误取的指令条数。"
     }
   },
   {
     "page": 20,
     "paragraphs": [
-      "想把分支拍板从 MEM 一口气提前到 ID，必须同时往 ID 阶段搬进两件硬件，缺一不可：一件是 Target address adder（目标地址加法器），用来早早算出跳去哪；另一件是 Register comparator（寄存器比较器），用来当场比对两个寄存器定下跳不跳。只搬一个还是没法决定下一拍 PC 该往哪指。",
-      "拿左边代码算一遍：地址 40 的 beq $1,$3,7 在 ID 同时比较 $1 和 $3，这里的立即数 7 表示相对下一条地址向后偏 7 个字；若两者相等，就按 PC+4+(立即数左移 2 位)=40+4+7×4=72 跳去执行 lw $4,50($7)，不等则继续跑地址 44 的 and。这样一来，就算先前按“不跳”顺手取错了 44，在 ID 就能立刻拦腰清掉，把分支代价直接压成 1 拍。"
+      "将分支判断提前至 ID 须同时搬入两件硬件：Target address adder（算目标 40+4+7×4=72）与 Register comparator（当场比 $1 与 $3）。仅误取紧随其后的地址 44 一条指令，分支代价由 3 拍压至 1 拍。"
     ],
     "sourceIds": [
       "ai301-r10-s107",
@@ -442,15 +422,14 @@
     "audioSupported": true,
     "keySentence": {
       "paragraph": 0,
-      "text": "想把分支拍板从 MEM 一口气提前到 ID，必须同时往 ID 阶段搬进两件硬件，缺一不可：一件是 Target address adder（目标地址加法器），用来早早算出跳去哪；另一件是 Register comparator（寄存器比较器），用来当场比对两个寄存器定下跳不跳。"
+      "text": "将分支判断提前至 ID 须同时搬入两件硬件：Target address adder（算目标 40+4+7×4=72）与 Register comparator（当场比 $1 与 $3）。"
     }
   },
   {
     "page": 21,
     "paragraphs": [
-      "这页定格在 Clock 3 的硬件现场，先扫一眼最上面流水线里各条指令的位置：and 正在 IF 取指，beq 正在 ID 译码，更早的 sub 正在 EX 运算。盯住左图上方红框里的目标地址加法器：IF/ID 早就存好了这条 beq 的 PC+4=44，立即数 7 经符号扩展再左移 2 位变成 28，两者一加直接算出跳转目标 72。",
-      "再看下方红框里的等号比较器：寄存器堆在 ID 读出 $1 和 $3 后直接送进去比相等，省得等到 EX 用 ALU 做减法。老师专门讲了它的门电路做法：先把两个数逐位做 XOR（异或），再把所有异或位汇总做 OR（或），最终得 0 就说明每一位完全相同。比如 1010 与 1010 异或得 0000，汇总后为 0，立刻判定相等。",
-      "在 ID 这一拍同时拿齐“目标 72”和“条件成立”，处理器当场拍板做两件事：下一拍把 PC 切到 72，同时拉响那条长长的蓝色信号线 IF.Flush，把正在 IF 取指、走错路的 and 直接清掉，下一页就能看到冲刷后的现场。"
+      "Clock 3 现场（and 在 IF，beq 在 ID，sub 在 EX）：ID 上方加法器算出目标 72，下方比较器直比 $1 与 $3。老师说明等号比较器门电路：逐位 XOR 后汇总 OR，输出 0 即完全相等。",
+      "条件成立时立刻做两件事：下拍 PC 切至 72，同时拉高 IF.Flush 冲刷正在 IF 的误取指令 and。"
     ],
     "sourceIds": [
       "ai301-r10-s111",
@@ -463,16 +442,15 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "老师专门讲了它的门电路做法：先把两个数逐位做 XOR（异或），再把所有异或位汇总做 OR（或），最终得 0 就说明每一位完全相同。"
+      "paragraph": 0,
+      "text": "老师说明等号比较器门电路：逐位 XOR 后汇总 OR，输出 0 即完全相等。"
     }
   },
   {
     "page": 22,
     "paragraphs": [
-      "和上一页竖着一列列对照看 Clock 4 的结果：最左边 IF 已经乖乖从 PC=72 取进了正确的目标指令 lw（顺带算出 PC+4=76），原来 and 占的 ID 坑位变成了一个无害的 Bubble（nop），而 beq 和更早的 sub 则稳步向右推进到 EX 和 MEM。这正是上一拍蓝线 IF.Flush 把 IF/ID 的指令字段清零的效果，直接让取错的指令废掉且不留任何副作用。",
-      "在假定分支比较所需的寄存器数据已经就绪的前提下，靠 ID 阶段新增的加法器和比较器，原本要清三条的 3 拍分支代价被硬生生压成了 1 拍，只浪费了地址 44 那条 and 的一次取指。做题读图记住通用方法：先盯死 beq 在哪一级得出跳转结果，再回头数它后面已经溜进流水线的指令条数，就能秒算要冲掉几条。",
-      "进度提示：最新一节流水线课堂录音正好讲到本页的 IF.Flush 结束，把从数据转发、load-use 停顿到 ID 阶段提前判分支的整条主线串齐了。"
+      "Clock 4 冲刷结果：IF.Flush 清零 IF/ID 指令字段，原 and 变为无害 Bubble（nop）留在 ID；IF 改从 PC=72 取目标 lw，beq 与 sub 照常推进，分支罚时仅 1 拍（假设比较数已就绪）。",
+      "进度提示：本次流水线课堂录音至此结束，后续动态预测与异常为预习内容。"
     ],
     "sourceIds": [
       "ai301-r10-s116",
@@ -483,8 +461,8 @@
     "visualReviewed": true,
     "audioSupported": true,
     "keySentence": {
-      "paragraph": 1,
-      "text": "在假定分支比较所需的寄存器数据已经就绪的前提下，靠 ID 阶段新增的加法器和比较器，原本要清三条的 3 拍分支代价被硬生生压成了 1 拍，只浪费了地址 44 那条 and 的一次取指。"
+      "paragraph": 0,
+      "text": "Clock 4 冲刷结果：IF.Flush 清零 IF/ID 指令字段，原 and 变为无害 Bubble（nop）留在 ID；IF 改从 PC=72 取目标 lw，beq 与 sub 照常推进，分支罚时仅 1 拍（假设比较数已就绪）。"
     }
   },
   {
@@ -494,12 +472,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "在更深或超标量流水线里，静态猜测分支带来的冲刷代价太高，因此需要动态分支预测（Dynamic Branch Prediction）。",
-      "硬件维护一张按近期分支指令地址索引的分支预测缓冲器/分支历史表（Branch History Table），记录上次跳没跳（taken/not taken）；遇分支先查表按历史方向取指，万一猜错再冲刷流水线并翻转表内预测位。"
+      "深流水线与超标量中静态猜测冲刷代价过高，需采用动态分支预测（Dynamic Branch Prediction）：用按分支地址索引的分支历史表（Branch History Table）记录上次 taken/not taken，猜错再冲刷并翻转预测位。"
     ],
     "keySentence": {
-      "paragraph": 1,
-      "text": "硬件维护一张按近期分支指令地址索引的分支预测缓冲器/分支历史表（Branch History Table），记录上次跳没跳（taken/not taken）；遇分支先查表按历史方向取指，万一猜错再冲刷流水线并翻转表内预测位。"
+      "paragraph": 0,
+      "text": "深流水线与超标量中静态猜测冲刷代价过高，需采用动态分支预测（Dynamic Branch Prediction）：用按分支地址索引的分支历史表（Branch History Table）记录上次 taken/not taken，猜错再冲刷并翻转预测位。"
     }
   },
   {
@@ -509,12 +486,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "这页剖析 1-bit 预测器在循环里的经典短板：假设循环条件判断在循环底部，初始 predict_bit = 0（预测不跳），而 10 轮循环中前 9 次都要跳回循环开头、仅第 10 次退出时不跳。",
-      "第 1 轮会先猜错一次并把预测位翻成 1，中间 8 轮全猜对，第 10 轮退出循环时又猜错一次并把位翻回 0；结果一个 90% 概率跳转的分支，1-bit 预测器每 10 次错 2 次，准确率掉到 80%。"
+      "1-bit 预测器短板：10 轮循环中前 9 次跳回、第 10 次退出（真实跳转率 90%），若初值 0，第 1 轮猜错翻 1，第 10 轮退出再猜错翻 0，每 10 次错 2 次，准确率跌至 80%。"
     ],
     "keySentence": {
-      "paragraph": 1,
-      "text": "第 1 轮会先猜错一次并把预测位翻成 1，中间 8 轮全猜对，第 10 轮退出循环时又猜错一次并把位翻回 0；结果一个 90% 概率跳转的分支，1-bit 预测器每 10 次错 2 次，准确率掉到 80%。"
+      "paragraph": 0,
+      "text": "1-bit 预测器短板：10 轮循环中前 9 次跳回、第 10 次退出（真实跳转率 90%），若初值 0，第 1 轮猜错翻 1，第 10 轮退出再猜错翻 0，每 10 次错 2 次，准确率跌至 80%。"
     }
   },
   {
@@ -524,12 +500,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "为了改掉 1-bit 预测器“偶发一次例外就马上变卦”的毛病，2-bit 预测器采用四状态有限状态机（强跳转、弱跳转、弱不跳、强不跳），必须连续猜错两次才会真正翻转预测方向。",
-      "按图中箭头追踪：当循环稳定在左侧强跳转（Predict taken）时，退出循环那一次 Not taken 只会让它退到右侧弱跳转，下次再进循环依然猜跳转并一步回到强跳转，把 10 轮循环准确率稳稳拉回 90%。"
+      "2-bit 预测器用四状态机（强跳/弱跳/弱不跳/强不跳）克服单次例外扰动：必须连续猜错两次才翻转预测方向。循环退出仅从强跳退至弱跳，下次仍猜跳，10 轮循环准确率回升至 90%。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "为了改掉 1-bit 预测器“偶发一次例外就马上变卦”的毛病，2-bit 预测器采用四状态有限状态机（强跳转、弱跳转、弱不跳、强不跳），必须连续猜错两次才会真正翻转预测方向。"
+      "text": "2-bit 预测器用四状态机（强跳/弱跳/弱不跳/强不跳）克服单次例外扰动：必须连续猜错两次才翻转预测方向。"
     }
   },
   {
@@ -539,12 +514,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "除程序自带分支外，意外事件也会强行改写控制流，不同指令集叫法略有差异，课程按来源分成两类：异常（Exception）来自 CPU 内部执行，例如未定义操作码、算术溢出；中断（Interrupt）来自外部设备，例如 I/O 请求。",
-      "流水线里同时有多条指令在不同阶段执行，如何在精准接管异常与中断的同时不拖垮整体性能，是硬件设计的老大难问题。"
+      "意外事件同样改写控制流，按来源分两类：异常（Exception）源于 CPU 内部执行（未定义操作码、算术溢出），中断（Interrupt）源于外部设备（如 I/O 请求）；在多指令重叠的流水线中精准处理而不拖垮性能是硬件难点。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "除程序自带分支外，意外事件也会强行改写控制流，不同指令集叫法略有差异，课程按来源分成两类：异常（Exception）来自 CPU 内部执行，例如未定义操作码、算术溢出；中断（Interrupt）来自外部设备，例如 I/O 请求。"
+      "text": "意外事件同样改写控制流，按来源分两类：异常（Exception）源于 CPU 内部执行（未定义操作码、算术溢出），中断（Interrupt）源于外部设备（如 I/O 请求）；在多指令重叠的流水线中精准处理而不拖垮性能是硬件难点。"
     }
   },
   {
@@ -554,12 +528,11 @@
     "slideOnly": true,
     "sourceIds": [],
     "paragraphs": [
-      "在 MIPS 架构里，异常处理统一由系统控制协处理器 CP0（System Control Coprocessor）负责。",
-      "一旦发生异常，硬件按三步接管：先把出错指令的 PC 存进异常程序计数器（EPC），再把异常原因写入原因寄存器（Cause register），最后将控制权转交给操作系统处理。"
+      "MIPS 由系统控制协处理器 CP0 负责异常处理，发生异常时按三步接管：将出错指令 PC 存入 EPC，将原因写入 Cause register，随后转交操作系统处理。"
     ],
     "keySentence": {
-      "paragraph": 1,
-      "text": "一旦发生异常，硬件按三步接管：先把出错指令的 PC 存进异常程序计数器（EPC），再把异常原因写入原因寄存器（Cause register），最后将控制权转交给操作系统处理。"
+      "paragraph": 0,
+      "text": "MIPS 由系统控制协处理器 CP0 负责异常处理，发生异常时按三步接管：将出错指令 PC 存入 EPC，将原因写入 Cause register，随后转交操作系统处理。"
     }
   }
 ]
