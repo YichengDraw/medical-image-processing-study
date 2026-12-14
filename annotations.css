@@ -71,4 +71,13 @@
 .page-explanation mark.study-user-highlight.has-comment,:root[data-theme="dark"] .page-explanation mark.study-user-highlight.has-comment{box-shadow:inset 0 -2px 0 #3b5bdb}
 .annotation-tip{position:fixed;z-index:2500;max-width:300px;padding:7px 11px;border-radius:8px;background:#1b2130;color:#eef2fb;box-shadow:0 6px 22px #0004;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 :root[data-theme="dark"] .annotation-tip{background:#eef2fb;color:#172236}
+.slide-image-note{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;border-radius:4px;line-height:0;z-index:2}
+.slide-image-note:active{cursor:grabbing}
+.slide-image-note:hover,.slide-image-note:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.slide-image-note img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.slide-image-delete{position:absolute;top:-8px;right:-8px;width:22px;height:22px;padding:0;border:2px solid #fff;border-radius:50%;background:#1b2130;color:#fff;font-size:14px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:opacity .12s,transform .12s}
+.slide-image-delete:hover{background:#e32636;transform:scale(1.1)}
+.slide-image-resize{position:absolute;right:-5px;bottom:-5px;width:14px;height:14px;border:2px solid #fff;border-radius:3px;background:var(--accent);cursor:nwse-resize;opacity:0;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:opacity .12s}
+.slide-image-note:hover .slide-image-delete,.slide-image-note:focus-within .slide-image-delete,.slide-image-note:hover .slide-image-resize,.slide-image-note:focus-within .slide-image-resize{opacity:1;pointer-events:auto}
+.annotation-item-img{display:block;max-width:100%;max-height:140px;border-radius:6px;margin:10px 0;border:1px solid var(--line)}
 @media(max-width:750px){.slides-topline{flex-wrap:wrap;gap:10px}.viewer-actions{flex-wrap:wrap}.annotation-dialog{padding:18px}.annotation-library-toolbar{gap:6px}.annotation-library-toolbar select{width:100%;margin:0}.annotation-toast{bottom:12px}.annotation-action{padding:9px 13px}}

@@ -112,6 +112,7 @@
       this.textNotes = document.querySelector('#pdf-text-notes');
       this.context = null;
       this.selected = null;
+      this.lastPointer = null;
       this.editing = null;
       this.editorSession = null;
       this.slideRects = new Map();
@@ -156,8 +157,21 @@
       this.menu.setAttribute('role', 'menu');
       const insert = button('插入文字', '', () => this.addText());
       insert.setAttribute('role', 'menuitem');
-      this.menu.append(insert);
+      const insertImage = button('插入图片', '', () => this.pickImage());
+      insertImage.setAttribute('role', 'menuitem');
+      this.menu.append(insert, insertImage);
       document.body.append(this.menu);
+
+      this.imageInput = create('input', 'hidden');
+      this.imageInput.id = 'annotation-image-input';
+      this.imageInput.type = 'file';
+      this.imageInput.accept = 'image/png,image/jpeg,image/webp,image/gif';
+      this.imageInput.addEventListener('change', () => {
+        const file = this.imageInput.files?.[0];
+        this.imageInput.value = '';
+        if (file) this.addImageFile(file, this.insertion);
+      });
+      document.body.append(this.imageInput);
 
       this.editor = create('dialog', 'annotation-dialog annotation-editor');
       this.editor.id = 'annotation-editor';
@@ -283,16 +297,45 @@
       });
       this.notes.addEventListener('mouseleave', () => this.hideTip());
       this.page.addEventListener('mousemove', e => {
+        const box = this.page.getBoundingClientRect();
+        if (box.width && box.height) {
+          this.lastPointer = { x: cap((e.clientX - box.left) / box.width, 0, 1), y: cap((e.clientY - box.top) / box.height, 0, 1) };
+        }
         const dot = e.target.closest('.annotation-dot');
         if (dot) return this.showTip(dot, this.commentOf(dot.dataset.annotationId));
-        const box = this.page.getBoundingClientRect();
         const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
         const hit = [...this.slideRects].reverse().find(([id, rects]) => this.commentOf(id) && rects.some(r => x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height));
         if (!hit) return this.hideTip();
         const anchor = this.highlights.querySelector('[data-annotation-id="' + hit[0] + '"]');
         this.showTip(anchor || this.page, this.commentOf(hit[0]));
       });
-      this.page.addEventListener('mouseleave', () => this.hideTip());
+      this.page.addEventListener('mouseleave', () => { this.lastPointer = null; this.hideTip(); });
+      document.addEventListener('paste', e => {
+        if (!this.context || this.isEditing() || this.page.getAttribute('aria-busy') === 'true') return;
+        const active = document.activeElement;
+        const inInput = /^(INPUT|TEXTAREA|SELECT)$/.test(active?.tagName || '') || active?.isContentEditable;
+        const modalOpen = !document.querySelector('#search-modal')?.classList.contains('hidden') || !document.querySelector('#exam-modal')?.classList.contains('hidden');
+        if (inInput || modalOpen) return;
+        const items = [...(e.clipboardData?.items || [])];
+        let file = items.find(item => item.kind === 'file' && item.type.startsWith('image/'))?.getAsFile() || null;
+        if (!file) file = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')) || null;
+        if (!file) return;
+        e.preventDefault();
+        this.addImageFile(file, this.lastPointer);
+      });
+      this.page.addEventListener('dragover', e => {
+        if (!this.context || this.page.getAttribute('aria-busy') === 'true') return;
+        if (e.dataTransfer?.types && [...e.dataTransfer.types].includes('Files')) e.preventDefault();
+      });
+      this.page.addEventListener('drop', e => {
+        if (!this.context || this.page.getAttribute('aria-busy') === 'true') return;
+        const file = [...(e.dataTransfer?.files || [])].find(f => f.type.startsWith('image/'));
+        if (!file) return;
+        e.preventDefault();
+        const box = this.page.getBoundingClientRect();
+        const pos = box.width && box.height ? { x: cap((e.clientX - box.left) / box.width, 0, 1), y: cap((e.clientY - box.top) / box.height, 0, 1) } : null;
+        this.addImageFile(file, pos);
+      });
       window.addEventListener('resize', () => { this.hideSelection(); this.hideMenu(); });
       this.page.addEventListener('contextmenu', e => {
         if (!this.context || this.page.getAttribute('aria-busy') === 'true') return;
@@ -362,7 +405,8 @@
         const record = this.store.all().find(r => r.id === id);
         if (samePage(record, this.context)) {
           url.searchParams.delete('annotation'); history.replaceState(null, '', url.href);
-          this.openEditor(record);
+          if (record.type === 'image') this.focusSlideNote(record.id);
+          else this.openEditor(record);
         }
       }
     }
@@ -376,7 +420,9 @@
     afterSlideRender(state = 'ready') {
       this.page.setAttribute('aria-busy', 'false');
       this.page.dataset.textState = state;
-      this.page.title = state === 'empty' ? '本页没有可提取文字；右键可插入红色文字。' : '选中文字后可点「高亮」或「评语」；右键可插入文字。';
+      this.page.title = state === 'empty'
+        ? '本页没有可提取文字；可直接 ⌘V 粘贴图片，或右键插入文字/图片。'
+        : '选中文字后可点「高亮」或「评语」；可直接 ⌘V 粘贴图片，右键插入文字/图片。';
       this.renderSlide();
     }
 
@@ -526,6 +572,87 @@
       this.openEditor(record, { created: true, key: this.ensureKey(record.id) });
     }
 
+    pickImage() {
+      this.hideMenu();
+      if (!this.context) return;
+      this.imageInput.click();
+    }
+
+    readBlobAsDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(reader.error || new Error('读取图片失败'));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    loadImageMeta(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => resolve({ img, width: img.naturalWidth || 1, height: img.naturalHeight || 1, cleanup: () => URL.revokeObjectURL(url) });
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('无法识别该图片格式')); };
+        img.src = url;
+      });
+    }
+
+    drawResizedDataUrl(img, maxDim, quality) {
+      const w0 = img.naturalWidth || 1, h0 = img.naturalHeight || 1;
+      const scale = Math.min(1, maxDim / Math.max(w0, h0));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(w0 * scale));
+      canvas.height = Math.max(1, Math.round(h0 * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const webp = canvas.toDataURL('image/webp', quality);
+      if (webp.startsWith('data:image/webp')) return webp;
+      return canvas.toDataURL('image/jpeg', quality);
+    }
+
+    async encodeImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) throw new Error('仅支持图片文件');
+      const meta = await this.loadImageMeta(file);
+      try {
+        const aspect = cap(meta.height / Math.max(1, meta.width), 0.05, 20);
+        let dataUrl = '';
+        if (file.size <= 120000 && Math.max(meta.width, meta.height) <= 1200 && /^image\/(?:png|jpeg|webp|gif)$/.test(file.type)) {
+          dataUrl = await this.readBlobAsDataUrl(file);
+        } else {
+          dataUrl = this.drawResizedDataUrl(meta.img, 1200, 0.84);
+          if (dataUrl.length > 1450000) dataUrl = this.drawResizedDataUrl(meta.img, 960, 0.68);
+        }
+        if (!dataUrl || dataUrl.length > 1500000 || !/^data:image\/(?:png|jpeg|webp|gif);base64,/.test(dataUrl)) {
+          throw new Error('图片体积过大或格式不受支持（请换 PNG/JPG/WebP）');
+        }
+        return { dataUrl, width: meta.width, height: meta.height, aspect };
+      } finally {
+        meta.cleanup();
+      }
+    }
+
+    async addImageFile(file, anchor = null) {
+      if (!this.context) return;
+      const targetContext = { ...this.context };
+      try {
+        const encoded = await this.encodeImageFile(file);
+        if (!samePage(targetContext, this.context)) return;
+        const pageW = this.page.clientWidth || 800, pageH = this.page.clientHeight || 600;
+        const width = cap(encoded.width / Math.max(400, pageW * 1.6), 0.2, 0.52);
+        const normHeight = cap(width * encoded.aspect * (pageW / Math.max(1, pageH)), 0.02, 0.92);
+        const x = anchor ? cap(anchor.x, 0, Math.max(0, 1 - width - 0.01)) : cap((1 - width) / 2, 0, 1 - width);
+        const y = anchor ? cap(anchor.y, 0, Math.max(0, 1 - normHeight - 0.01)) : cap(0.18, 0, Math.max(0, 1 - normHeight - 0.01));
+        const record = { ...this.newRecord('image', 'slide'), x, y, width, aspect: encoded.aspect, image: encoded.dataUrl };
+        const key = this.ensureKey(record.id);
+        this.pushHistory({ key, before: null, after: cloneRecord(record), label: '插入图片' });
+        await this.persist(record, '图片已保存。');
+        navigator.storage?.persist?.().catch(() => {});
+        this.notify('已插入图片，可拖动移动或拖右下角缩放。', false, null, 2600);
+      } catch (error) {
+        this.notify('插入图片失败：' + error.message, true);
+      }
+    }
+
     openEditor(record, options = {}) {
       if (!record) return;
       if (this.library.open) this.library.close();
@@ -613,27 +740,37 @@
       });
     }
 
+    async removeWithUndo(record, label, keyOverride = null) {
+      const snapshot = cloneRecord(record);
+      const existed = this.store.all().some(r => r.id === snapshot.id);
+      if (existed) await this.store.remove(snapshot.id);
+      if (existed) {
+        const key = keyOverride || this.ensureKey(snapshot.id);
+        this.liveIds.delete(key);
+        this.pushHistory({ key, before: snapshot, after: null, label });
+      }
+      return existed;
+    }
+
     async deleteCurrent() {
       if (!this.editing) return;
       const record = cloneRecord(this.editing);
       const session = this.editorSession;
-      const existed = this.store.all().some(r => r.id === record.id);
       try {
-        if (existed) await this.store.remove(record.id);
+        const existed = await this.removeWithUndo(record, record.type === 'text' ? '删除文字' : '删除标注', session?.key || null);
         if (session) session.deleted = true;
-        if (existed) {
-          const key = session?.key || this.ensureKey(record.id);
-          this.liveIds.delete(key);
-          this.pushHistory({
-            key,
-            before: record,
-            after: null,
-            label: record.type === 'text' ? '删除文字' : '删除标注',
-          });
-        }
         this.closeEditor();
         if (existed) this.notify('标注已删除。', false, () => this.undo());
       } catch (error) { this.saveStatus.textContent = '删除未保存：' + error.message; this.saveStatus.classList.add('error'); }
+    }
+
+    async deleteImageRecord(record) {
+      try {
+        const existed = await this.removeWithUndo(record, '删除图片');
+        if (existed) this.notify('图片已删除。', false, () => this.undo());
+      } catch (error) {
+        this.notify('删除图片失败：' + error.message, true);
+      }
     }
 
     renderNotes() {
@@ -700,6 +837,26 @@
           const y = cap(record.y, 0, Math.max(0, 1 - note.offsetHeight / this.page.clientHeight - 0.006));
           note.style.left = x * 100 + '%'; note.style.top = y * 100 + '%';
           this.bindTextDrag(note, { ...record, x, y });
+        } else if (record.type === 'image' && record.image) {
+          const wrap = create('div', 'slide-image-note');
+          wrap.dataset.annotationId = record.id;
+          wrap.tabIndex = 0;
+          wrap.setAttribute('role', 'group');
+          wrap.setAttribute('aria-label', '插入的图片（可拖动、缩放或按 Delete 删除）');
+          Object.assign(wrap.style, { left: record.x * 100 + '%', top: record.y * 100 + '%', width: record.width * 100 + '%' });
+          const img = create('img');
+          img.src = record.image;
+          img.alt = '插入的图片';
+          img.draggable = false;
+          const delBtn = button('×', 'slide-image-delete');
+          delBtn.setAttribute('aria-label', '删除图片');
+          delBtn.title = '删除图片（或按 Delete）';
+          const resizeHandle = create('span', 'slide-image-resize');
+          resizeHandle.title = '拖动右下角缩放';
+          resizeHandle.setAttribute('aria-hidden', 'true');
+          wrap.append(img, delBtn, resizeHandle);
+          this.textNotes.append(wrap);
+          this.bindImageInteraction(wrap, resizeHandle, delBtn, record);
         }
       }
     }
@@ -749,6 +906,89 @@
       note.addEventListener('click', () => { if (ignoreClick) { ignoreClick = false; return; } this.openEditor(record); });
     }
 
+    bindImageInteraction(wrap, resizeHandle, deleteBtn, record) {
+      let dragging = null;
+      deleteBtn.addEventListener('pointerdown', e => e.stopPropagation());
+      deleteBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        this.deleteImageRecord(record);
+      });
+      wrap.addEventListener('keydown', e => {
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+          e.preventDefault();
+          e.stopPropagation();
+          this.deleteImageRecord(record);
+        }
+      });
+      resizeHandle.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        e.stopPropagation();
+        e.preventDefault();
+        dragging = { mode: 'resize', startX: e.clientX, nextWidth: record.width, moved: false };
+        resizeHandle.setPointerCapture(e.pointerId);
+      });
+      resizeHandle.addEventListener('pointermove', e => {
+        if (!dragging || dragging.mode !== 'resize') return;
+        const dx = e.clientX - dragging.startX;
+        if (!dragging.moved && Math.abs(dx) < 3) return;
+        dragging.moved = true;
+        const box = this.page.getBoundingClientRect();
+        dragging.nextWidth = cap(record.width + dx / Math.max(1, box.width), 0.06, Math.max(0.06, Math.min(0.96, 1 - record.x)));
+        wrap.style.width = dragging.nextWidth * 100 + '%';
+        e.preventDefault();
+      });
+      const finishResize = () => {
+        if (!dragging || dragging.mode !== 'resize') return;
+        const moved = dragging.moved, nextWidth = dragging.nextWidth;
+        dragging = null;
+        if (moved && Math.abs(nextWidth - record.width) > 0.002) {
+          const resized = { ...record, width: nextWidth, updatedAt: new Date().toISOString() };
+          this.pushHistory({ key: this.ensureKey(record.id), before: cloneRecord(record), after: cloneRecord(resized), label: '调整图片大小' });
+          this.persist(resized, '图片大小已保存。');
+        }
+      };
+      resizeHandle.addEventListener('pointerup', finishResize);
+      resizeHandle.addEventListener('pointercancel', () => { dragging = null; this.renderSlide(); });
+
+      wrap.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || e.target === deleteBtn || e.target === resizeHandle) return;
+        dragging = { mode: 'move', startX: e.clientX, startY: e.clientY, nextX: record.x, nextY: record.y, moved: false };
+        wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener('pointermove', e => {
+        if (!dragging || dragging.mode !== 'move') return;
+        const dx = e.clientX - dragging.startX, dy = e.clientY - dragging.startY;
+        if (!dragging.moved && Math.hypot(dx, dy) < 4) return;
+        dragging.moved = true;
+        const box = this.page.getBoundingClientRect();
+        const maxW = Math.max(0, 1 - wrap.offsetWidth / Math.max(1, box.width) - 0.004);
+        const maxH = Math.max(0, 1 - wrap.offsetHeight / Math.max(1, box.height) - 0.004);
+        dragging.nextX = cap(record.x + dx / Math.max(1, box.width), 0, maxW);
+        dragging.nextY = cap(record.y + dy / Math.max(1, box.height), 0, maxH);
+        wrap.style.left = dragging.nextX * 100 + '%';
+        wrap.style.top = dragging.nextY * 100 + '%';
+        e.preventDefault();
+      });
+      wrap.addEventListener('pointerup', () => {
+        if (!dragging || dragging.mode !== 'move') return;
+        const moved = dragging.moved, nextX = dragging.nextX, nextY = dragging.nextY;
+        dragging = null;
+        if (moved) {
+          const updated = { ...record, x: nextX, y: nextY, updatedAt: new Date().toISOString() };
+          this.pushHistory({ key: this.ensureKey(record.id), before: cloneRecord(record), after: cloneRecord(updated), label: '移动图片' });
+          this.persist(updated, '图片位置已保存。');
+        }
+      });
+      wrap.addEventListener('pointercancel', () => { dragging = null; this.renderSlide(); });
+    }
+
+    focusSlideNote(id) {
+      requestAnimationFrame(() => {
+        const el = [...this.textNotes.querySelectorAll('[data-annotation-id]')].find(node => node.dataset.annotationId === id);
+        el?.focus({ preventScroll: true });
+      });
+    }
+
     openLibrary() {
       this.hideSelection(); this.hideMenu();
       this.renderLibrary(); this.library.showModal();
@@ -757,14 +997,23 @@
     renderLibrary() {
       const records = this.store.all().filter(r => this.scope.value === 'all' || (this.scope.value === 'course' ? r.course === this.context?.course : samePage(r, this.context))).sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
       this.list.replaceChildren();
-      if (!records.length) this.list.append(create('p', 'annotation-empty', '还没有标注。选中 PPT 或讲解文字，点「高亮」直接标绿，点「评语」添加笔记；PPT 右键可插入红色文字。'));
+      if (!records.length) this.list.append(create('p', 'annotation-empty', '还没有标注。选中文字可「高亮」或写「评语」；直接在 PPT 上按 ⌘V 可粘贴图片，右键可插入红字或图片。'));
       for (const record of records) {
         const row = create('article', 'annotation-item');
-        const metadata = create('div', 'annotation-item-meta', record.course.toUpperCase() + ' · ' + record.deck + ' · P' + record.page + ' · ' + (record.type === 'text' ? 'PPT 文字' : record.surface === 'slide' ? 'PPT 高亮' : '讲解高亮'));
-        const content = create('p', record.type === 'text' ? 'annotation-item-red' : 'annotation-item-quote', record.type === 'text' ? record.text || '（空文字）' : record.quote?.exact || '');
-        row.append(metadata, content);
+        const kindLabel = record.type === 'image' ? 'PPT 图片' : record.type === 'text' ? 'PPT 文字' : record.surface === 'slide' ? 'PPT 高亮' : '讲解高亮';
+        const metadata = create('div', 'annotation-item-meta', record.course.toUpperCase() + ' · ' + record.deck + ' · P' + record.page + ' · ' + kindLabel);
+        row.append(metadata);
+        if (record.type === 'image') {
+          const img = create('img', 'annotation-item-img');
+          img.src = record.image;
+          img.alt = '插入的图片';
+          row.append(img);
+        } else {
+          const content = create('p', record.type === 'text' ? 'annotation-item-red' : 'annotation-item-quote', record.type === 'text' ? record.text || '（空文字）' : record.quote?.exact || '');
+          row.append(content);
+        }
         if (record.comment) row.append(create('p', 'annotation-item-comment', record.comment));
-        row.append(button('查看 / 编辑', 'annotation-secondary', () => this.goToRecord(record)));
+        row.append(button(record.type === 'image' ? '定位查看' : '查看 / 编辑', 'annotation-secondary', () => this.goToRecord(record)));
         this.list.append(row);
       }
       this.updateStorageNote();
@@ -780,7 +1029,8 @@
       this.library.close();
       if (record.course === this.context.course) {
         if (!samePage(record, this.context)) this.options.navigate(record.deck, record.page);
-        this.openEditor(record);
+        if (record.type === 'image') this.focusSlideNote(record.id);
+        else this.openEditor(record);
       } else {
         const url = new URL(location.href);
         if (record.course === 'bmeb316') url.searchParams.delete('course'); else url.searchParams.set('course', record.course);

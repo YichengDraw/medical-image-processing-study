@@ -6,6 +6,8 @@
   const VERSION = 1;
   const MAX_RECORDS = 50000;
   const MAX_TEXT = 100000;
+  const MAX_IMAGE = 1500000;
+  const IMAGE_DATA_URL = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
   const STORE = "annotations";
   const copy = value => JSON.parse(JSON.stringify(value));
   const own = (value, name) => Object.prototype.hasOwnProperty.call(value, name);
@@ -61,7 +63,7 @@
       surface: value.surface,
     };
     if (!Number.isSafeInteger(record.page) || record.page < 1 || record.page > 100000) throw fail("批注页码无效。");
-    if (!["highlight", "text"].includes(record.type)) throw fail("不支持的批注类型。");
+    if (!["highlight", "text", "image"].includes(record.type)) throw fail("不支持的批注类型。");
     if (!["slide", "notes"].includes(record.surface)) throw fail("批注位置无效。");
     if (own(value, "quote")) {
       const quote = value.quote;
@@ -89,8 +91,20 @@
         return result;
       });
     }
-    for (const name of ["x", "y"]) if (own(value, name)) record[name] = unit(value[name], name);
+    for (const name of ["x", "y", "width"]) if (own(value, name)) record[name] = unit(value[name], name);
+    if (own(value, "aspect")) {
+      if (typeof value.aspect !== "number" || !Number.isFinite(value.aspect) || value.aspect < 0.05 || value.aspect > 20) {
+        throw fail("图片比例无效。");
+      }
+      record.aspect = value.aspect;
+    }
     for (const name of ["text", "comment"]) if (own(value, name)) record[name] = text(value[name], name);
+    if (own(value, "image")) {
+      if (typeof value.image !== "string" || value.image.length > MAX_IMAGE || !IMAGE_DATA_URL.test(value.image)) {
+        throw fail("插入图片格式无效或体积过大。");
+      }
+      record.image = value.image;
+    }
     record.createdAt = time(value.createdAt, "createdAt");
     record.updatedAt = time(value.updatedAt, "updatedAt");
     if (record.updatedAt < record.createdAt) throw fail("批注更新时间早于创建时间。");
@@ -104,6 +118,9 @@
     }
     if (!record.deletedAt && record.type === "text" && (record.surface !== "slide" || record.x == null || record.y == null || record.text == null)) {
       throw fail("插入文字需要课件位置与文字内容。");
+    }
+    if (!record.deletedAt && record.type === "image" && (record.surface !== "slide" || record.x == null || record.y == null || record.width == null || record.width <= 0 || !record.image)) {
+      throw fail("插入图片需要课件位置与有效图片数据。");
     }
     return record;
   }

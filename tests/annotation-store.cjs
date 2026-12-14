@@ -201,5 +201,28 @@ const highlight = (id, extra = {}) => ({
   assert.equal(recovered.store.status().durable, false);
   console.log("PASS: IndexedDB transaction acknowledgement, backup recovery, fallback and dual-storage failure.");
 
-  for (const group of [hub, raceHub, failureHub, damagedHub, backupHub]) for (const tab of group.tabs) tab.store.destroy();
+  const imgHub = storageHub(), imgTab = imgHub.tab();
+  await imgTab.store.ready;
+  const samplePng = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+  await imgTab.store.put({
+    id: "img-1", course: "bmeb316", deck: "lec9", page: 26,
+    type: "image", surface: "slide", x: 0.2, y: 0.3, width: 0.35, aspect: 1.0, image: samplePng,
+  });
+  const imgReloaded = imgHub.tab("/medical-image-processing-study/index.html");
+  await imgReloaded.store.ready;
+  assert.equal(imgReloaded.store.list({ course: "bmeb316", deck: "lec9", page: 26 }).length, 1, "image note persists and reloads");
+  await assert.rejects(imgTab.store.put({
+    id: "bad-svg", course: "bmeb316", deck: "lec9", page: 26,
+    type: "image", surface: "slide", x: 0.2, y: 0.3, width: 0.35,
+    image: "data:image/svg+xml;base64,PHN2Zy8+",
+  }), /图片/);
+  await assert.rejects(imgTab.store.put({
+    id: "zero-width", course: "bmeb316", deck: "lec9", page: 26,
+    type: "image", surface: "slide", x: 0.2, y: 0.3, width: 0, image: samplePng,
+  }), /图片/);
+  await imgTab.store.remove("img-1");
+  assert.equal(imgTab.store.all().length, 0, "image note deletes cleanly");
+  console.log("PASS: image annotations persist, validate safely against SVG/invalid dimensions, and delete cleanly.");
+
+  for (const group of [hub, raceHub, failureHub, damagedHub, backupHub, imgHub]) for (const tab of group.tabs) tab.store.destroy();
 })().catch(error => { console.error(error); process.exitCode = 1; });
