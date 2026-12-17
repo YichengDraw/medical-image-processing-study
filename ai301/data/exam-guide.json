@@ -2880,7 +2880,7 @@
       "id": "cache-amat",
       "category": "class",
       "title": "AMAT：每次付基础时间，缺失再加罚时",
-      "body": "公式是 AMAT = Hit time + Miss rate × Miss penalty。Hit time 是每次访存都要付的基础时间，Miss penalty 是发生缺失才额外付的罚时。课件例题中基础访问 1 拍、缺失罚时 20 拍、每条指令平均 0.05 次缺失，算得 1 + 0.05 × 20 = 2 拍；每拍按 1 ns 计，每条指令平均访存时间就是 2 ns。",
+      "body": "公式是 AMAT = Hit time + Miss rate × Miss penalty。Hit time 是每次访存都要付的基础时间，Miss penalty 是发生缺失才额外付的罚时。课件例题中基础访问 1 拍、缺失罚时 20 拍、每条指令平均 0.05 次缺失，算得 1 + 0.05 × 20 = 2 拍（每拍 1 ns 即 2 ns）。老师在新课回顾时再次强调这是评估 Cache 性能非常核心的公式，并指出缩减 Miss rate 与 Miss penalty 分别对应相联 Cache 与多级 Cache。",
       "anchors": [
         {
           "deck": "lec7",
@@ -2890,7 +2890,8 @@
       "sourceIds": [
         "ai301-r11-s154",
         "ai301-r11-s155",
-        "ai301-r11-s156"
+        "ai301-r11-s156",
+        "ai301-r12-s002"
       ],
       "sourceType": "课堂讲授与当页课件",
       "status": "课堂公式与课件例题"
@@ -2898,8 +2899,8 @@
     {
       "id": "cache-recording-boundary",
       "category": "scope",
-      "title": "本次Cache讲到AMAT；相联与多级Cache留待下次",
-      "body": "本节录音从存储层次结构的承接段开始，对应 Lecture 7 的 P3–21，P1–2 仅有课件没有录音。老师在结尾明确说相联与多级 Cache 下周继续讲，因此 P22–30 保留原课件供预习。实际授课日期未标明，页面沿用原录音标题和时间戳。",
+      "title": "Cache讲完相联与多级；第8讲已讲至P9（多核前提与forall）",
+      "body": "第7讲 P3–21 由 ai301-r11 讲授，最新录音 ai301-r12 接续讲完了第7讲 P22–29（相联 Cache、LRU 例题与多级 Cache）并开始第8讲 P1–9（多核与 SIMD 概念、单核瓶颈、1.5× 加速算术、软件并行前提与 forall 抽象）。第7讲 P1–2/P30 及第8讲后续 P10–19（多核实例、向量指令与显式/隐式 SIMD 对比）留待下周继续，当前保留「仅据课件」预习讲解。",
       "anchors": [
         {
           "deck": "lec7",
@@ -2915,16 +2916,182 @@
         },
         {
           "deck": "lec7",
-          "page": 28
+          "page": 29
+        },
+        {
+          "deck": "lec7",
+          "page": 30
         }
       ],
       "sourceIds": [
         "ai301-r11-s001",
-        "ai301-r11-s157",
-        "ai301-r11-s158"
+        "ai301-r12-s003",
+        "ai301-r12-s018",
+        "ai301-r12-s019"
       ],
       "sourceType": "课堂讲授与当页课件",
       "status": "实际讲授范围"
+    },
+    {
+      "id": "cache-associative-lru-emphasis",
+      "category": "teacher",
+      "title": "相联Cache、LRU按访问顺序推演与2路/4路权衡",
+      "body": "老师用 0、8、0、6、8 序列在 4 块 Cache 上完整对比了三种映射：直接映射 5 次全 Miss（交替访问 0、8 甚至 100% Miss）；2 路组相联配 LRU 降为 4 Miss 1 Hit；全相联降为 3 Miss 2 Hit。老师强调做 LRU 题要顺着历史访问序列看谁最后出现更早，同时对比硬件成本：2 路每组只需 1 bit 记录最近访问，4/8/16 路维护顺序与并行比较开销迅速上升，因此常用 2 路或 4 路做折中。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 24
+        },
+        {
+          "deck": "lec7",
+          "page": 25
+        },
+        {
+          "deck": "lec7",
+          "page": 26
+        },
+        {
+          "deck": "lec7",
+          "page": 27
+        }
+      ],
+      "sourceIds": [
+        "ai301-r12-s010",
+        "ai301-r12-s011",
+        "ai301-r12-s012",
+        "ai301-r12-s013",
+        "ai301-r12-s014"
+      ],
+      "sourceType": "课堂讲授与例题",
+      "status": "老师强调方法与权衡",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r12-s013",
+          "quote": "You can derive the replacement order based on the access order."
+        }
+      ]
+    },
+    {
+      "id": "cache-multilevel-design-and-cpi",
+      "category": "teacher",
+      "title": "多级Cache分工、查表顺序与400/20拍CPI例题",
+      "body": "老师对比两级 Cache 设计重点：L1 主攻缩短命中时间（Hit time），因为时钟周期由全流水线共享，不能让 L1 拖慢主频；L2 主攻压低缺失率（Miss rate），尽力挡住去主存的重罚访问。4 GHz 例题中（L2 5ns=20 拍、主存 100ns=400 拍；L1 缺失率 2%、漏到主存 0.5%），单级 CPI = 1 + 2%×400 = 9，双级降至 1 + 2%×20 + 0.5%×400 = 3.4。老师提醒务必吃透“先必查 L1 → 缺失才查 L2 → 连丢才访主存”的查表顺序，并可同构写进多级 AMAT。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 28
+        },
+        {
+          "deck": "lec7",
+          "page": 29
+        }
+      ],
+      "sourceIds": [
+        "ai301-r12-s015",
+        "ai301-r12-s016",
+        "ai301-r12-s017",
+        "ai301-r12-s018"
+      ],
+      "sourceType": "课堂讲授与例题",
+      "status": "老师强调分工与推导",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r12-s016",
+          "quote": "So uh in a two level. Structure if you only have an L one and L two caches then the primary cache L one is very focusing on the hips time and if you have a. Short heat time, then you can have a short clock cycle."
+        }
+      ]
+    },
+    {
+      "id": "lec8-multicore-scope",
+      "category": "scope",
+      "title": "第8讲多核与GPU前半段要点：理解概念与硬件权衡，不考写并行程序",
+      "body": "新录音后半段（01:14:28–01:47:43）开始讲授第 8 讲 Multi-core 与 GPU 架构（第8讲课件 P1–9 已配本段录音讲解，P10–19 留待下周继续，当前为仅据课件预习讲解）。核心内容：1) 从硬件理解 Multi-core 与 SIMD 的概念及二者区别，老师明确课程重点不是并行编程，考试也不用担心考写并行程序；2) 用 sin(x) 泰勒展开循环说明“外层循环彼此无依赖”才是硬件并行的前提；3) 解释为何单核靠大 Cache、乱序执行、推测与分支预测无法无限加速——受限于内存墙（Memory Wall）与功耗/散热墙（Power Wall）；4) 转向多核简化核心后以“单流变慢”换取多流总吞吐提升（例如两核各跑原单核 75% 速度，理想总加速 1.5×），但实际受串行比例、负载不均、核间通信同步与带宽限制；5) 强调编译器与操作系统无法自动把单线程拆到多核，软件显式并行（如 worker thread + join 管理复杂易错）是硬件并行的前提，从而引出更高层并行抽象（下周继续）。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 1
+        },
+        {
+          "deck": "lec8",
+          "page": 4
+        },
+        {
+          "deck": "lec8",
+          "page": 6
+        },
+        {
+          "deck": "lec8",
+          "page": 8
+        },
+        {
+          "deck": "lec8",
+          "page": 9
+        }
+      ],
+      "sourceIds": [
+        "ai301-r12-s019",
+        "ai301-r12-s022",
+        "ai301-r12-s024",
+        "ai301-r12-s026",
+        "ai301-r12-s027"
+      ],
+      "sourceType": "课堂讲授与第8讲课件",
+      "status": "授课范围与考试说明",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r12-s019",
+          "quote": "So writing parallel program of course is not the focus of our course. Uh, and also don't need to worry about uh writing parallel program uh in exam"
+        }
+      ]
+    },
+    {
+      "id": "week15-16-lab-and-review-arrangement",
+      "category": "arrangement",
+      "title": "第15/16周实验截止与下周复习答疑安排",
+      "body": "老师在开课通知后续实验与收尾进度：最后一个实验还有一周完成时间，第 16 周周三的 Lab 不再讲新内容（可在第 16 周展示第 15 周的实验成果，并在现场复习或就困惑部分提问答疑）；下周一理论课会讲完第 8 讲多核与 GPU 的剩余内容，并安排下周二对应的复习与 QA 答疑时间。",
+      "anchors": [],
+      "sourceIds": [
+        "ai301-r12-s001"
+      ],
+      "sourceType": "课堂安排通知",
+      "status": "第15/16周课程安排"
+    },
+    {
+      "id": "lec8-software-parallelism-prerequisite",
+      "category": "teacher",
+      "title": "第8讲强调：硬件多核依赖“独立+均衡”的软件并行前提",
+      "body": "老师用 0.75× 简化核算出双核 1.5× 理想加速后重点提醒两项硬条件：任务必须彼此独立且负载尽量均衡（实际还会受串行比例、同步通信与带宽拖累）。普通串行 C 程序编译完只是一条指令流，编译器和操作系统无法凭空拆到多核上，因此软件必须显式写出或声明并行性，才能把硬件多核真正用起来。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 5
+        },
+        {
+          "deck": "lec8",
+          "page": 6
+        },
+        {
+          "deck": "lec8",
+          "page": 7
+        }
+      ],
+      "sourceIds": [
+        "ai301-r12-s023",
+        "ai301-r12-s024",
+        "ai301-r12-s025"
+      ],
+      "sourceType": "课堂讲授与当页课件",
+      "status": "老师强调前提与权衡",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r12-s025",
+          "quote": "So the idea is that software parallelism, it is a prerequisite for parallel execution on the hardware."
+        }
+      ]
     }
   ],
   "note": "最新两份录音已补充流水线Part3 P12–22与Lecture7 P3–21。老师强调、留时练习和一般整理分别标注，原话附录音时间；11月23日Quiz 3通知保留为历史范围。",

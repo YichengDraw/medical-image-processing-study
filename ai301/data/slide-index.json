@@ -142,6 +142,19 @@
       "firstSlide": "Cache与存储层次：第7讲",
       "audio": true,
       "audioSources": []
+    },
+    {
+      "id": "lec8",
+      "group": "Lecture 8",
+      "label": "Multi-core & GPU",
+      "cn": "多核处理器、数据并行与 SIMD/GPU 架构",
+      "file": "AI301_Lecture8.pdf",
+      "color": "#6a65c2",
+      "pages": 19,
+      "path": "ai301/assets/pdfs/lec8.pdf",
+      "firstSlide": "第8讲：多核处理器与GPU架构",
+      "audio": true,
+      "audioSources": []
     }
   ],
   "slides": {
@@ -1796,58 +1809,42 @@
       {
         "page": 22,
         "title": "相联Cache：多个候选位置",
-        "searchText": "相联Cache：多个候选位置\nfully associative\nA block can be placed in any \nlocation in the cache.\n•\nAllow flexibility\n•\n1 comparator per entry\n•\nIncrease time & hardware cost\nn-way set-associative\nEach set consists of n \nelements. A block maps to a \nunique set and can be placed in \nany element of it. \n•\nCombination (practical)\n•\nn comparators in total \nAssociative Cache\nQ: How to reduce conflict misses?\nA 4-way set-associative \ncache \n\n左框介绍全相联、n-way组相联，右侧画4路组相联的Tag并行比较与4-to-1 MUX。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "相联Cache：多个候选位置\nfully associative\nA block can be placed in any \nlocation in the cache.\n•\nAllow flexibility\n•\n1 comparator per entry\n•\nIncrease time & hardware cost\nn-way set-associative\nEach set consists of n \nelements. A block maps to a \nunique set and can be placed in \nany element of it. \n•\nCombination (practical)\n•\nn comparators in total \nAssociative Cache\nQ: How to reduce conflict misses?\nA 4-way set-associative \ncache \n\n左框介绍全相联、n-way组相联，右侧画4路组相联的Tag并行比较与4-to-1 MUX。"
       },
       {
         "page": 23,
         "title": "三种映射方式的放置范围",
-        "searchText": "三种映射方式的放置范围\nAssociative Cache\nQ: How to reduce conflict misses?\nIn a set-associative cache, the set containing a memory block is given by:\n(Block number) modulo (Number of sets in the cache)\n\n三幅图比较Direct mapped、Set associative、Fully associative；底部组号=块号mod组数。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "三种映射方式的放置范围\nAssociative Cache\nQ: How to reduce conflict misses?\nIn a set-associative cache, the set containing a memory block is given by:\n(Block number) modulo (Number of sets in the cache)\n\n三幅图比较Direct mapped、Set associative、Fully associative；底部组号=块号mod组数。"
       },
       {
         "page": 24,
         "title": "替换策略：无效行、LRU与随机",
-        "searchText": "替换策略：无效行、LRU与随机\nAssociative Cache - Replacement Policy\nQ: How to decide which block to replace?\n•\nDirect-mapped cache: No choice\n•\nFully associative cache: All blocks are candidates for replacement\n•\nSet-associative cache: Choose among the entries in the selected set\n•\nPrefer non-valid entry, if there exists one\n•\nLeast Recently Used (LRU) scheme\n            Replace the entry that has been unused for the longest time\n            Must keep track of the order\n            Hard to implement as associativity increases\n•\nAlternative: random replacement\n            Gives approximately the same performance as LRU for high \nassociativity\n\n上框按映射方式列替换候选，下框优先无效行，然后LRU，另有随机替换。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "替换策略：无效行、LRU与随机\nAssociative Cache - Replacement Policy\nQ: How to decide which block to replace?\n•\nDirect-mapped cache: No choice\n•\nFully associative cache: All blocks are candidates for replacement\n•\nSet-associative cache: Choose among the entries in the selected set\n•\nPrefer non-valid entry, if there exists one\n•\nLeast Recently Used (LRU) scheme\n            Replace the entry that has been unused for the longest time\n            Must keep track of the order\n            Hard to implement as associativity increases\n•\nAlternative: random replacement\n            Gives approximately the same performance as LRU for high \nassociativity\n\n上框按映射方式列替换候选，下框优先无效行，然后LRU，另有随机替换。"
       },
       {
         "page": 25,
         "title": "直接映射例题：0、8、0、6、8",
-        "searchText": "直接映射例题：0、8、0、6、8\nAssociative Cache Example\n•\nDirect mapped cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行直接映射，序列0、8、0、6、8全部Miss；0与8竞争行0，6去行2。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "直接映射例题：0、8、0、6、8\nAssociative Cache Example\n•\nDirect mapped cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行直接映射，序列0、8、0、6、8全部Miss；0与8竞争行0，6去行2。"
       },
       {
         "page": 26,
         "title": "两路组相联与LRU例题",
-        "searchText": "两路组相联与LRU例题\nAssociative Cache Example\n•\n2-way set-associative cache\n•\nLRU replacement\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n两路组相联、LRU；0、8、6都去组0，序列0、8、0、6、8结果Miss、Miss、Hit、Miss、Miss。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "两路组相联与LRU例题\nAssociative Cache Example\n•\n2-way set-associative cache\n•\nLRU replacement\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n两路组相联、LRU；0、8、6都去组0，序列0、8、0、6、8结果Miss、Miss、Hit、Miss、Miss。"
       },
       {
         "page": 27,
         "title": "全相联例题与相联度权衡",
-        "searchText": "全相联例题与相联度权衡\nAssociative Cache Example\nIncreasing the degree of associativity usually decreases the \nmiss rate, but may potentially increase the hit time.\n•\nFully associative cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行全相联相同序列结果Miss、Miss、Hit、Miss、Hit；底部提醒相联度增加通常降miss rate但可能增hit time。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "全相联例题与相联度权衡\nAssociative Cache Example\nIncreasing the degree of associativity usually decreases the \nmiss rate, but may potentially increase the hit time.\n•\nFully associative cache\n•\nA sequence of block addresses: 0, 8, 0, \n6, 8\n\n4行全相联相同序列结果Miss、Miss、Hit、Miss、Hit；底部提醒相联度增加通常降miss rate但可能增hit time。"
       },
       {
         "page": 28,
         "title": "多级Cache：L1、L2、L3",
-        "searchText": "多级Cache：L1、L2、L3\nMultilevel Caches\nQ: How to reduce the miss penalty?\n•\nMultiple levels of caches, rather than \njust a cache and main memory.\n•\nPrimary cache\n            Attached to CPU\n            Small & fast\n•\nSecond-level cache\n            Normally on the same chip\n            Service misses from primary \ncache\n            Larger & slower\n•\nThird-level cache\n            Often shared between cores\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n左侧解释L1小而快、L2处理L1缺失、L3常跨核共享；右侧Nehalem芯片图含Shared L3 Cache。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "多级Cache：L1、L2、L3\nMultilevel Caches\nQ: How to reduce the miss penalty?\n•\nMultiple levels of caches, rather than \njust a cache and main memory.\n•\nPrimary cache\n            Attached to CPU\n            Small & fast\n•\nSecond-level cache\n            Normally on the same chip\n            Service misses from primary \ncache\n            Larger & slower\n•\nThird-level cache\n            Often shared between cores\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n左侧解释L1小而快、L2处理L1缺失、L3常跨核共享；右侧Nehalem芯片图含Shared L3 Cache。"
       },
       {
         "page": 29,
         "title": "多级Cache性能例题",
-        "searchText": "多级Cache性能例题\nMultilevel Caches Example\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n例题4GHz所以0.25ns一拍；主存100ns为400拍，L2的5ns为20拍；课件算单级CPI9、双级CPI3.4。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "后续预习 · 仅课件"
+        "searchText": "多级Cache性能例题\nMultilevel Caches Example\nDesign considerations: The primary cache focuses on minimizing hit time, \nwhile the secondary cache focuses on reducing miss rate.\n\n例题4GHz所以0.25ns一拍；主存100ns为400拍，L2的5ns为20拍；课件算单级CPI9、双级CPI3.4。"
       },
       {
         "page": 30,
@@ -1855,6 +1852,123 @@
         "searchText": "本讲框架：层次、映射与性能\n01\nMemory Hierarchy Problem\n02\nCache Basics\n03\nCache Design & Performance\n04\nAssociative Cache\n05\nMultilevel Cache\nSummary\n\n五行总结Memory Hierarchy Problem、Cache Basics、Cache Design & Performance、Associative Cache、Multilevel Cache。",
         "coverageReason": "not_yet_taught",
         "coverageLabel": "后续预习 · 仅课件"
+      }
+    ],
+    "lec8": [
+      {
+        "page": 1,
+        "title": "第8讲：多核处理器与GPU架构",
+        "searchText": "第8讲：多核处理器与GPU架构\n1\nComputer System Architecture\nLecture 8 - Multi-core Processor & GPU Architecture\n\n封面写 Lecture 8 - Multi-core Processor & GPU Architecture，December 2026，Reference: Stanford CS149。"
+      },
+      {
+        "page": 2,
+        "title": "引入例题：计算数组 sin(x) 的泰勒展开",
+        "searchText": "引入例题：计算数组 sin(x) 的泰勒展开\n2\nA motivating example: computing sin(x)\nfor (int i=0; i<N; i++) {\nfloat value = x[i];\nfloat numer = x[i]*x[i]*x[i];\nint denom = 6; // 3!\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\nvalue += sign*numer/denom;\nnumer *= x[i]*x[i];\ndenom *= (2*j+2)*(2*j+3);\nsign *= -1;\n}\ny[i] = value;\n}\n• Taylor expansion: sin(x) = x − x³/3! + x⁵/5! − …\n• The outer loop visits N independent elements\n• Every iteration runs the same body on a different x[i]\n• Output y[i] depends only on x[i]\n\n左侧灰色代码框给出两重循环：外层 i=0..N-1 遍历数组，内层 j=1..terms 累加 sin(x)=x−x³/3!+x⁵/5!−…；下方写明外层 N 个元素相互独立、y[i] 只依赖 x[i]。"
+      },
+      {
+        "page": 3,
+        "title": "标量程序编译与单核取指执行结构",
+        "searchText": "标量程序编译与单核取指执行结构\n3\nCompile and execute a scalar program\nld r0, addr[r1]\nmul r1, r0, r0\nmul r1, r1, r0\n...\n...\nst addr[r2], r0\n• Compiled instruction stream of\nscalar instructions\n• Execute one instruction per clock\n\n左侧为标量汇编 ld r0, addr[r1]、mul、st addr[r2], r0；右侧方框画单核结构：Fetch/Decode（橙）、Execution Unit (ALU)（黄）、Execution Context（蓝，PC 与寄存器组），每拍执行一条指令。"
+      },
+      {
+        "page": 4,
+        "title": "多核前时代单核优化的三大瓶颈",
+        "searchText": "多核前时代单核优化的三大瓶颈\n4\nThe pre-multi-core processor\n• Most transistors were spent to make one instruction stream faster\n• Large data cache\n• Out-of-order execution and speculative control logic\n• Sophisticated branch predictor\n• Memory pre-fetcher\n• But these techniques hit diminishing returns: power, complexity,\nand the memory wall\n\n列出多核前时代压榨单条指令流的四项技术（大 Data Cache、乱序执行与推测控制、复杂分支预测器、内存预取器），底部指出遇到功耗、复杂度和内存墙（memory wall）收益递减。"
+      },
+      {
+        "page": 5,
+        "title": "思路一：晶体管换更多较简单核心",
+        "searchText": "思路一：晶体管换更多较简单核心\n5\nIdea #1: use transistors for more cores\n• Instead of making one core more\nsophisticated, add more cores\n• Each core may be simpler and\nslower on a single stream\n• Throughput grows if independent\nwork can run in parallel\n\n右侧对比把单个复杂核换成芯片上 4 个独立复制的简化核心（每个核都有 Fetch/Decode、ALU、Execution Context）；左侧指出单核单流变慢，但独立任务并行能提升总吞吐。"
+      },
+      {
+        "page": 6,
+        "title": "双核理想加速比 1.5× 与实际限制",
+        "searchText": "双核理想加速比 1.5× 与实际限制\n6\nTwo cores: the speedup arithmetic\n• Suppose each simpler core is 25% slower\n• 0.75× the original speed when running one instruction stream\n• Two cores compute two elements in parallel:\n• 2 × 0.75 = 1.5× potential speedup\n• The gain requires two independent streams and balanced work\n\n按简化核单流速度降为 0.75×（慢 25%）计算：双核并行跑两个元素可得 2×0.75=1.5× 潜在加速，但前提是两条流彼此独立且负载平衡。"
+      },
+      {
+        "page": 7,
+        "title": "串行C程序无法自动用上第二核",
+        "searchText": "串行C程序无法自动用上第二核\n7\nProgram with no parallelism\nfor (int i=0; i<N; i++) {\nfloat value = x[i];\nfloat numer = x[i]*x[i]*x[i];\nint denom = 6; // 3!\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\nvalue += sign*numer/denom;\nnumer *= x[i]*x[i];\ndenom *= (2*j+2)*(2*j+3);\nsign *= -1;\n}\ny[i] = value;\n}\n• The C program compiles to one instruction stream\n• It runs as one thread on one core\n• Software parallelism is required\n\n再放同一份 C 双重循环代码，下方强调：普通 C 程序编译成单条指令流、只以单线程跑在一个核上，硬件多核需要软件并行作为前提。"
+      },
+      {
+        "page": 8,
+        "title": "显式线程并行：worker thread 与 join",
+        "searchText": "显式线程并行：worker thread 与 join\n8\nParallelism using threads\nvoid parallel_sinx(int N, int terms, float* x, float* y) {\nstd::thread my_thread;\nmy_args args;\nargs.N = N/2;\nargs.terms = terms;\nargs.x = x;\nargs.y = y;\nmy_thread = std::thread(my_thread_func, &args); // launch thread\nsinx(N - args.N, terms, x + args.N, y + args.N);\nmy_thread.join(); // wait for thread to finish its work\n}\n• Split the array into two halves\n• Launch a worker thread for one half, main computes the other\n• Main waits for the worker to finish\n\n代码框给出 C++ std::thread parallel_sinx：把数组切成前后两半，args.N=N/2 交给工作线程 my_thread_func，主线程算另一半，最后 my_thread.join() 等待完成。"
+      },
+      {
+        "page": 9,
+        "title": "高层次数据并行抽象：forall 循环",
+        "searchText": "高层次数据并行抽象：forall 循环\n9\nData-parallelism: forall\nforall (int i from 0 to N) {\nfloat value = x[i];\nfloat numer = x[i]*x[i]*x[i];\nint denom = 6;\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\nvalue += sign*numer/denom;\nnumer *= x[i]*x[i];\ndenom *= (2*j+2)*(2*j+3);\nsign *= -1;\n}\ny[i] = value;\n}\n• The programmer declares that loop iterations are independent\n• A compiler could automatically generate threaded code\n• No explicit thread creation or splitting\n\n代码把外层 for 改为 forall (int i from 0 to N)，下方写：程序员只需声明循环迭代彼此独立，编译器就能自动生成线程代码，不用手动创建或切分线程。"
+      },
+      {
+        "page": 10,
+        "title": "扩展核心数：多条同步指令流与吞吐",
+        "searchText": "扩展核心数：多条同步指令流与吞吐\n10\nScaling up: simultaneous instruction streams\n• Each core runs its own instruction stream\n• Throughput scales with the number of independent streams\n• The program must provide enough parallel work to keep them busy\n\n左右两图对比芯片放 4 核与 16 核（4×4）规模扩张：每个核跑各自指令流，吞吐随独立指令流数量上升，前提是程序能提供足够多并行任务喂饱所有核心。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 11,
+        "title": "多核 CPU 实例：Intel Core i9 十核",
+        "searchText": "多核 CPU 实例：Intel Core i9 十核\n11\nMulti-core CPU\nIntel Core i9 10-core CPU\n\n展示 Intel Core i9 10-core CPU 芯片实拍图，白框标出 Core 1 至 Core 10 两排十个处理器核心与右侧大片共享缓存/互连区。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 12,
+        "title": "多核 GPU 实例：RTX 4090 的 144 个 SM",
+        "searchText": "多核 GPU 实例：RTX 4090 的 144 个 SM\n12\nMulti-core GPU\n• 144 streaming multi-processors (SMs)\n• For massively data-parallel workloads\n• Single-core sophistication VS Large\nnumber of simple cores\nGeForce RTX 4090\n\n展示 GeForce RTX 4090 GPU 芯片图与 144 个 SM（streaming multi-processors），白框标出其中一列 SM，点出“复杂单核 vs 大量简化核”的设计路线差异。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 13,
+        "title": "重看数据并行：同指令处理不同 x[i]",
+        "searchText": "重看数据并行：同指令处理不同 x[i]\n13\nData-parallelism\nforall (int i from 0 to N) {\nfloat value = x[i];\nfloat numer = x[i]*x[i]*x[i];\nint denom = 6;\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\nvalue += sign*numer/denom;\nnumer *= x[i]*x[i];\ndenom *= (2*j+2)*(2*j+3);\nsign *= -1;\n}\ny[i] = value;\n}\n• Parallelism across loop iterations\n• Same instructions on different x[i] → y[i]\n\n再次聚焦 forall 循环代码，点明数据并行核心特征：跨循环迭代并行，相同指令作用在不同数据 x[i]→y[i] 上。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 14,
+        "title": "思路二：增加 ALU 做 SIMD 广播执行",
+        "searchText": "思路二：增加 ALU 做 SIMD 广播执行\n14\nIdea #2: add execution units (ALUs)\n• SIMD: single instruction, multiple data\n• One instruction is broadcast and\nexecuted on many data values\n• Same operation is performed in parallel\non all ALUs\n\n右侧画出单核内部把 ALU 扩展成 ALU 0–ALU 7 共 8 个执行单元，上方仍只有 1 个 Fetch/Decode 取指译码并广播同一条指令，8 路同时对不同数据执行相同运算。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 15,
+        "title": "向量程序示例：AVX2 256 位 8 路浮点",
+        "searchText": "向量程序示例：AVX2 256 位 8 路浮点\n15\nVector program\n• Operate on vectors of 8 floats (256-bit registers)\n#include <immintrin.h>\nfor (int i=0; i<N; i+=8) {\n__m256 origx = _mm256_load_ps(&x[i]);\n__m256 value = origx;\n__m256 numer = _mm256_mul_ps(origx,_mm256_mul_ps(origx, origx));\n__m256 denom = _mm256_broadcast_ss(&three_fact);\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\n__m256 tmp = _mm256_div_ps(_mm256_mul_ps(_mm256_set1_ps(sign), numer), denom);\nvalue = _mm256_add_ps(value, tmp);\nnumer = _mm256_mul_ps(numer,_mm256_mul_ps(origx, origx));\ndenom = _mm256_mul_ps(denom,_mm256_broadcast_ss((2*j+2)*(2*j+3)));\nsign *= -1;\n}\n_mm256_store_ps(&y[i], value);\n}\n\n给出 x86 AVX2 <immintrin.h> 代码：循环步长 i+=8，用 __m256 256 位寄存器（_mm256_load_ps、_mm256_mul_ps、_mm256_div_ps、_mm256_add_ps、_mm256_store_ps）一次算 8 个 float。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 16,
+        "title": "向量指令与向量寄存器读写过程",
+        "searchText": "向量指令与向量寄存器读写过程\n16\nVector program\n• Simultaneously process eight\narray elements\n• Vector instructions operate on\nvector registers\n\n右侧流程画 x[i:i+8] 8 个元素装入向量寄存器 xmm0，经 vloadps、vmulps…vstoreps 向量指令后写回 y[i:i+8]，一次同时处理 8 个数组元素。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 17,
+        "title": "SIMD + 多核组合：16 核与 128 个 ALU",
+        "searchText": "SIMD + 多核组合：16 核与 128 个 ALU\n17\nSIMD + Multi-core\n• 16 cores → 16 simultaneous instruction streams\n• 128 ALUs → 128 elements in parallel\n\n画出 4×4 共 16 个核心、每个核心内部有 8 个黄色 ALU 的二维阵列：16 个核带来 16 条并发指令流，合起来一共 128 个 ALU 同时处理 128 个元素。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 18,
+        "title": "NVIDIA V100 GPU：80 个 SM × 128 ALU",
+        "searchText": "NVIDIA V100 GPU：80 个 SM × 128 ALU\n18\nSIMD + Multi-core\n• NVIDIA V100 GPU\n• 80 streaming multi-processor (SM) cores\n• 128 SIMD ALUs in each SM\n\n展示 NVIDIA V100 GPU 架构排布图：共 80 个 SM 核心，每个 SM 内含 128 个 SIMD ALU，底部共享 6 MB L2 Cache。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
+      },
+      {
+        "page": 19,
+        "title": "显式 SIMD（CPU）与隐式 SIMD（GPU）对比",
+        "searchText": "显式 SIMD（CPU）与隐式 SIMD（GPU）对比\n19\nExplicit vs. implicit SIMD\nExplicit SIMD (CPUs)\n• Compiler generates vector instructions\n• Programmer explicitly requests for parallelism\nUsing intrinsics / parallel language semantics\nImplicit SIMD (GPUs)\n• Compiler generates scalar instructions\nN program instances run together\n• Hardware executes the same instruction on SIMD ALUs\n\n上下对比两条路线：CPU 的 Explicit SIMD 由程序员通过 intrinsics/并行语义显式请求，编译器生成向量指令；GPU 的 Implicit SIMD 由编译器生成标量指令，N 个程序实例一起跑在硬件 SIMD ALU 上。",
+        "coverageReason": "not_yet_taught",
+        "coverageLabel": "待后续录音 · 仅课件"
       }
     ]
   },

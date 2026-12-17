@@ -30,6 +30,12 @@
       "decks": [
         "lec7"
       ]
+    },
+    {
+      "title": "五、多核并行与 GPU",
+      "decks": [
+        "lec8"
+      ]
     }
   ],
   "outlines": {
@@ -675,6 +681,28 @@
         "end": 30,
         "start": 28,
         "title": "5. 多级Cache与总结（预习）"
+      }
+    ],
+    "lec8": [
+      {
+        "title": "1. 动机与单核瓶颈",
+        "start": 1,
+        "end": 4
+      },
+      {
+        "title": "2. 多核思想与软件并行前提",
+        "start": 5,
+        "end": 9
+      },
+      {
+        "title": "3. 多核扩展与 CPU/GPU 实例（待讲）",
+        "start": 10,
+        "end": 12
+      },
+      {
+        "title": "4. SIMD 向量执行与显式/隐式对比（待讲）",
+        "start": 13,
+        "end": 19
       }
     ]
   }

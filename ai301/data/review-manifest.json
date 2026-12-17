@@ -1,14 +1,14 @@
 {
-  "revision": "2026-12-14-slide-based-notes",
+  "revision": "2026-12-17-ai301-lec8",
   "method": "逐页实际查看PDF渲染图像，结合按段落保留时间戳的课堂转写，独立编写与当页图示对应的连续中文讲解。无直接对应录音的页面仅展示PPT；索引、讲解与考点均使用1起始的物理PDF页码。",
   "coverage": {
-    "visualPages": 330,
-    "explainedPages": 330,
+    "visualPages": 349,
+    "explainedPages": 349,
     "slidesOnlyPages": 0,
-    "recordings": 11,
-    "examEntries": 88,
-    "audioExplainedPages": 227,
-    "slideBasedPages": 103
+    "recordings": 12,
+    "examEntries": 93,
+    "audioExplainedPages": 244,
+    "slideBasedPages": 105
   },
   "decks": [
     {
@@ -3244,11 +3244,7 @@
         18,
         19,
         20,
-        21
-      ],
-      "slidesOnlyPages": [
-        1,
-        2,
+        21,
         22,
         23,
         24,
@@ -3256,13 +3252,18 @@
         26,
         27,
         28,
-        29,
+        29
+      ],
+      "slidesOnlyPages": [
+        1,
+        2,
         30
       ],
       "recordings": [
-        "ai301-r11"
+        "ai301-r11",
+        "ai301-r12"
       ],
-      "recordingCoverage": "Cache录音02:36–01:28:25支持P3–21；01:28:25–01:29:08只预告下次讲相联与多级Cache。P1–2、P22–30保留课件。课间29:00–39:04排除。",
+      "recordingCoverage": "ai301-r11覆盖P3–21，ai301-r12覆盖P22–29及AMAT回顾；P1–2与总结页P30为纯课件讲解；r12课间48:02–57:49排除，后半段已讲Lec8多核/GPU前半部分（对应PDF待上传）。",
       "pdfOptimization": {
         "method": "Byte-identical copy of supplied PDF",
         "byteIdentical": true
@@ -3554,65 +3555,88 @@
             "ai301-r11-s154",
             "ai301-r11-s155",
             "ai301-r11-s156",
-            "ai301-r11-s157",
-            "ai301-r11-s158"
+            "ai301-r12-s002"
           ]
         },
         {
           "page": 22,
           "visualReviewed": true,
-          "hasAudioNote": false,
+          "hasAudioNote": true,
           "observation": "左框介绍全相联、n-way组相联，右侧画4路组相联的Tag并行比较与4-to-1 MUX。",
-          "sourceIds": []
+          "sourceIds": [
+            "ai301-r12-s003",
+            "ai301-r12-s004",
+            "ai301-r12-s005",
+            "ai301-r12-s006",
+            "ai301-r12-s007"
+          ]
         },
         {
           "page": 23,
           "visualReviewed": true,
-          "hasAudioNote": false,
+          "hasAudioNote": true,
           "observation": "三幅图比较Direct mapped、Set associative、Fully associative；底部组号=块号mod组数。",
-          "sourceIds": []
+          "sourceIds": [
+            "ai301-r12-s008"
+          ]
         },
         {
           "page": 24,
           "visualReviewed": true,
-          "hasAudioNote": false,
+          "hasAudioNote": true,
           "observation": "上框按映射方式列替换候选，下框优先无效行，然后LRU，另有随机替换。",
-          "sourceIds": []
+          "sourceIds": [
+            "ai301-r12-s009",
+            "ai301-r12-s010"
+          ]
         },
         {
           "page": 25,
           "visualReviewed": true,
-          "hasAudioNote": false,
+          "hasAudioNote": true,
           "observation": "4行直接映射，序列0、8、0、6、8全部Miss；0与8竞争行0，6去行2。",
-          "sourceIds": []
+          "sourceIds": [
+            "ai301-r12-s011"
+          ]
         },
         {
           "page": 26,
           "visualReviewed": true,
-          "hasAudioNote": false,
+          "hasAudioNote": true,
           "observation": "两路组相联、LRU；0、8、6都去组0，序列0、8、0、6、8结果Miss、Miss、Hit、Miss、Miss。",
-          "sourceIds": []
+          "sourceIds": [
+            "ai301-r12-s012",
+            "ai301-r12-s013"
+          ]
         },
         {
           "page": 27,
           "visualReviewed": true,
-          "hasAudioNote": false,
+          "hasAudioNote": true,
           "observation": "4行全相联相同序列结果Miss、Miss、Hit、Miss、Hit；底部提醒相联度增加通常降miss rate但可能增hit time。",
-          "sourceIds": []
+          "sourceIds": [
+            "ai301-r12-s014"
+          ]
         },
         {
           "page": 28,
           "visualReviewed": true,
-          "hasAudioNote": false,
+          "hasAudioNote": true,
           "observation": "左侧解释L1小而快、L2处理L1缺失、L3常跨核共享；右侧Nehalem芯片图含Shared L3 Cache。",
-          "sourceIds": []
+          "sourceIds": [
+            "ai301-r12-s015",
+            "ai301-r12-s016"
+          ]
         },
         {
           "page": 29,
           "visualReviewed": true,
-          "hasAudioNote": false,
+          "hasAudioNote": true,
           "observation": "例题4GHz所以0.25ns一拍；主存100ns为400拍，L2的5ns为20拍；课件算单级CPI9、双级CPI3.4。",
-          "sourceIds": []
+          "sourceIds": [
+            "ai301-r12-s017",
+            "ai301-r12-s018"
+          ]
         },
         {
           "page": 30,
@@ -3670,15 +3694,233 @@
       "slideBasedPages": [
         1,
         2,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
         30
+      ]
+    },
+    {
+      "id": "lec8",
+      "pages": 19,
+      "sourceFile": "AI301_Lecture8.pdf",
+      "sourcePdfSha256": "fec66f05234912bcd5546e973db4ac5bc825fb792a1abdba5388fdf49828577f",
+      "pdfSha256": "fec66f05234912bcd5546e973db4ac5bc825fb792a1abdba5388fdf49828577f",
+      "sourceBytes": 1353503,
+      "webBytes": 1353503,
+      "visuallyReviewedPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "explainedPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "slidesOnlyPages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "slideBasedPages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "recordings": [
+        "ai301-r12"
+      ],
+      "recordingCoverage": "ai301-r12 后半段 01:14:28–01:47:43 讲授 P1–9（多核动机、内存/功耗墙、双核加速算术、软件并行前提与 forall）；P10–19 留待下周继续，当前为仅据课件预习讲解。",
+      "pdfOptimization": {
+        "method": "Byte-identical copy of supplied PDF",
+        "byteIdentical": true
+      },
+      "pageObservations": [
+        {
+          "page": 1,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "封面写 Lecture 8 - Multi-core Processor & GPU Architecture，December 2026，Reference: Stanford CS149。",
+          "sourceIds": [
+            "ai301-r12-s019"
+          ]
+        },
+        {
+          "page": 2,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "左侧灰色代码框给出两重循环：外层 i=0..N-1 遍历数组，内层 j=1..terms 累加 sin(x)=x−x³/3!+x⁵/5!−…；下方写明外层 N 个元素相互独立、y[i] 只依赖 x[i]。",
+          "sourceIds": [
+            "ai301-r12-s020"
+          ]
+        },
+        {
+          "page": 3,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "左侧为标量汇编 ld r0, addr[r1]、mul、st addr[r2], r0；右侧方框画单核结构：Fetch/Decode（橙）、Execution Unit (ALU)（黄）、Execution Context（蓝，PC 与寄存器组），每拍执行一条指令。",
+          "sourceIds": [
+            "ai301-r12-s021"
+          ]
+        },
+        {
+          "page": 4,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "列出多核前时代压榨单条指令流的四项技术（大 Data Cache、乱序执行与推测控制、复杂分支预测器、内存预取器），底部指出遇到功耗、复杂度和内存墙（memory wall）收益递减。",
+          "sourceIds": [
+            "ai301-r12-s022"
+          ]
+        },
+        {
+          "page": 5,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "右侧对比把单个复杂核换成芯片上 4 个独立复制的简化核心（每个核都有 Fetch/Decode、ALU、Execution Context）；左侧指出单核单流变慢，但独立任务并行能提升总吞吐。",
+          "sourceIds": [
+            "ai301-r12-s023"
+          ]
+        },
+        {
+          "page": 6,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "按简化核单流速度降为 0.75×（慢 25%）计算：双核并行跑两个元素可得 2×0.75=1.5× 潜在加速，但前提是两条流彼此独立且负载平衡。",
+          "sourceIds": [
+            "ai301-r12-s024"
+          ]
+        },
+        {
+          "page": 7,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "再放同一份 C 双重循环代码，下方强调：普通 C 程序编译成单条指令流、只以单线程跑在一个核上，硬件多核需要软件并行作为前提。",
+          "sourceIds": [
+            "ai301-r12-s025"
+          ]
+        },
+        {
+          "page": 8,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "代码框给出 C++ std::thread parallel_sinx：把数组切成前后两半，args.N=N/2 交给工作线程 my_thread_func，主线程算另一半，最后 my_thread.join() 等待完成。",
+          "sourceIds": [
+            "ai301-r12-s026"
+          ]
+        },
+        {
+          "page": 9,
+          "visualReviewed": true,
+          "hasAudioNote": true,
+          "observation": "代码把外层 for 改为 forall (int i from 0 to N)，下方写：程序员只需声明循环迭代彼此独立，编译器就能自动生成线程代码，不用手动创建或切分线程。",
+          "sourceIds": [
+            "ai301-r12-s027"
+          ]
+        },
+        {
+          "page": 10,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "左右两图对比芯片放 4 核与 16 核（4×4）规模扩张：每个核跑各自指令流，吞吐随独立指令流数量上升，前提是程序能提供足够多并行任务喂饱所有核心。",
+          "sourceIds": []
+        },
+        {
+          "page": 11,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "展示 Intel Core i9 10-core CPU 芯片实拍图，白框标出 Core 1 至 Core 10 两排十个处理器核心与右侧大片共享缓存/互连区。",
+          "sourceIds": []
+        },
+        {
+          "page": 12,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "展示 GeForce RTX 4090 GPU 芯片图与 144 个 SM（streaming multi-processors），白框标出其中一列 SM，点出“复杂单核 vs 大量简化核”的设计路线差异。",
+          "sourceIds": []
+        },
+        {
+          "page": 13,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "再次聚焦 forall 循环代码，点明数据并行核心特征：跨循环迭代并行，相同指令作用在不同数据 x[i]→y[i] 上。",
+          "sourceIds": []
+        },
+        {
+          "page": 14,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "右侧画出单核内部把 ALU 扩展成 ALU 0–ALU 7 共 8 个执行单元，上方仍只有 1 个 Fetch/Decode 取指译码并广播同一条指令，8 路同时对不同数据执行相同运算。",
+          "sourceIds": []
+        },
+        {
+          "page": 15,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "给出 x86 AVX2 <immintrin.h> 代码：循环步长 i+=8，用 __m256 256 位寄存器（_mm256_load_ps、_mm256_mul_ps、_mm256_div_ps、_mm256_add_ps、_mm256_store_ps）一次算 8 个 float。",
+          "sourceIds": []
+        },
+        {
+          "page": 16,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "右侧流程画 x[i:i+8] 8 个元素装入向量寄存器 xmm0，经 vloadps、vmulps…vstoreps 向量指令后写回 y[i:i+8]，一次同时处理 8 个数组元素。",
+          "sourceIds": []
+        },
+        {
+          "page": 17,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "画出 4×4 共 16 个核心、每个核心内部有 8 个黄色 ALU 的二维阵列：16 个核带来 16 条并发指令流，合起来一共 128 个 ALU 同时处理 128 个元素。",
+          "sourceIds": []
+        },
+        {
+          "page": 18,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "展示 NVIDIA V100 GPU 架构排布图：共 80 个 SM 核心，每个 SM 内含 128 个 SIMD ALU，底部共享 6 MB L2 Cache。",
+          "sourceIds": []
+        },
+        {
+          "page": 19,
+          "visualReviewed": true,
+          "hasAudioNote": false,
+          "observation": "上下对比两条路线：CPU 的 Explicit SIMD 由程序员通过 intrinsics/并行语义显式请求，编译器生成向量指令；GPU 的 Implicit SIMD 由编译器生成标量指令，N 个程序实例一起跑在硬件 SIMD ALU 上。",
+          "sourceIds": []
+        }
       ]
     }
   ],

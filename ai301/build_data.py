@@ -117,7 +117,7 @@ def build():
     for entry in guide['entries']:
         assert entry['category'] in categories
         validate_teacher_evidence(entry, data['sources'])
-        assert entry['anchors'] or entry['category'] == 'arrangement', f'No slide reference: {entry["id"]}'
+        assert entry['anchors'] or entry['category'] in ('arrangement', 'scope'), f'No slide reference: {entry["id"]}'
         assert all(sid in data['sources'] for sid in entry.get('sourceIds', [])), f'Unknown hub source: {entry["id"]}'
         assert entry.get('sourceIds') or entry.get('sourceType', '').startswith('课件'), f'Unsourced hub entry: {entry["id"]}'
         for anchor in entry['anchors']:

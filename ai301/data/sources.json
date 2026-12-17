@@ -65,6 +65,13 @@
       "dateBasis": "DOCX元数据只确认导出于2026-12-08；实际授课日期未注明，按内容接在流水线冒险课后。",
       "sourceDocxSha256": "61f14cabcfa625b826e187ced4f94ab7a3b84e3b71f1910592c1fbc9a01c83e7",
       "scope": "02:36–29:00、39:04–01:29:08为可定位的讲授；支持Lecture7 P3–21。29:00–39:04课间片段不公开；P22–30在结尾预告下次讲授。"
+    },
+    "ai301-r12": {
+      "title": "相联Cache、多级Cache与多核架构导论课堂录音（授课日期未注明）",
+      "file": "计算机体系结构课程 Cache 与多核架构复习.pdf",
+      "date": null,
+      "dateBasis": "转写文件未标授课日期，按授课内容紧接在 Lecture 7 上半讲（ai301-r11）之后。",
+      "scope": "00:00–01:32 为第15/16周实验与下周一复习答疑安排；01:37–13:20 回顾上讲 Cache 基础与 AMAT；13:21–48:01、57:50–01:14:27 讲授 Lecture 7 P22–29（相联 Cache、LRU 例题与多级 Cache）；48:01–57:50 课间片段不公开；01:14:28–01:47:43 讲授 Lecture 8 P1–9（多核与 SIMD 概念、单核瓶颈、加速算术、软件并行前提与 forall 抽象），P10–19（多核扩展与向量/SIMD 实现细节）下周继续。"
     }
   },
   "sources": {
@@ -13015,6 +13022,195 @@
       "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正",
       "paragraphIndex": 316,
       "segmentIndex": 157
+    },
+    "ai301-r12-s001": {
+      "recording": "ai301-r12",
+      "start": "00:00",
+      "end": "01:32",
+      "excerpt": "And for the lab on tomorrow, you also have uh one week duration to finish uh the last lab. So uh that means you will not have uh a lab on week sixteen right? uh No more. Uh, new contents in the lab on Wednesday, sixteen, but you can uh show your work of uh week fifteen that on the last week, so uh no more new contents on the last lab... Some of the review 呃 at that moment 呃 you can also 呃 ask questions 呃 about any part that you think 呃 confusing... next week, 呃, so basically we will not, 呃, to go through a lot of new contents, but, 呃, if I cannot finish the multi core and GPU parts of the day... Part of the lecture on next Monday, uh, here will be, uh, review, uh, and also, uh, QA for next Tuesday.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s002": {
+      "recording": "ai301-r12",
+      "start": "11:23",
+      "end": "13:13",
+      "excerpt": "Uh, And uh, A M A T average memory access time, Uh, this is a very important formula, and uh, we can evaluate the performance of a cash, Uh, by calculate this, Uh, average memory access time... you care about the time for heat, we care about the time for a miss, that is the miss penalty, and we care about the frequency of getting a miss, so that is the miss rate... So no matter you will have a heat or a miss, you need to pay this time for a heat... But if you are not lucky enough and you get a miss, you need to pay the extra price of this penalty, that is visiting the main memory.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s003": {
+      "recording": "ai301-r12",
+      "start": "13:21",
+      "end": "14:40",
+      "excerpt": "Also, we mentioned that direct map cache, although this is the simplest form of design, it has some limitations. And the limitation is that we have so many blocks competing for the same cache location, and we will frequently get into block conflicts... Reduce this conflict issues and so that we can reduce the this rate and improve the cash performance right and this strategy this more advanced design is called associative cache. So it can reduce the conflict miss, but the problem is that it will make your design more complex, right? Another trade-off. So basically we have two types of associative cache.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s004": {
+      "recording": "ai301-r12",
+      "start": "14:40",
+      "end": "16:59",
+      "excerpt": "呃，the first one, the first one is known as a fully associative cache。Uh, so in this design, a block can be placed in any location in the cache, so uh no limitation about where it can locate... Uh, so because uh in this design if you want to find a specific block uh in a fully associative cash then you need to search in all the entries because you have no idea uh where it's going to be locate right? ... And the searching is done in parallel with comparator associated with each cash entry, so how many cash entries you have, you need one comparator per entry. And you can imagine that this very costly searching will increase the time and also hardware cost.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s005": {
+      "recording": "ai301-r12",
+      "start": "17:00",
+      "end": "19:13",
+      "excerpt": "so then we can have this combination combination of fully associative cash and direct cash... Uh, so in this uh any way set associated, Uh, each set will consist of an elements and a block map into a unique set。but can be placed in any element of it... have uh two hundred and fifty six sets, so from the index zero up to two hundred and fifty five, and in each set uh we have uh four way, so uh four elements inside uh inside each set... Any of the 4 positions in this row... So compared with direct cache only one option, and compared with fully associative cache that is totally free, so uh now you have uh four options so uh. Some kind of middle points in between one and many more so this is the point in between.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s006": {
+      "recording": "ai301-r12",
+      "start": "19:16",
+      "end": "22:31",
+      "excerpt": "Then how to locate a data block in four ways that associated with cash? ... So the significant two bits, zero and one, those are still for the byte offset, and look at the upper 30 bits. Uh, now uh we have a twenty-two bits of the tag and eight bits of index. And the first thing to do is that we use the index part to determine which set I am going to... Right, and then the next step is that I need to compare the tag of this requested data item with each of the tag in the four entries. So you can see that we have four comparators here... Uh, so we need to do uh four comparisons. Uh, and also check for the value beat, that is the same as direct map case... And then the control of this multiplexer is just comparison result. So then, let's say if this one, this one figure out that it's matched with the tag here. Then the most Texas will select the corresponding data to be the outputs.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s007": {
+      "recording": "ai301-r12",
+      "start": "22:43",
+      "end": "24:42",
+      "excerpt": "if this is a two way or a four way, actually. We can manage to do this if you add some hardware and also some control lines, that means the complexity of this searching in four way is still affordable... Uh, but so uh, if you keep increase the value of uh, and so four eight to sixteen or arbitrary large... The logic inside the searching will be much more complex than this four-way. Okay, so at that moment, perhaps the drawback is too heavy, then you don't think it works the performance gain.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s008": {
+      "recording": "ai301-r12",
+      "start": "24:43",
+      "end": "27:41",
+      "excerpt": "in that version we get the block number or say the block address, and take the module over the number of uh number of blocks in the cache, right? So, uh, for example, if your block address is equal to 12, and you have uh eight blocks in the cache from uh zero to seven. So uh 12 mod eight that is equal to four. So if you are using direct map uh design, then this block 12 is going to enter uh location four. In this case, then for the set associative, how to calculate the set index the same thing, use the block address, take the modular over the number of sets right? so uh now you have uh four sets, zero one two three, and uh each set is two way... then 12 modular four that is equal to zero. So it can enter either entry in this set zero... For fully associated, we mentioned that there is no limitation about where it should be locate, so that means this block 12 it can go anywhere in the cache... Any space, any available slots in the cache. So then, if later you want to search for this block, you need to search over the whole cache, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s009": {
+      "recording": "ai301-r12",
+      "start": "27:42",
+      "end": "29:55",
+      "excerpt": "when I am asking for a block from the memory and it is going to enter the cache but then it notice that all the available entries in the set is already occupied. Then you need to choose to replace one of the existing items... so uh for the direct cache uh no choice and you need to do the replacements because uh you only have one target... and for fully associative cache, uh, also not a question, because uh all the blocks are candidates for your replacement, you can just look for an empty slot, and if here is no empty slot, you just pick one randomly right? 啊, 但 for the set associative cache, uh, we usually use this, uh, least recently used or say, uh, LRU, uh, so this strategy means that, uh, we want to replace the entry, uh, that has been unused for the longest amount of time.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s010": {
+      "recording": "ai301-r12",
+      "start": "29:56",
+      "end": "31:43",
+      "excerpt": "then uh if you have uh two way that's. So only two elements, two entries, then you only need one bit to store this history, right? So either zero or one, so one of the two they are the last access item, right? ... SO IF YOU HAVE ONLY TWO WAY THEN YOU NEED ONE BIT FOR EACH SET TO TRACK THIS HISTORY. AND THE PROBLEM IS THAT WHEN THE ASSOCIATIVITY INCREASES, SO WHEN YOU GET A FOUR WAY UH EIGHT WAY UH SIXTEEN WAY... So if you have more options, more entries inside a set, then it becomes more and more difficult to implement LRU, right? So this is another concern about whether it is favorable to increase the associativity... from the time perspective or from the hardware cost perspective, the complexity will also increase.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s011": {
+      "recording": "ai301-r12",
+      "start": "31:53",
+      "end": "37:36",
+      "excerpt": "let's assume that I am going to access these memory blocks so zero six and eight these are the block address... first, if I have a direct mapped cache, and I have a four blocks in the cache... use the block address to take the modular over the number of blocks, that is, 呃, four... So these blocks 0 6 8 they are going to be mapped into block 0 block 2 and block 0 in the cache... And then the second access at block eight again a miss... and then you transfer the data from the memory to overwrite or say replace the block 0, and at this moment block 8 is occupying this slot. And then a third access is again requesting for block zero, and for the same reason you are getting a miss... Right, so this is known as conflict misses... so if your access pattern is something like zero eight zero eight zero eight then you get miss rate one hundred percent always get a miss and always need to do overwriting... that is the key drawback of direct cache.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s012": {
+      "recording": "ai301-r12",
+      "start": "37:41",
+      "end": "43:22",
+      "excerpt": "and then what will be the case if I now have a two ways set associative cache? ... so I have set zero and set one, two sets, and each set I have two entries or say two way right? ... calculate the set index again, take the block address, take the module over the number of sets. Right, so each of 0, 6 and 8 they take the module over 2 because I have two sets, set0 and set1. So then all of them are mapped into set0 right? ... At this point, I actually avoid one overwriting operation of block zero. 呃, so the good thing is that when you access for the second time, you can get a hit, right? ... I'm asking for a block six, so also map into set zero... So the two entries they are both occupied at this moment... If I use LRU, which one should I replace? ... look at the last step, I accessed zero, right? So it is block eight, the one least recently used... so the data of uh block six will be taken from the memory to go into the second entry replacing block eight... And then for the last access, I ask for block eight again... so the previous access is for block six, right? So block 6 should not be replaced, and the only choice is block zero. Uh so for the last uh access for the last request of block eight it will enter the first entry to replace block zero so this is how the LRU works.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s013": {
+      "recording": "ai301-r12",
+      "start": "43:23",
+      "end": "43:59",
+      "excerpt": "You can derive the replacement order based on the access order. Uh, so basically you just uh look at the history of access sequence and uh look at. Which of the two options it is? Less recently used than the other, right? And then we just decide to replace the least recently used one, uh, and place your new data into that location.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s014": {
+      "recording": "ai301-r12",
+      "start": "44:00",
+      "end": "48:01",
+      "excerpt": "and finally, what if I have a fully associative cache? ... for the first time you request for zero eight and six of course you will get a miss because uh they are not there... we know that each block they can enter anywhere in the cache as long as you have an available slot... So uh for the next time you request for block zero or block six again then you can get hit without replacing other... When you are doing the searching, when you try to locate block zero, block six and block eight in the cache, you need to perform a search among the whole cache... as a summary, Uh, if you try to increase the degree of associativity, Uh, usually you can decrease the miss rate, so uh, or say you can get a larger number of hits and a smaller number of misses... So by the drawback of increased associativity is about the hit time... But usually we also do not want to make this associativity arbitrarily high because you can see the cost here. So maybe sometimes two way or four way... okay so let's take a break for ten minutes.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s015": {
+      "recording": "ai301-r12",
+      "start": "57:50",
+      "end": "01:03:57",
+      "excerpt": "Then what about reducing the miss penalty? Because this is another term in the calculation of AMAT, so we also want to reduce the miss penalty. And for this, actually most of the microprocessors adopt memory hierarchy with multiple level of caches. instead of only one cache and then the main memory so actually you may have an L one, L two or even L three caches. So, first for the primary cache, this is the level of cache attached to the processor, so other than the register, this is the smallest and also fastest... And then the second level cache it is normally on the same chip so, for example, here, if we have four cores, then the level two cache will be associated with the core... So when there is a miss in the primary cache, the second level cache will be accessed. And if the second level cache contains the data you are requesting for, then the miss penalty for the L1 cache will be essentially the access time of the L2 cache. And this access time of L2 cache will be lighter than the main memory penalty... you go to L1 to check whether you can find the data here... if you cannot get a hit in the L1 cache, then the second step is to look up L2 cache to see if your data is there... you don't have to pay the main memory access time... if your data is still not locating inside L2, then eventually you need to visit the main memory and pay the very heavy access penalty... some of the systems, Uh, they also include a third level cache... shared between the cores... Anything closer to the CPU means that it is smaller and faster, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s016": {
+      "recording": "ai301-r12",
+      "start": "01:03:57",
+      "end": "01:05:15",
+      "excerpt": "So uh in a two level. Structure if you only have an L one and L two caches then the primary cache L one is very focusing on the hips time and if you have a. Short heat time, then you can have a short clock cycle. Uh, so uh this can bring advantage to your whole uh pipeline design right? Because the clock cycle is uh shared by an all instructions. So uh if this is the bottleneck to determine which is your clock cycle, then you hope to have a short clock cycle and that's the responsibility for uh L one cache. To reduce the hit time. Then the secondary cash, the L two cash, the. Focus on reduce the miss rate because you do not want to access the main memory so you try to try your best to avoid any possibility to access the main memory.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s017": {
+      "recording": "ai301-r12",
+      "start": "01:05:28",
+      "end": "01:13:04",
+      "excerpt": "Spend one or two minutes to read the question... We know the main memory access time is a hundred, and we know the access time of secondary cache is five. So this is in the unit of nanosecond... So from this information first you can calculate the penalty to main memory and the penalty to second level cache in terms of clock cycles. So if you need to access the main memory then the penalty is four hundred clock cycles. And if you need to access the L2 cache, the penalty is 20 clock cycles... if you only have one level of caching... the miss rate per instruction for the primary cache is two percent... So the first part is for the cache access one, and the second part is for the main memory access. This is calculated by the miss rate times the penalty, so two percent times four hundred cycles... what if we have two level of caching? So I have L one and also have L two. so first i'm going to visit L one so this is one... and then the second term uh two percent times twenty clock cycles... And then the last term, this is the penalty of main memory access. So when we need to access the main memory, it is basically when you get a miss in L1, and then you get another miss in L2... And we know that the miss rate to main memory is 0.5% after adding L2, and the penalty is 400. Right? So the three parts they combine into the total CPI... I guess there's no problem for the calculation but the only thing is that you need to uh understand the working logic of this multi level cache so uh first step uh visit L one so this is a must do operation. So no matter you get a hit or a miss uh you must search over L one in the first place right then if you cannot find the data the second step search for L two. Then no matter whether you can get the data in L two, you need to pay the penalty of searching L two. So take the penalty of twenty cycles to search among L two, and you can have two different consequences. The first one, you can find the data here, and that's the end. And if you cannot find the data here, you still need a third step to access the main memory. And that is the very high penalty of four hundred clock cycle.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s018": {
+      "recording": "ai301-r12",
+      "start": "01:13:05",
+      "end": "01:14:27",
+      "excerpt": "You can also think of how to calculate AMAT for multi level cache. So the formula for AMAT, time for hit plus miss rate times miss penalty... you only need to add a two level of caching inside this formula. So that means time for hit plus the miss rate of primary times the miss penalty of L2 cache, and then plus the miss rate of L2 cache times the miss penalty of main memory... so you need to find the corresponding miss rate and miss penalty of each level of your access, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s019": {
+      "recording": "ai301-r12",
+      "start": "01:14:28",
+      "end": "01:17:59",
+      "excerpt": "All then I'm going to start the last lecture eight, uh multiple processor and uh GPU architecture, right? ... Understand parallelism from the hardware perspective, but anyway we will start to discuss part of the idea of multi-core and also SIMD. SIMD means single instruction multiple data. So the two big terminologies for this lecture is... first you must understand uh what each of them does and also what is the difference between the two, right? ... So writing parallel program of course is not the focus of our course. Uh, and also don't need to worry about uh writing parallel program uh in exam... So basically, in this lecture we want to answer two questions. And the first question: why our modern processors are usually built from many cores instead of only one? ... And the second question, how we can improve the performance of our device using single instruction multiple data.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s020": {
+      "recording": "ai301-r12",
+      "start": "01:18:00",
+      "end": "01:22:39",
+      "excerpt": "Example of computing the sin values for every elements of an array... Taylor expansion to calculate the sin value of x... Uh, so you can see in this uh C program we have two layers of loops. Uh, for the outer loop, uh, it is visiting independent elements in an array, and for the inner loop it is calculating... the sin value of one element... our important observation about this code structure is that the outer loop has no dependency between the iterations... meaning that iteration i has nothing to do with iteration i minus one, and also nothing to do with iteration i plus one... Output y[i], it only requires the input x[i] and also some of the local uh variables. So x[i-1] or x[i+1] those data from other iterations will not be required... The N elements are kind of independent pieces of work... so parallelism using hardware requires we have this foundation of workload that can be separated.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s021": {
+      "recording": "ai301-r12",
+      "start": "01:22:39",
+      "end": "01:24:07",
+      "excerpt": "So after the C program we have just seen is compiled into a family code, you can see we have an ordinary scalar instruction... on a very simple processor, a processor that we have discussed for the whole semester. This instruction stream can be fetched, decoded, and executed for every clock cycle. And this is the hardware component... Fetch/Decode is drawn into one block and execution unit (ALU), and execution context, this is representing the PC program counter and register file... this is the basic structure for the scalar case, only one processor... we only have one instruction stream compiled from the C program and one copy of each hardware component.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s022": {
+      "recording": "ai301-r12",
+      "start": "01:24:16",
+      "end": "01:29:20",
+      "excerpt": "we become more and more capable to put more hardware into the processor, and then uh we think of the problem of how to add more hardware to accelerate this execution, to improve the performance... Basically, all the attempts is about making one instruction stream faster, so your work is still limited to only one instruction stream. And what are some of the attempts? So maybe using a large data cache. To reduce the memory latency... And also out of order execution and speculative control logic. This is for how you can keep the pipeline full... and sophisticated branch predictor... you can get the right instruction in your branch, and then you just fetch it into the pipeline. Don't need to stop... these approaches, they are trying to make one instruction stream faster... each generation of these technologies add more power and more complexity and occupy more area. Then we arrive at something like a bottleneck, so here is a memory wall, meaning that the gap between processor speed and memory access latency... and also the power issue, the power consumption, and also the heat. Made it impractical to keep going top frequency, right? ... So then we realize that we cannot make one processor arbitrarily strong... then the focus is switched into using more cores instead of optimizing only one.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s023": {
+      "recording": "ai301-r12",
+      "start": "01:29:33",
+      "end": "01:33:59",
+      "excerpt": "rather than try to build up a very complex and very sophisticated core with a huge cache and very intelligent speculation, now we try to contain several simpler cores in a single chip, and each of the simpler cores will run its own instruction stream... we try to put let's say four cores inside the chip... now you are spending the transistors for other cores, so the performance of a single core will not be very comparable compared to before. So the individual simple core may be slower on a single instruction stream, that is the bad thing. But the good thing is about the throughput, right? The throughput can increase if the program can be split into independent pieces and run in many cores at the same time... latency is about one work, how much time do you need to finish it... one hidden assumption behind this is that the software must expose enough independent work to keep all the cores busy... without software parallelism, no matter how many copies of hardware you have, you cannot speed up.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s024": {
+      "recording": "ai301-r12",
+      "start": "01:34:00",
+      "end": "01:40:10",
+      "excerpt": "larger number of cores, each individual core will become weaker. So suppose each simpler core runs one instruction stream at seventy five percent of the speed of the original core... two independent elements to calculate on, that these two copies of the hardware can execute in parallel. And then you can get one point five times potential speed up... But this is only an ideal speed up, and it can only be realized when the program can be separated into two balanced streams of independent work... the first requirement is independent and the second requirement is balanced, right? So meaning that, for example, an array of 100 elements, first core computes 50 and second computes the other 50... if one core finishes its work earlier and waits for the other, then actual speedup cannot reach the ideal... We still have some serial fraction, meaning that it can only be executed on one device... communication and synchronization... memory bandwidth... actually you cannot get this kind of ideal speed up, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s025": {
+      "recording": "ai301-r12",
+      "start": "01:40:15",
+      "end": "01:43:16",
+      "excerpt": "So the original C program is sequential as it is written, and it is compiled into one instruction stream, and the operating system will schedule that stream on a single core... then if you already have two cores, the second core will stay idle because there is no second stream to run... without specification written in the program, the compiler cannot invent parallelism from the source code by itself. And the operating system also cannot split one thread across the cores. So the idea is that software parallelism, it is a prerequisite for parallel execution on the hardware. So if you want to do something using duplicated hardware, you need to provide the corresponding parallel program to them.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s026": {
+      "recording": "ai301-r12",
+      "start": "01:43:22",
+      "end": "01:46:44",
+      "excerpt": "So then, how can we create parallelism from the software perspective? One direct way is explicit threading... split the array into two halves, first half and second half, and launch a worker thread here... the worker thread will compute one half of the array and the main thread computes the other half... And the main thread waits for the worker to finish using join... explicitly creating threads for a single data loop over independent elements is relatively low level and error prone, because the programmer must decide how to split the work... for other kind of workload, it is hard for you to tell how to do a balance... managing thread creation, joining, and also communicating and synchronization between the threads... these are all the problems... So it motivates a higher level abstraction to express the parallelism without managing details of the strategy.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r12-s027": {
+      "recording": "ai301-r12",
+      "start": "01:46:45",
+      "end": "01:47:43",
+      "excerpt": "basically a higher level abstraction means that the programmer only needs to declare that these iterations are independent internally, and this workflow can be separated. Then I ask the compiler or runtime to do this splitting, management, and communication organization. So from the programmer side, we only need to declare that my workload here is independent and separable. So we will continue next week.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
     }
   }
 }
