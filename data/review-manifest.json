@@ -1,14 +1,14 @@
 {
-  "revision": "2026-12-14-slide-based-notes",
+  "revision": "2026-12-21-watershed-compression",
   "method": "逐页查看渲染的原始PDF图像，结合课件文本和教师录音转写，人工编写独立页注；出处是内容对应，不是自动识别翻页。",
   "coverage": {
     "visualPages": 973,
     "explainedPages": 973,
+    "audioExplainedPages": 807,
+    "slideBasedPages": 166,
     "slidesOnlyPages": 0,
-    "recordings": 10,
-    "examEntries": 148,
-    "audioExplainedPages": 785,
-    "slideBasedPages": 188
+    "recordings": 11,
+    "examEntries": 154
   },
   "decks": [
     {
@@ -2566,10 +2566,7 @@
         95,
         96,
         97,
-        98
-      ],
-      "classroomCoverage": "两次分割课累计覆盖 P1–P98（点线边缘、LoG/DoG、Canny、边缘连接、霍夫变换、全局/Otsu/可变阈值、区域生长与分裂合并）；P99–P121 分水岭及总结留待下节课。",
-      "slideBasedPages": [
+        98,
         99,
         100,
         101,
@@ -2591,7 +2588,10 @@
         117,
         118,
         119,
-        120,
+        120
+      ],
+      "classroomCoverage": "三次分割课累计覆盖 P1–P120（含形态学分水岭）；P121 章节总结页未单独讲授，保留仅据课件。",
+      "slideBasedPages": [
         121
       ]
     }

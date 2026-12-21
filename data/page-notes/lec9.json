@@ -1506,9 +1506,10 @@
   {
     "page": 99,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@02:50"
+    ],
     "paragraphs": [
       "形态学分水岭（Morphological Watersheds）先把二维灰度图想成三维地形地貌，像素灰度就是海拔高度（高灰度是山峰、低灰度是谷底）。地形上的点分成三类：洼地底部的局部极小值（regional minimum）、水滴落下会汇入同一洼地的集水盆地（catchment basin），以及水滴等概率流向多处洼地的分水岭线（watershed lines），算法要提取的正是分水岭线。"
     ],
@@ -1520,9 +1521,10 @@
   {
     "page": 100,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@05:19"
+    ],
     "paragraphs": [
       "左右对照把“灰度即海拔”画得很直观，左图是暗背景上两个靠在一起的暗色类圆目标（外围镶着亮边），右图三维地形高度严格正比于灰度。亮边隆起成一圈高耸山脊，暗背景和两个暗目标则凹陷成低矮盆地。"
     ],
@@ -1534,9 +1536,10 @@
   {
     "page": 101,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@05:19"
+    ],
     "paragraphs": [
       "分水岭分割可以用“打孔淹没＋筑坝”来理解。在每个局部极小值的谷底打孔匀速向上注水，每当两个不同集水盆地的水面即将汇合时，立刻在交界处筑起一道大坝阻止混合。等水位淹没全部山脊后，露出水面的连续闭合坝顶就是最终分割边界。"
     ],
@@ -1548,9 +1551,10 @@
   {
     "page": 102,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@07:00"
+    ],
     "paragraphs": [
       "图上四条红线标出了这片地形里的局部极小值（Regional minima），既包括外围大片的低矮暗背景，也包括被亮脊围住的内部暗坑。接下来的模拟淹没过程，就会从这几处极小值底部同时开孔、以相同速率注水。"
     ],
@@ -1562,9 +1566,10 @@
   {
     "page": 103,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@07:00"
+    ],
     "paragraphs": [
       "这是开始注水前（Before flooding）的初始干地形状态，顺带交代了一个容易忽略的边界设定。为了防止涨水时水流从图像四条外边溢出去，算法默认图像四周被一圈高于最大灰度值的高墙大坝严密围住。"
     ],
@@ -1576,9 +1581,10 @@
   {
     "page": 104,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@07:00"
+    ],
     "paragraphs": [
       "注水进入第一阶段：水位刚刚漫起，海拔最低的外围暗色背景最先被水覆盖，变成一片平坦的浅灰色水面；而内部被亮环围住的集水盆地海拔略高且受山脊阻隔，此刻还没有明显积水。"
     ],
@@ -1590,9 +1596,10 @@
   {
     "page": 105,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@07:00"
+    ],
     "paragraphs": [
       "水位继续稳步上升。左侧那个大型暗色集水盆地内部也开始蓄水变平、呈浅灰色，但因为外围环形山脊和中间隔墙依然高出水面，它和外围背景水域此刻还是互相隔开的。"
     ],
@@ -1604,9 +1611,10 @@
   {
     "page": 106,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@07:00"
+    ],
     "paragraphs": [
       "水位进一步抬高，右侧第三个集水盆地也跟着进水并出现平坦水面。至此图中的外围背景、左盆地和右盆地三处主要低谷都已蓄水，水面正逼近山脊鞍部，很快就会触发建坝。"
     ],
@@ -1618,9 +1626,10 @@
   {
     "page": 107,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@08:24"
+    ],
     "paragraphs": [
       "继续涨水迎来了第一次临界事件。左盆地的水面漫过中间偏低的鞍部，眼看就要冲进右盆地合流，算法立即在两盆地交界处筑起第一道短坝（Short dam），把两股水流牢牢隔开。"
     ],
@@ -1632,9 +1641,10 @@
   {
     "page": 108,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@08:24"
+    ],
     "paragraphs": [
       "水位再往上升，更多山脊缺口没入水面。最初隔开左右两盆地的那道坝顺着交界不断拉长（Longer dam），同时盆地外沿多处低矮山脊缺口上陆续新建起多道大坝（New dams），拦住内部盆地与外围背景水体汇合。"
     ],
@@ -1646,9 +1656,10 @@
   {
     "page": 109,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@08:24"
+    ],
     "paragraphs": [
       "水位升到图像最大灰度级时淹没结束，所有大坝连成完整的分水岭线。把它叠回原灰度图（左图细黑线），边界精准沿着高亮山脊走完一整圈，干净切分出两个粘连暗区，正好体现分水岭的核心优势：分割边界天然连续封闭。"
     ],
@@ -1660,9 +1671,10 @@
   {
     "page": 110,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@09:35"
+    ],
     "paragraphs": [
       "大坝在底层其实是用形态学膨胀（morphological dilation）一步步“挤”出来的。先设第 n − 1 步的符号。极小值 M₁ 和 M₂ 对应的两个已淹没盆地是 Cₙ₋₁(M₁) 和 Cₙ₋₁(M₂)，它们的并集 C[n − 1] 此时仍保持为两个彼此分离的独立连通分量。"
     ],
@@ -1674,9 +1686,10 @@
   {
     "page": 111,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@11:00"
+    ],
     "paragraphs": [
       "再看第 n 步的建坝触发信号：如果放任第 n 步淹没继续下去，原先分离的 Cₙ₋₁(M₁) 和 Cₙ₋₁(M₂) 会在中间搭桥接通，合成右图所示的单个连通分量 q。连通分量数量发生合并减少，就是算法启动在 q 内部筑坝的明确信号。"
     ],
@@ -1688,9 +1701,10 @@
   {
     "page": 112,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@11:00"
+    ],
     "paragraphs": [
       "筑坝的具体做法是用右下角这个 3×3 全 1 结构元，对上一时刻的两个独立连通分量分别迭代做形态学膨胀。每次膨胀都要严格守住两条约束：第一，结构元的中心点落进合并连通分量 q 内部；第二，凡是会导致两个膨胀集合粘连合并的点一律禁止膨胀。"
     ],
@@ -1702,9 +1716,10 @@
   {
     "page": 113,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@13:28"
+    ],
     "paragraphs": [
       "按像素格细看两轮受限膨胀的演变。第一轮（浅灰）所有扩展点都稳稳落在 q 里面且两团还没碰头；第二轮（深黑）外围不少像素因为跑出了 q 的边界、违反条件 1 而出现缺口断线，中间逼近处则即将触发防合并条件 2。"
     ],
@@ -1716,9 +1731,10 @@
   {
     "page": 114,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@13:28"
+    ],
     "paragraphs": [
       "受限膨胀逼近到极限后，留在 q 内、恰好夹在两个膨胀集合正中间的一排 1 像素宽缝隙（标叉号 ⊗ 的 Dam points）就是第 n 步新建的大坝。只要把这些大坝像素的灰度置为高于图像最大值，就能永久阻隔两个盆地连通。"
     ],
@@ -1730,9 +1746,10 @@
   {
     "page": 115,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@15:45"
+    ],
     "paragraphs": [
       "回到实际图像应用：分水岭常用来提取灰度比较均匀的斑点状（blob-like）目标。实战一般不直接对原图跑分水岭，而是先求梯度幅值（目标内部平坦成低谷、边缘陡变成亮环），再对梯度图做分水岭，这样集水盆地恰好对应一个个目标，分水岭线稳稳压在真实边界上。"
     ],
@@ -1744,9 +1761,10 @@
   {
     "page": 116,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@17:34"
+    ],
     "paragraphs": [
       "不过直接跑分水岭会撞上经典痛点——过分割（over-segmentation）。噪声和细微灰度起伏会产生大量无关局部极小值，每个小坑都成注水点，结果把整张图切得支离破碎（右图）。解决思路是引入先验知识，主动限制允许的分割区域数量。"
     ],
@@ -1758,9 +1776,10 @@
   {
     "page": 117,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@19:00"
+    ],
     "paragraphs": [
       "具体做法是引入标记（Markers）来控制区域数：内部标记（internal markers）关联前景目标，外部标记（external markers）关联背景。为压制杂散极小值，先做平滑抑噪，再把内部标记严格定义为被更高灰度点包围、自身构成连通分量且内部像素等灰度的区域。"
     ],
@@ -1772,9 +1791,10 @@
   {
     "page": 118,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@20:40"
+    ],
     "paragraphs": [
       "接着用内部标记反向生成外部标记：平滑后找出的内部标记以浅灰斑点标在各暗团中心，随后运行分水岭并强制只允许这些内部标记充当局部极小值。跑出来的白色网格分水岭线全部落在目标之间的背景里，这些白线就成了外部标记，把全图划分成互不重叠的小格。"
     ],
@@ -1786,9 +1806,10 @@
   {
     "page": 119,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@21:49"
+    ],
     "paragraphs": [
       "外部标记真正的作用是“化整为零”。白线框出的每个独立小格里恰好只装着一个内部标记（单个前景目标）和周围一小块背景，棘手的多目标全局分割一下简化成格内二分类，在每个小格里单独再跑分水岭（或任意分割法）就能干净勾出每个目标的轮廓。"
     ],
@@ -1800,9 +1821,10 @@
   {
     "page": 120,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@21:49"
+    ],
     "paragraphs": [
       "三图并排做终极对比。无标记直接分水岭（中）被噪声切成了毫无意义的碎网格，而基于内外标记控制的分水岭（Watersheds with markers，右）用单层封闭白线精准圈出每一个真实暗斑，杂散伪边界几乎清零。"
     ],

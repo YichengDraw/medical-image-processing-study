@@ -5177,228 +5177,118 @@
       {
         "page": 99,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n99\nMorphological Watersheds \nVisualize an image topographically in 3D \n➢The two spatial coordinates and the intensity (relief \nrepresentation). \nThree types of points \n➢Points belonging to a regional minimum.\n➢Points at which a drop of water would fall certainly \nto a regional minimum (catchment basin). \n➢Points at which the water would be equally likely to \nfall to more than one regional minimum (crest lines \nor watershed lines). \nObjective: find the watershed lines.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n99\nMorphological Watersheds \nVisualize an image topographically in 3D \n➢The two spatial coordinates and the intensity (relief \nrepresentation). \nThree types of points \n➢Points belonging to a regional minimum.\n➢Points at which a drop of water would fall certainly \nto a regional minimum (catchment basin). \n➢Points at which the water would be equally likely to \nfall to more than one regional minimum (crest lines \nor watershed lines). \nObjective: find the watershed lines.\n"
       },
       {
         "page": 100,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n100\nMorphological Watersheds \nImage\n•\nTopographic representation. \n•\nThe height is proportional to the \nimage intensity. \n•\nBacksides of structures are \nshaded for better visualization.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n100\nMorphological Watersheds \nImage\n•\nTopographic representation. \n•\nThe height is proportional to the \nimage intensity. \n•\nBacksides of structures are \nshaded for better visualization.\n"
       },
       {
         "page": 101,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n101\nMorphological Watersheds \n•\nA hole is punched in each regional minimum and the topography is \nflooded by water from below through the holes.\n•\nWhen the rising water is about to merge in catchment basins, a dam is \nbuilt to prevent merging. \n•\nThere will be a stage where only the tops of the dams will be visible. \n•\nThese continuous and connected boundaries are the result of the \nsegmentation.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n101\nMorphological Watersheds \n•\nA hole is punched in each regional minimum and the topography is \nflooded by water from below through the holes.\n•\nWhen the rising water is about to merge in catchment basins, a dam is \nbuilt to prevent merging. \n•\nThere will be a stage where only the tops of the dams will be visible. \n•\nThese continuous and connected boundaries are the result of the \nsegmentation.\n"
       },
       {
         "page": 102,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n102\nMorphological Watersheds \n• Topographic representation of the image.\n•\nA hole is punched in each regional minimum (dark \nareas) and the topography is flooded by water (at \nequal rate) from below through the holes.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n102\nMorphological Watersheds \n• Topographic representation of the image.\n•\nA hole is punched in each regional minimum (dark \nareas) and the topography is flooded by water (at \nequal rate) from below through the holes.\n"
       },
       {
         "page": 103,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n103\nMorphological Watersheds \n• Before flooding. \n• To prevent water from spilling through the image \nborders, we consider that the image is surrounded by \ndams of height greater than the maximum image \nintensity.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n103\nMorphological Watersheds \n• Before flooding. \n• To prevent water from spilling through the image \nborders, we consider that the image is surrounded by \ndams of height greater than the maximum image \nintensity.\n"
       },
       {
         "page": 104,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n104\nMorphological Watersheds \n• First stage of flooding. \n• The water covered areas corresponding to the dark \nbackground.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n104\nMorphological Watersheds \n• First stage of flooding. \n• The water covered areas corresponding to the dark \nbackground.\n"
       },
       {
         "page": 105,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n105\nMorphological Watersheds \n• Next stages of flooding. \n• The water has risen into the other catchment basin.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n105\nMorphological Watersheds \n• Next stages of flooding. \n• The water has risen into the other catchment basin.\n"
       },
       {
         "page": 106,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n106\nMorphological Watersheds \n• Further flooding. The water has risen into the third \ncatchment basin.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n106\nMorphological Watersheds \n• Further flooding. The water has risen into the third \ncatchment basin.\n"
       },
       {
         "page": 107,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n107\nMorphological Watersheds \n• Further flooding. \n• The water from the left basin overflowed into the right \nbasin. \n• A short dam is constructed to prevent water from \nmerging.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n107\nMorphological Watersheds \n• Further flooding. \n• The water from the left basin overflowed into the right \nbasin. \n• A short dam is constructed to prevent water from \nmerging.\n"
       },
       {
         "page": 108,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n108\nMorphological Watersheds \n• Further flooding. \n• The effect is more pronounced. \n• The first dam is now longer.\n•\nNew dams are created.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n108\nMorphological Watersheds \n• Further flooding. \n• The effect is more pronounced. \n• The first dam is now longer.\n•\nNew dams are created.\n"
       },
       {
         "page": 109,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n109\nMorphological Watersheds \n• The process continues until the maximum level of \nflooding is reached.\n• The final dams correspond to the watershed lines \nwhich is the result of the segmentation. \n• Important: continuous segment boundaries.\nFinal watershed lines \nsuperimposed on the \nimage.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n109\nMorphological Watersheds \n• The process continues until the maximum level of \nflooding is reached.\n• The final dams correspond to the watershed lines \nwhich is the result of the segmentation. \n• Important: continuous segment boundaries.\nFinal watershed lines \nsuperimposed on the \nimage.\n"
       },
       {
         "page": 110,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n110\nMorphological Watersheds \n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n110\nMorphological Watersheds \n"
       },
       {
         "page": 111,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n111\nMorphological Watersheds \n• If we continue flooding, then we will have one connected \ncomponent.\n• This indicates that a dam must be constructed. \n• Let q be the merged connected component if we perform \nflooding a step n.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n111\nMorphological Watersheds \n• If we continue flooding, then we will have one connected \ncomponent.\n• This indicates that a dam must be constructed. \n• Let q be the merged connected component if we perform \nflooding a step n.\n"
       },
       {
         "page": 112,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n112\nMorphological Watersheds \nEach of the connected components is dilated by the SE \nshown, subject to: \n1. The center of the SE has to be contained in q. \n2. The dilation cannot be performed on points that would \ncause the sets being dilated to merge.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n112\nMorphological Watersheds \nEach of the connected components is dilated by the SE \nshown, subject to: \n1. The center of the SE has to be contained in q. \n2. The dilation cannot be performed on points that would \ncause the sets being dilated to merge.\n"
       },
       {
         "page": 113,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n113\nMorphological Watersheds \n• In the first dilation, condition 1 was satisfied by every \npoint and condition 2 did not apply to any point. \n• In the second dilation, several points failed condition 1 \nwhile meeting condition 2 (the points in the perimeter \nwhich is broken).\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n113\nMorphological Watersheds \n• In the first dilation, condition 1 was satisfied by every \npoint and condition 2 did not apply to any point. \n• In the second dilation, several points failed condition 1 \nwhile meeting condition 2 (the points in the perimeter \nwhich is broken).\n"
       },
       {
         "page": 114,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n114\nMorphological Watersheds \n• The only points in q that satisfied both conditions form \nthe 1-pixel thick path. \n• This is the dam at step n of the flooding process. \n• The points should satisfy both conditions.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n114\nMorphological Watersheds \n• The only points in q that satisfied both conditions form \nthe 1-pixel thick path. \n• This is the dam at step n of the flooding process. \n• The points should satisfy both conditions.\n"
       },
       {
         "page": 115,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n115\nMorphological Watersheds \n• A common application \nis the extraction of \nnearly uniform, blob like \nobjects from their \nbackground. \n• For this reason, it is \ngenerally applied to the \ngradient of the image \nand the catchment \nbasins correspond to \nthe blob like objects.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n115\nMorphological Watersheds \n• A common application \nis the extraction of \nnearly uniform, blob like \nobjects from their \nbackground. \n• For this reason, it is \ngenerally applied to the \ngradient of the image \nand the catchment \nbasins correspond to \nthe blob like objects.\n"
       },
       {
         "page": 116,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n116\nMorphological Watersheds \n• Noise and local minima lead generally to over segmentation. \n• The result is not useful. \n• Solution: limit the number of allowable regions by additional knowledge.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n116\nMorphological Watersheds \n• Noise and local minima lead generally to over segmentation. \n• The result is not useful. \n• Solution: limit the number of allowable regions by additional knowledge.\n"
       },
       {
         "page": 117,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n117\nMorphological Watersheds \nMarkers (connected components): \n➢internal, associated with the objects \n➢external, associated with the background. \nHere the problem is the large number of local \nminima. \nSmoothing may eliminate them. \nDefine an internal marker (after smoothing): \n➢Region surrounded by points of higher altitude.\n• They form connected components. \n• All points in the connected component have the \nsame intensity.\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n117\nMorphological Watersheds \nMarkers (connected components): \n➢internal, associated with the objects \n➢external, associated with the background. \nHere the problem is the large number of local \nminima. \nSmoothing may eliminate them. \nDefine an internal marker (after smoothing): \n➢Region surrounded by points of higher altitude.\n• They form connected components. \n• All points in the connected component have the \nsame intensity.\n"
       },
       {
         "page": 118,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n118\nMorphological Watersheds \n• After smoothing, the internal markers are shown in light \ngray. \n• The watershed algorithm is applied and the internal \nmarkers are the only allowable regional minima. \n• The resulting watersheds are the external markers (shown \nin white).\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n118\nMorphological Watersheds \n• After smoothing, the internal markers are shown in light \ngray. \n• The watershed algorithm is applied and the internal \nmarkers are the only allowable regional minima. \n• The resulting watersheds are the external markers (shown \nin white).\n"
       },
       {
         "page": 119,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n119\nMorphological Watersheds \n• Each region defined by the external marker has a single \ninternal marker and part of the background. \n• The problem is to segment each of these regions into two \nsegments: a single object and background. \n• The algorithms we saw in this lecture may be used \n(including watersheds applied to each individual region).\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n119\nMorphological Watersheds \n• Each region defined by the external marker has a single \ninternal marker and part of the background. \n• The problem is to segment each of these regions into two \nsegments: a single object and background. \n• The algorithms we saw in this lecture may be used \n(including watersheds applied to each individual region).\n"
       },
       {
         "page": 120,
         "title": "Morphological Watersheds",
-        "searchText": "Morphological Watersheds\n120\nMorphological Watersheds \n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
-        "coverageReason": "not_yet_taught",
-        "coverageSourceIds": [
-          "recSegProject@01:49:09"
-        ]
+        "searchText": "Morphological Watersheds\n120\nMorphological Watersheds \n"
       },
       {
         "page": 121,
         "title": "图像分割",
         "searchText": "图像分割\n121\n图像分割\n点、线和边缘检测：孤立点检测、线检测、边缘模\n型、基本边缘检测、更先进的边缘检测技术、连接边缘点\n阈值处理：全局阈值处理、Otsu方法、多阈值处理、\n可变阈值处理\n区域生长、区域分离与聚合\n形态学分水岭分割图像\n",
-        "coverageLabel": "待后续录音 · 分水岭（下节课继续）",
+        "coverageLabel": "仅据课件 · 总结页未单独讲授",
         "coverageReason": "not_yet_taught",
         "coverageSourceIds": [
           "recSegProject@01:49:09"

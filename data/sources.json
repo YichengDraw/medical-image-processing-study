@@ -44,6 +44,13 @@
       "title": "图像分割续讲、Quiz复盘与汇报安排录音",
       "file": "图像处理课程分割算法讲授与学生项目汇报.pdf",
       "scope": "00:41–06:49为Quiz复盘（彩色光源三要素、色度、照明分量、高通零频、同态滤波取对数、HSI灰度点）；06:49–48:55与59:22–01:49:09为图像分割续讲（LoG/DoG、Canny、局部与区域边缘连接、霍夫变换、全局/Otsu/可变阈值、区域生长与分裂合并，分水岭留待下节课）；02:05:44–02:08:55与02:19:21–02:20:19含期末汇报时间与评分标准。课间交流及学生个人汇报内容不收录。无原始音频，依据自动转写。"
+    },
+    "recWatershedComp": {
+      "title": "12月21日分水岭算法与图像压缩编码课堂录音",
+      "file": "图像处理课程分水岭算法与压缩编码讲解.pdf",
+      "date": "2026-12-21",
+      "dateBasis": "依据用户说明为最后一节医学图像处理课程录音（2026-12-21）。",
+      "scope": "02:50–24:06 讲授形态学分水岭算法（完整对应 Lec9 P99–P120，P121 章节总结未单独展开）；24:12–01:52:32 讲授图像压缩与编码（因暂无对应 Lecture 10 PDF，完整整理入考核中心并保留原话与时间戳）；01:52:32–01:54:04 为期末考题重点提醒（重点强调霍夫曼编码计算）；课间（51:16–01:00:53）及课后无关对话排除。"
     }
   },
   "sources": {
@@ -4965,6 +4972,162 @@
       "start": "02:19:21",
       "end": "02:20:19",
       "excerpt": "最后的评分是两部分：同学互评加老师评分，通过助教链接每人给每个项目打分。评分标准大概是：背景介绍占30%，实现情况占40%，整体展示表现占30%，每人五分钟提醒、六分钟结束。"
+    },
+    "recWatershedComp@02:50": {
+      "recording": "recWatershedComp",
+      "start": "02:50",
+      "end": "05:18",
+      "excerpt": "我们接下来就是讲一个，就是分水岭的一个算法，这个也是非常常用，就是在分割的过程中我们去分割图像的很多边界，好多时候边界并不是那么清楚……把它想象成一个 topological 的一个，根据我们的图像强度，它有高低，然后我们往里面去灌水……定义几个点，一个是 regional minimum 区域的最小值，还有一个是如果说一滴水放在三维结构里它会落到一个极小值（集水盆地），另外一个相当于山顶/分水岭线的位置，目标是找到所有的这些分水岭线。"
+    },
+    "recWatershedComp@05:19": {
+      "recording": "recWatershedComp",
+      "start": "05:19",
+      "end": "06:59",
+      "excerpt": "我们可以根据它的强度想象成拓扑学上有高有低，高度 proportional to the image 的 intensity……a hole punch in each regional minimum and topologically are flooded by water from below。往上面慢慢注水，水位越来越高时有些盆地会 merge 在一起，这时候就要修一个水坝把它挡住，最后只剩下水坝，这些就是分水岭的界限。"
+    },
+    "recWatershedComp@07:00": {
+      "recording": "recWatershedComp",
+      "start": "07:00",
+      "end": "08:23",
+      "excerpt": "先定义几个 regional minimum，开始在下面打孔注水，并且包括四周会做一个 border 让水不会流出去。第一步开始注水，因为外面一圈水位最低所以最先起来；接下来左边盆地水位慢慢升高；进一步注水第三个盆地也有水慢慢上来。"
+    },
+    "recWatershedComp@08:24": {
+      "recording": "recWatershedComp",
+      "start": "08:24",
+      "end": "09:34",
+      "excerpt": "如果不采取措施两个盆地就会 merge，这时候要 construct a dam to prevent water from merging。水位越来越高就建立越来越多的水坝把它们隔开，process continues until the maximum level of the image，最后剩下的这些水坝对应的就是分水岭线，也就是分割的边界线。"
+    },
+    "recWatershedComp@09:35": {
+      "recording": "recWatershedComp",
+      "start": "09:35",
+      "end": "10:59",
+      "excerpt": "在具体算法实现上，它是用形态学膨胀（dilation）来实现注水过程的。不停地对不同子区域做膨胀，膨胀多次之后两个盆地的水会 merge 在一起。先定义两个不同区域 M1、M2，做到第 n−1 次还没 merge、但第 n 次就会 merge 在一起。"
+    },
+    "recWatershedComp@11:00": {
+      "recording": "recWatershedComp",
+      "start": "11:00",
+      "end": "13:28",
+      "excerpt": "在第 n 次的时候寻找合适的位置建水坝。建水坝有两个条件：第一个是 the center of the structure element has to be contained in q（结构元中心必须在合并连通分量 q 里面）；第二个是 dilation cannot be performed on points that would cause the sets being merged（做膨胀不能导致两个集合发生合并）。"
+    },
+    "recWatershedComp@13:28": {
+      "recording": "recWatershedComp",
+      "start": "13:28",
+      "end": "15:44",
+      "excerpt": "第一次 dilation（灰色）每个点都满足条件一且不会触发条件二造成合并；第二次 dilation（黑色）中有些断裂位置不满足结构元中心在 q 里的条件一，中间那排点同时满足两个条件（一旦膨胀就会 merge），所以这些点就界定了第 n 步新建的水坝位置。"
+    },
+    "recWatershedComp@15:45": {
+      "recording": "recWatershedComp",
+      "start": "15:45",
+      "end": "17:34",
+      "excerpt": "后面是具体案例，比如分割一个暗色 blob，边界与背景之间是渐变的并不明显。我们不是直接对原图做分水岭，而是先求它的梯度图（gradient），在梯度图上找分水岭位置再 overlay 回原图，效果较好，但噪声和微弱边界仍会产生干扰。"
+    },
+    "recWatershedComp@17:34": {
+      "recording": "recWatershedComp",
+      "start": "17:34",
+      "end": "18:59",
+      "excerpt": "如果直接用刚才的分水岭算法，会分割出很多很多小区域（过分割），因为有太多 local minimum。解决方法是引入先验知识（additional knowledge），不让所有 local minimum 都当注水起点，而是定义一些 marker 来限制允许的区域。"
+    },
+    "recWatershedComp@19:00": {
+      "recording": "recWatershedComp",
+      "start": "19:00",
+      "end": "20:39",
+      "excerpt": "marker 分为两类：internal（我们想要分割的物体）和 external（背景）。为避免大量无意义的局部极小值，先做 smoothing，再把周围像素都更高的区域定义为连通分量，把多个相近的局部极小值归为同一连通分量并设为相同 intensity。"
+    },
+    "recWatershedComp@20:40": {
+      "recording": "recWatershedComp",
+      "start": "20:40",
+      "end": "21:48",
+      "excerpt": "随后应用分水岭算法，并且只允许 internal markers 作为 regional minimum，这样极大限制了极小值数量。得到的分水岭线就是 external markers。"
+    },
+    "recWatershedComp@21:49": {
+      "recording": "recWatershedComp",
+      "start": "21:49",
+      "end": "24:06",
+      "excerpt": "每个由 external marker 定义的区域里都只包含一个 internal marker（单个目标）以及背景，问题就简化成在每个小格里把单个目标与背景分成两部分。与直接分水岭相比，基于 marker 的方法避免了过分割，得到清晰准确的边界。"
+    },
+    "recWatershedComp@24:12": {
+      "recording": "recWatershedComp",
+      "start": "24:12",
+      "end": "27:47",
+      "excerpt": "the goal of image compression is to reduce the amount of data required to represent a data。压缩分为 lossless（无损，不损失信息但压缩率低）和 lossy（有损，允许一定信息损失以换取更高压缩率），存在信息损失与压缩率的权衡。同时要区分 data（数据，信息载体）与 information（信息本身）。"
+    },
+    "recWatershedComp@27:47": {
+      "recording": "recWatershedComp",
+      "start": "27:47",
+      "end": "29:54",
+      "excerpt": "两个概念：compression ratio（压缩比 CR = n1 / n2）和 relative data redundancy（相对数据冗余 R = 1 − 1/CR），比如实现 10:1 压缩则冗余为 90%。这个非常非常简单，这个在刚才考试的时候也会考，大概就是给压缩前后数据量，计算压缩率和冗余度。数据冗余分三类：coding redundancy（编码冗余）、interpixel redundancy（像素间冗余）、psychovisual redundancy（视觉心理冗余）。"
+    },
+    "recWatershedComp@31:59": {
+      "recording": "recWatershedComp",
+      "start": "31:59",
+      "end": "36:35",
+      "excerpt": "图像压缩模型包含编码器与解码器，本课只聚焦 source encoder/decoder（不涉及通信中的 channel encoder/decoder）。Source encoder 含三步：mapper（映射降像素间冗余，如变换）、quantizer（量化，有损不可逆）、symbol encoder（符号编码降编码冗余）。随后定义 code、codeword、codeword length 和平均码长 L_avg = Σ l(r_k) P(r_k)。"
+    },
+    "recWatershedComp@39:26": {
+      "recording": "recWatershedComp",
+      "start": "39:26",
+      "end": "46:59",
+      "excerpt": "对比 8 灰度级的定长编码（3 bit）与变长编码（平均 2.7 bit，CR≈1.1，冗余≈10%）：核心思想是高频符号用短码、低频符号用长码。两张直方图几乎相同的图，像素相关性可能完全不同（interpixel redundancy）。视觉上人眼对低频更敏感、对高频不敏感；直接从 8 bit 降到 4 bit 会出现 false contouring（假轮廓），加随机噪声再量化可改善视觉效果。"
+    },
+    "recWatershedComp@47:00": {
+      "recording": "recWatershedComp",
+      "start": "47:00",
+      "end": "01:06:59",
+      "excerpt": "越稀有的事件信息量越大：I = -log_2 P（单位 bit），熵 H = -Σ P(r_k) log_2 P(r_k) 是无记忆信源的理论编码下限。真实图像像素相关，一阶熵往往高估真实熵，二阶熵（成对像素）或像素差分会更小。压缩保真度（fidelity）分主观评价和客观指标（MSE、SNR，无损时误差为 0）。"
+    },
+    "recWatershedComp@01:07:00": {
+      "recording": "recWatershedComp",
+      "start": "01:07:00",
+      "end": "01:09:17",
+      "excerpt": "霍夫曼编码（Huffman coding）是无损、变长、一一对应、最优的逐符号编码。这个反正每年必考的一个过程：先把所有符号按概率排序，每次合并最低的两个概率（combine the lowest two probabilities）并重新排序，重复直到只剩两个概率为止。"
+    },
+    "recWatershedComp@01:09:17": {
+      "recording": "recWatershedComp",
+      "start": "01:09:17",
+      "end": "01:12:59",
+      "excerpt": "合并完（forward pass）后反向回溯（backward pass），从最后两个 0.6/0.4 分配 0 和 1，每次分叉加 0/1。生成的码字保证前缀无歧义（不需要分隔符即可唯一解码）。"
+    },
+    "recWatershedComp@01:13:00": {
+      "recording": "recWatershedComp",
+      "start": "01:13:00",
+      "end": "01:18:35",
+      "excerpt": "算术编码（Arithmetic coding）把一连串符号整体映射到 [0,1) 区间内的一个实数，不存在符号与码字的一一对应，但可逼近更优压缩率。例：a1(0.2)/a2(0.2)/a3(0.4)/a4(0.2) 对序列 a1a2a3a3a4 不断按概率细分，最终落在 [0.0688, 0.0752) 内任取一数即可表示；解码如 0.572 逐层落入区间即可还原。"
+    },
+    "recWatershedComp@01:18:38": {
+      "recording": "recWatershedComp",
+      "start": "01:18:38",
+      "end": "01:24:00",
+      "excerpt": "LZW（字典编码）处理像素间冗余：初始字典 0–255 存单灰度，从 256 起动态添加连续像素序列（如 39-39 存 256，39-126 存 257）。核心优点是边编码边建字典，解码端可同步重建，无需额外传输字典。"
+    },
+    "recWatershedComp@01:24:00": {
+      "recording": "recWatershedComp",
+      "start": "01:24:00",
+      "end": "01:28:24",
+      "excerpt": "行程编码（Run-Length Coding, RLE）记录（符号, 连续次数），非常适合二值图和大量重复像素，也可接在霍夫曼编码后继续压缩。简单符号-位置编码（如 banana）存 token 位置。把 8-bit 图拆成 8 个二值位平面（Bit-plane）可分别用 RLE 压缩，高位平面包含更多主要信息。"
+    },
+    "recWatershedComp@01:28:24": {
+      "recording": "recWatershedComp",
+      "start": "01:28:24",
+      "end": "01:33:37",
+      "excerpt": "普通二进制位平面存在相邻灰度突变问题：127(01111111) 与 128(10000000) 只差 1 灰度，但 8 个比特全翻转。格雷码（Gray code）通过相邻位异或生成，相邻灰度只差 1 位，0/1 跳变更少、条纹更平滑，用 RLE 编码效率显著高于普通位平面。"
+    },
+    "recWatershedComp@01:33:37": {
+      "recording": "recWatershedComp",
+      "start": "01:33:37",
+      "end": "01:41:39",
+      "excerpt": "有损块变换编码（Block transform coding）：把图像拆成 n×n 子图（常选 8×8 或 16×16），做 DFT/DCT/KLT 变换把大部分能量集中到少数低频系数上，再量化并丢弃小系数。DCT 是最常用的压缩变换（2N 点延拓减少 DFT 周期边界不连续，且系数为实数）。"
+    },
+    "recWatershedComp@01:41:39": {
+      "recording": "recWatershedComp",
+      "start": "01:41:39",
+      "end": "01:52:32",
+      "excerpt": "系数选择与位分配两类方法：区域编码（zonal coding）按子图同位置方差选固定模板；阈值编码（threshold coding）按幅值大小保留（如最大 25% 或全局/局部阈值），需同时传位置。归一化矩阵低频除小数保精度、高频除大数置零，最后经 Zig-zag 扫描把低频集中在前、尾部大片零便于编码。"
+    },
+    "recWatershedComp@01:52:32": {
+      "recording": "recWatershedComp",
+      "start": "01:52:32",
+      "end": "01:54:04",
+      "excerpt": "那我们到时候考试的时候，就是特别是这些霍夫曼编码非常重要，那大家我还建议大家就是可以去看一下，我们会给一些符号，然后根据它的概率，然后你要去计算出每一个 symbol 它的 code 是多少，这个会计算，我们可以先下课。"
     }
   }
 }

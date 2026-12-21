@@ -7,11 +7,8 @@ const courses={
  ai301:{code:"AI301",name:"计算机体系结构",data:"ai301/data/content.json",footer:"AI301 / Computer System Architecture",search:"搜索 MIPS、补码、寄存器、数据通路…",examSearch:"指令、性能、Quiz、实验、考核范围…"},
  hum053:{code:"HUM053",name:"中国哲学导论",data:"hum053/data/content.json",footer:"HUM053 / 中国哲学导论",search:"搜索 孔子、仁礼、孟子、性善、庄子、齐物…",examSearch:"考试形式、孔子、孟子、庄子、复习练习…"}
 };
-const siteStateKey="study-site-state";
-let siteSaved={};try{siteSaved=JSON.parse(localStorage.getItem(siteStateKey)||"{}")||{}}catch{}
-function saveSiteState(lastCourseId){try{localStorage.setItem(siteStateKey,JSON.stringify({lastCourse:lastCourseId}))}catch{}}
 const requestedCourse=new URLSearchParams(location.search).get("course");
-const courseId=Object.hasOwn(courses,requestedCourse)?requestedCourse:(Object.hasOwn(courses,siteSaved.lastCourse)?siteSaved.lastCourse:"bmeb316");
+const courseId=Object.hasOwn(courses,requestedCourse)?requestedCourse:"bmeb316";
 const primaryRecording={hum053:{lec1:"rec20",lec2:"rec19",lec3:"rec18",lec4:"rec17",lec5:"rec16",lec6:"rec15",lec7:"rec14",lec8:"rec13",lec9:"rec12",lec10:"rec11"}};
 function sameLectureAudio(d,p){
  if(courseId!=="hum053")return Boolean(p?.note?.sourceIds?.length);
@@ -97,24 +94,9 @@ function save(){
    examCategory:S.examCategory
   }));
  }catch{}
- saveSiteState(courseId);
 }
 function route(){let h=location.hash.slice(1).match(/^([a-z0-9]+)\/(\d+)$/i);if(h&&deck(h[1]))return [h[1],Number(h[2])];return saved.last&&deck(saved.last[0])?saved.last:[S.data.decks[0].id,1]}
-function routeWrite(id,p,replace=false){
- const h="#"+id+"/"+p;
- const needsCourseParam=!Object.hasOwn(courses,requestedCourse)&&courseId!=="bmeb316";
- if(!needsCourseParam&&location.hash===h)return;
- let target=h;
- if(needsCourseParam){
-  try{
-   const url=new URL(location.href);
-   url.searchParams.set("course",courseId);
-   url.hash=h;
-   target=url.pathname+url.search+url.hash;
-  }catch{}
- }
- if(replace)history.replaceState(null,"",target);else history.pushState(null,"",target);
-}
+function routeWrite(id,p,replace=false){const h="#"+id+"/"+p;if(location.hash===h)return;if(replace)history.replaceState(null,"",h);else history.pushState(null,"",h)}
 function applyLayoutPrefs(){
  const root=document.documentElement;
  if(root?.style){
@@ -169,7 +151,6 @@ function courseInit(){
 function switchCourse(id){
  if(!Object.hasOwn(courses,id)||id===courseId)return;
  if(S.deck)save();
- saveSiteState(id);
  const url=new URL(location.href);
  if(id!=="bmeb316")url.searchParams.set("course",id);else url.searchParams.delete("course");
  url.hash="";location.assign(url.href);
@@ -1049,7 +1030,7 @@ function bindScrollPersistence(){
 }
 (async function init(){
  try{
-  const response=await fetch(course.data+"?v=20261221-ai301-final-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
+  const response=await fetch(course.data+"?v=20261221-mip-last-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
   S.data=await response.json();if(S.data.schemaVersion!==2)throw Error("课程数据版本未更新，请刷新页面");
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
   if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();

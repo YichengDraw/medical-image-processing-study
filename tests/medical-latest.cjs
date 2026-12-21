@@ -6,10 +6,10 @@ const crypto=require('node:crypto');
 const Nav=require('../focus-navigation.js');
 const root=path.join(__dirname,'..');
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/content.json'),'utf8'));
-assert.equal(data.revision,'2026-12-14-slide-based-notes');
+assert.equal(data.revision,'2026-12-21-watershed-compression');
 assert.equal(data.schemaVersion,2);
 assert.equal(data.decks.length,11);
-assert.deepEqual(data.coverage,{visualPages:973,explainedPages:973,audioExplainedPages:785,slideBasedPages:188,slidesOnlyPages:0,recordings:10,examEntries:148});
+assert.deepEqual(data.coverage,{visualPages:973,explainedPages:973,audioExplainedPages:807,slideBasedPages:166,slidesOnlyPages:0,recordings:11,examEntries:154});
 assert.equal(data.slides.lec5.length,111);
 assert.equal(data.slides.lec6.length,83);
 assert.equal(data.slides.lec8.length,142);
@@ -21,7 +21,7 @@ assert.equal(hash('assets/pdfs/lec8.pdf'),'47c9909f0dd488bbf2dd9762e05bc5d5abccd
 assert.equal(hash('assets/pdfs/lec9.pdf'),'ad1b89b69937ad82d945ae7117cd9d2592f2a17cee8298b5ceaa342b362d73c4');
 let explained=0;
 for(const d of ['lec5','lec6','lec8','lec9'])for(const p of data.slides[d]){
- const supported=d==='lec5'?(p.page<=76||p.page===111):d==='lec6'?true:d==='lec8'?p.page<=132:p.page<=98;
+ const supported=d==='lec5'?(p.page<=76||p.page===111):d==='lec6'?true:d==='lec8'?p.page<=132:p.page<=120;
  assert.equal(p.audioSupported,supported,d+'/'+p.page);
  assert.equal(Boolean(p.note),true,d+'/'+p.page);
  assert.equal(p.slideOnlyNote,!supported,d+'/'+p.page);
@@ -39,8 +39,12 @@ for(const d of ['lec5','lec6','lec8','lec9'])for(const p of data.slides[d]){
    assert.ok(p.note.sourceIds.some(id=>id.startsWith('recMorphSeg@')),'Continuation notes must cite the morphology/seg recording');
    assert.ok(!p.coverageLabel?.includes('未讲'),'Superseded coverage label removed');
   }
-  if(d==='lec9'&&p.page>=26){
+  if(d==='lec9'&&p.page>=26&&p.page<=98){
    assert.ok(p.note.sourceIds.some(id=>id.startsWith('recSegProject@')),'Lec9 P26-98 notes must cite the segmentation continuation recording');
+   assert.ok(!p.coverageLabel?.includes('未讲'),'Superseded coverage label removed');
+  }
+  if(d==='lec9'&&p.page>=99&&p.page<=120){
+   assert.ok(p.note.sourceIds.some(id=>id.startsWith('recWatershedComp@')),'Lec9 P99-120 watershed notes must cite the Dec 21 recording');
    assert.ok(!p.coverageLabel?.includes('未讲'),'Superseded coverage label removed');
   }
  }else{
@@ -52,7 +56,7 @@ for(const d of ['lec5','lec6','lec8','lec9'])for(const p of data.slides[d]){
   assert.equal(p.coverageReason,d==='lec5'?'explicitly_excluded':d==='lec8'?(p.page===142?'chapter_summary':'self_study'):'not_yet_taught');
  }
 }
-assert.equal(explained,390);
+assert.equal(explained,412);
 const entries=data.examGuide.entries;
 assert.equal(entries.find(e=>e.id==='rest-ct-excluded').category,'scope');
 assert.equal(entries.find(e=>e.id==='color-later-not-yet').category,'scope');
@@ -71,7 +75,7 @@ for(const includeClass of [true,false]){
  const pts=Nav.build(data.decks,entries,includeClass);
  assert.ok(pts.every(p=>!(p.deck==='lec5'&&p.page>=77&&p.page<=110)),'CT excluded from exam navigation');
  assert.ok(pts.every(p=>!(p.deck==='lec8'&&p.page>=133)),'Self-study case is not invented as a classroom priority');
- assert.ok(pts.every(p=>!(p.deck==='lec9'&&p.page>=99)),'Untaught watershed pages not invented as priorities');
+ assert.ok(pts.every(p=>!(p.deck==='lec9'&&p.page===121)),'Summary page is not invented as a classroom priority');
  assert.equal(Nav.next(data.decks,entries,'lec6',83,includeClass).deck,'lec8');
  assert.equal(Nav.next(data.decks,entries,'lec8',142,includeClass).deck,'lec9');
  if(!includeClass)assert.equal(Nav.next(data.decks,entries,'lec8',142,false).page,54,'Exam-only jumps to Hough transform explicit exam point');
@@ -100,9 +104,13 @@ assert.ok(!data.recordings.recMorphSeg.date,'Do not infer the teaching date from
 assert.ok(data.slides.lec8[74].note.sourceIds.includes('recMorphSeg@02:38'),'Teacher correction must be traceable');
 assert.ok(data.slides.lec9[24].note.sourceIds.includes('recMorphSeg@01:27:22'),'Mexican hat closes the first segmentation recording');
 assert.ok(data.slides.lec9[97].note.sourceIds.includes('recSegProject@01:49:09'),'Split-and-merge P98 closes the continuation recording');
+assert.ok(data.slides.lec9[98].note.sourceIds.includes('recWatershedComp@02:50'),'Watershed P99 starts the Dec 21 recording');
+assert.ok(data.slides.lec9[119].note.sourceIds.includes('recWatershedComp@21:49'),'Watershed P120 closes the Dec 21 watershed segment');
+assert.equal(data.examGuide.entries.find(e=>e.id==='compression-huffman-exam-must').category,'explicit');
+assert.equal(data.examGuide.entries.find(e=>e.id==='compression-cr-redundancy-exam').category,'explicit');
 const signature=new Set();
 for(const d of data.decks)for(const p of data.slides[d.id])if(p.note){
  const s=JSON.stringify(p.note.paragraphs);assert.ok(!signature.has(s),'Repeated range summary');signature.add(s);
 }
 assert.equal(signature.size,973);
-console.log('PASS: 973 pages; 785 audio notes + 188 slide-based notes; original PDFs; segmentation P1-98 & Quiz recap; watershed marked slide-only; transcript privacy.');
+console.log('PASS: 973 pages; 807 audio notes + 166 slide-based notes; original PDFs; watershed P99-120 & compression exam entries; transcript privacy.');

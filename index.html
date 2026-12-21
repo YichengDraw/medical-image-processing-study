@@ -11,14 +11,8 @@
   <script>
     // Apply a saved dark theme before the stylesheet paints.
     try {
-      const validCourses = ["bmeb316", "ai301", "hum053"];
       const requestedCourse = new URLSearchParams(location.search).get("course");
-      let savedCourse = "";
-      try { savedCourse = JSON.parse(localStorage.getItem("study-site-state") || "{}").lastCourse || ""; } catch (_) {}
-      const activeCourse = validCourses.includes(requestedCourse)
-        ? requestedCourse
-        : (validCourses.includes(savedCourse) ? savedCourse : "bmeb316");
-      const stateKey = activeCourse + "-state";
+      const stateKey = (["ai301", "hum053"].includes(requestedCourse) ? requestedCourse : "bmeb316") + "-state";
       if (JSON.parse(localStorage.getItem(stateKey) || "{}").theme === "dark") {
         document.documentElement.setAttribute("data-theme", "dark");
       }
@@ -33,7 +27,7 @@
   <script defer src="pdf-text-layer.js?v=20261203-annotations-1"></script>
   <script defer src="annotation-store.js?v=20261214-image-1"></script>
   <script defer src="annotations.js?v=20261214-image-1"></script>
-  <script defer src="app.js?v=20261221-ai301-final-1"></script>
+  <script defer src="app.js?v=20261221-mip-last-1"></script>
 </head>
 <body>
   <div id="app">

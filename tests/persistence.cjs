@@ -67,25 +67,24 @@ const fixture={
   sources:{},recordings:{},examGuide:{categories:[],entries:[]}
 };
 
-// 1. Remembering lastCourse across bare URL reload
+// 1. Course selection stays strictly tied to each tab's URL (?course=...)
 const sharedStorage=new Map();
 const s1=env('?course=ai301','#lec2/7',sharedStorage);
 s1.ctx.fixture=fixture;
 s1.run('S.data=fixture;S.deck=fixture.decks[1];S.page=7;save()');
-assert.equal(JSON.parse(sharedStorage.get('study-site-state')).lastCourse,'ai301');
+assert.equal(sharedStorage.has('study-site-state'),false,'Must not write global lastCourse state');
 
 const s2=env('','',sharedStorage);
-assert.equal(s2.run('courseId'),'ai301','Bare URL restores last viewed course');
-s2.ctx.fixture=fixture;
-s2.run('S.data=fixture;const [id,p]=route();assert_pair=[id,p]');
-assert.deepEqual(Array.from(s2.run('route()')),['lec2',7],'Restores last deck and page in remembered course');
-s2.run('routeWrite("lec2",7,true)');
-assert.equal(s2.historyCalls.length,1);
-assert.equal(s2.historyCalls[0][1],'/study/?course=ai301#lec2/7','Bare URL gets updated with restored course and hash');
+assert.equal(s2.run('courseId'),'bmeb316','Bare URL always stays on default bmeb316 so multi-tab courses stay independent');
+const s2ai=env('?course=ai301','',sharedStorage);
+assert.equal(s2ai.run('courseId'),'ai301','AI301 tab stays on AI301');
+s2ai.ctx.fixture=fixture;
+s2ai.run('S.data=fixture');
+assert.deepEqual(Array.from(s2ai.run('route()')),['lec2',7],'Restores last deck and page inside AI301 tab');
 
-// Explicit ?course= overrides remembered lastCourse
+// Explicit ?course= still selects the corresponding course independently
 const s3=env('?course=hum053','',sharedStorage);
-assert.equal(s3.run('courseId'),'hum053','Explicit URL course wins over lastCourse');
+assert.equal(s3.run('courseId'),'hum053','HUM053 tab stays on HUM053');
 
 // 2. Per-deck reading position persists across deck switches & reload
 const s4=env('?course=bmeb316','',new Map());
@@ -136,9 +135,9 @@ assert.equal(s5.nodes.get('.companion-scroll').scrollTop,420,'Matching slide res
 s5.run('S.page=15;notes()');
 assert.equal(s5.nodes.get('.companion-scroll').scrollTop,0,'Subsequent slide resets companion scrollTop to 0');
 
-// 4. Verify index.html pre-paint dark-theme script checks study-site-state.lastCourse
+// 4. Verify index.html pre-paint dark-theme script scopes strictly by ?course= URL param
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.match(html,/study-site-state/,'index.html reads study-site-state before paint');
-assert.match(html,/lastCourse/,'index.html honors saved lastCourse for dark theme');
+assert.doesNotMatch(html,/study-site-state/,'index.html does not override tab course with global lastCourse');
+assert.doesNotMatch(html,/lastCourse/,'index.html does not read global lastCourse');
 
-console.log('PASS: Full reading-state persistence (lastCourse, per-deck page memory, zoom/fit, sidebar/tree/filter, scroll restoration, pre-paint theme).');
+console.log('PASS: Per-course reading-state persistence (independent tab course, per-deck page memory, zoom/fit, sidebar/tree/filter, scroll restoration, per-course pre-paint theme).');
