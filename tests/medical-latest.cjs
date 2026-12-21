@@ -6,15 +6,17 @@ const crypto=require('node:crypto');
 const Nav=require('../focus-navigation.js');
 const root=path.join(__dirname,'..');
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/content.json'),'utf8'));
-assert.equal(data.revision,'2026-12-21-watershed-compression');
+assert.equal(data.revision,'2026-12-21-lec7-compression');
 assert.equal(data.schemaVersion,2);
-assert.equal(data.decks.length,11);
-assert.deepEqual(data.coverage,{visualPages:973,explainedPages:973,audioExplainedPages:807,slideBasedPages:166,slidesOnlyPages:0,recordings:11,examEntries:154});
+assert.equal(data.decks.length,12);
+assert.deepEqual(data.coverage,{visualPages:1045,explainedPages:1045,audioExplainedPages:878,slideBasedPages:167,slidesOnlyPages:0,recordings:11,examEntries:154});
 assert.equal(data.slides.lec5.length,111);
 assert.equal(data.slides.lec6.length,83);
 assert.equal(data.slides.lec8.length,142);
 assert.equal(data.slides.lec9.length,121);
+assert.equal(data.slides.lec7.length,72);
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');
+assert.equal(hash('assets/pdfs/lec7.pdf'),'d3ec9cfdb2a79eb2a36b541704877f9fa8d9179f08c7b9e2daedbaee5b87f9e5');
 assert.equal(hash('assets/pdfs/lec5.pdf'),'187ee0f63bbb70700c33ffaa58e6b396c137920f25bdcf22ab9936fa2bf10bf8');
 assert.equal(hash('assets/pdfs/lec6.pdf'),'b748ef44df0907af8215c3c1a50776d0ed4a129922c7fcd20ac772435398a7a6');
 assert.equal(hash('assets/pdfs/lec8.pdf'),'47c9909f0dd488bbf2dd9762e05bc5d5abccd65e4096cbaafe84d767365c30c3');
@@ -79,7 +81,9 @@ for(const includeClass of [true,false]){
  assert.equal(Nav.next(data.decks,entries,'lec6',83,includeClass).deck,'lec8');
  assert.equal(Nav.next(data.decks,entries,'lec8',142,includeClass).deck,'lec9');
  if(!includeClass)assert.equal(Nav.next(data.decks,entries,'lec8',142,false).page,54,'Exam-only jumps to Hough transform explicit exam point');
- assert.equal(Nav.next(data.decks,entries,'lec9',121,includeClass),null);
+ assert.equal(Nav.next(data.decks,entries,'lec9',121,includeClass).deck,'lec7');
+ assert.equal(Nav.next(data.decks,entries,'lec9',121,false).page,5,'Exam-only advances to CR/redundancy in lec7');
+ assert.equal(Nav.next(data.decks,entries,'lec7',72,includeClass),null);
 }
 const snapshot=JSON.stringify(data);
 assert.ok(!snapshot.includes('recRestColor@02:29:36'),'Unrelated conversation must not be published');
@@ -106,11 +110,16 @@ assert.ok(data.slides.lec9[24].note.sourceIds.includes('recMorphSeg@01:27:22'),'
 assert.ok(data.slides.lec9[97].note.sourceIds.includes('recSegProject@01:49:09'),'Split-and-merge P98 closes the continuation recording');
 assert.ok(data.slides.lec9[98].note.sourceIds.includes('recWatershedComp@02:50'),'Watershed P99 starts the Dec 21 recording');
 assert.ok(data.slides.lec9[119].note.sourceIds.includes('recWatershedComp@21:49'),'Watershed P120 closes the Dec 21 watershed segment');
+assert.ok(data.slides.lec7[0].note.sourceIds.includes('recWatershedComp@24:12'),'Lec7 P1 starts compression segment');
+assert.ok(data.slides.lec7[70].note.sourceIds.includes('recWatershedComp@01:41:39'),'Lec7 P71 closes compression segment');
+assert.equal(data.slides.lec7[71].audioSupported,false,'Lec7 P72 summary stays slideOnly');
 assert.equal(data.examGuide.entries.find(e=>e.id==='compression-huffman-exam-must').category,'explicit');
+assert.ok(data.slides.lec7[31].examIds.includes('compression-huffman-exam-must'),'Huffman P32 linked to exam entry');
 assert.equal(data.examGuide.entries.find(e=>e.id==='compression-cr-redundancy-exam').category,'explicit');
+assert.ok(data.slides.lec7[4].examIds.includes('compression-cr-redundancy-exam'),'CR/redundancy P5 linked to exam entry');
 const signature=new Set();
 for(const d of data.decks)for(const p of data.slides[d.id])if(p.note){
  const s=JSON.stringify(p.note.paragraphs);assert.ok(!signature.has(s),'Repeated range summary');signature.add(s);
 }
-assert.equal(signature.size,973);
-console.log('PASS: 973 pages; 807 audio notes + 166 slide-based notes; original PDFs; watershed P99-120 & compression exam entries; transcript privacy.');
+assert.equal(signature.size,1045);
+console.log('PASS: 1045 pages; 878 audio notes + 167 slide-based notes; original PDFs incl. Lec7 compression; watershed P99-120 & Huffman/CR exam entries; transcript privacy.');

@@ -3665,12 +3665,21 @@
       "category": "explicit",
       "finalReview": true,
       "title": "考试明确会考：压缩比 CR 与相对数据冗余 R 计算 + 三类冗余",
-      "body": "老师在讲压缩比与数据冗余时明确提醒“这个非常非常简单，这个在考试的时候也会考”：给定压缩前后数据量 n1 和 n2，计算压缩比 CR = n1 / n2 和相对数据冗余 R = 1 − 1/CR（例如 10:1 压缩对应冗余 90%）。同时掌握图像三类冗余：编码冗余（coding）、像素间冗余（interpixel）、视觉心理冗余（psychovisual）。注：暂无 Lecture 10 压缩课件 PDF，本条目整理自 2026-12-21 录音。",
-      "anchors": [],
+      "body": "老师在讲压缩比与数据冗余时明确提醒“这个非常非常简单，这个在考试的时候也会考”：给定压缩前后数据量 n1 和 n2，计算压缩比 CR = n1 / n2 和相对数据冗余 R = 1 − 1/CR（例如 10:1 压缩对应冗余 90%）。同时掌握图像三类冗余：编码冗余（coding）、像素间冗余（interpixel）、视觉心理冗余（psychovisual）。对应 Lecture 7 图像压缩课件 PDF。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 5
+        },
+        {
+          "deck": "lec7",
+          "page": 10
+        }
+      ],
       "sourceIds": [
         "recWatershedComp@27:47"
       ],
-      "sourceType": "课堂录音（无对应压缩PDF）",
+      "sourceType": "课堂录音+课件",
       "status": "明确考试提示",
       "teacherEvidence": [
         {
@@ -3685,14 +3694,31 @@
       "category": "explicit",
       "finalReview": true,
       "title": "每年必考：霍夫曼编码（Huffman Coding）完整构造与求码字",
-      "body": "老师在正课与下课总结时两次重点强调霍夫曼编码是“每年必考”且期末要亲自算：会给出若干符号及其概率，要求按步骤算出每个符号对应的码字（code）。步骤：1) 按概率排序；2) 每次合并概率最小的两个符号并重新排序（forward pass），重复直到只剩两个；3) 反向回溯分配 0/1（backward pass），所得码字天然前缀无歧义、无需分隔符即可唯一解码。注：暂无 Lecture 10 压缩课件 PDF。",
-      "anchors": [],
+      "body": "老师在正课与下课总结时两次重点强调霍夫曼编码是“每年必考”且期末要亲自算：会给出若干符号及其概率，要求按步骤算出每个符号对应的码字（code）。步骤：1) 按概率排序；2) 每次合并概率最小的两个符号并重新排序（forward pass），重复直到只剩两个；3) 反向回溯分配 0/1（backward pass），所得码字天然前缀无歧义、无需分隔符即可唯一解码。对应 Lecture 7 图像压缩课件 PDF。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 31
+        },
+        {
+          "deck": "lec7",
+          "page": 32
+        },
+        {
+          "deck": "lec7",
+          "page": 33
+        },
+        {
+          "deck": "lec7",
+          "page": 34
+        }
+      ],
       "sourceIds": [
         "recWatershedComp@01:07:00",
         "recWatershedComp@01:09:17",
         "recWatershedComp@01:52:32"
       ],
-      "sourceType": "课堂录音（无对应压缩PDF）",
+      "sourceType": "课堂录音+课件",
       "status": "期末必考计算",
       "teacherEvidence": [
         {
@@ -3713,14 +3739,51 @@
       "finalReview": true,
       "title": "压缩模型、信息量/熵、假轮廓与客观保真度（MSE/SNR）",
       "body": "本课只讲信源编解码（Mapper → Quantizer → Symbol encoder），不涉及信道编解码。高频用短码、低频用长码降低平均码长；像素降位深会出现假轮廓（false contouring），加随机噪声再量化可改善观感。信息量 I = −log₂P（bit），熵 H = −ΣP·log₂P 是无记忆信源的理论下限；真实图像像素相关，二阶熵/像素差分比一阶熵更低。客观保真度看 MSE 与 SNR（无损时误差为 0）。",
-      "anchors": [],
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 6
+        },
+        {
+          "deck": "lec7",
+          "page": 7
+        },
+        {
+          "deck": "lec7",
+          "page": 14
+        },
+        {
+          "deck": "lec7",
+          "page": 16
+        },
+        {
+          "deck": "lec7",
+          "page": 18
+        },
+        {
+          "deck": "lec7",
+          "page": 22
+        },
+        {
+          "deck": "lec7",
+          "page": 23
+        },
+        {
+          "deck": "lec7",
+          "page": 26
+        },
+        {
+          "deck": "lec7",
+          "page": 29
+        }
+      ],
       "sourceIds": [
         "recWatershedComp@24:12",
         "recWatershedComp@31:59",
         "recWatershedComp@39:26",
         "recWatershedComp@47:00"
       ],
-      "sourceType": "课堂录音（无对应压缩PDF）",
+      "sourceType": "课堂录音+课件",
       "status": "最后一课新讲",
       "teacherEvidence": [
         {
@@ -3736,14 +3799,51 @@
       "finalReview": true,
       "title": "其余无损编码一览：算术编码、LZW 字典、RLE 行程与格雷码位平面",
       "body": "1) 算术编码（Arithmetic）：把一串符号整体映射到 [0,1) 内一个小数，按概率逐段细分（无一一对应，解码只需看数字落入哪个子区间）；2) LZW：0–255 存单灰度，256 起边读边建序列字典，解码同步重建无需传字典；3) RLE（行程编码）：存（值, 连续次数），适合二值图与位平面；4) 格雷码位平面：解决 127(01111111) 与 128(10000000) 全位翻转的问题，相邻灰度仅差 1 位，跳变少更利 RLE 压缩。",
-      "anchors": [],
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 35
+        },
+        {
+          "deck": "lec7",
+          "page": 38
+        },
+        {
+          "deck": "lec7",
+          "page": 40
+        },
+        {
+          "deck": "lec7",
+          "page": 41
+        },
+        {
+          "deck": "lec7",
+          "page": 44
+        },
+        {
+          "deck": "lec7",
+          "page": 46
+        },
+        {
+          "deck": "lec7",
+          "page": 50
+        },
+        {
+          "deck": "lec7",
+          "page": 52
+        },
+        {
+          "deck": "lec7",
+          "page": 53
+        }
+      ],
       "sourceIds": [
         "recWatershedComp@01:13:00",
         "recWatershedComp@01:18:38",
         "recWatershedComp@01:24:00",
         "recWatershedComp@01:28:24"
       ],
-      "sourceType": "课堂录音（无对应压缩PDF）",
+      "sourceType": "课堂录音+课件",
       "status": "最后一课新讲"
     },
     {
@@ -3752,12 +3852,49 @@
       "finalReview": true,
       "title": "有损块变换编码：8×8 分块、DCT 优势、区域/阈值编码与 Zig-zag",
       "body": "把图分成 8×8 或 16×16 子图做变换（DFT/DCT/KLT），把能量集中到少数低频系数；DCT 因 2N 点延拓减轻周期边界不连续且输出实数，最适合图像压缩。量化/选系数分区域编码（zonal，按方差选固定模板）与阈值编码（threshold，按幅值选并需传位置）。归一化矩阵低频除小数保精度、高频除大数置零，最后经 Zig-zag 扫描把大片零集中到尾部便于编码。",
-      "anchors": [],
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 54
+        },
+        {
+          "deck": "lec7",
+          "page": 56
+        },
+        {
+          "deck": "lec7",
+          "page": 60
+        },
+        {
+          "deck": "lec7",
+          "page": 62
+        },
+        {
+          "deck": "lec7",
+          "page": 64
+        },
+        {
+          "deck": "lec7",
+          "page": 65
+        },
+        {
+          "deck": "lec7",
+          "page": 66
+        },
+        {
+          "deck": "lec7",
+          "page": 67
+        },
+        {
+          "deck": "lec7",
+          "page": 69
+        }
+      ],
       "sourceIds": [
         "recWatershedComp@01:33:37",
         "recWatershedComp@01:41:39"
       ],
-      "sourceType": "课堂录音（无对应压缩PDF）",
+      "sourceType": "课堂录音+课件",
       "status": "最后一课新讲"
     }
   ],

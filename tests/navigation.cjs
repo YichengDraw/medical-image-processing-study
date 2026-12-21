@@ -32,5 +32,7 @@ assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec6',83,true).deck,'le
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',18,false).deck,'lec9','Exam-only advances to Hough transform in lec9');
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',18,false).page,54);
 assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec8',142,true).deck,'lec9');
-assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec9',121,true),null);
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec9',121,true).deck,'lec7');
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec9',121,false).page,5);
+assert.equal(Nav.next(data.decks,data.examGuide.entries,'lec7',72,true),null);
 console.log('PASS:',count,'page/scope cases; duplicate, relative-order and end-of-course boundaries.');

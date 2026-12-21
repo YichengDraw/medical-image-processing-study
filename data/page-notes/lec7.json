@@ -1,0 +1,1081 @@
+[
+  {
+    "page": 1,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@24:12"
+    ],
+    "paragraphs": [
+      "第 7 讲（2026/12/18，课程收尾压轴讲授）主题是图像压缩（Image Compression）。老师强调虽然大项目多做分割和可视化，但压缩在图像存储与网络传输中极其关键。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "第 7 讲（2026/12/18，课程收尾压轴讲授）主题是图像压缩（Image Compression）。"
+    }
+  },
+  {
+    "page": 2,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@24:12"
+    ],
+    "paragraphs": [
+      "图像压缩的目标是减少表示一幅数字图像所需的数据量。输入 f(x,y) 经 Compress 后既可以直接走信道传输（Transmit），也可以存入存储设备（Storage Device），再经 Decompress 还原出近似图像 f̂(x,y)。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "图像压缩的目标是减少表示一幅数字图像所需的数据量。"
+    }
+  },
+  {
+    "page": 3,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@24:12"
+    ],
+    "paragraphs": [
+      "压缩分两大类：无损（Lossless）完全保留信息但压缩比偏低；有损（Lossy）允许丢弃部分信息以换取高得多的压缩比。两者核心是在“信息损失”与“压缩比”之间做权衡。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "两者核心是在“信息损失”与“压缩比”之间做权衡。"
+    }
+  },
+  {
+    "page": 4,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@24:12"
+    ],
+    "paragraphs": [
+      "课件特别区分了数据（Data）与信息（Information）：两者不是同义词，数据只是承载信息的载体。因此数据压缩的本质是在尽量保留全部信息的前提下，把表示它的数据量压到越小越好。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "因此数据压缩的本质是在尽量保留全部信息的前提下，把表示它的数据量压到越小越好。"
+    }
+  },
+  {
+    "page": 5,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@27:47"
+    ],
+    "paragraphs": [
+      "本页给出两个考试明确会考的基础公式：压缩比 CR = n₁ / n₂，相对数据冗余 R_D = 1 − 1/CR（如 10:1 压缩对应冗余 90%）。图像冗余分三类：编码冗余（Coding）、像素间冗余（Interpixel）和视觉心理冗余（Psychovisual）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "本页给出两个考试明确会考的基础公式：压缩比 CR = n₁ / n₂，相对数据冗余 R_D = 1 − 1/CR（如 10:1 压缩对应冗余 90%）。"
+    }
+  },
+  {
+    "page": 6,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@31:59"
+    ],
+    "paragraphs": [
+      "完整通信链路含信源编解码（Source）与信道编解码（Channel，如汉明码抗噪容错）。老师明确本课只聚焦负责去冗余压缩的 Source Encoder/Decoder，不涉及信道编码。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "老师明确本课只聚焦负责去冗余压缩的 Source Encoder/Decoder，不涉及信道编码。"
+    }
+  },
+  {
+    "page": 7,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@31:59"
+    ],
+    "paragraphs": [
+      "信源编码器由三步组成：Mapper（映射，降像素间冗余）、Quantizer（量化，降视觉心理冗余，一般不可逆且造成有损）、Symbol encoder（符号编码，降编码冗余）。解码端仅保留 Symbol decoder 与 Inverse mapper。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "信源编码器由三步组成：Mapper（映射，降像素间冗余）、Quantizer（量化，降视觉心理冗余，一般不可逆且造成有损）、Symbol encoder（符号编码，降编码冗余）。"
+    }
+  },
+  {
+    "page": 8,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@31:59"
+    ],
+    "paragraphs": [
+      "消除编码冗余要靠高效编码方案。课件定义三个术语：Code（符号表，如 0/1）、Code word（代表灰度级的符号序列，如 000）和 Code word length（码字长度，可定长也可变长）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "课件定义三个术语：Code（符号表，如 0/1）、Code word（代表灰度级的符号序列，如 000）和 Code word length（码字长度，可定长也可变长）。"
+    }
+  },
+  {
+    "page": 9,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@31:59"
+    ],
+    "paragraphs": [
+      "衡量编码效率要算每个码字的平均比特数 L_avg = E[l(r_k)] = Σ l(r_k) P(r_k)，即码长按灰度概率求期望；对于 N×M 的图像，平均存储大小就是 N·M·L_avg 比特。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "衡量编码效率要算每个码字的平均比特数 L_avg = E[l(r_k)] = Σ l(r_k) P(r_k)，即码长按灰度概率求期望；对于 N×M 的图像，平均存储大小就是 N·M·L_avg 比特。"
+    }
+  },
+  {
+    "page": 10,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@39:26"
+    ],
+    "paragraphs": [
+      "8 个灰度级用定长 Code 1 固定占 3 bit；而变长 Code 2 让高概率灰度用 2 bit、低概率用 6 bit，平均码长降至 2.7 bit，算得 CR = 3/2.7 = 1.11，相对数据冗余 R_D = 1 − 1/1.11 ≈ 0.099（约 10%）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "8 个灰度级用定长 Code 1 固定占 3 bit；而变长 Code 2 让高概率灰度用 2 bit、低概率用 6 bit，平均码长降至 2.7 bit，算得 CR = 3/2.7 = 1.11，相对数据冗余 R_D = 1 − 1/1.11 ≈ 0.099（约 10%）。"
+    }
+  },
+  {
+    "page": 11,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@39:26"
+    ],
+    "paragraphs": [
+      "图 8.1 用概率曲线与码长曲线交叉直观总结了变长编码的核心原则：把最长的码字分配给出现概率最低的符号，让高频符号尽量短，从而压低整体平均码长。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "图 8.1 用概率曲线与码长曲线交叉直观总结了变长编码的核心原则：把最长的码字分配给出现概率最低的符号，让高频符号尽量短，从而压低整体平均码长。"
+    }
+  },
+  {
+    "page": 12,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@39:26"
+    ],
+    "paragraphs": [
+      "像素间冗余指像素值高度相关，可由邻居合理预测。右图两张火柴图拥有几乎相同的灰度直方图，但归一化自相关曲线截然不同，说明规律排列的右图存在更强的周期性与空间相关性。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "右图两张火柴图拥有几乎相同的灰度直方图，但归一化自相关曲线截然不同，说明规律排列的右图存在更强的周期性与空间相关性。"
+    }
+  },
+  {
+    "page": 13,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@39:26"
+    ],
+    "paragraphs": [
+      "左侧水平条纹图的灰度直方图完全平坦（每个灰度概率都是 1/256），单看概率分布几乎无从下手；但行内相邻像素高度相同，因此必须通过映射或变换才能把隐藏的像素间冗余剥离出来。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "左侧水平条纹图的灰度直方图完全平坦（每个灰度概率都是 1/256），单看概率分布几乎无从下手；但行内相邻像素高度相同，因此必须通过映射或变换才能把隐藏的像素间冗余剥离出来。"
+    }
+  },
+  {
+    "page": 14,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@39:26"
+    ],
+    "paragraphs": [
+      "人眼对低频更敏感、对高频不敏感，因此可丢弃感知不重要的信息。直接把 256 灰度量化到 16 灰度（CR = 2:1）会在平滑瓶身处出现明显假轮廓（False contours）；在量化前加少量伪随机噪声抖动反而能改善主观观感。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "直接把 256 灰度量化到 16 灰度（CR = 2:1）会在平滑瓶身处出现明显假轮廓（False contours）；在量化前加少量伪随机噪声抖动反而能改善主观观感。"
+    }
+  },
+  {
+    "page": 15,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "接下来进入理论极限部分：图像压缩最核心的问题是“不丢信息地完整描述一幅图像，最少需要多少数据”，而前提是先学会如何度量一幅图里的信息含量。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "接下来进入理论极限部分：图像压缩最核心的问题是“不丢信息地完整描述一幅图像，最少需要多少数据”，而前提是先学会如何度量一幅图里的信息含量。"
+    }
+  },
+  {
+    "page": 16,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "把信息产生看作概率过程：越稀有的事件信息量越大，越可预测的事件信息量越小。事件 E 的自信息量为 I(E) = log(1/P(E)) = −log P(E)；当 P(E) = 1（必然发生）时，I(E) = 0。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "事件 E 的自信息量为 I(E) = log(1/P(E)) = −log P(E)；当 P(E) = 1（必然发生）时，I(E) = 0。"
+    }
+  },
+  {
+    "page": 17,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "假设灰度值 r_k 由统计独立的随机过程产生，它包含的信息量就是 −log P(r_k)。对数的底数决定了信息单位：选取底数 2 时，信息单位就是我们熟悉的比特（bit）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "对数的底数决定了信息单位：选取底数 2 时，信息单位就是我们熟悉的比特（bit）。"
+    }
+  },
+  {
+    "page": 18,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "把每个灰度的信息量按出现概率求期望，就得到整幅图像的平均信息含量——熵（Entropy）：H = −Σ P(r_k) log₂ P(r_k)，单位是 bits/pixel。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "把每个灰度的信息量按出现概率求期望，就得到整幅图像的平均信息含量——熵（Entropy）：H = −Σ P(r_k) log₂ P(r_k)，单位是 bits/pixel。"
+    }
+  },
+  {
+    "page": 19,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "香农第一定理（ noiseless coding theorem ）指出：对无记忆（前后独立）信源，把 n 个符号成组用最优二进制前缀码编码，当 n→∞ 时每个符号的平均比特数极限趋近于信源熵 H。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "香农第一定理（ noiseless coding theorem ）指出：对无记忆（前后独立）信源，把 n 个符号成组用最优二进制前缀码编码，当 n→∞ 时每个符号的平均比特数极限趋近于信源熵 H。"
+    }
+  },
+  {
+    "page": 20,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "从平均码长与熵的差值可以量化数据与信息之间的距离：R = L_avg − H。当编码的平均码长恰好等于信源熵 H 时，R = 0，说明编码已无冗余。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "从平均码长与熵的差值可以量化数据与信息之间的距离：R = L_avg − H。"
+    }
+  },
+  {
+    "page": 21,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "真实图像的熵并不容易可靠估计。课件给出一个 4×8 的条带灰度图（每行重复 21, 21, 21, 95, 169, 243, 243, 243），统计出 4 种灰度概率分别为 3/8、1/8、1/8、3/8。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "课件给出一个 4×8 的条带灰度图（每行重复 21, 21, 21, 95, 169, 243, 243, 243），统计出 4 种灰度概率分别为 3/8、1/8、1/8、3/8。"
+    }
+  },
+  {
+    "page": 22,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "把单个灰度的概率代入熵公式算得一阶熵 H = 1.81 bits/pixel。如果直接用常规 8 bits/pixel 存储，冗余度高达 R = 8 − 1.81 = 6.19 bits/pixel。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "把单个灰度的概率代入熵公式算得一阶熵 H = 1.81 bits/pixel。"
+    }
+  },
+  {
+    "page": 23,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "改用相邻像素对（Gray Level Pair）的相对频率计算块熵再除以 2，二阶熵估计一下降到 H = 2.5/2 = 1.25 bits/pixel，明显低于一阶熵 1.81。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "改用相邻像素对（Gray Level Pair）的相对频率计算块熵再除以 2，二阶熵估计一下降到 H = 2.5/2 = 1.25 bits/pixel，明显低于一阶熵 1.81。"
+    }
+  },
+  {
+    "page": 24,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "一阶与二阶熵出现显著差距，恰恰揭示了图像存在像素间冗余（相邻像素并不独立），提示我们可以先做某种预测或变换来进一步压缩数据。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "一阶与二阶熵出现显著差距，恰恰揭示了图像存在像素间冗余（相邻像素并不独立），提示我们可以先做某种预测或变换来进一步压缩数据。"
+    }
+  },
+  {
+    "page": 25,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "对上一页的 4×8 图像做行内相邻差分（保留首列 21，其余存差值），立刻得到大量重复的 0（16 次，概率 1/2），其余仅剩 21（1/8）与 74（3/8）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "对上一页的 4×8 图像做行内相邻差分（保留首列 21，其余存差值），立刻得到大量重复的 0（16 次，概率 1/2），其余仅剩 21（1/8）与 74（3/8）。"
+    }
+  },
+  {
+    "page": 26,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "算出差分图的一阶熵为 1.41 bits/pixel，比原图 1.81 明显更低；但它仍大于二阶熵 1.25，说明理论上还存在更优的去相关变换。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "算出差分图的一阶熵为 1.41 bits/pixel，比原图 1.81 明显更低；但它仍大于二阶熵 1.25，说明理论上还存在更优的去相关变换。"
+    }
+  },
+  {
+    "page": 27,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "评价解压图 f̂(x,y) 和原图 f(x,y) 有多接近，分两类保真度准则（Fidelity Criteria）：基于人眼观察的主观准则（Subjective），以及用数学公式定义的客观准则（Objective）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "评价解压图 f̂(x,y) 和原图 f(x,y) 有多接近，分两类保真度准则（Fidelity Criteria）：基于人眼观察的主观准则（Subjective），以及用数学公式定义的客观准则（Objective）。"
+    }
+  },
+  {
+    "page": 28,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "主观评价通常让观察者按 1–6 分打分：从 1 分 Excellent（极高画质）、2 分 Fine、3 分 Passable，到 4 分 Marginal、5 分 Inferior，再到 6 分 Unusable（完全不可用）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "主观评价通常让观察者按 1–6 分打分：从 1 分 Excellent（极高画质）、2 分 Fine、3 分 Passable，到 4 分 Marginal、5 分 Inferior，再到 6 分 Unusable（完全不可用）。"
+    }
+  },
+  {
+    "page": 29,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "客观指标给出两个经典公式：均方根误差 e_rms（像素差平方平均再开根号）和均方信噪比 SNR_ms（重建图能量除以误差能量）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "客观指标给出两个经典公式：均方根误差 e_rms（像素差平方平均再开根号）和均方信噪比 SNR_ms（重建图能量除以误差能量）。"
+    }
+  },
+  {
+    "page": 30,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@47:00"
+    ],
+    "paragraphs": [
+      "无损压缩部分正式开始，其严格定义是解压后逐像素零误差：e(x,y) = f̂(x,y) − f(x,y) = 0。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "无损压缩部分正式开始，其严格定义是解压后逐像素零误差：e(x,y) = f̂(x,y) − f(x,y) = 0。"
+    }
+  },
+  {
+    "page": 31,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:07:00"
+    ],
+    "paragraphs": [
+      "霍夫曼编码（Huffman Coding）是针对编码冗余的经典无损变长编码：每次编一个信源符号、符号与码字一一对应，并且在逐符号编码里平均码长最优。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "霍夫曼编码（Huffman Coding）是针对编码冗余的经典无损变长编码：每次编一个信源符号、符号与码字一一对应，并且在逐符号编码里平均码长最优。"
+    }
+  },
+  {
+    "page": 32,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:07:00"
+    ],
+    "paragraphs": [
+      "老师明确强调这是“每年必考”的过程。Forward Pass 三步：1) 把符号按概率从大到小排序；2) 把最小的两个概率相加合并并重新插入排序（如 0.06+0.04=0.1）；3) 重复直到只剩两个概率（0.6 与 0.4）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "老师明确强调这是“每年必考”的过程。"
+    }
+  },
+  {
+    "page": 33,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:09:17"
+    ],
+    "paragraphs": [
+      "Backward Pass 从最后两个概率（0.6→0，0.4→1）开始反向回溯，每次拆分就在父码字末尾追加 0 和 1，最终算出每个符号的码字（如 a₂→1、a₆→00、a₁→011、a₄→0100、a₃→01010、a₅→01011）。所得编码是瞬时唯一可译的前缀码。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "所得编码是瞬时唯一可译的前缀码。"
+    }
+  },
+  {
+    "page": 34,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:09:17"
+    ],
+    "paragraphs": [
+      "因为霍夫曼码满足前缀无歧义性，解码只需逐比特读取并立刻匹配码表：图例比特流 010100111100 无需任何逗号或分隔符，即可唯一切出 a₃、a₁、a₂、a₂、a₆。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "因为霍夫曼码满足前缀无歧义性，解码只需逐比特读取并立刻匹配码表：图例比特流 010100111100 无需任何逗号或分隔符，即可唯一切出 a₃、a₁、a₂、a₂、a₆。"
+    }
+  },
+  {
+    "page": 35,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:13:00"
+    ],
+    "paragraphs": [
+      "霍夫曼一次只编一个符号，效率有时受限；算术编码（Arithmetic / Range Coding）把整串符号一起映射到区间内的一个实数，符号与码字没有一一对应关系，虽更慢但压缩率常优于霍夫曼。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "霍夫曼一次只编一个符号，效率有时受限；算术编码（Arithmetic / Range Coding）把整串符号一起映射到区间内的一个实数，符号与码字没有一一对应关系，虽更慢但压缩率常优于霍夫曼。"
+    }
+  },
+  {
+    "page": 36,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:13:00"
+    ],
+    "paragraphs": [
+      "每一条可能的符号序列都会按各符号概率，逐符号到达时动态映射到 [0, 1) 区间内一个唯一对应的子区间及其中某个实数。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "每一条可能的符号序列都会按各符号概率，逐符号到达时动态映射到 [0, 1) 区间内一个唯一对应的子区间及其中某个实数。"
+    }
+  },
+  {
+    "page": 37,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:13:00"
+    ],
+    "paragraphs": [
+      "从 [0,1) 开始，每读入一个符号就在当前子区间内按比例取出对应子段，区间越缩越小；最终对序列 a₁a₂a₃a₃a₄ 得到 [0.06752, 0.0688)，任取区间内小数 0.068 即可代表整串。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "从 [0,1) 开始，每读入一个符号就在当前子区间内按比例取出对应子段，区间越缩越小；最终对序列 a₁a₂a₃a₃a₄ 得到 [0.06752, 0.0688)，任取区间内小数 0.068 即可代表整串。"
+    }
+  },
+  {
+    "page": 38,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:13:00"
+    ],
+    "paragraphs": [
+      "符号概率为 a₁=0.2 [0,0.2)、a₂=0.2 [0.2,0.4)、a₃=0.4 [0.4,0.8)、a₄=0.2 [0.8,1.0)。红圈标出每步上下界更新：0.2×0.2=0.04 与 0.2×0.4=0.08 → [0.056,0.072) → [0.0624,0.0688) → 最终 [0.06752,0.0688)。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "红圈标出每步上下界更新：0.2×0.2=0.04 与 0.2×0.4=0.08 → [0.056,0.072) → [0.0624,0.0688) → 最终 [0.06752,0.0688)。"
+    }
+  },
+  {
+    "page": 39,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:13:00"
+    ],
+    "paragraphs": [
+      "把 0.068 转成二进制小数 0.000100011 仅需 9 bit（课件正文小数点笔误写作 0.0068，精确值为 0.068359375），优于霍夫曼的 10 bit，更远小于定长 5×8=40 bit。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "把 0.068 转成二进制小数 0.000100011 仅需 9 bit（课件正文小数点笔误写作 0.0068，精确值为 0.068359375），优于霍夫曼的 10 bit，更远小于定长 5×8=40 bit。"
+    }
+  },
+  {
+    "page": 40,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:13:00"
+    ],
+    "paragraphs": [
+      "给定编码值 0.572，反过来逐层判断它落在哪一段并缩放：0.572∈[0.4,0.8)→a₃，∈[0.56,0.72)→a₃，∈[0.56,0.592)→a₁，∈[0.5664,0.5728)→a₂，最后落入 a₄ 段，解码为 a₃a₃a₁a₂a₄。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "给定编码值 0.572，反过来逐层判断它落在哪一段并缩放：0.572∈[0.4,0.8)→a₃，∈[0.56,0.72)→a₃，∈[0.56,0.592)→a₁，∈[0.5664,0.5728)→a₂，最后落入 a₄ 段，解码为 a₃a₃a₁a₂a₄。"
+    }
+  },
+  {
+    "page": 41,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:18:38"
+    ],
+    "paragraphs": [
+      "LZW 编码针对像素间冗余，最大特点是不需要事先知道符号概率，把不定长像素序列映射为定长码字（无一一对应），广泛应用在 GIF、TIFF 和 PDF 文件格式里。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "LZW 编码针对像素间冗余，最大特点是不需要事先知道符号概率，把不定长像素序列映射为定长码字（无一一对应），广泛应用在 GIF、TIFF 和 PDF 文件格式里。"
+    }
+  },
+  {
+    "page": 42,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:18:38"
+    ],
+    "paragraphs": [
+      "对于 8 bit 灰度图，LZW 字典前 256 个槽位（0–255）预先放好所有单个灰度值，256–511 等后续槽位留空，供编码过程中动态记录新遇到的连续序列。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "对于 8 bit 灰度图，LZW 字典前 256 个槽位（0–255）预先放好所有单个灰度值，256–511 等后续槽位留空，供编码过程中动态记录新遇到的连续序列。"
+    }
+  },
+  {
+    "page": 43,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:18:38"
+    ],
+    "paragraphs": [
+      "扫描 39, 39, 126, 126 像素阵：第一个 39 在字典中，但连续序列 39-39 不在，于是输出 39 并把 39-39 登记在字典 256 号位置。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "扫描 39, 39, 126, 126 像素阵：第一个 39 在字典中，但连续序列 39-39 不在，于是输出 39 并把 39-39 登记在字典 256 号位置。"
+    }
+  },
+  {
+    "page": 44,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:18:38"
+    ],
+    "paragraphs": [
+      "继续扫描依次录入 256:39-39、257:39-126、258:126-126、259:126-39、260:39-39-126 等序列；后半段再碰到重复序列时直接用短码 256、258、260 输出（9 bit 定长码字）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "继续扫描依次录入 256:39-39、257:39-126、258:126-126、259:126-39、260:39-39-126 等序列；后半段再碰到重复序列时直接用短码 256、258、260 输出（9 bit 定长码字）。"
+    }
+  },
+  {
+    "page": 45,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:18:38"
+    ],
+    "paragraphs": [
+      "LZW 的核心工程优势是解码端完全不需要提前收到字典——它只需一边读入码字，一边同步按相同规则重建出字典（built on the fly）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "LZW 的核心工程优势是解码端完全不需要提前收到字典——它只需一边读入码字，一边同步按相同规则重建出字典（built on the fly）。"
+    }
+  },
+  {
+    "page": 46,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:24:00"
+    ],
+    "paragraphs": [
+      "行程编码（Run-Length Coding）用（符号, 连续次数）表示连续重复串，例如 111110000001→(1,5)(0,6)(1,1)。若是 01010101 这种高频交替串，用 RLC 反而会越编越长。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "若是 01010101 这种高频交替串，用 RLC 反而会越编越长。"
+    }
+  },
+  {
+    "page": 47,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:24:00"
+    ],
+    "paragraphs": [
+      "343×1024 的二值图原本占 351,232 bit；按行做 RLC（如第 100 行仅 8 段行程），全图总共 12,166 段、每段 11 bit，压缩后仅 133,826 bit，空间省下超过一半。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "343×1024 的二值图原本占 351,232 bit；按行做 RLC（如第 100 行仅 8 段行程），全图总共 12,166 段、每段 11 bit，压缩后仅 133,826 bit，空间省下超过一半。"
+    }
+  },
+  {
+    "page": 48,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:24:00"
+    ],
+    "paragraphs": [
+      "当数据先经过霍夫曼编码生成 0/1 比特流后，如果存在较多连续的 0 或 1，还可以再接一层 RLC 进一步压缩。这一组合广泛出现在 CCITT、JBIG2、JPEG、MPEG 与 BMP 中。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "当数据先经过霍夫曼编码生成 0/1 比特流后，如果存在较多连续的 0 或 1，还可以再接一层 RLC 进一步压缩。"
+    }
+  },
+  {
+    "page": 49,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:24:00"
+    ],
+    "paragraphs": [
+      "对文字或二值文档（如图 8.17 的 banana），先建立符号字典（0→b、1→a、2→n），正文只需记录每个符号出现的位置与 token 编号构成的三元组，极大减少重复字形存储。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "对文字或二值文档（如图 8.17 的 banana），先建立符号字典（0→b、1→a、2→n），正文只需记录每个符号出现的位置与 token 编号构成的三元组，极大减少重复字形存储。"
+    }
+  },
+  {
+    "page": 50,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:24:00"
+    ],
+    "paragraphs": [
+      "把 8 bit 灰度图拆分成 8 张独立的二值位平面（Bit 7 最高位到 Bit 0 最低位），然后分别用二值图像压缩方法（如 RLC）逐层压缩。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "把 8 bit 灰度图拆分成 8 张独立的二值位平面（Bit 7 最高位到 Bit 0 最低位），然后分别用二值图像压缩方法（如 RLC）逐层压缩。"
+    }
+  },
+  {
+    "page": 51,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:24:00"
+    ],
+    "paragraphs": [
+      "高位平面包含绝大部分图像结构信息，低位平面近似噪声。但普通二进制存在明显缺陷：127（01111111）和 128（10000000）灰度只差 1，却导致 8 个比特全部翻转。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "但普通二进制存在明显缺陷：127（01111111）和 128（10000000）灰度只差 1，却导致 8 个比特全部翻转。"
+    }
+  },
+  {
+    "page": 52,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:28:24"
+    ],
+    "paragraphs": [
+      "为消除相邻灰度全位翻转，改用格雷码（Gray code）：最高位 g₇ = a₇，其余 g_i = a_i ⊕ a_{i+1}。转换后 127 为 01000000、128 为 11000000，仅最高位差 1 bit，高位平面显著更平滑。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "转换后 127 为 01000000、128 为 11000000，仅最高位差 1 bit，高位平面显著更平滑。"
+    }
+  },
+  {
+    "page": 53,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:28:24"
+    ],
+    "paragraphs": [
+      "对比低位平面 g₃–g₀ 与普通二进制 a₃–a₀ 可见，格雷码位平面里的 0-1 和 1-0 跳变明显更少，连续同色块更大，因此配合 RLC 编码效率更高。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "对比低位平面 g₃–g₀ 与普通二进制 a₃–a₀ 可见，格雷码位平面里的 0-1 和 1-0 跳变明显更少，连续同色块更大，因此配合 RLC 编码效率更高。"
+    }
+  },
+  {
+    "page": 54,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:33:37"
+    ],
+    "paragraphs": [
+      "从此页起进入有损块变换编码：把 M×N 图像切成若干 n×n 子图，依次经正变换（如 DFT/DCT）、量化与符号编码；解码端则做逆变换并拼回子图。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "从此页起进入有损块变换编码：把 M×N 图像切成若干 n×n 子图，依次经正变换（如 DFT/DCT）、量化与符号编码；解码端则做逆变换并拼回子图。"
+    }
+  },
+  {
+    "page": 55,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:33:37"
+    ],
+    "paragraphs": [
+      "正变换 T(u,v) = ΣΣ f(x,y) g(x,y,u,v) 得到变换系数图；逆变换则用逆基函数 h(x,y,u,v) 加权求和重建原图 f(x,y)。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "正变换 T(u,v) = ΣΣ f(x,y) g(x,y,u,v) 得到变换系数图；逆变换则用逆基函数 h(x,y,u,v) 加权求和重建原图 f(x,y)。"
+    }
+  },
+  {
+    "page": 56,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:33:37"
+    ],
+    "paragraphs": [
+      "好变换的标准是能把图像绝大多数能量集中在少数几个系数里。常见选项有 DFT、DCT（离散余弦变换）和理论上能量最集中的 KLT/PCA；JPEG 标准采用 DCT。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "常见选项有 DFT、DCT（离散余弦变换）和理论上能量最集中的 KLT/PCA；JPEG 标准采用 DCT。"
+    }
+  },
+  {
+    "page": 57,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:33:37"
+    ],
+    "paragraphs": [
+      "以傅里叶变换为例，随频率 (u,v) 增大频谱幅值迅速衰减；只保留低频前 K×K（K≪N）个系数做逆变换，重建误差平方和依然非常小。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "以傅里叶变换为例，随频率 (u,v) 增大频谱幅值迅速衰减；只保留低频前 K×K（K≪N）个系数做逆变换，重建误差平方和依然非常小。"
+    }
+  },
+  {
+    "page": 58,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:33:37"
+    ],
+    "paragraphs": [
+      "Walsh-Hadamard 变换（WHT）使用 ±1 方波正交基函数（图左为 N=4 的 16 个基图），计算只含加减法，课堂仅作概念介绍未深展。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "Walsh-Hadamard 变换（WHT）使用 ±1 方波正交基函数（图左为 N=4 的 16 个基图），计算只含加减法，课堂仅作概念介绍未深展。"
+    }
+  },
+  {
+    "page": 59,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:33:37"
+    ],
+    "paragraphs": [
+      "DCT 基函数全部是实数余弦乘积（图左为 N=4 的 16 个实值基图），避免了复数运算且能量集中能力极强，是 JPEG 等主流图像压缩格式的核心变换。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "DCT 基函数全部是实数余弦乘积（图左为 N=4 的 16 个实值基图），避免了复数运算且能量集中能力极强，是 JPEG 等主流图像压缩格式的核心变换。"
+    }
+  },
+  {
+    "page": 60,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:33:37"
+    ],
+    "paragraphs": [
+      "DFT 隐含 n 点周期延拓，子图首尾不相等会在边界处产生跳变（块效应）；DCT 隐含偶对称的 2n 点周期延拓，边界处过渡连续，因此大大减轻了子图间的块伪影。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "DFT 隐含 n 点周期延拓，子图首尾不相等会在边界处产生跳变（块效应）；DCT 隐含偶对称的 2n 点周期延拓，边界处过渡连续，因此大大减轻了子图间的块伪影。"
+    }
+  },
+  {
+    "page": 61,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:33:37"
+    ],
+    "paragraphs": [
+      "在 512×512 图像、8×8 子图且仅保留最大 50%（32 个）系数的条件下，Fourier 的 RMS 误差为 1.28，Hadamard 为 0.86，而 DCT 仅 0.68，表现最佳。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "在 512×512 图像、8×8 子图且仅保留最大 50%（32 个）系数的条件下，Fourier 的 RMS 误差为 1.28，Hadamard 为 0.86，而 DCT 仅 0.68，表现最佳。"
+    }
+  },
+  {
+    "page": 62,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "截断 75% 变换系数的实验曲线显示：DCT 在所有子图尺寸上 RMS 误差都最低（优于 WHT 和 FFT），而且当子图尺寸达到 8×8 后收益已接近平台，因此工程上通常选 8×8。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "截断 75% 变换系数的实验曲线显示：DCT 在所有子图尺寸上 RMS 误差都最低（优于 WHT 和 FFT），而且当子图尺寸达到 8×8 后收益已接近平台，因此工程上通常选 8×8。"
+    }
+  },
+  {
+    "page": 63,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "仅保留 25% 系数（CR = 4:1）时放大眼部细节：2×2 子图方块马赛克极其明显，4×4 明显改善，而 8×8 细节平滑自然、几乎看不到生硬块边界。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "仅保留 25% 系数（CR = 4:1）时放大眼部细节：2×2 子图方块马赛克极其明显，4×4 明显改善，而 8×8 细节平滑自然、几乎看不到生硬块边界。"
+    }
+  },
+  {
+    "page": 64,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "变换后需给重要系数多分配比特、次要系数少分配甚至归零。两类主流方案：1) 区域编码（Zonal coding，按方差用固定掩膜）；2) 阈值编码（Threshold coding，按系数幅值保留）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "两类主流方案：1) 区域编码（Zonal coding，按方差用固定掩膜）；2) 阈值编码（Threshold coding，按系数幅值保留）。"
+    }
+  },
+  {
+    "page": 65,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "把所有子图的变换块叠在一起，逐频率位置计算方差，只保留方差高于阈值的低频位置（掩膜中标 1），所有子图共用同一张固定模板（标 0 处直接舍弃）。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "把所有子图的变换块叠在一起，逐频率位置计算方差，只保留方差高于阈值的低频位置（掩膜中标 1），所有子图共用同一张固定模板（标 0 处直接舍弃）。"
+    }
+  },
+  {
+    "page": 66,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "阈值编码采用带死区的均匀量化器：幅值落在零附近死区（小于阈值）的系数全部置零丢弃；由于每个子图保留的非零位置不同，除了幅值外还必须一起传输非零位置。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "阈值编码采用带死区的均匀量化器：幅值落在零附近死区（小于阈值）的系数全部置零丢弃；由于每个子图保留的非零位置不同，除了幅值外还必须一起传输非零位置。"
+    }
+  },
+  {
+    "page": 67,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "三种方法：全局统一阈值、只留最大 N 个系数（N-largest）、归一化阈值量化 T̂(u,v) = round[T(u,v)/Z(u,v)]。矩阵 Z 左上低频数值小以保精度，右下高频数值大以压零；解压前乘回 Z(u,v) 近似还原。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "三种方法：全局统一阈值、只留最大 N 个系数（N-largest）、归一化阈值量化 T̂(u,v) = round[T(u,v)/Z(u,v)]。"
+    }
+  },
+  {
+    "page": 68,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "图 8.31 对比用 Z、2Z、4Z、8Z、16Z、32Z 做量化后的重建效果：缩放倍数越大，被除成 0 的高频系数越多，压缩率越高，但方块马赛克和失真也越剧烈。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "图 8.31 对比用 Z、2Z、4Z、8Z、16Z、32Z 做量化后的重建效果：缩放倍数越大，被除成 0 的高频系数越多，压缩率越高，但方块马赛克和失真也越剧烈。"
+    }
+  },
+  {
+    "page": 69,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "量化后的 8×8 块里非零低频系数扎堆在左上角，右下角大片为 0。沿着 Zig-zag 之字形路径按频率从低到高扫描成一维序列，就能把尾部连续零集中起来配合 run-level 高效编码。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "沿着 Zig-zag 之字形路径按频率从低到高扫描成一维序列，就能把尾部连续零集中起来配合 run-level 高效编码。"
+    }
+  },
+  {
+    "page": 70,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "同样只留 12.5%（8 个）系数：左侧按幅值选的阈值编码能保留更清晰的边缘细节、误差图更平缓；右侧按固定方差模板的区域编码在眼周细节处模糊与块状误差更明显。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "同样只留 12.5%（8 个）系数：左侧按幅值选的阈值编码能保留更清晰的边缘细节、误差图更平缓；右侧按固定方差模板的区域编码在眼周细节处模糊与块状误差更明显。"
+    }
+  },
+  {
+    "page": 71,
+    "visualReviewed": true,
+    "audioSupported": true,
+    "sourceIds": [
+      "recWatershedComp@01:41:39"
+    ],
+    "paragraphs": [
+      "图 8.28 把误差图放大 4 倍后对比同样保留 12.5% DCT 系数的结果：(a)–(b) 阈值编码误差分布更细碎均匀，(c)–(d) 区域编码在帽檐和面部轮廓处残留误差更突出。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "图 8.28 把误差图放大 4 倍后对比同样保留 12.5% DCT 系数的结果：(a)–(b) 阈值编码误差分布更细碎均匀，(c)–(d) 区域编码在帽檐和面部轮廓处残留误差更突出。"
+    }
+  },
+  {
+    "page": 72,
+    "visualReviewed": true,
+    "audioSupported": false,
+    "slideOnly": true,
+    "sourceIds": [],
+    "paragraphs": [
+      "最后一页把第 7 讲图像压缩归纳为七块：1) 基础（冗余、编码效率、熵、保真度准则）；2) 霍夫曼编码（每年必考计算）；3) 算术编码；4) LZW 编码；5) 行程编码；6) 比特平面编码；7) 块变换编码。"
+    ],
+    "keySentence": {
+      "paragraph": 0,
+      "text": "最后一页把第 7 讲图像压缩归纳为七块：1) 基础（冗余、编码效率、熵、保真度准则）；2) 霍夫曼编码（每年必考计算）；3) 算术编码；4) LZW 编码；5) 行程编码；6) 比特平面编码；7) 块变换编码。"
+    }
+  }
+]

@@ -171,6 +171,22 @@
         "形态学续讲与图像分割课堂录音"
       ],
       "recordingCoverage": "本次录音对应P1–25；P26–121仅课件，待后续录音补充"
+    },
+    {
+      "id": "lec7",
+      "group": "Lecture 7",
+      "label": "Image Compression",
+      "cn": "图像压缩与编码",
+      "file": "Lecture 7 Image Compression_v8.pdf",
+      "audio": true,
+      "color": "#5897d6",
+      "pages": 72,
+      "path": "assets/pdfs/lec7.pdf",
+      "firstSlide": "Image Compression",
+      "audioSources": [
+        "12月21日分水岭算法与图像压缩编码课堂录音"
+      ],
+      "recordingCoverage": "P1–71 由 2026-12-21 录音完整覆盖；P72 章节总结页保留仅据课件"
     }
   ],
   "slides": {
@@ -5293,6 +5309,370 @@
         "coverageSourceIds": [
           "recSegProject@01:49:09"
         ]
+      }
+    ],
+    "lec7": [
+      {
+        "page": 1,
+        "title": "图像压缩 · Image Compression",
+        "searchText": "图像压缩 · Image Compression\n1\n2026/12/18\nImage Compression\nYiming Li (李依明)\nliym2019@sustech.edu.cn"
+      },
+      {
+        "page": 2,
+        "title": "压缩目标与存储传输模型",
+        "searchText": "压缩目标与存储传输模型\n2\n2\nImage Compression \nThe goal of image compression is to reduce \nthe amount of data required to represent a \ndigital image.\n"
+      },
+      {
+        "page": 3,
+        "title": "无损压缩与有损压缩的权衡",
+        "searchText": "无损压缩与有损压缩的权衡\n3\n3\nImage Compression \n• Lossless\n– Information preserving\n– Low compression ratios\n• Lossy\n– Information loss\n– High compression ratios\nTrade-off: information loss vs compression ratio"
+      },
+      {
+        "page": 4,
+        "title": "数据 ≠ 信息",
+        "searchText": "数据 ≠ 信息\n4\n4\nData ≠ Information\n• Data and information are not synonymous terms!\n• Data is the means by which information is conveyed.\nGoal of data compression\nReduce the amount of data while preserving as much \ninformation as possible!"
+      },
+      {
+        "page": 5,
+        "title": "压缩比、相对数据冗余与三类冗余（必考）",
+        "searchText": "压缩比、相对数据冗余与三类冗余（必考）\n5\n5\nRelative Data Redundancy and \nCompression Ratio \nR\nD\nCR 11−=\nRelative Data Redundancy\nCompression Ratio\n2\n1\nn\nnCR =\nTypes of data redundancy\n1. Coding redundancy\n2. Interpixel redundancy\n3. Psychovisual redundancy (Irrelevant Information)\nn1 and n2 denote the \nnumber of bits in two \nrepresentation of the \nsame information. "
+      },
+      {
+        "page": 6,
+        "title": "图像压缩系统模型：仅聚焦信源编解码",
+        "searchText": "图像压缩系统模型：仅聚焦信源编解码\n6\n6\nImage Compression Model\nWe will focus on the Source Encoder/Decoder only."
+      },
+      {
+        "page": 7,
+        "title": "信源编码器与解码器三阶段",
+        "searchText": "信源编码器与解码器三阶段\n7\n7\nSource Encoder and Decoder Models \nMapper Quantizer Symbol encoder\n),( yxf\nSource encoder\nInverse mapper Symbol decoder\nSource decoder\n),(ˆ yxf\nReduce\ninterpixel \nredundancy\nReduce\npsychovisual \nredundancy\nReduce\ncoding \nredundancy\nNote that the quantization is irreversible in general!"
+      },
+      {
+        "page": 8,
+        "title": "编码冗余：Code、码字与码长",
+        "searchText": "编码冗余：Code、码字与码长\n8\n8\nCoding Redundancy\n• Code: a list of symbols\n(letters, numbers, bits \netc.)\n• Code word: a sequence of \nsymbols used to represent \nsome information (e.g., \ngray levels).\n• Code word length: \nnumber of symbols in a \ncode word.\n– Could be fixed or variable\nTo reduce coding redundancy, we need efficient coding \nschemes!"
+      },
+      {
+        "page": 9,
+        "title": "平均码长 L_avg 与期望图像大小",
+        "searchText": "平均码长 L_avg 与期望图像大小\n9\n9\nCoding Redundancy\nN x M image\nrk: k-th gray level\nl(rk): # of bits for rk\nP(rk): probability of rk\n• To compare the efficiency of different coding schemes, \nwe need to compute the average number of symbols \nLavg per code word.\nExample:\nAverage Image Size:\n( ) ( )\nx\nE X xP X x=="
+      },
+      {
+        "page": 10,
+        "title": "例题：定长 3 bit vs 变长 2.7 bit",
+        "searchText": "例题：定长 3 bit vs 变长 2.7 bit\n10\n10\nFixed and Variable Code Lengths\nBoth codes represent the same eight gray levels.\nWhich code uses fewer bits on average?\nCode 1 uses 3 bits per pixel.\nHow many bits does Code 2 save?\nExpected size = 2.7NM bits"
+      },
+      {
+        "page": 11,
+        "title": "变长编码核心原则",
+        "searchText": "变长编码核心原则\n11\n11\nVariable Length Coding \nConcept: assign the longest code word to the symbol with the least \nprobability of occurrence."
+      },
+      {
+        "page": 12,
+        "title": "像素间冗余：两张直方图相近但相关性不同的图",
+        "searchText": "像素间冗余：两张直方图相近但相关性不同的图\n12\n12\nInterpixel Redundancy\nInterpixel redundancy implies that pixel values \nare correlated (i.e., a pixel value can be \nreasonably predicted by its neighbors).\nauto-correlation: f(x)=g(x)\n( ) ( ) ( ) ( )f x o g x f x g x a da\n\n−\n=+"
+      },
+      {
+        "page": 13,
+        "title": "消除像素间冗余需要空间变换",
+        "searchText": "消除像素间冗余需要空间变换\n13\n13\nInterpixel Redundancy\nTo reduce interpixel redundancy, some kinds \nof transformation must be applied on the data.\nIn other words, we can predict a given pixel \nfrom its neighbor.\n"
+      },
+      {
+        "page": 14,
+        "title": "视觉心理冗余、假轮廓与随机抖动",
+        "searchText": "视觉心理冗余、假轮廓与随机抖动\n14\n14\nPsychovisual redundancy\nThe human eye is more sensitive to the lower\nfrequencies than to the higher frequencies in the \nvisual spectrum (Irrelevant information).\nIdea: discard data that is perceptually insignificant!\n256 gray levels 16 gray levels 16 gray levels + random noise\nThe eye does not response with equal sensitivity to all visual information.\ni.e., add a small \npseudo-random \nnumber\nto each pixel \nprior to \nquantization\nExample: \nquantization\nFalse \ncontours\nC=8/4 = 2:1"
+      },
+      {
+        "page": 15,
+        "title": "信息度量：无损描述一幅图最少要多少数据？",
+        "searchText": "信息度量：无损描述一幅图最少要多少数据？\n15\n15\nMeasuring Information \nThe key question in image compression is:\nHow do we measure the information\ncontent of an image?\n“What is the minimum amount of data that is \nsufficient to describe completely an image \nwithout loss of information?”"
+      },
+      {
+        "page": 16,
+        "title": "自信息量 I(E) = −log P(E)",
+        "searchText": "自信息量 I(E) = −log P(E)\n16\n16\nMeasuring Information \nWe assume that information generation is a \nprobabilistic process.\nAssociate information with probability!\nNote: I(E)=0 when P(E)=1\nA random event E with probability P(E) contains:\nA rare outcome gives us more information\nthan a predictable one."
+      },
+      {
+        "page": 17,
+        "title": "单个像素的信息量与单位 bit",
+        "searchText": "单个像素的信息量与单位 bit\n17\n17\nHow much information \ndoes a pixel value contain?\nSuppose that gray level values are \ngenerated by a random process, then rk\ncontains:\nunits of information!\n(assuming statistically independent random events)\nThe base of the logarithm determines the unit used to\nmeasure information. If the base 2 is selected, the unit of\ninformation is the bit"
+      },
+      {
+        "page": 18,
+        "title": "图像熵 H（Entropy）公式",
+        "searchText": "图像熵 H（Entropy）公式\n18\n18\nHow much information \ndoes a pixel value contain?\nAverage information content of an image:\nunits/pixel\n(e.g., bits/pixel)\nusing\nEntropy:\n1\n0\n( ) P( )\nL\nkk\nk\nE I r r\n−\n=\n=\n2"
+      },
+      {
+        "page": 19,
+        "title": "香农第一定理（无记忆信源下限）",
+        "searchText": "香农第一定理（无记忆信源下限）\n19\n19\nShannon’s First Theorem\nFor a memoryless source, we can encode \nblocks of n symbols with an optimal binary \nprefix code. The mean number of bits per \nsymbol approaches H.\nlim\n𝑛→∞\n𝐿𝑎𝑣𝑔,𝑛\n𝑛\n=𝐻\nWhere 𝐿𝑎𝑣𝑔,𝑛 is the average number of code \nsymbols required to represent all n-symbol \ngroups."
+      },
+      {
+        "page": 20,
+        "title": "绝对冗余度 R = L_avg − H",
+        "searchText": "绝对冗余度 R = L_avg − H\n20\n20\nRedundancy\nRedundancy:\n(data vs info) \nwhere:\nNote: if Lavg= H,  then R=0 (no redundancy)"
+      },
+      {
+        "page": 21,
+        "title": "熵估计示例：4×8 灰度矩阵统计",
+        "searchText": "熵估计示例：4×8 灰度矩阵统计\n21\n21\nEntropy Estimation\nIt is not easy to estimate H reliably!\nimage\n"
+      },
+      {
+        "page": 22,
+        "title": "一阶熵估计：1.81 bits/pixel",
+        "searchText": "一阶熵估计：1.81 bits/pixel\n22\n22\nEntropy Estimation\n• First order estimate of H:\n• What is the redundancy?\nR= Lavg- H      where     Lavg = 8 bits/pixel\nR= 6.19 bits/pixel\n2"
+      },
+      {
+        "page": 23,
+        "title": "二阶熵估计：成对像素降到 1.25 bits/pixel",
+        "searchText": "二阶熵估计：成对像素降到 1.25 bits/pixel\n23\n23\nEntropy Estimation\nSecond order estimate of H:\n◼Use relative frequencies of pixel blocks :\nimage"
+      },
+      {
+        "page": 24,
+        "title": "一阶熵与高阶熵不同的物理意义",
+        "searchText": "一阶熵与高阶熵不同的物理意义\n24\n24\nEntropy Estimation\nWhat does it mean that the first- and second-order \nentropies are different?\nIn general, differences between first-order and \nhigher-order entropy estimates indicate the presence \nof interpixel redundancy (i.e., need to apply some \ntransformation)."
+      },
+      {
+        "page": 25,
+        "title": "像素差分映射：把原图变成差分图",
+        "searchText": "像素差分映射：把原图变成差分图\n25\n25\nDifferences in Entropy Estimates\nExample:\n16\ntake pixel differences"
+      },
+      {
+        "page": 26,
+        "title": "差分图熵 1.41 bits/pixel 优于原图",
+        "searchText": "差分图熵 1.41 bits/pixel 优于原图\n26\n26\nDifferences in Entropy Estimates\nExample (cont’d):\n◼What is the entropy of the pixel differences\nimage?\n◼An even better transformation should be \npossible since the second order entropy \nestimate is lower:\n(better than the entropy of the original image H=1.81)"
+      },
+      {
+        "page": 27,
+        "title": "保真度准则：主观 vs 客观",
+        "searchText": "保真度准则：主观 vs 客观\n27\n27\nFidelity Criteria\n• How close is              to              ?\n• Criteria\n– Subjective: based on human observers  \n– Objective: mathematically defined criteria\n"
+      },
+      {
+        "page": 28,
+        "title": "主观保真度 6 级评分表",
+        "searchText": "主观保真度 6 级评分表\n28\n28\nSubjective Fidelity Criteria\n"
+      },
+      {
+        "page": 29,
+        "title": "客观保真度指标：e_rms 与 SNR_ms",
+        "searchText": "客观保真度指标：e_rms 与 SNR_ms\n29\n29\nObjective Fidelity Criteria\n• Root mean square error (RMS)\n• Mean-square signal-to-noise ratio (SNR)\n"
+      },
+      {
+        "page": 30,
+        "title": "无损压缩的误差条件",
+        "searchText": "无损压缩的误差条件\n30\n30\nLossless Compression\n"
+      },
+      {
+        "page": 31,
+        "title": "霍夫曼编码核心特征（每年必考）",
+        "searchText": "霍夫曼编码核心特征（每年必考）\n31\n31\nHuffman Coding\n• Source symbols are encoded one at a time!\n• There is a one-to-one correspondence between source \nsymbols and code words.\n• Optimal code - minimizes code word length per source \nsymbol.\n• A variable-length coding technique."
+      },
+      {
+        "page": 32,
+        "title": "霍夫曼编码步骤一：Forward Pass（必考）",
+        "searchText": "霍夫曼编码步骤一：Forward Pass（必考）\n32\n32\nHuffman Coding\n(addresses coding redundancy)\n• Forward Pass\n1. Sort probabilities per symbol\n2. Combine the lowest two probabilities\n3. Repeat Step2 until only two probabilities remain."
+      },
+      {
+        "page": 33,
+        "title": "霍夫曼编码步骤二：Backward Pass（必考）",
+        "searchText": "霍夫曼编码步骤二：Backward Pass（必考）\n33\n33\nHuffman Coding\n Backward Pass\nAssign code symbols going backwards\nThe code is instantaneous uniquely decodable without referencing \nsucceeding symbols."
+      },
+      {
+        "page": 34,
+        "title": "霍夫曼解码：无需分隔符的前缀匹配",
+        "searchText": "霍夫曼解码：无需分隔符的前缀匹配\n34\n34\nHuffman Coding-Decoding\nRead bits until they match a codeword.\nWhere does the first codeword end?\n"
+      },
+      {
+        "page": 35,
+        "title": "算术编码简介：整串映射，无一一对应",
+        "searchText": "算术编码简介：整串映射，无一一对应\n35\n35\nArithmetic (or Range) Coding\n(addresses coding redundancy)\nHuffman coding encodes source symbols \none at a time which might not be efficient.\nArithmetic coding encodes sequences of \nsource symbols to variable length code \nwords (a number in an interval).\n◼There is no one-to-one correspondence \nbetween source symbols and code words.\n◼Slower than Huffman coding but can achieve \nbetter compression."
+      },
+      {
+        "page": 36,
+        "title": "算术编码核心思想：[0,1) 区间映射",
+        "searchText": "算术编码核心思想：[0,1) 区间映射\n36\n36\nArithmetic Coding\nMain idea:\n◼Map a sequence of symbols to a number \n(arithmetic code) in the interval [0, 1).\n◼Encoding the arithmetic code is more efficient.\n◼The mapping depends on the probabilities of \nthe symbols.\n◼The mapping is built as each symbol arrives.\nα1α2α3α3α4"
+      },
+      {
+        "page": 37,
+        "title": "算术编码过程：区间逐层缩小",
+        "searchText": "算术编码过程：区间逐层缩小\n37\n37\nArithmetic Coding\nMain idea:\n◼ Start with the interval [0, 1) \n◼ A sub-interval of [0,1) is chosen to represent the first symbol (based on its \nprobability of occurrence). \n◼ As more symbols are encoded, the sub-interval gets smaller and smaller.\n◼ At the end, the symbol sequence is encoded by a number within the final \ninterval.\n0 1\n0 1\n0 1\nα1α2α3α3α4\nsub-interval arithmetic code"
+      },
+      {
+        "page": 38,
+        "title": "算术编码手算例题：a₁a₂a₃a₃a₄",
+        "searchText": "算术编码手算例题：a₁a₂a₃a₃a₄\n38\n38\nArithmetic Coding Example \n0.2x0.4 0.04+0.8x0.04 0.056+0.8x0.016\n0.2x0.2 0.04+0.4x0.04 0.056+0.4x0.016\nThe number \nbetween 0.0688\nand 0.06752\ncan be used to\nrepresent the\nsequence \na1 a2 a3 a3 a4"
+      },
+      {
+        "page": 39,
+        "title": "算术编码 vs 霍夫曼 vs 定长比特数",
+        "searchText": "算术编码 vs 霍夫曼 vs 定长比特数\n39\n39\nArithmetic Coding Example \nThe arithmetic code 0.068 can be encoded using \nBinary Fraction:\n0.0068 ≈  0.000100011 (9 bits)   (subject to conversion error;\nexact value is 0.068359375)\nHuffman Code:\n0100011001 (10 bits)\nFixed Binary Code:\n5 x 8 bits/symbol = 40 bits\nα1α2α3α3α4"
+      },
+      {
+        "page": 40,
+        "title": "算术解码例题：由 0.572 还原符号串",
+        "searchText": "算术解码例题：由 0.572 还原符号串\n40\n40\nArithmetic Coding Example \n1.0\n0.8\n0.4\n0.2\n0.8\n0.72\n0.56\n0.48\n0.40.0\n0.72\n0.688\n0.624\n0.592\n0.592\n0.5856\n0.5728\n0.5664\n0.5728\n0.57152\n0.56896\n0.56768\n0.56 0.56 0.5664\nDecode 0.572\nα1\nα2\nα3\nα4\nα3α3α1α2α4"
+      },
+      {
+        "page": 41,
+        "title": "LZW 字典编码特点（GIF/TIFF/PDF）",
+        "searchText": "LZW 字典编码特点（GIF/TIFF/PDF）\n41\n41\nLZW (Lempel-Ziv-Welch)Coding\n(addresses interpixel redundancy)\nRequires no prior knowledge of symbol \nprobabilities.\nAssigns sequences of source symbols to fixed \nlength code words.\n◼There is no one-to-one correspondence between \nsource symbols and code words.\nIncluded in GIF, TIFF and PDF file formats"
+      },
+      {
+        "page": 42,
+        "title": "LZW 初始字典：0–255 存单灰度",
+        "searchText": "LZW 初始字典：0–255 存单灰度\n42\n42\nLZW Coding\nA codebook (or dictionary) needs to be \nconstructed.\n Initially, the first 256 entries of the dictionary are assigned \nto the gray levels 0,1,2,..,255 (i.e., assuming 8 bits/pixel)\nDictionary Location          Entry\n0 0\n1 1\n. .\n255 255\n256 -\n511 -\nInitial Dictionary"
+      },
+      {
+        "page": 43,
+        "title": "LZW 动态建字典第一步：添加 39-39",
+        "searchText": "LZW 动态建字典第一步：添加 39-39\n43\n43\nLZW Coding\n-Is 39 in the dictionary……..Yes\n- What about 39-39………….No\n* Add 39-39 at location 256\nDictionary Location          Entry\n0 0\n1 1\n. .\n255 255\n256 -\n511 -\n39-39\nAs the encoder examines image \npixels, gray level sequences \n(i.e., blocks) that are not in the \ndictionary are assigned to a new \nentry.\n39   39   126   126\n39   39   126   126\n39   39   126   126\n39   39   126   126\nExample:"
+      },
+      {
+        "page": 44,
+        "title": "LZW 完整编码例题与 9 位码字输出",
+        "searchText": "LZW 完整编码例题与 9 位码字输出\n44\n44\nLZW Coding Example \nInput \npixel\n39\n39\n126\n126\n39\n39\n126\n126\n39\n39\n126\n126\nDictionary \nLocation Entry\n0 0\n1 1\n… …\n255 255\n256 39-39\n257       39-126\n258 126-126\n259       126-39\n260 39-39-126\n261       126-126-39\n262       39-39-126-126   \nEncoded\nOutput (9 bits)\n39\n39\n126\n126\n256\n258\n260\nCurrently\nrecognized\nSequences\n39\n39\n126\n126\n39\n39-39\n126\n126-126\n39\n39-39\n39-39-126\n126"
+      },
+      {
+        "page": 45,
+        "title": "LZW 解码：无需传输字典（on the fly）",
+        "searchText": "LZW 解码：无需传输字典（on the fly）\n45\n45\nDecoding LZW\n• Decoding can be done using the \ndictionary again.\n• No need to transmit the dictionary for \ndecoding; it can be built on the “fly” \nby the decoder as it reads the received \ncode words."
+      },
+      {
+        "page": 46,
+        "title": "行程编码 RLC：(symbol, count)",
+        "searchText": "行程编码 RLC：(symbol, count)\n46\n46\nRun-length coding (RLC)\n(addresses interpixel redundancy)\n• Reduce the size of a repeating string of symbols (i.e., runs):\n1 1 1 1 1 0 0 0 0 0 0 1 → (1,5) (0, 6) (1, 1)\na a a b b b b b b c c→ (a,3) (b, 6) (c, 2)\n• Encodes a run of symbols into two bytes: (symbol, count) \n• Would this save space for the sequence 01010101?"
+      },
+      {
+        "page": 47,
+        "title": "RLC 二值电路板图像压缩实例",
+        "searchText": "RLC 二值电路板图像压缩实例\n47\n47\nRun-length coding (RLC)\n(addresses interpixel redundancy)\nThe gray scale image\nof size 343x1024 pixels\nBinary image\n= 343x1024x1 = 351232 bits\nLine No. 100\nRun length coding\nLine 100: (1,63) (0,87) (1,37) (0,5) (1,4) (0,556) (1,62) (0,210)\nTotal 12166 runs, each run use 11 bits → Total = 133826 Bits"
+      },
+      {
+        "page": 48,
+        "title": "霍夫曼与行程编码串联使用",
+        "searchText": "霍夫曼与行程编码串联使用\n48\n48\nCombining Huffman Coding \nwith Run-length Coding\nAssuming that a message has been encoded \nusing Huffman coding, additional \ncompression can be achieved using run-\nlength coding.\nIncluded in CCITT, JBIG2, JPEG, M-JPEG, \nMPEG-1,2,4 and BMP file formats\ne.g., (0,1)(1,1)(0,1)(1,1)(0,2)(1,4)(0,2)"
+      },
+      {
+        "page": 49,
+        "title": "基于符号的编码（Token + 三元组）",
+        "searchText": "基于符号的编码（Token + 三元组）\n49\n49\nSymbol-based Coding \n"
+      },
+      {
+        "page": 50,
+        "title": "位平面编码（Bit-plane Coding）流程",
+        "searchText": "位平面编码（Bit-plane Coding）流程\n50\n50\nBit-plane coding\n(addresses interpixel redundancy)\nProcess each bit plane individually.\n(1) Decompose an image into a series of binary images.\n(2) Compress each binary image (e.g., using run-length coding) \nOriginal image\nBit 7\nBit 6\nBit 0\n…\nBit plane\nimages\nBinary image \ncompression\nBinary image \ncompression\nBinary image \ncompression"
+      },
+      {
+        "page": 51,
+        "title": "位平面缺陷：127 与 128 全位翻转",
+        "searchText": "位平面缺陷：127 与 128 全位翻转\n51\n51\nBit-plane coding\n(addresses interpixel redundancy)\n127:01111111\n128:10000000"
+      },
+      {
+        "page": 52,
+        "title": "格雷码位平面：g_i = a_i ⊕ a_{i+1}",
+        "searchText": "格雷码位平面：g_i = a_i ⊕ a_{i+1}\n52\n52\nGray coded Bit Planes\n127:01111111\n128:10000000\nGray code\n127:01000000\n128:11000000"
+      },
+      {
+        "page": 53,
+        "title": "格雷码低位平面对比：0/1 跳变更少",
+        "searchText": "格雷码低位平面对比：0/1 跳变更少\n53\n53\nGray coded Bit Planes\n"
+      },
+      {
+        "page": 54,
+        "title": "块变换编码（Block Transform Coding）框图",
+        "searchText": "块变换编码（Block Transform Coding）框图\n54\n54\nBlock Transform Coding\nExamples of transformations used for image compression:\nDFT and DCT\nTransform the image into some other domain \nto reduce interpixel redundancy."
+      },
+      {
+        "page": 55,
+        "title": "二维离散变换正逆公式",
+        "searchText": "二维离散变换正逆公式\n55\n55\n2D Discrete Transformation \n\n−\n=\n−\n=\n=\n1\n0\n1\n0\n),,,(),(),(\nN\nx\nN\ny\nvuyxgyxfvuT\nForward transform:\n\n−\n=\n−\n=\n=\n1\n0\n1\n0\n),,,(),(),(\nN\nu\nN\nv\nvuyxhvuTyxf\nInverse transform:\nwhere g(x,y,u,v) = forward transformation kernel or basis function\nwhere h(x,y,u,v) = inverse transformation kernel or \ninverse basis function\nT(u,v) is called the transform coefficient image."
+      },
+      {
+        "page": 56,
+        "title": "变换选择：DFT、DCT 与 KLT/PCA",
+        "searchText": "变换选择：DFT、DCT 与 KLT/PCA\n56\n56\nTransform Selection\nWhich transform concentrates the energy in \na few coefficients?\n◼DFT \n◼DCT (Discrete Cosine Transform)\n◼KLT (Karhunen-Loeve Transformation) or \nPrincipal Component Analysis (PCA)\nJPEG uses DCT for handling interpixel \nredundancy.\n"
+      },
+      {
+        "page": 57,
+        "title": "傅里叶变换能量集中示例",
+        "searchText": "傅里叶变换能量集中示例\n57\n57\nTransform Example: Fourier Transform\nNote that the \nmagnitude of the FT \ndecreases, as u, v \nincrease!\nK-1 K-1\nK << N\n2\n2"
+      },
+      {
+        "page": 58,
+        "title": "Walsh-Hadamard 基函数（选读）",
+        "searchText": "Walsh-Hadamard 基函数（选读）\n58\n58\nTransform Example: Walsh-Hadamard Basis Functions \n \n−==\n−\n=\n+\n1\n0\n)()()()(\n)1(1),,,(),,,(\nm\ni\niiii vpybupxb\nNyxvuhvuyxg\nN = 4\nN = 2m\nbk(z) = the kth bit of z\n)()()(\n)()()(\n)()()(\n)()(\n011\n322\n211\n10\nububup\nububup\nububup\nubup\nm\nmm\nmm\nm\n+=\n+=\n+=\n=\n−\n−−\n−−\n−\n"
+      },
+      {
+        "page": 59,
+        "title": "离散余弦变换（DCT）基函数（JPG 核心）",
+        "searchText": "离散余弦变换（DCT）基函数（JPG 核心）\n59\n59\nTransform Example: Discrete Cosine Basis Functions \nDCT is one of the most frequently \nused transform for image compression.\nFor example, DCT is used in JPG files.\nN = 4\n\n\n\n +\n\n\n\n +== N\nvy\nN\nuxvuyxvuhvuyxg 2\n)12(cos2\n)12(cos)()(),,,(),,,( \n\n\n\n\n\n\n−=\n=\n=\n1,,1for           2\n               0for           1\n)(\nNuN\nuNu\n\n\nN = 4"
+      },
+      {
+        "page": 60,
+        "title": "为什么 DCT 比 DFT 块效应更小：2n 周期延拓",
+        "searchText": "为什么 DCT 比 DFT 块效应更小：2n 周期延拓\n60\n60\nTransform Example: Discrete Cosine Basis Functions \nDCT minimizes \"blocking artifacts\" (i.e., \nboundaries between subimages do not \nbecome very visible).\nDFT\nhas n-point periodicity\nDCT\nhas 2n-point periodicity"
+      },
+      {
+        "page": 61,
+        "title": "三种变换误差对比（8×8 保留 50% 系数）",
+        "searchText": "三种变换误差对比（8×8 保留 50% 系数）\n61\n61\nTransform Coding Examples \n"
+      },
+      {
+        "page": 62,
+        "title": "子图大小与误差曲线：8×8 已足够",
+        "searchText": "子图大小与误差曲线：8×8 已足够\n62\n62\nSubimage\n Size and Transform Coding \nPerformance\nThis experiment:\nQuatization is made by\ntruncating 75% of \ntransform coefficients\nDCT is the best\nSize 8x8 is enough"
+      },
+      {
+        "page": 63,
+        "title": "不同子图尺寸视觉放大对比（2×2/4×4/8×8）",
+        "searchText": "不同子图尺寸视觉放大对比（2×2/4×4/8×8）\n63\n63\nSubimage\n Size and Transform Coding \nPerformance\n"
+      },
+      {
+        "page": 64,
+        "title": "量化位分配：区域编码 vs 阈值编码",
+        "searchText": "量化位分配：区域编码 vs 阈值编码\n64\nQuantization Process: Bit Allocation \nTo assign different numbers of bits to represent transform \ncoefficients based on importance of each coefficient:\n- More importance coefficients→ assign a large number of bits\n- Less importance coefficients→ assign a small number of bits \nor not assign at all\n2 Popular bit allocation methods\n1. Zonal coding : allocate bits based on the basis of\nmaximum variance, using fixed mask for all subimages\n2. Threshold coding : allocate bits based on maximum \nmagnitudes of coefficients"
+      },
+      {
+        "page": 65,
+        "title": "区域编码（Zonal Coding）流程",
+        "searchText": "区域编码（Zonal Coding）流程\n65\nZonal Coding"
+      },
+      {
+        "page": 66,
+        "title": "阈值编码（Threshold Coding）与死区量化",
+        "searchText": "阈值编码（Threshold Coding）与死区量化\n66\nThreshold Coding\n"
+      },
+      {
+        "page": 67,
+        "title": "三种阈值量化方法与归一化矩阵 Z(u,v)",
+        "searchText": "三种阈值量化方法与归一化矩阵 Z(u,v)\n67\nThresholding Coding Quantization \n3 Popular Thresholding Methods\nMethod 1: Global thresholding : Use a single global threshold \nvalue for all subimages\nMethod 2: N-largest coding: Keep only N largest coefficients\nMethod 3: Normalized thresholding: each subimage is normalized by a \nnormalization matrix before rounding\nExample of  \nNormalization\nMatrix Z(u,v)\n\n\n\n= ),(\n),(),(ˆ\nvuZ\nvuTroundvuT\n),(),(ˆ),(~ vuZvuTvuT =\nBit allocation\nRestoration before decompressing"
+      },
+      {
+        "page": 68,
+        "title": "归一化矩阵缩放效果（Z 至 32Z）",
+        "searchText": "归一化矩阵缩放效果（Z 至 32Z）\n68\nDCT Coding Example \n"
+      },
+      {
+        "page": 69,
+        "title": "Zig-zag 之字形扫描与游程-幅度编码",
+        "searchText": "Zig-zag 之字形扫描与游程-幅度编码\n69\nThreshold Coding\n"
+      },
+      {
+        "page": 70,
+        "title": "阈值编码 vs 区域编码对比（保留 12.5% 系数）",
+        "searchText": "阈值编码 vs 区域编码对比（保留 12.5% 系数）\n70\nExample: \nResults with Different Bit Allocation Methods\nReconstructed\nby using 12.5%\nof coefficients\n(8 coefficients\nwith largest\nmagnitude are\nused)\nThreshold coding\nError\nZoom details\nReconstructed\nby using 12.5%\nof coefficients\n(8 coefficients \nwith largest \nvariance are\nused)\nZonal coding\nError"
+      },
+      {
+        "page": 71,
+        "title": "Lena 图像：阈值编码与区域编码误差对照",
+        "searchText": "Lena 图像：阈值编码与区域编码误差对照\n71\nExample: \nResults with Different Bit Allocation Methods"
+      },
+      {
+        "page": 72,
+        "title": "图像压缩章节总结",
+        "searchText": "图像压缩章节总结\n72\n72\n图像压缩\n基础：冗余，编码效率、熵、保真度准则、\n图像格式\n霍夫曼编码\n算术编码\nLZW编码\n行程编码\n比特平面编码\n块变换编码",
+        "coverageLabel": "仅据课件 · 总结页未单独讲授",
+        "coverageReason": "chapter_summary"
       }
     ]
   },

@@ -100,8 +100,8 @@ for(const [name,file] of [['bmeb316','data/content.json'],['ai301','ai301/data/c
     totalOutlinedPages+=d.pages;
   }
 }
-assert.equal(totalOutlinedDecks,33);
-assert.equal(totalOutlinedPages,1760);
+assert.equal(totalOutlinedDecks,34);
+assert.equal(totalOutlinedPages,1832);
 
 // 4. Verify initDeckTreeState only opens active page branch and toggleAllTreeNodes folds/unfolds all
 ctx.fixture.outlines={lec1:[{title:'1. 导入',start:1,end:1},{title:'2. 重点',start:2,end:2}]};
