@@ -3593,7 +3593,6 @@
     {
       "id": "watershed-final-lecture",
       "category": "teacher",
-      "finalReview": true,
       "title": "分水岭算法核心要点（打孔筑坝、双条件受限膨胀与标记防过分割）",
       "body": "最后一节课前半段（02:50–24:06）完整讲完 Lec9 P99–P120：1) 把灰度图看成 3D 地形，在局部极小值底部打孔注水，水即将汇合时筑坝，最终坝线即封闭连续的分水岭边界；2) 底层用形态学膨胀建坝，必须满足两个条件：结构元中心位于合并分量 q 内，且膨胀不会导致两个集合合并；3) 实战常先求梯度图再做分水岭；4) 直接做分水岭会因为局部极小值过多而过分割，解决方式是引入内部标记（目标）和外部标记（背景），先平滑再限制允许的极小值，把多目标问题拆成单格内的目标/背景二分类。",
       "anchors": [
@@ -3687,7 +3686,8 @@
           "sourceId": "recWatershedComp@27:47",
           "quote": "这个非常非常简单，这个在刚才考试的时候也会考"
         }
-      ]
+      ],
+      "reviewBadge": "考点"
     },
     {
       "id": "compression-huffman-exam-must",
@@ -3731,12 +3731,12 @@
           "sourceId": "recWatershedComp@01:52:32",
           "quote": "我们会给一些符号，然后根据它的概率，然后你要去计算出每一个 symbol 它的 code 是多少"
         }
-      ]
+      ],
+      "reviewBadge": "必考"
     },
     {
       "id": "compression-entropy-fidelity-lecture",
       "category": "teacher",
-      "finalReview": true,
       "title": "压缩模型、信息量/熵、假轮廓与客观保真度（MSE/SNR）",
       "body": "本课只讲信源编解码（Mapper → Quantizer → Symbol encoder），不涉及信道编解码。高频用短码、低频用长码降低平均码长；像素降位深会出现假轮廓（false contouring），加随机噪声再量化可改善观感。信息量 I = −log₂P（bit），熵 H = −ΣP·log₂P 是无记忆信源的理论下限；真实图像像素相关，二阶熵/像素差分比一阶熵更低。客观保真度看 MSE 与 SNR（无损时误差为 0）。",
       "anchors": [
@@ -3796,7 +3796,6 @@
     {
       "id": "compression-coding-methods-summary",
       "category": "class",
-      "finalReview": true,
       "title": "其余无损编码一览：算术编码、LZW 字典、RLE 行程与格雷码位平面",
       "body": "1) 算术编码（Arithmetic）：把一串符号整体映射到 [0,1) 内一个小数，按概率逐段细分（无一一对应，解码只需看数字落入哪个子区间）；2) LZW：0–255 存单灰度，256 起边读边建序列字典，解码同步重建无需传字典；3) RLE（行程编码）：存（值, 连续次数），适合二值图与位平面；4) 格雷码位平面：解决 127(01111111) 与 128(10000000) 全位翻转的问题，相邻灰度仅差 1 位，跳变少更利 RLE 压缩。",
       "anchors": [
@@ -3849,7 +3848,6 @@
     {
       "id": "compression-transform-coding-summary",
       "category": "class",
-      "finalReview": true,
       "title": "有损块变换编码：8×8 分块、DCT 优势、区域/阈值编码与 Zig-zag",
       "body": "把图分成 8×8 或 16×16 子图做变换（DFT/DCT/KLT），把能量集中到少数低频系数；DCT 因 2N 点延拓减轻周期边界不连续且输出实数，最适合图像压缩。量化/选系数分区域编码（zonal，按方差选固定模板）与阈值编码（threshold，按幅值选并需传位置）。归一化矩阵低频除小数保精度、高频除大数置零，最后经 Zig-zag 扫描把大片零集中到尾部便于编码。",
       "anchors": [

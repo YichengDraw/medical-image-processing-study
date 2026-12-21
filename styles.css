@@ -116,7 +116,7 @@ a{color:inherit;text-decoration:none}
 .page-index-entry{width:100%;border:1px solid transparent;border-radius:7px;display:flex;gap:7px;align-items:center;background:transparent;text-align:left;padding:6px 7px;margin-bottom:1px;color:var(--ink-body)}
 .page-index-entry:hover{background:var(--hover)}
 .page-index-entry.active{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent)}
-.page-index-entry.teacher-reviewed{box-shadow:inset 2px 0 0 #e07b39}
+.page-index-entry.teacher-reviewed{border-left:2.5px solid #e07b39;border-radius:0 7px 7px 0;padding-left:6px}
 .page-index-entry.teacher-reviewed .idx-title{font-weight:600;color:var(--ink)}
 .page-index-entry.teacher-reviewed.active .idx-title{color:var(--accent);font-weight:700}
 .page-index-entry.slides-only{opacity:.58}
