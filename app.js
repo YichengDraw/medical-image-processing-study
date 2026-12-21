@@ -7,8 +7,11 @@ const courses={
  ai301:{code:"AI301",name:"计算机体系结构",data:"ai301/data/content.json",footer:"AI301 / Computer System Architecture",search:"搜索 MIPS、补码、寄存器、数据通路…",examSearch:"指令、性能、Quiz、实验、考核范围…"},
  hum053:{code:"HUM053",name:"中国哲学导论",data:"hum053/data/content.json",footer:"HUM053 / 中国哲学导论",search:"搜索 孔子、仁礼、孟子、性善、庄子、齐物…",examSearch:"考试形式、孔子、孟子、庄子、复习练习…"}
 };
+const siteStateKey="study-site-state";
+let siteSaved={};try{siteSaved=JSON.parse(localStorage.getItem(siteStateKey)||"{}")||{}}catch{}
+function saveSiteState(lastCourseId){try{localStorage.setItem(siteStateKey,JSON.stringify({lastCourse:lastCourseId}))}catch{}}
 const requestedCourse=new URLSearchParams(location.search).get("course");
-const courseId=Object.hasOwn(courses,requestedCourse)?requestedCourse:"bmeb316";
+const courseId=Object.hasOwn(courses,requestedCourse)?requestedCourse:(Object.hasOwn(courses,siteSaved.lastCourse)?siteSaved.lastCourse:"bmeb316");
 const primaryRecording={hum053:{lec1:"rec20",lec2:"rec19",lec3:"rec18",lec4:"rec17",lec5:"rec16",lec6:"rec15",lec7:"rec14",lec8:"rec13",lec9:"rec12",lec10:"rec11"}};
 function sameLectureAudio(d,p){
  if(courseId!=="hum053")return Boolean(p?.note?.sourceIds?.length);
@@ -23,7 +26,7 @@ function noteSourceScope(d,p){
 }
 const course=courses[courseId];
 const stateKey=courseId+"-state";
-const S={data:null,deck:null,page:1,cache:new Map(),pending:new Map(),task:null,textLayer:null,annotations:null,seq:0,fit:"page",zoom:1,noteFontSize:15,panelWidth:null,libTab:"decks",indexFilter:"all",collapsedNodes:new Set(),initializedTrees:new Set(),loadingTimer:null,lastRenderedDeck:null,examHighlightId:null,panel:true,star:new Set(),matches:[],sel:0,libraryCollapsed:false,theme:"light",focusIncludeClass:true,examCategory:"all",modalReturnFocus:null,modalBackground:null};
+const S={data:null,deck:null,page:1,cache:new Map(),pending:new Map(),task:null,textLayer:null,annotations:null,seq:0,fit:"page",zoom:1,noteFontSize:15,panelWidth:null,libTab:"decks",indexFilter:"all",collapsedNodes:new Set(),initializedTrees:new Set(),collapsedDeckGroups:new Set(),deckPositions:{},companionScroll:null,stageScroll:null,libraryScroll:{decks:0,pages:0},pendingCompanionRestore:null,pendingStageRestore:null,restoringInitial:false,loadingTimer:null,lastRenderedDeck:null,examHighlightId:null,panel:true,star:new Set(),matches:[],sel:0,libraryCollapsed:false,theme:"light",focusIncludeClass:true,examCategory:"all",modalReturnFocus:null,modalBackground:null};
 let saved={};try{saved=JSON.parse(localStorage.getItem(stateKey)||"{}")||{}}catch{}
 if(Array.isArray(saved.bookmarks))S.star=new Set(saved.bookmarks);
 if(saved.panel!==undefined)S.panel=!!saved.panel;
@@ -32,14 +35,86 @@ if(typeof saved.panelWidth==="number"&&Number.isFinite(saved.panelWidth))S.panel
 if(saved.libraryCollapsed===true)S.libraryCollapsed=true;
 if(saved.theme==="dark")S.theme="dark";
 if(saved.focusIncludeClass===false)S.focusIncludeClass=false;
+if(saved.fit==="width"||saved.fit==="page")S.fit=saved.fit;
+if(typeof saved.zoom==="number"&&Number.isFinite(saved.zoom))S.zoom=clamp(Math.round(saved.zoom*100)/100,0.6,2.4);
+if(saved.libTab==="pages"||saved.libTab==="decks")S.libTab=saved.libTab;
+if(["all","focus","star"].includes(saved.indexFilter))S.indexFilter=saved.indexFilter;
+if(Array.isArray(saved.collapsedNodes))S.collapsedNodes=new Set(saved.collapsedNodes.filter(x=>typeof x==="string"));
+if(Array.isArray(saved.initializedTrees))S.initializedTrees=new Set(saved.initializedTrees.filter(x=>typeof x==="string"));
+if(Array.isArray(saved.collapsedDeckGroups))S.collapsedDeckGroups=new Set(saved.collapsedDeckGroups.filter(x=>typeof x==="string"));
+if(saved.deckPositions&&typeof saved.deckPositions==="object"&&!Array.isArray(saved.deckPositions)){
+ for(const [k,v] of Object.entries(saved.deckPositions)){
+  if(k&&k!=="__proto__"&&k!=="constructor"&&k!=="prototype"&&typeof v==="number"&&Number.isFinite(v)&&v>=1)S.deckPositions[k]=Math.round(v);
+ }
+}
+if(saved.companionScroll&&typeof saved.companionScroll.key==="string"&&typeof saved.companionScroll.top==="number"&&Number.isFinite(saved.companionScroll.top)&&saved.companionScroll.top>=0){
+ S.companionScroll={key:saved.companionScroll.key,top:Math.round(saved.companionScroll.top)};
+}
+if(saved.stageScroll&&typeof saved.stageScroll.key==="string"&&typeof saved.stageScroll.top==="number"&&Number.isFinite(saved.stageScroll.top)&&typeof saved.stageScroll.left==="number"&&Number.isFinite(saved.stageScroll.left)){
+ S.stageScroll={key:saved.stageScroll.key,top:Math.max(0,Math.round(saved.stageScroll.top)),left:Math.max(0,Math.round(saved.stageScroll.left))};
+}
+if(saved.libraryScroll&&typeof saved.libraryScroll==="object"){
+ const d=saved.libraryScroll.decks,p=saved.libraryScroll.pages;
+ if(typeof d==="number"&&Number.isFinite(d)&&d>=0)S.libraryScroll.decks=Math.round(d);
+ if(typeof p==="number"&&Number.isFinite(p)&&p>=0)S.libraryScroll.pages=Math.round(p);
+}
+if(typeof saved.examCategory==="string"&&saved.examCategory)S.examCategory=saved.examCategory;
 const deck=id=>S.data&&S.data.decks.find(x=>x.id===id);
 const slide=()=>S.data&&S.deck&&S.data.slides[S.deck.id][S.page-1];
 const key=(d,p)=>d+":"+p;
 const pageHasAudio=(d,p)=>Boolean(p&&(typeof p.audioSupported==="boolean"?p.audioSupported&&p.note:d?.audio));
 const pageHasNote=(d,p)=>Boolean(pageHasAudio(d,p)||(p?.note?.slideOnly===true));
-function save(){try{localStorage.setItem(stateKey,JSON.stringify({last:[S.deck.id,S.page],bookmarks:[...S.star],panel:S.panel,noteFontSize:S.noteFontSize,panelWidth:S.panelWidth,libraryCollapsed:S.libraryCollapsed,theme:S.theme,focusIncludeClass:S.focusIncludeClass}))}catch{}}
+function savedDeckPage(id){
+ const d=deck(id);if(!d)return 1;
+ const raw=S.deckPositions[id];
+ return typeof raw==="number"&&Number.isFinite(raw)?clamp(Math.round(raw),1,d.pages):1;
+}
+function save(){
+ if(S.deck){
+  S.deckPositions[S.deck.id]=S.page;
+ }
+ try{
+  localStorage.setItem(stateKey,JSON.stringify({
+   last:S.deck?[S.deck.id,S.page]:saved.last,
+   bookmarks:[...S.star],
+   panel:S.panel,
+   noteFontSize:S.noteFontSize,
+   panelWidth:S.panelWidth,
+   libraryCollapsed:S.libraryCollapsed,
+   theme:S.theme,
+   focusIncludeClass:S.focusIncludeClass,
+   fit:S.fit,
+   zoom:S.zoom,
+   libTab:S.libTab,
+   indexFilter:S.indexFilter,
+   collapsedNodes:[...S.collapsedNodes],
+   initializedTrees:[...S.initializedTrees],
+   collapsedDeckGroups:[...S.collapsedDeckGroups],
+   deckPositions:S.deckPositions,
+   companionScroll:S.companionScroll,
+   stageScroll:S.stageScroll,
+   libraryScroll:S.libraryScroll,
+   examCategory:S.examCategory
+  }));
+ }catch{}
+ saveSiteState(courseId);
+}
 function route(){let h=location.hash.slice(1).match(/^([a-z0-9]+)\/(\d+)$/i);if(h&&deck(h[1]))return [h[1],Number(h[2])];return saved.last&&deck(saved.last[0])?saved.last:[S.data.decks[0].id,1]}
-function routeWrite(id,p,replace=false){const h="#"+id+"/"+p;if(location.hash===h)return;if(replace)history.replaceState(null,"",h);else history.pushState(null,"",h)}
+function routeWrite(id,p,replace=false){
+ const h="#"+id+"/"+p;
+ const needsCourseParam=!Object.hasOwn(courses,requestedCourse)&&courseId!=="bmeb316";
+ if(!needsCourseParam&&location.hash===h)return;
+ let target=h;
+ if(needsCourseParam){
+  try{
+   const url=new URL(location.href);
+   url.searchParams.set("course",courseId);
+   url.hash=h;
+   target=url.pathname+url.search+url.hash;
+  }catch{}
+ }
+ if(replace)history.replaceState(null,"",target);else history.pushState(null,"",target);
+}
 function applyLayoutPrefs(){
  const root=document.documentElement;
  if(root?.style){
@@ -57,14 +132,14 @@ function applyLayoutPrefs(){
 function setZoom(next){
  const v=clamp(Math.round(next*100)/100,0.6,2.4);
  if(v===S.zoom)return;
- S.zoom=v;applyLayoutPrefs();if(S.deck&&typeof window!=="undefined")draw();
+ S.zoom=v;applyLayoutPrefs();save();if(S.deck&&typeof window!=="undefined")draw();
 }
 function adjustFontSize(delta){
  const v=clamp(Math.round((S.noteFontSize+delta)*2)/2,12.5,18.5);
  if(v===S.noteFontSize)return;
  S.noteFontSize=v;applyLayoutPrefs();save();
 }
-function setLibTab(tab){
+function setLibTab(tab,persist=true){
  S.libTab=tab==="pages"?"pages":"decks";
  $("#decks-pane")?.classList.toggle("hidden",S.libTab!=="decks");
  $("#pages-pane")?.classList.toggle("hidden",S.libTab!=="pages");
@@ -74,6 +149,7 @@ function setLibTab(tab){
   b.setAttribute?.("aria-selected",String(active));
  });
  if(S.libTab==="pages")indexUpdate(true);
+ if(persist)save();
 }
 function courseInit(){
  $("#course-select").value=courseId;
@@ -93,6 +169,7 @@ function courseInit(){
 function switchCourse(id){
  if(!Object.hasOwn(courses,id)||id===courseId)return;
  if(S.deck)save();
+ saveSiteState(id);
  const url=new URL(location.href);
  if(id!=="bmeb316")url.searchParams.set("course",id);else url.searchParams.delete("course");
  url.hash="";location.assign(url.href);
@@ -100,8 +177,28 @@ function switchCourse(id){
 function makeDeckButton(d){
  const b=document.createElement("button");b.className="deck-button";b.dataset.deck=d.id;
  b.innerHTML='<span class="deck-color" style="background:'+esc(d.color)+'"></span><span class="deck-lines"><span class="deck-name">'+esc(d.group+" · "+d.label.replace(/ · .*/,""))+'</span><span class="deck-desc">'+esc(d.cn)+'</span></span><span class="deck-number">'+d.pages+'</span>';
- b.addEventListener("click",()=>navigate(d.id,1));
+ b.addEventListener("click",()=>{
+  if(S.deck?.id===d.id)return;
+  navigate(d.id,savedDeckPage(d.id));
+ });
  return b;
+}
+function updateDeckButtonProgress(){
+ document.querySelectorAll?.(".deck-button")?.forEach(b=>{
+  const id=b.dataset?.deck;if(!id)return;
+  const d=deck(id);if(!d)return;
+  const p=S.deckPositions[id];
+  const numEl=b.querySelector?.(".deck-number");
+  if(numEl){
+   if(typeof p==="number"&&p>=1&&p<=d.pages&&(p>1||S.deck?.id===id)){
+    numEl.textContent=p+"/"+d.pages;
+    b.title=d.group+" · 上次看到第 "+p+" / "+d.pages+" 页";
+   }else{
+    numEl.textContent=String(d.pages);
+    b.title="";
+   }
+  }
+ });
 }
 function navInit(){
  const nav=$("#deck-list");if(!nav)return;
@@ -110,13 +207,18 @@ function navInit(){
  if(Array.isArray(groups)&&groups.length&&typeof document.createElement==="function"){
   const byId=new Map(S.data.decks.map(d=>[d.id,d]));
   groups.forEach((g,idx)=>{
-   const wrap=document.createElement("div");wrap.className="deck-group";wrap.dataset.groupIdx=String(idx);
+   const groupKey=String(g.title||idx);
+   const wrap=document.createElement("div");wrap.className="deck-group";wrap.dataset.groupIdx=String(idx);wrap.dataset.groupKey=groupKey;
    const head=document.createElement("button");head.type="button";head.className="deck-group-head";
    head.innerHTML='<span class="tree-caret" aria-hidden="true">▾</span><span class="deck-group-title">'+esc(g.title)+'</span>';
-   head.setAttribute("aria-expanded","true");
+   const startCollapsed=S.collapsedDeckGroups.has(groupKey);
+   if(startCollapsed)wrap.classList.add("collapsed");
+   head.setAttribute("aria-expanded",String(!startCollapsed));
    head.addEventListener("click",()=>{
     const collapsed=wrap.classList.toggle("collapsed");
     head.setAttribute("aria-expanded",String(!collapsed));
+    if(collapsed)S.collapsedDeckGroups.add(groupKey);else S.collapsedDeckGroups.delete(groupKey);
+    save();
    });
    const items=document.createElement("div");items.className="deck-group-items";
    (g.decks||[]).forEach(id=>{const d=byId.get(id);if(d)items.appendChild(makeDeckButton(d))});
@@ -126,6 +228,7 @@ function navInit(){
   S.data.decks.forEach(d=>nav.appendChild(makeDeckButton(d)));
  }
  if($("#deck-counter"))$("#deck-counter").textContent=String(S.data.decks.length);
+ updateDeckButtonProgress();
 }
 function navUpdate(){
  document.querySelectorAll?.(".deck-button")?.forEach(e=>e.classList.toggle("active",e.dataset.deck===S.deck.id));
@@ -135,8 +238,10 @@ function navUpdate(){
   if(has&&g.classList.contains("collapsed")){
    g.classList.remove("collapsed");
    g.querySelector?.(".deck-group-head")?.setAttribute("aria-expanded","true");
+   if(g.dataset?.groupKey)S.collapsedDeckGroups.delete(g.dataset.groupKey);
   }
  });
+ updateDeckButtonProgress();
 }
 function pageExamEntries(p){
  const ids=p?.examIds||[],all=S.data?.examGuide?.entries||[];
@@ -194,6 +299,7 @@ function toggleAllTreeNodes(){
  const all=collectOutlineKeys(S.deck.id,outline);
  const anyExpanded=all.some(({key:k})=>!S.collapsedNodes.has(k));
  all.forEach(({key:k})=>{if(anyExpanded)S.collapsedNodes.add(k);else S.collapsedNodes.delete(k)});
+ save();
  pageIndex(false);
 }
 function makePageRow(p,badge,starred){
@@ -245,6 +351,7 @@ function buildOutlineNode(node,depth,nodeKey,slides,matchedSet,filtering){
   if(!filtering){
    if(isNowCollapsed)S.collapsedNodes.add(nodeKey);else S.collapsedNodes.delete(nodeKey);
    updateTreeToggleButton();
+   save();
   }
  });
  const box=document.createElement("div");box.className="tree-children";
@@ -438,7 +545,17 @@ function notes(){
  if(n){html+=noteParagraphsMarkup(n);if(!isSlideOnly)html+=sourceMarkup(n.sourceIds,n.externalSources||[])}
  else html+='<p>本页暂无对应讲解，请直接查看左侧原课件。</p>';
  html+='</article>';
- $("#guide-container").innerHTML=html;$(".companion-scroll").scrollTop=0;
+ $("#guide-container").innerHTML=html;
+ const cs=$(".companion-scroll");
+ if(cs){
+  const curKey=key(d.id,S.page);
+  if(S.pendingCompanionRestore&&S.pendingCompanionRestore.key===curKey){
+   cs.scrollTop=S.pendingCompanionRestore.top;
+   S.pendingCompanionRestore=null;
+  }else{
+   cs.scrollTop=0;
+  }
+ }
  S.annotations?.afterNotes();
 }
 
@@ -534,6 +651,11 @@ async function draw(){
    catch(textError){console.error("PDF text layer failed",textError);textState="error";S.annotations?.notify("本页文字选择暂不可用；PPT 仍可右键插入文字。",true)}
   }
   if(S.seq!==generation)return;
+  if(S.pendingStageRestore&&S.pendingStageRestore.key===key(S.deck.id,S.page)){
+   stage.scrollTop=S.pendingStageRestore.top;
+   stage.scrollLeft=S.pendingStageRestore.left;
+   S.pendingStageRestore=null;
+  }
   S.annotations?.afterSlideRender(textState);
   preloadAdjacent(pdf,S.page,S.deck.pages);
  }catch(ex){
@@ -582,10 +704,20 @@ function closeLibrary(){$("#library").classList.remove("open");$("#scrim").class
 function openLibrary(){$("#library").classList.add("open");$("#scrim").classList.remove("hidden");updateLibraryToggle()}
 function navigate(id,p,write=true){
  const d=deck(id);if(!d)return;
+ const prevKey=S.deck?key(S.deck.id,S.page):null;
  const changed=S.deck?.id!==d.id;S.deck=d;S.page=clamp(Math.round(Number(p)||1),1,d.pages);
- if(changed)S.zoom=1;
+ const curKey=key(d.id,S.page);
+ if(changed&&!S.restoringInitial)S.zoom=1;
+ if(prevKey&&prevKey!==curKey&&!S.restoringInitial){
+  S.companionScroll=null;
+  S.stageScroll=null;
+  S.pendingCompanionRestore=null;
+  S.pendingStageRestore=null;
+ }
+ S.deckPositions[d.id]=S.page;
  S.annotations?.setPage({course:courseId,deck:d.id,page:S.page});
  if(changed){navUpdate();pageIndex();applyLayoutPrefs();renderScrubTicks()}
+ else updateDeckButtonProgress();
  indexUpdate(true);headUpdate();notes();draw();
  if(write)routeWrite(id,S.page);
  save();if(typeof window!=="undefined"&&window.innerWidth<750)closeLibrary();
@@ -639,7 +771,7 @@ function renderExamHub(resetScroll=false){
  const visibleCats=cats.filter(c=>c.id!=='quiz'||S.examCategory===c.id||all.some(e=>e.category===c.id));
  $("#exam-filters").innerHTML=[{id:'all',label:'全部'},...visibleCats].map(c=>'<button data-category="'+esc(c.id)+'" class="exam-filter '+(S.examCategory===c.id?'selected':'')+'" aria-pressed="'+(S.examCategory===c.id)+'">'+esc(c.label)+' <span>'+all.filter(e=>c.id==='all'||e.category===c.id).length+'</span></button>').join('');
  $("#exam-filters").scrollLeft=filterScroll;
- $("#exam-filters").querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{S.examCategory=b.dataset.category;S.examHighlightId=null;renderExamHub(true);$("#exam-filters .selected")?.focus({preventScroll:true})}));
+ $("#exam-filters").querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{S.examCategory=b.dataset.category;S.examHighlightId=null;save();renderExamHub(true);$("#exam-filters .selected")?.focus({preventScroll:true})}));
  updateFocusPosition();
  const label=id=>cats.find(x=>x.id===id)?.label||id;
  $("#exam-list").innerHTML=filtered.length?filtered.map(e=>'<article class="exam-item'+(S.examHighlightId===e.id?' flash-target':'')+'" data-entry-id="'+esc(e.id)+'"><div class="exam-item-heading"><span class="exam-category category-'+esc(e.category)+'">'+esc(label(e.category))+'</span><h3>'+esc(e.title)+'</h3></div>'+(e.status?'<span class="exam-status">'+esc(e.status)+'</span>':'')+teacherEvidenceMarkup(e)+'<p>'+esc(e.body)+'</p><div class="exam-anchors">'+(e.anchors||[]).map(a=>'<button class="exam-anchor" data-deck="'+esc(a.deck)+'" data-page="'+a.page+'">'+shortDeck(a.deck)+' · P'+a.page+' ↗</button>').join('')+'</div>'+sourceMarkup([...new Set([...(e.sourceIds||[]),...(e.teacherEvidence||[]).map(x=>x.sourceId)])])+'</article>').join(''):'<p class="exam-empty">当前分类没有匹配项。试试“全部”或其他关键词。</p>';
@@ -767,7 +899,7 @@ function keydown(e){
  else if(e.key==="ArrowLeft"||lower==="k"){e.preventDefault();turn(-1)}
  else if(e.key==="["){e.preventDefault();togglePanel()}
  else if(e.key==="]"){e.preventDefault();toggleLibrary()}
- else if(lower==="f"){e.preventDefault();S.fit=S.fit==="page"?"width":"page";draw()}
+ else if(lower==="f"){e.preventDefault();S.fit=S.fit==="page"?"width":"page";save();draw()}
  else if(lower==="s"){e.preventDefault();toggleStarCurrent()}
  else if(lower==="e"){e.preventDefault();openExamHub()}
  else if(lower==="n"){e.preventDefault();jumpExam()}
@@ -849,7 +981,7 @@ function bind(){
  $("#star-btn").addEventListener("click",toggleStarCurrent);
  $("#copy-note")?.addEventListener("click",copyNote);
  document.querySelectorAll?.(".lib-tab")?.forEach(b=>b.addEventListener("click",()=>setLibTab(b.dataset.libTab)));
- document.querySelectorAll?.(".index-filter")?.forEach(b=>b.addEventListener("click",()=>{S.indexFilter=b.dataset.indexFilter||"all";pageIndex()}));
+ document.querySelectorAll?.(".index-filter")?.forEach(b=>b.addEventListener("click",()=>{S.indexFilter=b.dataset.indexFilter||"all";save();pageIndex()}));
  $("#tree-toggle-all")?.addEventListener("click",toggleAllTreeNodes);
  $("#search-trigger").addEventListener("click",()=>{openModal("#search-modal");$("#search-box").focus();refreshSearch()});
  $("#search-box").addEventListener("input",refreshSearch);
@@ -874,7 +1006,36 @@ function bind(){
  window.addEventListener("popstate",()=>{const [id,p]=route();navigate(id,p,false)});
  window.addEventListener("hashchange",()=>{const [id,p]=route();if(S.deck?.id!==id||S.page!==p)navigate(id,p,false)});
  bindSplitResizer();
+ bindScrollPersistence();
  let frame=false;new ResizeObserver(()=>{if(frame)return;frame=true;requestAnimationFrame(()=>{frame=false;if(S.deck)draw()})}).observe($("#slide-stage"));
+}
+function captureScrollPositions(){
+ if(!S.deck)return;
+ const curKey=key(S.deck.id,S.page);
+ const cs=$(".companion-scroll");
+ if(cs&&typeof cs.scrollTop==="number")S.companionScroll={key:curKey,top:Math.max(0,Math.round(cs.scrollTop))};
+ const st=$("#slide-stage");
+ if(st&&typeof st.scrollTop==="number"&&typeof st.scrollLeft==="number"){
+  S.stageScroll={key:curKey,top:Math.max(0,Math.round(st.scrollTop)),left:Math.max(0,Math.round(st.scrollLeft))};
+ }
+ const dp=$("#decks-pane");
+ if(dp&&typeof dp.scrollTop==="number")S.libraryScroll.decks=Math.max(0,Math.round(dp.scrollTop));
+ const pp=$("#pages-pane");
+ if(pp&&typeof pp.scrollTop==="number")S.libraryScroll.pages=Math.max(0,Math.round(pp.scrollTop));
+}
+function bindScrollPersistence(){
+ let timer=null;
+ const schedule=()=>{
+  if(timer)clearTimeout(timer);
+  timer=setTimeout(()=>{timer=null;captureScrollPositions();save()},180);
+ };
+ $(".companion-scroll")?.addEventListener?.("scroll",schedule,{passive:true});
+ $("#slide-stage")?.addEventListener?.("scroll",schedule,{passive:true});
+ $("#decks-pane")?.addEventListener?.("scroll",schedule,{passive:true});
+ $("#pages-pane")?.addEventListener?.("scroll",schedule,{passive:true});
+ const flush=()=>{if(timer){clearTimeout(timer);timer=null}captureScrollPositions();save()};
+ window.addEventListener?.("pagehide",flush);
+ window.addEventListener?.("beforeunload",flush);
 }
 (async function init(){
  try{
@@ -883,7 +1044,19 @@ function bind(){
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
   if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();
   if(window.StudyAnnotations){S.annotations=new StudyAnnotations({navigate});await S.annotations.ready}
-  courseInit();navInit();bind();updateLibraryToggle();updateTheme();const [id,p]=route();navigate(id,p,false);routeWrite(id,S.page,true);
+  courseInit();navInit();bind();updateLibraryToggle();updateTheme();
+  const [id,p]=route();
+  const initKey=key(id,clamp(Math.round(Number(p)||1),1,deck(id)?.pages||1));
+  if(S.companionScroll?.key===initKey)S.pendingCompanionRestore={...S.companionScroll};
+  if(S.stageScroll?.key===initKey)S.pendingStageRestore={...S.stageScroll};
+  S.restoringInitial=true;
+  setLibTab(S.libTab,false);
+  navigate(id,p,false);
+  S.restoringInitial=false;
+  routeWrite(id,S.page,true);
+  const dp=$("#decks-pane"),pp=$("#pages-pane");
+  if(dp&&S.libraryScroll.decks>0)dp.scrollTop=S.libraryScroll.decks;
+  if(pp&&S.libraryScroll.pages>0)pp.scrollTop=S.libraryScroll.pages;
  }catch(error){
   console.error(error);$("#slide-title").textContent="网站初始化失败";
   $("#pdf-loading").classList.add("hidden");$("#pdf-error").classList.remove("hidden");$("#pdf-error").textContent=String(error);
