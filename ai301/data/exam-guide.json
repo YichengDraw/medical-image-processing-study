@@ -3092,6 +3092,604 @@
           "quote": "So the idea is that software parallelism, it is a prerequisite for parallel execution on the hardware."
         }
       ]
+    },
+    {
+      "id": "final-exam-format-2026",
+      "category": "explicit",
+      "finalReview": true,
+      "title": "期末考试形式、闭卷规则与参考表边界（2026-12-21）",
+      "body": "老师在最后一节课明确说明：期末共 8 道简答题（无选择、无判断），题型与平时 Quiz 类似；范围覆盖 Lecture 1–8，其中第 8 讲会考但不是主重点（只考概念，不考写并行代码）。完全闭卷，题目要求计算时可使用计算器。参考信息边界：寄存器编号（如 $s3=19、$t0=8）以及 opcode/funct 具体数值会提供，不用死背；但 R/I/J 三种指令格式字段位置、汇编语句格式（例如哪个操作数是 rd/rs/rt，lw/sw 括号内外分别是基址还是偏移）不会提供，必须自己记住。",
+      "anchors": [
+        {
+          "deck": "lec8",
+          "page": 1
+        },
+        {
+          "deck": "lec8",
+          "page": 18
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s015",
+        "ai301-r13-s017",
+        "ai301-r13-s021",
+        "ai301-r13-s022",
+        "ai301-r13-s039"
+      ],
+      "sourceType": "期末复习课说明",
+      "status": "期末考试明确要求",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s015",
+          "quote": "we will have eight questions, so, short answer questions. And the scope is. Covering all the contents from starting from lecture one up to lecture eight"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s022",
+          "quote": "所以这个就是闭卷的，对，完全闭卷的。"
+        }
+      ]
+    },
+    {
+      "id": "final-review-isa-formats",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：R/I/J 指令格式、汇编写法与 lw/sw",
+      "body": "复习开篇重点过 MIPS 三类格式（R/I/J）：rs/rt/rd 各 5 位，shamt 与 funct 字段，I 型 16 位立即数（0–15 位），J 型 26 位跳转字段。强调必须熟悉 R 型汇编顺序（rd 在前、rs/rt 在后）以及 lw/sw 括号内是基址寄存器、括号外是偏移量；lw 是从数据存储器读入寄存器，sw 是把寄存器写回数据存储器。寄存器编号和 opcode/funct 不用背，但字段结构不给表。",
+      "anchors": [
+        {
+          "deck": "lec3",
+          "page": 24
+        },
+        {
+          "deck": "lec3",
+          "page": 25
+        },
+        {
+          "deck": "lec3",
+          "page": 26
+        },
+        {
+          "deck": "lec3",
+          "page": 27
+        },
+        {
+          "deck": "lec3",
+          "page": 28
+        },
+        {
+          "deck": "lec3",
+          "page": 29
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s016",
+        "ai301-r13-s017"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s016",
+          "quote": "So first we have three different formats of instructions so R formats I format and j format."
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s017",
+          "quote": "you should be familiar with the formatting of R time, R time and also J type."
+        }
+      ]
+    },
+    {
+      "id": "final-review-isa-ops-branch",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：逻辑/算术右移、AND 掩码、OR 拼接与 beq/bne",
+      "body": "强调两类右移的区别：逻辑右移（srl）空位补 0，算术右移（sra）空位补符号位。AND 用于掩码（mask）提取指定比特位；OR 用于把移位后的几部分拼成完整 32 位值（类似实验里拼浮点数符号/阶码/尾数）。条件分支 beq/bne 比较 rs 和 rt 是否相等再决定是否跳到目标标签。",
+      "anchors": [
+        {
+          "deck": "lec3",
+          "page": 32
+        },
+        {
+          "deck": "lec3",
+          "page": 33
+        },
+        {
+          "deck": "lec3",
+          "page": 34
+        },
+        {
+          "deck": "lec3",
+          "page": 36
+        },
+        {
+          "deck": "lec3",
+          "page": 37
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s018"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s018",
+          "quote": "So we have a shift right logical and also shift right arithmetic."
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s018",
+          "quote": "And end operations, end operations, this can actually perform the function of masking."
+        }
+      ]
+    },
+    {
+      "id": "final-review-isa-calls-addressing",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：过程调用约定、lb/lbu 与两种寻址地址计算",
+      "body": "过程调用重点：caller-saved 与 callee-saved 区分“谁负责把会被改动的寄存器压栈保护”；jal 跳转并保存返回地址、jr 返回；叶子过程（leaf）不再调用其他过程，非叶子过程会继续调用别的过程。字节/半字访存注意 lb（符号扩展到 32 位）vs lbu（零扩展到 32 位）。地址计算重点区分两种：分支用 PC 相对寻址（字偏移 ×4 变字节偏移后加 PC）；跳转 j 用伪直接寻址（26 位左移 2 位成 28 位，再拼 PC 高 4 位）。",
+      "anchors": [
+        {
+          "deck": "lec3",
+          "page": 45
+        },
+        {
+          "deck": "lec3",
+          "page": 47
+        },
+        {
+          "deck": "lec3",
+          "page": 48
+        },
+        {
+          "deck": "lec3",
+          "page": 49
+        },
+        {
+          "deck": "lec3",
+          "page": 52
+        },
+        {
+          "deck": "lec3",
+          "page": 58
+        },
+        {
+          "deck": "lec3",
+          "page": 60
+        },
+        {
+          "deck": "lec3",
+          "page": 61
+        },
+        {
+          "deck": "lec3",
+          "page": 62
+        },
+        {
+          "deck": "lec3",
+          "page": 63
+        },
+        {
+          "deck": "lec3",
+          "page": 65
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s019",
+        "ai301-r13-s020"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s019",
+          "quote": "A leave procedure is the endpoint of the procedure execution, so that means it is not going to initiate another procedure call to others"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s020",
+          "quote": "What is the difference of LB and LBU? So U means unsigned, right?"
+        }
+      ]
+    },
+    {
+      "id": "final-review-alu-arithmetic",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：ALU 级联、补码减法、溢出判定与乘除法 HI/LO",
+      "body": "ALU：1 位 ALU 支持与/或/非及加减，32 个级联把前一级 carry-out 连到下一级 carry-in；减法 A−B 转成 A + (−B)，通过取反加一（补码）复用加法器。有符号溢出：正+正得负、负+负得正。乘法靠移位相加，mult 结果无 rd，高 32 位进 HI、低 32 位进 LO（再靠 mfhi/mflo 搬出）；mul 是伪指令。恢复余数除法：先减除数，余数 <0 则恢复，≥0 则保留；div 结果同样直接进 HI（余数）与 LO（商）。",
+      "anchors": [
+        {
+          "deck": "lec4",
+          "page": 5
+        },
+        {
+          "deck": "lec4",
+          "page": 6
+        },
+        {
+          "deck": "lec4",
+          "page": 10
+        },
+        {
+          "deck": "lec4",
+          "page": 11
+        },
+        {
+          "deck": "lec4",
+          "page": 12
+        },
+        {
+          "deck": "lec4",
+          "page": 14
+        },
+        {
+          "deck": "lec4",
+          "page": 19
+        },
+        {
+          "deck": "lec4",
+          "page": 22
+        },
+        {
+          "deck": "lec4",
+          "page": 25
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s024",
+        "ai301-r13-s025",
+        "ai301-r13-s026"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s024",
+          "quote": "so overflow if you are adding two positive numbers and most significant bit should be both of them should be equal to zero, and then after the addition the most significant bit of your result is becoming one"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s025",
+          "quote": "The destination of M L T that is you should be familiar with and also."
+        }
+      ]
+    },
+    {
+      "id": "final-review-floating-point",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：IEEE 754 偏置 127、隐含前导 1 与浮点加法流程",
+      "body": "浮点数编码包括符号位、阶码与尾数三段：单精度阶码采用 bias 127 偏移（让存储的阶码都为非负），尾数部分省略小数点左侧隐含的前导 1。浮点加法流程：先对阶（小阶向大阶看齐，保留 1.xxx），再把尾数相加，最后规格化并按需舍入回标准形式。",
+      "anchors": [
+        {
+          "deck": "lec4",
+          "page": 28
+        },
+        {
+          "deck": "lec4",
+          "page": 30
+        },
+        {
+          "deck": "lec4",
+          "page": 32
+        },
+        {
+          "deck": "lec4",
+          "page": 34
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s027"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s027",
+          "quote": "So for the exponent here is a bias mechanism, so shifting by127"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s027",
+          "quote": "The leading one is not included in the fraction."
+        }
+      ]
+    },
+    {
+      "id": "final-review-single-cycle",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：状态元件 vs 组合逻辑、控制信号与 don't care (X)",
+      "body": "先分清状态元件（带记忆/存储，如寄存器、PC）与组合逻辑（无记忆，如 ALU、移位器）。单周期主路径：PC 每拍 +4，取指→译码产生控制信号（RegDst、Branch、MemRead、MemWrite、MemToReg、ALUSrc、RegWrite）。RegDst 选择写 rd（R 型）还是 rt（lw）；Branch 必须与 ALU 的 Zero 输出相与才能选分支目标；寄存器堆没有读使能，只有写使能。控制信号表不用死背，懂指令功能就能写；例如 sw 时 RegWrite=0，所以 RegDst 和 MemToReg 均为 X（don't care）。",
+      "anchors": [
+        {
+          "deck": "lec5",
+          "page": 3
+        },
+        {
+          "deck": "lec5",
+          "page": 4
+        },
+        {
+          "deck": "lec5",
+          "page": 6
+        },
+        {
+          "deck": "lec5",
+          "page": 11
+        },
+        {
+          "deck": "lec5",
+          "page": 23
+        },
+        {
+          "deck": "lec5",
+          "page": 24
+        },
+        {
+          "deck": "lec5",
+          "page": 27
+        },
+        {
+          "deck": "lec5",
+          "page": 28
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s028",
+        "ai301-r13-s029",
+        "ai301-r13-s030"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s029",
+          "quote": "So no need to memorize the whole table, as long as you understand the function, you can write down these controls."
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s030",
+          "quote": "sometimes we have an x. X means don't care."
+        }
+      ]
+    },
+    {
+      "id": "final-review-pipeline-basics",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：五级流水线吞吐 vs 延迟、阶段不均衡与三类冒险",
+      "body": "流水线提高的是吞吐量（throughput），不是单条指令延迟（latency）；理想加速比等于级数 5，但受最慢那一级瓶颈限制。必须说清三类冒险的含义及对策：结构冒险（抢同一硬件，如拆分指令/数据存储器、复制分支用 ALU）、数据冒险（后一条指令的 ALU 输入依赖前一条结果）、控制冒险（分支/跳转改变 PC 流向，可保守等待或做预测并在猜错时 flush 清空流水线）。",
+      "anchors": [
+        {
+          "deck": "lec6",
+          "page": 4
+        },
+        {
+          "deck": "lec6",
+          "page": 7
+        },
+        {
+          "deck": "lec6",
+          "page": 9
+        },
+        {
+          "deck": "lec6",
+          "page": 10
+        },
+        {
+          "deck": "lec6",
+          "page": 16
+        },
+        {
+          "deck": "lec6",
+          "page": 17
+        },
+        {
+          "deck": "lec6",
+          "page": 18
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s031",
+        "ai301-r13-s032",
+        "ai301-r13-s033"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s031",
+          "quote": "So the pipeline is not for improving the latency, but for increasing the throughput, right?"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s032",
+          "quote": "so make sure you know what is the meaning of each of these so structure hazards"
+        }
+      ]
+    },
+    {
+      "id": "final-review-pipeline-regs-control",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：流水寄存器跨级传递、半周期读写阴影与控制信号逐级消耗",
+      "body": "流水寄存器按两侧阶段命名（如 ID/EX）。凡是后续阶段可能用到的信息（PC、目的寄存器号 rd/rt）必须一路随指令往后传，否则 WB 阶段就不知道写回哪个寄存器。多周期流水线图中，阴影在右半拍表示读、在左半拍表示写。全部控制信号在 ID 译码产生后一起进入 ID/EX，每经过一个阶段消耗掉本级信号（EX 用掉 ALUSrc/RegDst/ALUOp；MEM 用掉 MemRead/MemWrite/Branch），只把剩下的往后传（WB 只剩 RegWrite 和 MemToReg）。",
+      "anchors": [
+        {
+          "deck": "lec6p2",
+          "page": 2
+        },
+        {
+          "deck": "lec6p2",
+          "page": 10
+        },
+        {
+          "deck": "lec6p2",
+          "page": 11
+        },
+        {
+          "deck": "lec6p2",
+          "page": 15
+        },
+        {
+          "deck": "lec6p2",
+          "page": 18
+        },
+        {
+          "deck": "lec6p2",
+          "page": 19
+        },
+        {
+          "deck": "lec6p2",
+          "page": 20
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s034",
+        "ai301-r13-s035"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s034",
+          "quote": "As long as some data will be needed in a future stage, it must be passed all the way down the pipeline."
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s035",
+          "quote": "if the shaded area is drawn on the right hand side, then that means this is reading. And if the shaded area is drawn on the left-hand side, then that means this is writing right."
+        }
+      ]
+    },
+    {
+      "id": "final-review-forwarding",
+      "category": "teacher",
+      "finalReview": true,
+      "title": "期末复习强调：数据转发检测、ForwardA/B（00/10/01）与双重数据冒险",
+      "body": "R 型紧邻依赖不需等写回寄存器堆，直接转发（Forwarding）。两类冒险：Type 1（EX/MEM，紧邻两指令）、Type 2（MEM/WB，隔一条指令）。检查时两个 ALU 源操作数（rs 对应 ForwardA、rt 对应 ForwardB）都要比对，且必须满足 RegWrite=1 且目的寄存器号 ≠ $zero。MUX 三选一编码：00 取寄存器堆（ID/EX），10 取 EX/MEM，01 取 MEM/WB。若遇到双重数据冒险（前两条都写同一个寄存器），优先选用最近那条指令的结果（EX/MEM 优先）。",
+      "anchors": [
+        {
+          "deck": "lec6p3",
+          "page": 2
+        },
+        {
+          "deck": "lec6p3",
+          "page": 3
+        },
+        {
+          "deck": "lec6p3",
+          "page": 4
+        },
+        {
+          "deck": "lec6p3",
+          "page": 7
+        },
+        {
+          "deck": "lec6p3",
+          "page": 8
+        },
+        {
+          "deck": "lec6p3",
+          "page": 9
+        },
+        {
+          "deck": "lec6p3",
+          "page": 10
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s036",
+        "ai301-r13-s037"
+      ],
+      "sourceType": "期末复习课录音",
+      "status": "期末复习强调",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s036",
+          "quote": "we need to make sure that the previous instruction is allowed to write the register file, so the write register signal must be equal to one, and also the destination register number cannot be equal to zero."
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s037",
+          "quote": "So we always prefer an updated version of the data."
+        }
+      ]
+    },
+    {
+      "id": "final-review-cache-multicore-priority",
+      "category": "scope",
+      "finalReview": true,
+      "title": "复习优先级：Cache 与第 8 讲会考但非主重点，时间紧优先第 8 讲前",
+      "body": "同学课后追问 Cache 与最后一讲多核/GPU 是否必考时，老师明确答复：会考到但不是主要重点，而且第 8 讲绝不会考写并行代码，只需理解 Multi-core 与 SIMD 两大概念及区别；如果复习时间有限，优先把第 8 讲之前的内容（尤其 ISA、ALU、单周期、流水线与转发）看熟。",
+      "anchors": [
+        {
+          "deck": "lec7",
+          "page": 22
+        },
+        {
+          "deck": "lec7",
+          "page": 28
+        },
+        {
+          "deck": "lec8",
+          "page": 10
+        },
+        {
+          "deck": "lec8",
+          "page": 14
+        },
+        {
+          "deck": "lec8",
+          "page": 17
+        }
+      ],
+      "sourceIds": [
+        "ai301-r13-s023",
+        "ai301-r13-s039"
+      ],
+      "sourceType": "期末复习课答疑",
+      "status": "复习优先级说明",
+      "teacherEvidence": [
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s023",
+          "quote": "就是考，但是是不是重点啊，就是有就是考到，但是不是重点，对。"
+        },
+        {
+          "kind": "emphasis",
+          "sourceId": "ai301-r13-s039",
+          "quote": "然后假如假如你时间有限的话你就先看就是八之前的吧嗯。"
+        }
+      ]
+    },
+    {
+      "id": "final-lab-deadline-20261222",
+      "category": "arrangement",
+      "finalReview": true,
+      "title": "最后一个实验 Demo 截止：2026-12-22 课堂演示",
+      "body": "老师在复习课结束前提醒：如果上周没来得及演示最后一个实验，明天（2026-12-22）课堂就是最后截止时间，现场展示给老师检查。",
+      "anchors": [],
+      "sourceIds": [
+        "ai301-r13-s038"
+      ],
+      "sourceType": "课堂安排通知",
+      "status": "实验截止提醒"
     }
   ],
   "note": "最新两份录音已补充流水线Part3 P12–22与Lecture7 P3–21。老师强调、留时练习和一般整理分别标注，原话附录音时间；11月23日Quiz 3通知保留为历史范围。",

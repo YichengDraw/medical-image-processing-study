@@ -1,14 +1,14 @@
 {
-  "revision": "2026-12-17-ai301-lec8",
+  "revision": "ai301-20261221-final-review",
   "method": "逐页实际查看PDF渲染图像，结合按段落保留时间戳的课堂转写，独立编写与当页图示对应的连续中文讲解。无直接对应录音的页面仅展示PPT；索引、讲解与考点均使用1起始的物理PDF页码。",
   "coverage": {
     "visualPages": 349,
     "explainedPages": 349,
+    "audioExplainedPages": 253,
+    "slideBasedPages": 96,
     "slidesOnlyPages": 0,
-    "recordings": 12,
-    "examEntries": 93,
-    "audioExplainedPages": 244,
-    "slideBasedPages": 105
+    "recordings": 13,
+    "examEntries": 105
   },
   "decks": [
     {
@@ -3735,7 +3735,16 @@
         6,
         7,
         8,
-        9
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
       ],
       "slidesOnlyPages": [
         10,
@@ -3750,15 +3759,6 @@
         19
       ],
       "slideBasedPages": [
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
         19
       ],
       "recordings": [

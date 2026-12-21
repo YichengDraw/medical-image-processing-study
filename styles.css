@@ -83,6 +83,8 @@ a{color:inherit;text-decoration:none}
 .deck-desc{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .deck-button.active .deck-desc{color:var(--accent);opacity:.85}
 .deck-number{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.deck-review-tag,.tree-review-tag,.idx-review-tag{display:inline-flex;align-items:center;flex:none;border-radius:999px;font-size:9.5px;font-weight:700;line-height:1;padding:2.5px 5px;background:#fff2e3;color:#9d5515;border:1px solid #f4cfa7;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+:root[data-theme="dark"] .deck-review-tag,:root[data-theme="dark"] .tree-review-tag,:root[data-theme="dark"] .idx-review-tag{background:#2d1d0c;color:#f6c382;border-color:#613d18}
 
 .index-toolbar{display:flex;align-items:center;gap:5px;padding:2px 12px 8px;flex:none}
 .index-filters{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
@@ -114,7 +116,11 @@ a{color:inherit;text-decoration:none}
 .page-index-entry{width:100%;border:1px solid transparent;border-radius:7px;display:flex;gap:7px;align-items:center;background:transparent;text-align:left;padding:6px 7px;margin-bottom:1px;color:var(--ink-body)}
 .page-index-entry:hover{background:var(--hover)}
 .page-index-entry.active{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent)}
+.page-index-entry.teacher-reviewed{box-shadow:inset 2px 0 0 #e07b39}
+.page-index-entry.teacher-reviewed .idx-title{font-weight:600;color:var(--ink)}
+.page-index-entry.teacher-reviewed.active .idx-title{color:var(--accent);font-weight:700}
 .page-index-entry.slides-only{opacity:.58}
+.page-index-entry.slides-only.teacher-reviewed{opacity:.88}
 .page-index-entry.slides-only.active{opacity:1}
 .page-index-entry .idx-num{color:var(--muted);font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 20px}
 .page-index-entry.active .idx-num{color:var(--accent)}

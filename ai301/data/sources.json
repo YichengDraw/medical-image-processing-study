@@ -72,6 +72,13 @@
       "date": null,
       "dateBasis": "转写文件未标授课日期，按授课内容紧接在 Lecture 7 上半讲（ai301-r11）之后。",
       "scope": "00:00–01:32 为第15/16周实验与下周一复习答疑安排；01:37–13:20 回顾上讲 Cache 基础与 AMAT；13:21–48:01、57:50–01:14:27 讲授 Lecture 7 P22–29（相联 Cache、LRU 例题与多级 Cache）；48:01–57:50 课间片段不公开；01:14:28–01:47:43 讲授 Lecture 8 P1–9（多核与 SIMD 概念、单核瓶颈、加速算术、软件并行前提与 forall 抽象），P10–19（多核扩展与向量/SIMD 实现细节）下周继续。"
+    },
+    "ai301-r13": {
+      "title": "12月21日期末复习、多核GPU与考试安排课堂录音",
+      "file": "计算机体系结构期末复习与考试安排.pdf",
+      "date": "2026-12-21",
+      "dateBasis": "依据用户说明为今天（2026-12-21）最后一次计算机体系结构课程录音。",
+      "scope": "03:17–28:37 讲完 Lecture 8 多核扩展与 SIMD/GPU（重点覆盖 P10–18，P19 未单独展开）；28:47–32:20 与 54:15–01:05:48、01:55:39–01:56:28 为期末考试形式、范围、参考表与复习优先级说明；33:29–51:38 复习 MIPS ISA；01:06:20–01:17:49 复习 ALU/乘除/浮点；01:18:07–01:29:14 复习单周期数据通路与控制；01:29:22–01:51:40 复习流水线与数据转发；01:51:51–01:52:29 提醒实验截止。课间与无关对话排除。"
     }
   },
   "sources": {
@@ -13210,6 +13217,279 @@
       "start": "01:46:45",
       "end": "01:47:43",
       "excerpt": "basically a higher level abstraction means that the programmer only needs to declare that these iterations are independent internally, and this workflow can be separated. Then I ask the compiler or runtime to do this splitting, management, and communication organization. So from the programmer side, we only need to declare that my workload here is independent and separable. So we will continue next week.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s001": {
+      "recording": "ai301-r13",
+      "start": "03:17",
+      "end": "04:56",
+      "excerpt": "we have the potential to use more transistors, and there are two options. the first options is to try to make specific core more and more advanced, more and more sophisticated, but later on we notice that we encounter some of the problems such as the. Our world memory world so people try to. Put the increased number of transistors into more cores, so to spend those transistors on duplicate the course, and rather than we make one core very very complex and advanced, here we try to. duplicate the hardware, let's say into two copies or four copies, and distribute the original workload into several parts, and each of the core in this multi-core system. be responsible for one part of the work",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s002": {
+      "recording": "ai301-r13",
+      "start": "05:00",
+      "end": "06:23",
+      "excerpt": "if we have four cores, in this case, we can now compute four elements in our Taylor series expansion in parallel, but the hidden assumption is that the software must expose enough independent work to keep all those cores busy, so first we need to think of a way. To distribute, first divide our original workload into four parts, and the parts they should be independent, and also we want it to be balanced, right? Otherwise, one of your course might be finished earlier and others finished after. While and then some wait for others, so in that case your super will be influence. so first from the software side, we hope that the distribution of the workload can be independent and also kind of balanced, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s003": {
+      "recording": "ai301-r13",
+      "start": "06:24",
+      "end": "07:42",
+      "excerpt": "we talk about the first way that is by explicit spreading, also you can see that we have. A main thread and a worker thread. In the main thread, there is some syntax to launch a worker thread, and then each of the worker thread and the main thread they will be responsible for half of the workload, and then use this joining this main function while wait for the worker thread to finish its work. but the drawback of this kind of explicit threading is that. the programmer must decide how to split the work, and also manage those thread creations that joining, and also some of the synchronization issue, if here is some kind of data dependency line in between",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s004": {
+      "recording": "ai301-r13",
+      "start": "07:42",
+      "end": "09:36",
+      "excerpt": "such as this, keyword, for all, so actually the program body is very much the same as the scaler program, the sequential version, but the only different is here actually, the loop header. This for all, this for all actually equals that every iteration in this loop it is independent right? And then after this kind of declaration, the compiler can automatically distribute iterations across the course. So this is an approach without explicit creations grouping or joining. So this is a data parallel abstraction, which means the same program is applied to many data elements, and it is the compiler, the system, to handle the mapping to hardware.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s005": {
+      "recording": "ai301-r13",
+      "start": "09:39",
+      "end": "11:24",
+      "excerpt": "so the idea of this multi core can scale up for larger chips. If you have four cores, then you can run four instruction streams. And if you have sixteen cores, you can run sixteen instruction streams. Right? So in principle. But that is only the ideal case, because that one requires that the program from the software side you must provide enough parallel work to keep each of the core busy, and also the distribution, the separation of your workload must be balanced. So if your array is small or if one of the iteration is much heavier than the others, which means for some of the iterations you can finish it very quickly, but for some other iterations you need much more computations than actually are your. Workload inside different iterations are different so some of the imbalance issue.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s006": {
+      "recording": "ai301-r13",
+      "start": "11:25",
+      "end": "11:56",
+      "excerpt": "so this is an example of a multi core CPU. this is actually from Intel Core I nine, so you can see that in the device, there are actually ten cores.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s007": {
+      "recording": "ai301-r13",
+      "start": "11:57",
+      "end": "13:32",
+      "excerpt": "so which means, it can run ten independent instruction streets simultaneously. Then multi-core GPU actually take the multiple idea much further. So this is an Nvidia RTX4090, actually not quite new, so one of the old version. But even for this old version, it already contains144. streaming multi processors or abbreviated as as an hundred and forty four of this multi processors. So each of the streaming multi processor actually can hold many arithmetic units or say many alus. Also in general multi-core GPUs, they are designed for workload with enormous amount of data parallelism. some of the examples suitable to be executed on GPU, include. graphics rendering, right? image processing, scientific simulation and machine learning.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s008": {
+      "recording": "ai301-r13",
+      "start": "13:33",
+      "end": "15:19",
+      "excerpt": "So, as long as the workload contains enormous amounts of data parallelism, so that means it is possible for you to split the workload into some independent and balanced parts, then that kind of workload is suitable to execute on GPU, right? so for GPU, it actually deliberately trade some single stress sophistication for a very large number of simple execution unit. that means it is actually spending a very large fraction of the area of the computation power on the actual arithmetic units and also memory bandwidths so only a very small part, a very small fraction of the hardware is spent on the. Control or say prediction logic, those are the parts dominates CPU, but because GPU many focus on arithmetic calculations, right? So a large fraction of the area is spent on those parts.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s009": {
+      "recording": "ai301-r13",
+      "start": "15:28",
+      "end": "17:58",
+      "excerpt": "idea number one is what we call multi core, and idea number two is to add execution unit ALUs. So this is different from multi core, this is called SIMD, so single instruction multiple data. This is a core, so the hardware it can share the unit for fetching, decoding and control for many ALUs. So here we have8 ALUs, but the unit for fetching, decoding and control actually they share a single fetching, decoding and control unit here, but we have8 execution units. here. So one control unit will broadcast a single instruction to many ALUs at once, and each ALU operates on a different data value. So because the fetching and decoding they are shared among these ALUs. so of course all the ALU they will be executing the same instruction, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s010": {
+      "recording": "ai301-r13",
+      "start": "17:59",
+      "end": "20:20",
+      "excerpt": "so the instruction is the same, but the data, the data is different on each of this ARL. And the good thing is that this can be used the cost of instruction management and is really efficient for data parallel loops with a high level of regularity. then you should be able to tell the difference between multi core and SIMD. so the difference is that for multi core, it will run multiple independent instruction streams, and SIMD is running one instruction stream across multiple data. so the key difference is actually lying in how many independent instruction streams do we have, right? They can be combined in real CPUs and GPUs. So they are not conflicting mechanism, but rather they are usually applied together. So first you have multi-core and inside each of your core you have SID.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s011": {
+      "recording": "ai301-r13",
+      "start": "20:21",
+      "end": "22:24",
+      "excerpt": "so in terms of implementing this SIMD, previously we have scalar program, so that is the program we are familiar with, and for SIMD here we have a vector program. So first we have some better data types, for example this M two hundred and fifty six, so this means we this variable has a two hundred and f six bits to hold 8 flow, and each flow is two bits. so this is the vector vector data type, and also instead of the scalar function, here we have some of the vector function. for example this two fifty6 multiplication. And here you can see that in the outer loop, the i it is increased by8 in every iteration, so the outer loop advanced by8 elements per iteration, and the scalar Taylor series operations will be replaced by the corresponding vector operations.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s012": {
+      "recording": "ai301-r13",
+      "start": "22:29",
+      "end": "23:51",
+      "excerpt": "if you have a scalar program, then the compile machine code or say instruction stream, it will process one array element as one at once. but now here is a vector program, so after compilation, this instruction stream will process eight array elements. At once, that's the reason why we have i is equal to i plus eight for each equation. So. And we have those vector instructions operate on vector registers, so basically everything is becoming vector. If you have eight ALUs, then the size or say length of your vector will be eight. So input a vector of eight elements, output also. A vector of eight elements and all the vector functions in the instruction body, it will be execute on eight elements.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s013": {
+      "recording": "ai301-r13",
+      "start": "23:58",
+      "end": "27:48",
+      "excerpt": "If we combine the two as a whole, then the multi-core can provide parallelism across the cores with independent instruction streams, and then in each of the core, S I M D provides parallelism within the core across different data. Apply the two mechanism together, not only using one of them, and the width of SIMD can be multiplied with the core counts to produce a large aggregate throughput for data payload task with a high level of regularity. for example here, so from the perspective of multi core, we have sixteen course right. so in total6 simultaneous instruction streams. Right, and then in each of the core, yeah, there's, there are eight execution units, eight AI units. so the total level of parallelism is actually sixteen multiply by eight. Right, so one hundred and twenty eight. ALU, so sixteen independent instruction streams, and then within each for one instruction is applied to eight different elements. So, if your software provide a parallelism that is good enough, then in the best case you can operate on128 elements in parallel.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s014": {
+      "recording": "ai301-r13",
+      "start": "27:58",
+      "end": "28:37",
+      "excerpt": "And this is another illustration of the media, the one zero zero GPU, so. in total we have eighty streaming multi processor cores, that means eighty independent instruction space, right? And then in each of the core, one hundred and twenty eight SIMD ALUs, so one instruction apply on one hundred and twenty eight. difference.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s015": {
+      "recording": "ai301-r13",
+      "start": "28:47",
+      "end": "32:20",
+      "excerpt": "AND FOR THE. lecture eight. So this chapter on multi core processor and GPU architecture. So it will not take much points in the final. But here is some question about this one. so you should not expect that I will. Prepare many questions on lecture eight, but here are some question about this one, but not the main focus. so about the format of our final exam. we will have eight questions, so, short answer questions. And the scope is. Covering all the contents from starting from lecture one up to lecture eight, and as I have just mentioned, lecture eight is not the main focus, but there is some question about lecture eight, so. I don't need to spend much time on the last lecture. And we don't have true or false questions, we don't have multiple choice. and for the. Structure of the question you can reference on the please. questions so kind of similar as those questions so.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s016": {
+      "recording": "ai301-r13",
+      "start": "33:29",
+      "end": "35:05",
+      "excerpt": "Okay, so let's start our review from Lips ISA. So first we have three different formats of instructions so R formats I format and j format. so R s R T R D those are the5 bit register number so each one take up 5 bit. S H A M T that is the shift amount and. F U S D, that is the function view, right? So for I format here is an immediate, which is taking up bits zero to bits fifteen. instructions such as API, and also branching so use this i format instruction and also here is j format so for all these format of whole take up six bits. So in J for next the jump target is taking out the rest twenty six bits and also you should know how to compute the jump target. using this twenty-six days right? So, sign extension and take up the take the. upper four bits from the PC, right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s017": {
+      "recording": "ai301-r13",
+      "start": "35:59",
+      "end": "39:37",
+      "excerpt": "you should be familiar with the formatting of R time, R time and also J type. for example, if I have an R time instruction A T B register T0 register S one register S2, then T0 must be the destination right. and this is RS S, this is R T. So the formatting of assembly and also for example loading and storing. inside the parenthesis that is the base register and here this is the offset and for load word the load word is actually taking a piece of data from the main from the data memory and put. Into a register, so this T0 that is the destination register, right? But if I'm doing SW, then that is taking a contents from a register to put into a specific location in the data memory. For this kind of questions, you do not need to memorize the register number. So, for example, what is the register number of S3? What is the number for T0? Those kind of data, there's no need to memorize. So, if here is that kind of question, I will just. Provide the register number, so S S three is equal to nineteen and two zero equal to eight, so those will be provided but for the format, so the format of our format I format and J format, so. This should be the same you should be familiar with and the all code function two so those data of course I will not expect you to memorize.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s018": {
+      "recording": "ai301-r13",
+      "start": "39:52",
+      "end": "43:34",
+      "excerpt": "we still have this logical operations, for example shifting, shifting to the left and also shifting to the right. And for shifting to the right, there are actually two types. So we have a shift right logical and also shift right arithmetic. So for shift right logical, this is shifting to the right and then fill the empty spaces with speed0. And if it is doing shift right arithmetic, then fill the empty spaces using the sign bits. And end operations, end operations, this can actually perform the function of masking. Right? So. extract specific. And or, we usually use or to combine two parts of the data as we have practice in the lab. So if you have three different parts and how to concatenate. Into a32-bit value, you can perform some shifting and then or them together. And then if you have a32-bit value, how to take out a specific portion of the data? Then you can do some shifting and then masking, right? And conditional operations, French is equal French is not equal, so. The functionality is to compare the data in the two offers RS and RT, and to see whether they are equal to each other.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s019": {
+      "recording": "ai301-r13",
+      "start": "44:39",
+      "end": "47:21",
+      "excerpt": "So the calling that is a procedure to execute a series of stored instruction. And this is the workflow of a procedure call. So for example, some of the arguments are. From the task from the caller to the colleague, and later on, when the colleague returns, the value is going to put into, the registers, and also the function of, return address register, and also what is the. Color safe and copy safe, right? So the difference is actually lying in who is going to protect the value if it is going to be modified, so who is going to put the values in the stack. so this is how we can perform a procedure call in the main procedure j a l down that link to another. call the procedure and after the call the finish is execution can use the JR jump register to jump to the return address. And the definition of leaf procedure, so just like in our trees, the leaf is actually located at the tip of the tree, so that is the endpoint of the tree, so. A leave procedure is the endpoint of the procedure execution, so that means it is not going to initiate another procedure call to others, so already the endpoint. And on the contrary, now the procedure, so that is the procedure that can call other procedures, so it is going to initiate another procedure call to call.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s020": {
+      "recording": "ai301-r13",
+      "start": "47:40",
+      "end": "51:38",
+      "excerpt": "for loading and storing, the two instructions we are most familiar with are, LW load word and also, SW store word, but we also have, other loading and storing operations to deal with. byte or half word, so byte that means only eight bits and half word sixteen bits. What is the difference of LB and LBU? So U means unsigned, right? So if it is low byte, then you are actually doing sign extension into32 bits. But for low byte, size, there is a zero extension into thirty-two bit. And sensing for the story, so with you and without you, the difference is whether you are going to do a dual extension or a sign extension. addressing mode we have PC relative addressing that is usually used applied for branching instruction such as EQ. So the target address the original point that is the PC and the offsets if you have a word offset then. Multiply by four to get the byte offset. And then add them together to get the branch target that is for PC relative addressing, and another pseudo direct jump addressing. So because for jumping we have a26 bits from the instruction32 minus6, that is26 bits of the word address and sign extended for two bits, then28. For the upper for base you take the upper for base of the program counter and concatenate together to get this jump target address.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s021": {
+      "recording": "ai301-r13",
+      "start": "54:15",
+      "end": "57:32",
+      "excerpt": "发言人2: 如果题目要求这种计算机可以的。发言人1: 可以的，就是。发言人2: 会点一个指令的结构表吗？什么表？发言人1: 指令结构表。没有结构表。因为我只是说就是那些数，就是S三是几，TONE是几，那些不用记。但是R级R的结构是什么？RI结构什么不会给。发言人2: 没有选择题，没有。解答问题。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s022": {
+      "recording": "ai301-r13",
+      "start": "01:02:18",
+      "end": "01:04:48",
+      "excerpt": "在 assembly 的结构里面，比如说这三个都在这些，哪个是 RS，哪个是 RT，哪个是 RB？而不是说 R S R T R D 放在三十二。里面，然后什么是 amount functions，就是说在 assembly 里面它的结构，比如说离它最近的这个是 rd 对吧？就是这个我不会提供的。比如说 65556 这个的话就是不需要去背，但是比如说 R format 的哪个哪个位置，或者这三个分别是哪个是 RS 哪个是 RT 哪个是 RB 呢，不会提供的，或者 LW 和 SW 那括号里面是什么东西，括号外面是什么东西，不会提供的。所以这个就是闭卷的，对，完全闭卷的。然后计算器你需要的话可以改。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s023": {
+      "recording": "ai301-r13",
+      "start": "01:05:07",
+      "end": "01:05:48",
+      "excerpt": "发言人2: 最后一节就是 cache list 后，后面那一节是什么 body core 那个要考，就这个意思。发言人1: 就是上节课噢，对，就是考，但是是不是重点啊，就是有就是考到，但是不是重点，对。对啊，八道大题，八道大题，但是是有有啊，就是有时候也是有想问的吧。",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s024": {
+      "recording": "ai301-r13",
+      "start": "01:06:20",
+      "end": "01:09:23",
+      "excerpt": "so back to four, it is about ALU. so we first talk about this simplified version of one bit ALU, it can support many different operations, ending oring, noring, and also some arithmetic operations, addition subtraction, and. and then this one bit a u a can be connected one by one to form up this. Thirty two bits. Right and how to connect them that is to connect the carry out of a u V with the in of AO u one and then one by one by one by one. and finally the carry out of AOU30 should be the carry in ofU30 one. how to implement the subtraction using the hammer of addition. that is. A minus B is equal to A. Plus negative B, so the problem becomes how to negate B. So as you have a practice in the lab, so there should be control to negate. B, and also another control to add one. Right, so get the truth complement form of B, so then the subtraction and addition they can be implemented using the same set of hardware. so overflow if you are adding two positive numbers and most significant bit should be both of them should be equal to zero, and then after the addition the most significant bit of your result is becoming one, so that means you add two positive numbers and get. negative. So that is a case of overflow, and also on the opposite, if you add two negative numbers that start with one and then get the result start with zero, so you're adding two negative numbers but get a finally positive result, so again overflow.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s025": {
+      "recording": "ai301-r13",
+      "start": "01:09:35",
+      "end": "01:12:26",
+      "excerpt": "multiplication. So multiplication is performed by some shifting and adding. So each time we look at the least significant bit of this. one zero one one the multiplier so if it is a one then i put a copy of the multiplier zero zero one zero here. And then when I look at the next beat, this one at the position one, so copy the0210, but this time one position to the left, and if it is a0 here. then put the zero in the corresponding position, and then add them up. So basically it is performed by shifting and adding. so for MUL T R S R T it is computing R S times R. And where is the result? The result will be put into high and low. So for the high register, it contains the upper32 bit of the product, and for the low register, it contains the lower32 bit of the product. So you can see that in this MUL instruction, actually you cannot find destination register RD. And it's not in reality, so instead the product will directly enter high and low, and then you can use this move from high and move from low to move the results actually half of the results into some destination. MUL, this is a kind of a pseudo instruction that means it is not actually supported but inside this MUL we are essentially performing MVL T and move from high move from low so. The destination of M L T that is you should be familiar with and also.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s026": {
+      "recording": "ai301-r13",
+      "start": "01:12:27",
+      "end": "01:14:09",
+      "excerpt": "division. This is the workflow, right? So. Subtract the divisor from the remainder and check whether this is successful or not. If it is not successful, then you are going to do the restoring. So remainder smaller than zero, that means the previous subtraction. It is actually not successful, so I need to restore the previous attraction also withdraw, and then if the remainder is greater than or equal to zero, that means the previous attraction it is successful, so no need to restore. And then the division results again, the IV, there is no space for you to write down some RD, so the result will directly enter high and low again. For high it will contain the remainder and for low it will contain the quotient right so. that's kind of similar as modification, actually, these two they can be implemented using a same set of hardware.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s027": {
+      "recording": "ai301-r13",
+      "start": "01:14:21",
+      "end": "01:17:49",
+      "excerpt": "And the formatting of floating point, the sign bit, exponent, and fraction field. So for the exponent here is a bias mechanism, so shifting by127, that is to make all the exponent values to be. greater than zero so. And also, this. The leading one is not included in the fraction. So in the fraction part, it only record all those ones and zeros on the right hand side of the binary point. So the leading one on the left hand side of the binary point will not occupy a beat in this fraction field, right? and also the workflow. to perform a focus point addition, just like how you are going to add to decimal integers, first align the. finally points, so the first value should be one point something, and the second should also be. if originally you have different exponent for the two operands, so here you have a negative one and here a negative two, so first you make both of them, let's say equals to negative one for the exponent part, and then perform. Addition to the significance part. and then check. If there is any need to normalize and rounding or we normalize so finally normalize the final results into this kind of standard format so. Leading one here and several zeros and ones after the binary points and that is two to the power of excellent.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s028": {
+      "recording": "ai301-r13",
+      "start": "01:18:07",
+      "end": "01:21:49",
+      "excerpt": "in terms of synchronized system, first we need to know the difference between state element and conditional logic. what is a state element? A state element is a device that contains some kind of memory, for example a register. According to the register, it can store thirty two bit of data, so this functionality of storing or say memorizing, that is the key property of state element for combinational logic, for example, a manufacturer, they will use shifting or other kinds of hardware units. Those all belong to combinational logic because there's no memory inside. So that's the difference between state elements and combinational logic. this one is the whole picture right so first we have a program counter you see that is an updated. in each cycle, but because this is the single cycle version, so in each cycle the PC will be implemented by four, if there is no, Normal control of flow, right? And we have this instruction memory that is the memory to store all the instructions. So for the fetching part, take a service with it instruction out of the instruction memory, and then in the decoding part. decode the instruction, that means you figure out what are the control values. So for the control values, we have a register destination, branching, memory reading and writing, memory to register, ALU source, register write.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s029": {
+      "recording": "ai301-r13",
+      "start": "01:21:50",
+      "end": "01:25:59",
+      "excerpt": "So that is to figure out all the control values from the instruction and also take out the required. Register values from the register file, so the data of RS RT. and R D, so because those register numbers are contained in the thirty two bit instruction, so in the decoding stage, we also need to figure out what are those register numbers. This register destination, it is selecting in between beat eleven to beat fifteen and beat sixteen to beat twenty, and you can see that the. After which is supplied into right register. So because if you have archive you are going to write RD if you have a load word actually write RT right so that is which is the register number to be written. And the branch signal, this will be one if you equal branching instruction, but that's not enough for you to choose the branch target. You still have an end gate to receive another signal, that is the output of the ALU. for example if you have a B E Q only when R S is equal to R T you will have a. because rs subtract rt equals to zero and then you get zero output from the alu meaning that. Now you are doing a branching, and you also satisfy the branching condition. In that case, you can select the branch target address using this multiplexer. And memory reading, memory writing, those are the enable signals of the data memory. So you should be familiar about what instructions are going to read the memory and what instructions are going to write into the memory, right? I think these are not for memorize because as long as. For example, SW as long as you know about what is the operation, what is the function of SW, actually you can write out all these values, right? So no need to memorize the whole table, as long as you understand the function, you can write down these controls.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s030": {
+      "recording": "ai301-r13",
+      "start": "01:26:00",
+      "end": "01:28:20",
+      "excerpt": "And also the register file, there is no read enable signal, there is only write enable, because for the register file and PC, and also the pipeline registers in the next. Chapter, those are the contents to be written in each cycle, so we don't have an explicit read enable signal, but here should be a write enable signal because the writing into register file is not happening all the time, right? So only some of the instructions are allowed to write the register file for example. archive right into R D and load word right into R T. in this kind of table. sometimes we have an x. X means don't care. Or say undefined not sure. for example, this are store. register destination and memory to register they are x. That is because the register write signal is equal to zero, so because this store word is essentially not allowed to do any harm to the register file, so actually I don't care about what is the right destination and I don't care what is the data to be written right?",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s031": {
+      "recording": "ai301-r13",
+      "start": "01:29:22",
+      "end": "01:32:09",
+      "excerpt": "so the motivation of pipeline is to improve the overall performance of the system, because we notice that actually the single cycle in the past is wasting a lot of time, and actually we can separate the whole workflow into five stages. and try to. OVERLAP THE EXECUTION OF MULTIPLE INSTRUCTIONS. So the pipeline is not for improving the latency, but for increasing the throughput, right? Because actually we cannot speed up the time to finish a single instruction, but we try to finish more instructions within a certain amount of time. So that is the throughput. Ideally, the speed up is equal to the number of pipe stages. So ideally, if you have five stages, you can have a fivefold speed up, but that requires all your pipeline stages to be balanced. but for most of the time, that's not the case, so we have some of the. stages to consume two hundred P S and some to consume a hundred P S then. You are actually limited by the stage which takes the longest time.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s032": {
+      "recording": "ai301-r13",
+      "start": "01:32:10",
+      "end": "01:34:29",
+      "excerpt": "But in real case, we cannot put those instructions one by one into the pipeline successfully because there are actually all these different kinds of problems. We have a structure hazards, we have data hazard, and also control hazard. so make sure you know what is the meaning of each of these so structure hazards that means two instructions competing for the same piece of hardware so for example competing for. for the memory, and the solution is that I split the memory into a data part and instruction part, so try to reduce the conflict. For a single hardware. And also, if for branching operation I need to use the ALU for twice, then I just duplicate the ALU and one is used to compare RS and RT, and another is used to calculate the branch target address. So if I notice that some of the instructions they are. competing for. single people hardware then we can try to make more copies to reduce this kind of conflicts. And data hazard. this is the part we have, we have been focusing on. So, the key property is that the second instruction subtraction, the RS is actually the RT of the first instruction. generally speaking, the inputs of into the ALU for a later instruction is actually the outputs. of the previous instruction.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s033": {
+      "recording": "ai301-r13",
+      "start": "01:34:41",
+      "end": "01:36:38",
+      "excerpt": "and control hazards. normally our flow of control is sequential, that means. From the current cycle to the next cycle, the program counter is incremented by four. That is the normal flow of control, but branching or jumping or accepted or interrupts those are going to change the flow of control. That is, if you try to fetch the PC plus four into the pipeline, perhaps it's not going to be the correct instruction to execute. so then we have different strategies to handle control hazards, either you take a very conservative approach, so you can say that I just wait here until I know the branch outcome, so then I fetch the correct instruction, that is conservative, and also. So we may do some prediction. So let's say I just predict the branch should be taken. Or not taken, and then based on your prediction, you fetch the corresponding instruction into the pipeline. If later on your prediction turns out to be not successful, then you need to flush. the pipeline.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s034": {
+      "recording": "ai301-r13",
+      "start": "01:36:56",
+      "end": "01:40:48",
+      "excerpt": "pipeline registers. Because now in this pipeline version of the data path, all the instructions will advance during each clock cycle from one pipeline register to the next. So when one step is finished, the result will be prepared as the front and waiting for the next clock pulse to come. So about the naming of pipeline register, we just name them by the pipeline stages at both side. For example, this IDEX pipeline register, that means it is located in between. Instruction decode stage and execution stage so in between these two so the name is IDEX that's the name. you can see that we take the PC, that is because the PC might be needed. For calculating the branch target address right and at this point you are not sure whether this information is useful or not. So you need to pass it all the way down the pipeline until know that it is until you use up that resource, right? and another example is actually here. The write register number RD or RT for R-type or load word. So because when some instruction is going to write back the ALU results or data in memory back to the register file. Without memorizing this write register number, actually it will lose the destination, so it cannot tell which register number to be written, right? As long as some data will be needed in a future stage, it must be passed all the way down the pipeline. That is the idea.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s035": {
+      "recording": "ai301-r13",
+      "start": "01:41:04",
+      "end": "01:45:28",
+      "excerpt": "we always assume that. The writing and reading is happening in different parts in a clock cycle, so actually you can look at this shaded area, if the shaded area is drawn on the right hand side, then that means this is reading. And if the shaded area is drawn on the left-hand side, then that means this is writing right. For example, this LW load word, it is taking a piece of data from the data memory and put it into the register file, so. the ID stage you can see that the shaded area is drawn on. right part that is reading the memory, and the WB stage, it is a shaded area is drawn on the left part, because it is writing the data into the register, RT, right? Then what about all those control signals we have introduced for the single cycle version of data path? so all those control signals will be available in the decoding stage, so when you decode the instruction, you can know all the control values. And then these control values will also be passed down the pipeline. so first all of them will enter ID/EX pipeline register because this is the first one after the ID stage. And then part of the signals they will be consumed during this EX stage for example the. ALU source, right? So what is the source of the second operand into the ALU? That one will be consumed or say used up in the execution stage, and then for that signal, there's no need to pass it down, so you can see that the signals for EX will be used up here, and only the signals for memory and write back pass to the next pipeline register. So in the MEM stage also we use up the memory writing memory reading so those signal are used up only the control signals for WB are passed into the last pipeline register for example the. enable signal to register write and also the. Register destination",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s036": {
+      "recording": "ai301-r13",
+      "start": "01:45:38",
+      "end": "01:49:20",
+      "excerpt": "And how to deal with data dependency we first talk about this example with all r type instructions r type meaning that actually the output of the previous instruction will be. Already available as long as it finishes the execution stage. So you can take the output from the ALU and supply to the next instruction. That is called forwarding. So why we need to forward? Because this can solve the hazard, so we don't need to wait until the data is written into the register file, because that will waste you a lot of cycles. HOW TO DETECT THE NEED OF FORWARDING? basically we need to check whether the source. Of the ALU source of a later instruction is equal to the register destination of a previous. instruction. and we have two types, so for type one, that is corresponding to. EX hazard. So the data dependency is happening in two instructions which are next to each other, and for type two one more instruction in between, so that is. type two or say MEM hazard. We need to perform the checking for. Both conditions, and also we need to perform this checking for the two sources into ALU because you cannot tell whether the data dependency will be happen in RS or RT. so A and B is actually dealing with RS and RT respectively. and also. we need to make sure that the previous instruction is allowed to write the register file, so the write register signal must be equal to one, and also the destination register number cannot be equal to zero.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s037": {
+      "recording": "ai301-r13",
+      "start": "01:49:21",
+      "end": "01:51:40",
+      "excerpt": "that's the functionality of the forwarding unit, so perform all these checking whether there is a match and whether the match is happening for RS or RT. And then the forwarding units will output forward A and forward B. This is controlling the multiplexer, so this time we have actually three choices of the multiplexer. The first choice is that there is no any data dependency. Happening, so I just take the operand from ID/EX pipeline register, which is the contents in the register file. That is the first possibility. And one zero and zero one, they each correspond to a type of hazard. So for one zero, that means I have a type one hazard and I need to take the data from EX/MEM pipeline register. If it's equal to zero one, then I have a type two hazard and take the data from MEM/WB pipeline register. And if we have a double data hazard. In this case both the first and the second instruction is trying to write to this register one, so in this case we will take the result produced by the closest instruction, which is the second one, right? So we always prefer an updated version of the data.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s038": {
+      "recording": "ai301-r13",
+      "start": "01:51:51",
+      "end": "01:52:29",
+      "excerpt": "And also for the lab tomorrow, some of you, if you still want to finish the last lab last week, and if you don't have enough time to give a demo in the last week. Tomorrow is the deadline, right? So you can show your work to me tomorrow during the class.",
+      "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
+    },
+    "ai301-r13-s039": {
+      "recording": "ai301-r13",
+      "start": "01:55:39",
+      "end": "01:56:28",
+      "excerpt": "哦，不怎么考，我指的是肯定不会考写那些什么，就是那些肯定写不出来。就是你就知道那个大概意思，对两个大的概念，对啊，肯定肯定不会说要写什么写什么 parallel。然后假如假如你时间有限的话你就先看就是八之前的吧嗯。他当时就是确定的那个。",
       "excerptKind": "课堂自动转写原文；保留错词，讲解结合原图校正"
     }
   }

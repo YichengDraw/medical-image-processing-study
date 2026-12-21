@@ -146,131 +146,148 @@
   {
     "page": 10,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s005"
+    ],
     "paragraphs": [
-      "从 4 核一路扩到右图的 16 核，每个核依旧各跑各的独立指令流，所以理想吞吐量会随着芯片上并发指令流的数量同步放大。",
-      "但前提不变：程序端能拆出的独立并行任务数量得足够多，不然多出来的核照样吃不饱、闲在那里。"
+      "从 4 核扩到 16 核，每个核都独立运行一条指令流；理想情况下总吞吐随核心数同步放大。",
+      "但老师特别提醒两个前提：数组/任务规模要足够大才能喂饱所有核心，而且各次迭代的负载必须均衡；一旦任务太小或某个迭代明显更重，多出来的核就只能等着空转。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "从 4 核一路扩到右图的 16 核，每个核依旧各跑各的独立指令流，所以理想吞吐量会随着芯片上并发指令流的数量同步放大。"
+      "text": "从 4 核扩到 16 核，每个核都独立运行一条指令流；理想情况下总吞吐随核心数同步放大。"
     }
   },
   {
     "page": 11,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s006"
+    ],
     "paragraphs": [
-      "桌面处理器上的典型多核实践：Intel Core i9 10-core CPU 芯片晶圆图，中间白框清楚标出两排 Core 1 到 Core 10 共十个核心，右边紧邻大面积共享缓存与互连区。"
+      "老师用 Intel Core i9 的芯片实拍图举例：一颗多核 CPU 里面有 10 个独立核心，相当于能同时跑 10 条互不干扰的指令流。",
+      "CPU 单核依然保留复杂的控制和缓存结构，用来应付控制流复杂、并行度不高的常规程序。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "桌面处理器上的典型多核实践：Intel Core i9 10-core CPU 芯片晶圆图，中间白框清楚标出两排 Core 1 到 Core 10 共十个核心，右边紧邻大面积共享缓存与互连区。"
+      "text": "老师用 Intel Core i9 的芯片实拍图举例：一颗多核 CPU 里面有 10 个独立核心，相当于能同时跑 10 条互不干扰的指令流。"
     }
   },
   {
     "page": 12,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s007",
+      "ai301-r13-s008"
+    ],
     "paragraphs": [
-      "GPU 则把“多放简单核换高吞吐”这条路线推到极致：以 GeForce RTX 4090 为例，芯片上密密麻麻排了 144 个流式多处理器（SM，图里白框标出其中一列），专门服务海量数据并行负载，体现了“复杂单核 vs 大量简化核”的架构取舍。"
+      "NVIDIA RTX 4090 把多核路线推向极致，集成了 144 个 SM（流式多处理器），每个 SM 里还有大量简单的 ALU。",
+      "老师点明 CPU 和 GPU 的根本取舍：GPU 主动放弃复杂单核控制与分支预测，把绝大多数芯片面积砸在算术单元和显存带宽上，换取面向图形渲染、图像处理、科学模拟和机器学习的超高总吞吐。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "GPU 则把“多放简单核换高吞吐”这条路线推到极致：以 GeForce RTX 4090 为例，芯片上密密麻麻排了 144 个流式多处理器（SM，图里白框标出其中一列），专门服务海量数据并行负载，体现了“复杂单核 vs 大量简化核”的架构取舍。"
+      "paragraph": 1,
+      "text": "老师点明 CPU 和 GPU 的根本取舍：GPU 主动放弃复杂单核控制与分支预测，把绝大多数芯片面积砸在算术单元和显存带宽上，换取面向图形渲染、图像处理、科学模拟和机器学习的超高总吞吐。"
     }
   },
   {
     "page": 13,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s008",
+      "ai301-r13-s010"
+    ],
     "paragraphs": [
-      "在多核之外还有第二条路，得先回头看 sin(x) 的 forall 循环：它的每次迭代不光相互独立，而且执行的还是完全一模一样的一套指令，区别只在于喂进去的数据是不同的 x[i]、算出不同的 y[i]。"
+      "回头看 forall 循环，它的核心特征是“高度规整的数据并行”：对大量数组元素重复执行完全同一套运算，只是每个元素数据不同。",
+      "这种“指令相同、数据不同”的结构正好契合接下来要讲的第二种思路——SIMD。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "在多核之外还有第二条路，得先回头看 sin(x) 的 forall 循环：它的每次迭代不光相互独立，而且执行的还是完全一模一样的一套指令，区别只在于喂进去的数据是不同的 x[i]、算出不同的 y[i]。"
+      "text": "回头看 forall 循环，它的核心特征是“高度规整的数据并行”：对大量数组元素重复执行完全同一套运算，只是每个元素数据不同。"
     }
   },
   {
     "page": 14,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s009",
+      "ai301-r13-s010"
+    ],
     "paragraphs": [
-      "既然大家干的活、执行的指令都相同，就引出了思路二：SIMD（单指令多数据，Single Instruction Multiple Data）。",
-      "右图里整个核心还是只有一套取指译码（Fetch/Decode）单元，但执行单元一口气铺了 ALU 0 到 ALU 7 共 8 个 ALU：取一次指令广播给所有 ALU，8 份不同数据同时做同一项运算，不用把前端控制逻辑也复制 8 份。"
+      "第二种硬件思路是 SIMD（单指令多数据）：在一个核内部只保留 1 套取指、译码和控制逻辑，把同一条指令广播给 8 个 ALU 同时处理不同数据。",
+      "老师强调必须分清 Multi-core 和 SIMD 的核心差异——前者有**多条**独立指令流，后者只有**一条**指令流同时作用在多份数据上；两者并不冲突，真实芯片会把它们组合在一起用。"
     ],
     "keySentence": {
       "paragraph": 1,
-      "text": "右图里整个核心还是只有一套取指译码（Fetch/Decode）单元，但执行单元一口气铺了 ALU 0 到 ALU 7 共 8 个 ALU：取一次指令广播给所有 ALU，8 份不同数据同时做同一项运算，不用把前端控制逻辑也复制 8 份。"
+      "text": "老师强调必须分清 Multi-core 和 SIMD 的核心差异——前者有**多条**独立指令流，后者只有**一条**指令流同时作用在多份数据上；两者并不冲突，真实芯片会把它们组合在一起用。"
     }
   },
   {
     "page": 15,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s011"
+    ],
     "paragraphs": [
-      "软件层配合 SIMD 的写法就是向量程序：这段 C 代码用 x86 的 AVX2 内建函数（immintrin.h）和 256 位宽的 __m256 向量寄存器，循环步长变成每次跳 i += 8。",
-      "每次调用 _mm256_load_ps、_mm256_mul_ps、_mm256_add_ps 等向量操作，都会把连续 8 个 float 打包进一条向量指令一起算。"
+      "落实到代码上，标量程序每次只算 1 个数组元素，而向量程序改用更宽的数据类型（如 256 位 __m256 装 8 个 float）和对应的向量函数。",
+      "外层循环步长随之变成 i += 8，每次迭代把原本的标量乘加替换成一次并行处理 8 个元素的向量运算。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "软件层配合 SIMD 的写法就是向量程序：这段 C 代码用 x86 的 AVX2 内建函数（immintrin.h）和 256 位宽的 __m256 向量寄存器，循环步长变成每次跳 i += 8。"
+      "paragraph": 1,
+      "text": "外层循环步长随之变成 i += 8，每次迭代把原本的标量乘加替换成一次并行处理 8 个元素的向量运算。"
     }
   },
   {
     "page": 16,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s012"
+    ],
     "paragraphs": [
-      "拆开向量指令底层在干什么看右图就直观了：一条 vloadps 一次性把 x[i : i+8] 这 8 个数组元素装进向量寄存器（图里画的 xmm0），紧接着 vmulps 等向量指令直接在整条向量寄存器上做 8 路并行运算，最后 vstoreps 一次性写回 y[i : i+8]。"
+      "编译后，标量指令流一次处理 1 个元素，向量指令流则直接对向量寄存器操作：如果核内有 8 个 ALU，向量长度就是 8。",
+      "一条向量指令输入 8 个元素、输出 8 个元素，循环体里所有向量操作都会同步在 8 路数据上完成。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "拆开向量指令底层在干什么看右图就直观了：一条 vloadps 一次性把 x[i : i+8] 这 8 个数组元素装进向量寄存器（图里画的 xmm0），紧接着 vmulps 等向量指令直接在整条向量寄存器上做 8 路并行运算，最后 vstoreps 一次性写回 y[i : i+8]。"
+      "paragraph": 1,
+      "text": "一条向量指令输入 8 个元素、输出 8 个元素，循环体里所有向量操作都会同步在 8 路数据上完成。"
     }
   },
   {
     "page": 17,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s013"
+    ],
     "paragraphs": [
-      "把思路一和思路二叠在一起，就是现代处理器常用的 SIMD + Multi-core 组合拳：图里 4×4 共 16 个核心代表同时能跑 16 条独立指令流，而每个核内部又配了 8 个 SIMD ALU。",
-      "两重并发乘起来，整颗芯片一共有 128 个 ALU 可以在同一个周期内并行计算 128 个数组元素。"
+      "现代 CPU 和 GPU 通常同时叠加多核与 SIMD：图中 4×4 共 16 个核心提供 16 条独立指令流，每个核内又有 8 个 SIMD ALU。",
+      "两种并行度直接相乘得到 16 × 8 = 128 个 ALU；只要软件暴露的数据并行足够充分，理想情况下一拍就能并行算完 128 个元素。"
     ],
     "keySentence": {
-      "paragraph": 0,
-      "text": "把思路一和思路二叠在一起，就是现代处理器常用的 SIMD + Multi-core 组合拳：图里 4×4 共 16 个核心代表同时能跑 16 条独立指令流，而每个核内部又配了 8 个 SIMD ALU。"
+      "paragraph": 1,
+      "text": "两种并行度直接相乘得到 16 × 8 = 128 个 ALU；只要软件暴露的数据并行足够充分，理想情况下一拍就能并行算完 128 个元素。"
     }
   },
   {
     "page": 18,
     "visualReviewed": true,
-    "audioSupported": false,
-    "slideOnly": true,
-    "sourceIds": [],
+    "audioSupported": true,
+    "sourceIds": [
+      "ai301-r13-s014"
+    ],
     "paragraphs": [
-      "看一个真实的 SIMD + 多核怪兽实例——NVIDIA V100 GPU：芯片上集成了 80 个 SM（流式多处理器）核心，每个 SM 内部配备多达 128 个 SIMD ALU（全片共 10,240 个），下方所有 SM 共用一块 6 MB 的 L2 Cache。"
+      "NVIDIA V100 GPU 把“多核 × SIMD”进一步放大：全芯片 80 个 SM 核心提供 80 条独立指令流，每个 SM 内再放 128 个 SIMD ALU。",
+      "这意味着每条指令能同时铺开到 128 份不同数据上；老师讲到这里正式结束第 8 讲的课程讲授，并提醒 P19 及并行编程细节不会在期末深考。"
     ],
     "keySentence": {
       "paragraph": 0,
-      "text": "看一个真实的 SIMD + 多核怪兽实例——NVIDIA V100 GPU：芯片上集成了 80 个 SM（流式多处理器）核心，每个 SM 内部配备多达 128 个 SIMD ALU（全片共 10,240 个），下方所有 SM 共用一块 6 MB 的 L2 Cache。"
+      "text": "NVIDIA V100 GPU 把“多核 × SIMD”进一步放大：全芯片 80 个 SM 核心提供 80 条独立指令流，每个 SM 内再放 128 个 SIMD ALU。"
     }
   },
   {

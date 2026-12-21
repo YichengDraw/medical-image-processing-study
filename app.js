@@ -176,7 +176,9 @@ function switchCourse(id){
 }
 function makeDeckButton(d){
  const b=document.createElement("button");b.className="deck-button";b.dataset.deck=d.id;
- b.innerHTML='<span class="deck-color" style="background:'+esc(d.color)+'"></span><span class="deck-lines"><span class="deck-name">'+esc(d.group+" · "+d.label.replace(/ · .*/,""))+'</span><span class="deck-desc">'+esc(d.cn)+'</span></span><span class="deck-number">'+d.pages+'</span>';
+ const reviewCount=(S.data?.slides?.[d.id]||[]).filter(p=>pageFinalReviewEntries(p).length>0).length;
+ const reviewTag=reviewCount?'<span class="deck-review-tag" title="本讲有 '+reviewCount+' 页老师期末复习强调">复习'+reviewCount+'</span>':'';
+ b.innerHTML='<span class="deck-color" style="background:'+esc(d.color)+'"></span><span class="deck-lines"><span class="deck-name">'+esc(d.group+" · "+d.label.replace(/ · .*/,""))+'</span><span class="deck-desc">'+esc(d.cn)+'</span></span>'+reviewTag+'<span class="deck-number">'+d.pages+'</span>';
  b.addEventListener("click",()=>{
   if(S.deck?.id===d.id)return;
   navigate(d.id,savedDeckPage(d.id));
@@ -250,6 +252,9 @@ function pageExamEntries(p){
  const byId=new Map(all.map(e=>[e.id,e]));
  return ids.map(id=>byId.get(id)).filter(e=>e&&e.category in rank).sort((a,b)=>rank[a.category]-rank[b.category]);
 }
+function pageFinalReviewEntries(p){
+ return pageExamEntries(p).filter(e=>e.finalReview===true);
+}
 function pageFocusBadge(p){
  const entries=pageExamEntries(p);
  if(entries.some(e=>e.category==="explicit"))return "explicit";
@@ -305,27 +310,31 @@ function toggleAllTreeNodes(){
 function makePageRow(p,badge,starred){
  const b=document.createElement("button");
  const hasAudio=pageHasAudio(S.deck,p);
- b.className="page-index-entry"+(hasAudio?"":" slides-only");
+ const reviewEntries=pageFinalReviewEntries(p);
+ const reviewed=reviewEntries.length>0;
+ b.className="page-index-entry"+(hasAudio?"":" slides-only")+(reviewed?" teacher-reviewed":"");
  b.dataset.page=String(p.page);
  let badges="";
- if(badge||starred){
-  badges='<span class="idx-badges">'+(badge?'<span class="idx-dot '+badge+'" title="'+(badge==="explicit"?"明确考点":badge==="quiz"?"Quiz 复盘":"老师强调")+'"></span>':'')+(starred?'<span class="idx-star" title="已收藏">★</span>':'')+'</span>';
+ if(reviewed||badge||starred){
+  const revTitle=reviewed?("期末复习强调："+reviewEntries.map(e=>e.title).join("；")):"";
+  badges='<span class="idx-badges">'+(reviewed?'<span class="idx-review-tag" title="'+esc(revTitle)+'">复习</span>':'')+(badge?'<span class="idx-dot '+badge+'" title="'+(badge==="explicit"?"明确考点":badge==="quiz"?"Quiz 复盘":"老师强调")+'"></span>':'')+(starred?'<span class="idx-star" title="已收藏">★</span>':'')+'</span>';
  }
  b.innerHTML='<span class="idx-num">'+String(p.page).padStart(2,"0")+'</span><span class="idx-title">'+esc(p.title)+'</span>'+badges;
- b.title="P"+p.page+" · "+p.title+(hasAudio?"":(p.note?.slideOnly?"（无老师讲解 · 仅据课件整理）":"（仅课件）"));
+ b.title="P"+p.page+" · "+p.title+(reviewed?" 【老师期末复习强调】":"")+(hasAudio?"":(p.note?.slideOnly?"（无老师讲解 · 仅据课件整理）":"（仅课件）"));
  b.addEventListener("click",()=>navigate(S.deck.id,p.page));
  return b;
 }
 function rangeRollup(slides,start,end){
- let best="",hasStar=false;
+ let best="",hasStar=false,reviewCount=0;
  const rank={explicit:0,quiz:1,teacher:2};
  for(let pg=start;pg<=end;pg++){
   const p=slides[pg-1];if(!p)continue;
   const b=pageFocusBadge(p);
   if(b&&(!best||rank[b]<rank[best]))best=b;
   if(S.star.has(key(S.deck.id,pg)))hasStar=true;
+  if(pageFinalReviewEntries(p).length>0)reviewCount++;
  }
- return {badge:best,hasStar};
+ return {badge:best,hasStar,reviewCount};
 }
 function buildOutlineNode(node,depth,nodeKey,slides,matchedSet,filtering){
  let matchCount=0;
@@ -333,18 +342,19 @@ function buildOutlineNode(node,depth,nodeKey,slides,matchedSet,filtering){
  if(!matchCount)return null;
  const wrap=document.createElement("div");
  const collapsed=!filtering&&S.collapsedNodes.has(nodeKey);
- wrap.className="tree-node depth-"+depth+(collapsed?" collapsed":"");
+ const {badge,hasStar,reviewCount}=rangeRollup(slides,node.start,node.end);
+ wrap.className="tree-node depth-"+depth+(collapsed?" collapsed":"")+(reviewCount>0?" has-review":"");
  wrap.dataset.nodeKey=nodeKey;
  wrap.dataset.start=String(node.start);
  wrap.dataset.end=String(node.end);
- const {badge,hasStar}=rangeRollup(slides,node.start,node.end);
  const rangeLabel=node.start===node.end?String(node.start):node.start+"–"+node.end;
+ const reviewPill=reviewCount>0?'<span class="tree-review-tag" title="本章有 '+reviewCount+' 页老师期末复习强调">复习'+reviewCount+'</span>':"";
  const rollup=(badge||hasStar)?'<span class="tree-rollup">'+(badge?'<span class="idx-dot '+badge+'"></span>':'')+(hasStar?'<span class="idx-star">★</span>':'')+'</span>':"";
  const row=document.createElement("button");
  row.type="button";row.className="tree-row depth-"+depth;
  row.setAttribute("aria-expanded",String(!collapsed));
- row.title=node.title+"（P"+rangeLabel+"）";
- row.innerHTML='<span class="tree-caret" aria-hidden="true">▾</span><span class="tree-label">'+esc(node.title)+'</span><span class="tree-meta">'+rollup+'<span class="tree-range">'+rangeLabel+'</span></span>';
+ row.title=node.title+"（P"+rangeLabel+"）"+(reviewCount>0?" · 期末复习强调 "+reviewCount+" 页":"");
+ row.innerHTML='<span class="tree-caret" aria-hidden="true">▾</span><span class="tree-label">'+esc(node.title)+'</span><span class="tree-meta">'+reviewPill+rollup+'<span class="tree-range">'+rangeLabel+'</span></span>';
  row.addEventListener("click",()=>{
   const isNowCollapsed=wrap.classList.toggle("collapsed");
   row.setAttribute("aria-expanded",String(!isNowCollapsed));
@@ -1039,7 +1049,7 @@ function bindScrollPersistence(){
 }
 (async function init(){
  try{
-  const response=await fetch(course.data+"?v=20261217-ai301-lec8-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
+  const response=await fetch(course.data+"?v=20261221-ai301-final-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
   S.data=await response.json();if(S.data.schemaVersion!==2)throw Error("课程数据版本未更新，请刷新页面");
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
   if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();

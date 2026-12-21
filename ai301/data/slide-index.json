@@ -1903,65 +1903,47 @@
       {
         "page": 10,
         "title": "扩展核心数：多条同步指令流与吞吐",
-        "searchText": "扩展核心数：多条同步指令流与吞吐\n10\nScaling up: simultaneous instruction streams\n• Each core runs its own instruction stream\n• Throughput scales with the number of independent streams\n• The program must provide enough parallel work to keep them busy\n\n左右两图对比芯片放 4 核与 16 核（4×4）规模扩张：每个核跑各自指令流，吞吐随独立指令流数量上升，前提是程序能提供足够多并行任务喂饱所有核心。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "扩展核心数：多条同步指令流与吞吐\n10\nScaling up: simultaneous instruction streams\n• Each core runs its own instruction stream\n• Throughput scales with the number of independent streams\n• The program must provide enough parallel work to keep them busy\n\n左右两图对比芯片放 4 核与 16 核（4×4）规模扩张：每个核跑各自指令流，吞吐随独立指令流数量上升，前提是程序能提供足够多并行任务喂饱所有核心。"
       },
       {
         "page": 11,
         "title": "多核 CPU 实例：Intel Core i9 十核",
-        "searchText": "多核 CPU 实例：Intel Core i9 十核\n11\nMulti-core CPU\nIntel Core i9 10-core CPU\n\n展示 Intel Core i9 10-core CPU 芯片实拍图，白框标出 Core 1 至 Core 10 两排十个处理器核心与右侧大片共享缓存/互连区。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "多核 CPU 实例：Intel Core i9 十核\n11\nMulti-core CPU\nIntel Core i9 10-core CPU\n\n展示 Intel Core i9 10-core CPU 芯片实拍图，白框标出 Core 1 至 Core 10 两排十个处理器核心与右侧大片共享缓存/互连区。"
       },
       {
         "page": 12,
         "title": "多核 GPU 实例：RTX 4090 的 144 个 SM",
-        "searchText": "多核 GPU 实例：RTX 4090 的 144 个 SM\n12\nMulti-core GPU\n• 144 streaming multi-processors (SMs)\n• For massively data-parallel workloads\n• Single-core sophistication VS Large\nnumber of simple cores\nGeForce RTX 4090\n\n展示 GeForce RTX 4090 GPU 芯片图与 144 个 SM（streaming multi-processors），白框标出其中一列 SM，点出“复杂单核 vs 大量简化核”的设计路线差异。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "多核 GPU 实例：RTX 4090 的 144 个 SM\n12\nMulti-core GPU\n• 144 streaming multi-processors (SMs)\n• For massively data-parallel workloads\n• Single-core sophistication VS Large\nnumber of simple cores\nGeForce RTX 4090\n\n展示 GeForce RTX 4090 GPU 芯片图与 144 个 SM（streaming multi-processors），白框标出其中一列 SM，点出“复杂单核 vs 大量简化核”的设计路线差异。"
       },
       {
         "page": 13,
         "title": "重看数据并行：同指令处理不同 x[i]",
-        "searchText": "重看数据并行：同指令处理不同 x[i]\n13\nData-parallelism\nforall (int i from 0 to N) {\nfloat value = x[i];\nfloat numer = x[i]*x[i]*x[i];\nint denom = 6;\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\nvalue += sign*numer/denom;\nnumer *= x[i]*x[i];\ndenom *= (2*j+2)*(2*j+3);\nsign *= -1;\n}\ny[i] = value;\n}\n• Parallelism across loop iterations\n• Same instructions on different x[i] → y[i]\n\n再次聚焦 forall 循环代码，点明数据并行核心特征：跨循环迭代并行，相同指令作用在不同数据 x[i]→y[i] 上。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "重看数据并行：同指令处理不同 x[i]\n13\nData-parallelism\nforall (int i from 0 to N) {\nfloat value = x[i];\nfloat numer = x[i]*x[i]*x[i];\nint denom = 6;\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\nvalue += sign*numer/denom;\nnumer *= x[i]*x[i];\ndenom *= (2*j+2)*(2*j+3);\nsign *= -1;\n}\ny[i] = value;\n}\n• Parallelism across loop iterations\n• Same instructions on different x[i] → y[i]\n\n再次聚焦 forall 循环代码，点明数据并行核心特征：跨循环迭代并行，相同指令作用在不同数据 x[i]→y[i] 上。"
       },
       {
         "page": 14,
         "title": "思路二：增加 ALU 做 SIMD 广播执行",
-        "searchText": "思路二：增加 ALU 做 SIMD 广播执行\n14\nIdea #2: add execution units (ALUs)\n• SIMD: single instruction, multiple data\n• One instruction is broadcast and\nexecuted on many data values\n• Same operation is performed in parallel\non all ALUs\n\n右侧画出单核内部把 ALU 扩展成 ALU 0–ALU 7 共 8 个执行单元，上方仍只有 1 个 Fetch/Decode 取指译码并广播同一条指令，8 路同时对不同数据执行相同运算。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "思路二：增加 ALU 做 SIMD 广播执行\n14\nIdea #2: add execution units (ALUs)\n• SIMD: single instruction, multiple data\n• One instruction is broadcast and\nexecuted on many data values\n• Same operation is performed in parallel\non all ALUs\n\n右侧画出单核内部把 ALU 扩展成 ALU 0–ALU 7 共 8 个执行单元，上方仍只有 1 个 Fetch/Decode 取指译码并广播同一条指令，8 路同时对不同数据执行相同运算。"
       },
       {
         "page": 15,
         "title": "向量程序示例：AVX2 256 位 8 路浮点",
-        "searchText": "向量程序示例：AVX2 256 位 8 路浮点\n15\nVector program\n• Operate on vectors of 8 floats (256-bit registers)\n#include <immintrin.h>\nfor (int i=0; i<N; i+=8) {\n__m256 origx = _mm256_load_ps(&x[i]);\n__m256 value = origx;\n__m256 numer = _mm256_mul_ps(origx,_mm256_mul_ps(origx, origx));\n__m256 denom = _mm256_broadcast_ss(&three_fact);\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\n__m256 tmp = _mm256_div_ps(_mm256_mul_ps(_mm256_set1_ps(sign), numer), denom);\nvalue = _mm256_add_ps(value, tmp);\nnumer = _mm256_mul_ps(numer,_mm256_mul_ps(origx, origx));\ndenom = _mm256_mul_ps(denom,_mm256_broadcast_ss((2*j+2)*(2*j+3)));\nsign *= -1;\n}\n_mm256_store_ps(&y[i], value);\n}\n\n给出 x86 AVX2 <immintrin.h> 代码：循环步长 i+=8，用 __m256 256 位寄存器（_mm256_load_ps、_mm256_mul_ps、_mm256_div_ps、_mm256_add_ps、_mm256_store_ps）一次算 8 个 float。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "向量程序示例：AVX2 256 位 8 路浮点\n15\nVector program\n• Operate on vectors of 8 floats (256-bit registers)\n#include <immintrin.h>\nfor (int i=0; i<N; i+=8) {\n__m256 origx = _mm256_load_ps(&x[i]);\n__m256 value = origx;\n__m256 numer = _mm256_mul_ps(origx,_mm256_mul_ps(origx, origx));\n__m256 denom = _mm256_broadcast_ss(&three_fact);\nint sign = -1;\nfor (int j=1; j<=terms; j++) {\n__m256 tmp = _mm256_div_ps(_mm256_mul_ps(_mm256_set1_ps(sign), numer), denom);\nvalue = _mm256_add_ps(value, tmp);\nnumer = _mm256_mul_ps(numer,_mm256_mul_ps(origx, origx));\ndenom = _mm256_mul_ps(denom,_mm256_broadcast_ss((2*j+2)*(2*j+3)));\nsign *= -1;\n}\n_mm256_store_ps(&y[i], value);\n}\n\n给出 x86 AVX2 <immintrin.h> 代码：循环步长 i+=8，用 __m256 256 位寄存器（_mm256_load_ps、_mm256_mul_ps、_mm256_div_ps、_mm256_add_ps、_mm256_store_ps）一次算 8 个 float。"
       },
       {
         "page": 16,
         "title": "向量指令与向量寄存器读写过程",
-        "searchText": "向量指令与向量寄存器读写过程\n16\nVector program\n• Simultaneously process eight\narray elements\n• Vector instructions operate on\nvector registers\n\n右侧流程画 x[i:i+8] 8 个元素装入向量寄存器 xmm0，经 vloadps、vmulps…vstoreps 向量指令后写回 y[i:i+8]，一次同时处理 8 个数组元素。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "向量指令与向量寄存器读写过程\n16\nVector program\n• Simultaneously process eight\narray elements\n• Vector instructions operate on\nvector registers\n\n右侧流程画 x[i:i+8] 8 个元素装入向量寄存器 xmm0，经 vloadps、vmulps…vstoreps 向量指令后写回 y[i:i+8]，一次同时处理 8 个数组元素。"
       },
       {
         "page": 17,
         "title": "SIMD + 多核组合：16 核与 128 个 ALU",
-        "searchText": "SIMD + 多核组合：16 核与 128 个 ALU\n17\nSIMD + Multi-core\n• 16 cores → 16 simultaneous instruction streams\n• 128 ALUs → 128 elements in parallel\n\n画出 4×4 共 16 个核心、每个核心内部有 8 个黄色 ALU 的二维阵列：16 个核带来 16 条并发指令流，合起来一共 128 个 ALU 同时处理 128 个元素。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "SIMD + 多核组合：16 核与 128 个 ALU\n17\nSIMD + Multi-core\n• 16 cores → 16 simultaneous instruction streams\n• 128 ALUs → 128 elements in parallel\n\n画出 4×4 共 16 个核心、每个核心内部有 8 个黄色 ALU 的二维阵列：16 个核带来 16 条并发指令流，合起来一共 128 个 ALU 同时处理 128 个元素。"
       },
       {
         "page": 18,
         "title": "NVIDIA V100 GPU：80 个 SM × 128 ALU",
-        "searchText": "NVIDIA V100 GPU：80 个 SM × 128 ALU\n18\nSIMD + Multi-core\n• NVIDIA V100 GPU\n• 80 streaming multi-processor (SM) cores\n• 128 SIMD ALUs in each SM\n\n展示 NVIDIA V100 GPU 架构排布图：共 80 个 SM 核心，每个 SM 内含 128 个 SIMD ALU，底部共享 6 MB L2 Cache。",
-        "coverageReason": "not_yet_taught",
-        "coverageLabel": "待后续录音 · 仅课件"
+        "searchText": "NVIDIA V100 GPU：80 个 SM × 128 ALU\n18\nSIMD + Multi-core\n• NVIDIA V100 GPU\n• 80 streaming multi-processor (SM) cores\n• 128 SIMD ALUs in each SM\n\n展示 NVIDIA V100 GPU 架构排布图：共 80 个 SM 核心，每个 SM 内含 128 个 SIMD ALU，底部共享 6 MB L2 Cache。"
       },
       {
         "page": 19,

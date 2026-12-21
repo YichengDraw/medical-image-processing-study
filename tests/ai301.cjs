@@ -30,10 +30,10 @@ for(const d of data.decks){
     const text=p.note.paragraphs.join('\n');assert.ok(!noteText.has(text),'No repeated range template');noteText.add(text);
   });
 }
-assert.equal(data.decks.length,12);assert.equal(pages,349);assert.equal(audioNotes,244);assert.equal(slideNotes,105);
-assert.equal(Object.keys(data.recordings).length,12);
-assert.equal(data.coverage.audioExplainedPages,244);
-assert.equal(data.coverage.slideBasedPages,105);
+assert.equal(data.decks.length,12);assert.equal(pages,349);assert.equal(audioNotes,253);assert.equal(slideNotes,96);
+assert.equal(Object.keys(data.recordings).length,13);
+assert.equal(data.coverage.audioExplainedPages,253);
+assert.equal(data.coverage.slideBasedPages,96);
 assert.equal(data.coverage.slidesOnlyPages,0);
 assert.deepEqual(data.assessment,{},'Do not inherit medical assessment percentages');
 assert.equal(data.slides.lec2[1].audioSupported,false);assert.equal(data.slides.lec2[2].audioSupported,true);
@@ -72,10 +72,19 @@ assert.ok(data.examGuide.entries.find(e=>e.id==='lec8-software-parallelism-prere
 assert.ok(data.examGuide.entries.find(e=>e.id==='week15-16-lab-and-review-arrangement')?.sourceIds.includes('ai301-r12-s001'));
 assert.equal(data.slides.lec8.length,19);
 for(let p=1;p<=9;p++)assert.ok(data.slides.lec8[p-1].audioSupported&&data.slides.lec8[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r12-')),'Lec8 P1-9 link to ai301-r12');
-for(let p=10;p<=19;p++){
-  assert.equal(data.slides.lec8[p-1].audioSupported,false,'Lec8 P10-19 remain slide-based');
-  assert.equal(data.slides.lec8[p-1].note.slideOnly,true,'Lec8 P10-19 marked slideOnly');
-}
+for(let p=10;p<=18;p++)assert.ok(data.slides.lec8[p-1].audioSupported&&data.slides.lec8[p-1].note.sourceIds.some(s=>s.startsWith('ai301-r13-')),'Lec8 P10-18 link to ai301-r13');
+assert.equal(data.slides.lec8[18].audioSupported,false,'Lec8 P19 remains slide-based');
+assert.equal(data.slides.lec8[18].note.slideOnly,true,'Lec8 P19 marked slideOnly');
+assert.equal(data.recordings['ai301-r13'].date,'2026-12-21');
+const finalEntries=data.examGuide.entries.filter(e=>e.finalReview===true);
+assert.equal(finalEntries.length,12,'12 final-review exam guide entries added');
+assert.ok(data.slides.lec3[24].examIds.includes('final-review-isa-formats'));
+assert.ok(data.slides.lec4[27].examIds.includes('final-review-floating-point'));
+assert.ok(data.slides.lec5[27].examIds.includes('final-review-single-cycle'));
+assert.ok(data.slides.lec6[6].examIds.includes('final-review-pipeline-basics'));
+assert.ok(data.slides.lec6p2[19].examIds.includes('final-review-pipeline-regs-control'));
+assert.ok(data.slides.lec6p3[6].examIds.includes('final-review-forwarding'));
+assert.ok(data.slides.lec8[13].examIds.includes('final-review-cache-multicore-priority'));
 const crypto=require('node:crypto');
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../ai301/assets/pdfs/lec6p3.pdf'))).digest('hex'),JSON.parse(fs.readFileSync(path.join(__dirname,'../ai301/data/review-manifest.json'),'utf8')).decks.find(d=>d.id==='lec6p3').sourcePdfSha256,'New PDF is byte-identical to the reviewed source');
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../ai301/assets/pdfs/lec7.pdf'))).digest('hex'),'71c7ee2f9c6e6b555cf9387a92d309ddb9dc036ca9037b9cd701ee31737b565c','Lecture 7 preserves the supplied PDF bytes');
