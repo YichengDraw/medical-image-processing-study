@@ -123,6 +123,13 @@ assert.equal(s5.run('S.indexFilter'),'focus');
 assert.equal(s5.run('S.collapsedDeckGroups.has("第一部分")'),true);
 assert.equal(s5.run('S.collapsedNodes.has("lec2:0")'),true);
 assert.equal(s5.run('S.initializedTrees.has("lec2")'),true);
+assert.equal(JSON.parse(s4.storage.get('bmeb316-state')).treeStateVersion,2);
+
+// Legacy saved state without treeStateVersion=2 resets stale auto-collapsed nodes so tree starts fully expanded
+const legacyStorage=new Map([['bmeb316-state',JSON.stringify({last:['lec2',5],collapsedNodes:['lec2:0','lec2:1'],initializedTrees:['lec2']})] ]);
+const sLegacy=env('?course=bmeb316','',legacyStorage);
+assert.equal(sLegacy.run('S.collapsedNodes.size'),0,'Legacy auto-collapsed tree state is cleared');
+assert.equal(sLegacy.run('S.initializedTrees.size'),0,'Legacy initializedTrees is cleared');
 assert.equal(s5.run('S.examCategory'),'explicit');
 assert.deepEqual(JSON.parse(JSON.stringify(s5.run('S.companionScroll'))),{key:'lec2:14',top:420});
 assert.deepEqual(JSON.parse(JSON.stringify(s5.run('S.stageScroll'))),{key:'lec2:14',top:180,left:95});

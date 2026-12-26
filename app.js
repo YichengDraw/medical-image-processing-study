@@ -36,8 +36,10 @@ if(saved.fit==="width"||saved.fit==="page")S.fit=saved.fit;
 if(typeof saved.zoom==="number"&&Number.isFinite(saved.zoom))S.zoom=clamp(Math.round(saved.zoom*100)/100,0.6,2.4);
 if(saved.libTab==="pages"||saved.libTab==="decks")S.libTab=saved.libTab;
 if(["all","focus","star"].includes(saved.indexFilter))S.indexFilter=saved.indexFilter;
-if(Array.isArray(saved.collapsedNodes))S.collapsedNodes=new Set(saved.collapsedNodes.filter(x=>typeof x==="string"));
-if(Array.isArray(saved.initializedTrees))S.initializedTrees=new Set(saved.initializedTrees.filter(x=>typeof x==="string"));
+if(saved.treeStateVersion===2){
+ if(Array.isArray(saved.collapsedNodes))S.collapsedNodes=new Set(saved.collapsedNodes.filter(x=>typeof x==="string"));
+ if(Array.isArray(saved.initializedTrees))S.initializedTrees=new Set(saved.initializedTrees.filter(x=>typeof x==="string"));
+}
 if(Array.isArray(saved.collapsedDeckGroups))S.collapsedDeckGroups=new Set(saved.collapsedDeckGroups.filter(x=>typeof x==="string"));
 if(saved.deckPositions&&typeof saved.deckPositions==="object"&&!Array.isArray(saved.deckPositions)){
  for(const [k,v] of Object.entries(saved.deckPositions)){
@@ -86,6 +88,7 @@ function save(){
    indexFilter:S.indexFilter,
    collapsedNodes:[...S.collapsedNodes],
    initializedTrees:[...S.initializedTrees],
+   treeStateVersion:2,
    collapsedDeckGroups:[...S.collapsedDeckGroups],
    deckPositions:S.deckPositions,
    companionScroll:S.companionScroll,
@@ -267,14 +270,12 @@ function collectOutlineKeys(deckId,nodes,prefix="",out=[]){
  });
  return out;
 }
-function initDeckTreeState(deckId,pageNum){
+function initDeckTreeState(deckId){
  const outline=S.data?.outlines?.[deckId];
  if(!outline||S.initializedTrees.has(deckId))return;
  S.initializedTrees.add(deckId);
- collectOutlineKeys(deckId,outline).forEach(({key:k,node})=>{
-  const contains=pageNum>=node.start&&pageNum<=node.end;
-  if(!contains)S.collapsedNodes.add(k);
-  else S.collapsedNodes.delete(k);
+ collectOutlineKeys(deckId,outline).forEach(({key:k})=>{
+  S.collapsedNodes.delete(k);
  });
 }
 function updateTreeToggleButton(){
@@ -1042,7 +1043,7 @@ function bindScrollPersistence(){
 }
 (async function init(){
  try{
-  const response=await fetch(course.data+"?v=20261221-badge-fix-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
+  const response=await fetch(course.data+"?v=20261226-tree-expand-1");if(!response.ok)throw Error("课程索引请求失败："+response.status);
   S.data=await response.json();if(S.data.schemaVersion!==2)throw Error("课程数据版本未更新，请刷新页面");
   if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="assets/vendor/pdf.worker.min.js";
   if(window.StudyPDFTextLayer)S.textLayer=new StudyPDFTextLayer();

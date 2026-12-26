@@ -103,11 +103,11 @@ for(const [name,file] of [['bmeb316','data/content.json'],['ai301','ai301/data/c
 assert.equal(totalOutlinedDecks,34);
 assert.equal(totalOutlinedPages,1832);
 
-// 4. Verify initDeckTreeState only opens active page branch and toggleAllTreeNodes folds/unfolds all
+// 4. Verify initDeckTreeState starts fully expanded by default and toggleAllTreeNodes folds/unfolds all
 ctx.fixture.outlines={lec1:[{title:'1. 导入',start:1,end:1},{title:'2. 重点',start:2,end:2}]};
 vm.runInContext('S.initializedTrees.clear();S.collapsedNodes.clear();initDeckTreeState("lec1",1)',ctx);
 assert.equal(vm.runInContext('S.collapsedNodes.has("lec1:0")',ctx),false,'Active branch starts expanded');
-assert.equal(vm.runInContext('S.collapsedNodes.has("lec1:1")',ctx),true,'Other branches start collapsed for framework overview');
+assert.equal(vm.runInContext('S.collapsedNodes.has("lec1:1")',ctx),false,'Other branches also start expanded by default');
 vm.runInContext('S.deck=fixture.decks[0];toggleAllTreeNodes()',ctx);
 assert.equal(vm.runInContext('S.collapsedNodes.has("lec1:0")&&S.collapsedNodes.has("lec1:1")',ctx),true,'Toggle collapses all when any branch is open');
 vm.runInContext('toggleAllTreeNodes()',ctx);
